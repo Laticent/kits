@@ -26591,6 +26591,121 @@ var require_resolve_fit = __commonJS({
   }
 });
 
+// lib/typography/venue-type.js
+var require_venue_type = __commonJS({
+  "lib/typography/venue-type.js"(exports, module) {
+    var DESIGNED = Object.freeze({ scale: 1, metaLift: 1, compactLift: 1, chromeCut: 1 });
+    var step = (scale, metaLift = 1, compactLift = 1, chromeCut = 1) => Object.freeze({ scale, metaLift, compactLift, chromeCut });
+    var ROOMS = Object.freeze({
+      huddle: step(1.15),
+      conference: step(1.3, 1.15, 1.15, 0.85),
+      hall: step(1.5, 1.3, 1.14, 0.85)
+    });
+    var TALL_ROOMS = Object.freeze({
+      huddle: step(1.1),
+      conference: step(1.17, 1.15, 1.15, 0.85),
+      hall: step(1.22, 1.3, 1.14, 0.85)
+    });
+    var VENUE_TYPE = Object.freeze({
+      wide: Object.freeze({ laptop: DESIGNED, ...ROOMS, phone: DESIGNED, tablet: DESIGNED }),
+      square: Object.freeze({ laptop: DESIGNED, ...ROOMS, phone: step(1.4, 1.16, 1.14, 1.13), tablet: step(0.75, 1.04, 1.03, 1.03) }),
+      tall: Object.freeze({ laptop: DESIGNED, ...TALL_ROOMS, phone: step(1, 1.2, 1.03, 1.15), tablet: step(0.6, 1.2, 1.03, 1.15) }),
+      strip: Object.freeze({ laptop: DESIGNED, ...TALL_ROOMS, phone: step(1, 1.2, 1.03, 1.15), tablet: step(0.72, 1.2, 1.03, 1.15) })
+    });
+    var SCALE_STEPS = Object.freeze([["scale-l", 1.15], ["scale-xl", 1.3], ["scale-2xl", 1.5]]);
+    var HANDHELD_EXEMPT = Object.freeze(["chart-frame", "keeps-laptop"]);
+    var QR_MIN = Object.freeze({ huddle: 0.12, conference: 0.16, hall: 0.22 });
+    var OPT_OUT_VENUES = Object.freeze(["laptop", "huddle", "conference", "hall", "tablet"]);
+    var FAMILIES = Object.freeze(["wide", "square", "tall", "strip"]);
+    function typeVenue(family, tokens) {
+      const own2 = OPT_OUT_VENUES.filter((v) => tokens.includes(`venue-${v}`));
+      const ruled = own2.filter((v) => v !== "laptop" && !(v === "tablet" && family === "wide"));
+      if (ruled.length) return ruled.includes("tablet") ? "tablet" : ruled[ruled.length - 1];
+      if (own2.length) return own2[0];
+      if (family !== "wide" && VENUE_TYPE[family] && !tokens.some((t) => HANDHELD_EXEMPT.includes(t))) return "phone";
+      return "laptop";
+    }
+    function typeScale(tokens) {
+      let hit = "";
+      for (const [cls] of SCALE_STEPS) if (tokens.includes(cls)) hit = cls.slice("scale-".length);
+      return hit;
+    }
+    function typeStep({ family = "wide", venue = "laptop", scale = "" } = {}) {
+      const fam = VENUE_TYPE[family] ? family : "wide";
+      const base = VENUE_TYPE[fam][venue] || VENUE_TYPE[fam].laptop;
+      const rung = SCALE_STEPS.find(([cls]) => cls === `scale-${scale}`);
+      return rung ? Object.freeze({ ...base, scale: rung[1] }) : base;
+    }
+    var PROPS = Object.freeze([["scale", "--fs-scale"], ["metaLift", "--venue-meta-lift"], ["compactLift", "--venue-compact-lift"], ["chromeCut", "--venue-chrome-cut"]]);
+    function decls(next, base, always = false) {
+      return PROPS.filter(([k]) => always && k === "scale" || next[k] !== base[k]).map(([k, prop]) => `${prop}: ${next[k]};`);
+    }
+    var familyWhere = (fams) => `:where(${fams.map((f) => `[data-family="${f}"]`).join(", ")})`;
+    function grouped(entries) {
+      const out = [];
+      for (const [fam, body] of entries) {
+        if (!body.length) continue;
+        const same = out.find((g) => g.body.join(" ") === body.join(" "));
+        if (same) same.fams.push(fam);
+        else out.push({ fams: [fam], body });
+      }
+      return out;
+    }
+    function venueTypeCss() {
+      const lines = [];
+      for (const room of Object.keys(ROOMS)) {
+        const body = decls(VENUE_TYPE.wide[room], DESIGNED, true);
+        lines.push(`section.venue-${room} { ${[...body, `--qr-min: ${QR_MIN[room]};`].join(" ")} }`);
+      }
+      const notList = [...OPT_OUT_VENUES.map((v) => `.venue-${v}`), ...HANDHELD_EXEMPT.map((c) => `.${c}`)].join(", ");
+      for (const g of grouped(FAMILIES.filter((f) => f !== "wide").map((f) => [f, decls(VENUE_TYPE[f].phone, DESIGNED)]))) {
+        lines.push(`section${familyWhere(g.fams)}:not(${notList}) { ${g.body.join(" ")} }`);
+      }
+      for (const venue of [...Object.keys(ROOMS), "tablet"]) {
+        const base = venue === "tablet" ? DESIGNED : VENUE_TYPE.wide[venue];
+        const own2 = decls(VENUE_TYPE.wide[venue], DESIGNED);
+        if (venue === "tablet" && own2.length) throw new Error("venue-type: a wide tablet step needs its own rule; add one before the family rules");
+        for (const g of grouped(FAMILIES.filter((f) => f !== "wide").map((f) => [f, decls(VENUE_TYPE[f][venue], base)]))) {
+          lines.push(`section.venue-${venue}${familyWhere(g.fams)} { ${g.body.join(" ")} }`);
+        }
+      }
+      lines.push("");
+      for (const [cls, s3] of SCALE_STEPS) lines.push(`section.${cls} { --fs-scale: ${s3}; }`);
+      return lines.join("\n");
+    }
+    var REGION_BEGIN = "/* \u2500\u2500 BEGIN GENERATED VENUE TYPE";
+    var REGION_HEAD_TAIL = "DO NOT EDIT: change the table and rebuild. \u2500\u2500 */";
+    var REGION_END = "/* \u2500\u2500 END GENERATED VENUE TYPE \u2500\u2500 */";
+    function withVenueTypeRegion(css) {
+      const begin = css.indexOf(REGION_BEGIN);
+      const head = begin < 0 ? -1 : css.indexOf(REGION_HEAD_TAIL, begin);
+      const end = css.indexOf(REGION_END);
+      if (begin < 0 || head < 0 || end < head) {
+        throw new Error(`venue-type: base.modifiers.css has lost its markers ("${REGION_BEGIN}" \u2026 "${REGION_END}")`);
+      }
+      const bodyStart = head + REGION_HEAD_TAIL.length;
+      return `${css.slice(0, bodyStart)}
+${venueTypeCss()}
+${css.slice(end)}`;
+    }
+    module.exports = {
+      DESIGNED,
+      VENUE_TYPE,
+      SCALE_STEPS,
+      HANDHELD_EXEMPT,
+      QR_MIN,
+      OPT_OUT_VENUES,
+      typeVenue,
+      typeScale,
+      typeStep,
+      venueTypeCss,
+      withVenueTypeRegion,
+      REGION_BEGIN,
+      REGION_END
+    };
+  }
+});
+
 // lib/core/resolve-venue.js
 var require_resolve_venue = __commonJS({
   "lib/core/resolve-venue.js"(exports, module) {
@@ -26606,13 +26721,10 @@ var require_resolve_venue = __commonJS({
     });
     var VENUE_NAMES = Object.freeze(Object.keys(VENUE_REGISTER));
     var VENUE_TOKENS = Object.freeze(Object.values(VENUE_REGISTER).filter(Boolean));
-    var VENUE_SCALE = Object.freeze({ laptop: 1, huddle: 1.15, conference: 1.3, hall: 1.5, phone: 1, tablet: 1 });
-    var VENUE_SCALE_BY_FAMILY = Object.freeze({
-      wide: VENUE_SCALE,
-      square: Object.freeze({ laptop: 1, huddle: 1.15, conference: 1.3, hall: 1.5, phone: 1.4, tablet: 0.75 }),
-      tall: Object.freeze({ laptop: 1, huddle: 1.1, conference: 1.17, hall: 1.22, phone: 1, tablet: 0.6 }),
-      strip: Object.freeze({ laptop: 1, huddle: 1.1, conference: 1.17, hall: 1.22, phone: 1, tablet: 0.72 })
-    });
+    var { VENUE_TYPE } = require_venue_type();
+    var scalesOf = (family) => Object.freeze(Object.fromEntries(Object.entries(VENUE_TYPE[family]).map(([v, s3]) => [v, s3.scale])));
+    var VENUE_SCALE = scalesOf("wide");
+    var VENUE_SCALE_BY_FAMILY = Object.freeze({ wide: VENUE_SCALE, square: scalesOf("square"), tall: scalesOf("tall"), strip: scalesOf("strip") });
     function defaultVenue(family) {
       return family === "square" || family === "tall" || family === "strip" ? "phone" : "laptop";
     }
@@ -26639,8 +26751,9 @@ var require_resolve_venue = __commonJS({
       const rung = venueRung(venue, family);
       return rung === "1" ? rest : [...rest, RUNG_ROOM[rung]];
     }
-    var VENUE_META_LIFT = Object.freeze({ laptop: 1, huddle: 1, conference: 1.15, hall: 1.3 });
-    var VENUE_COMPACT_LIFT = Object.freeze({ laptop: 1, huddle: 1, conference: 1.15, hall: 1.14 });
+    var ROOM_VENUES = ["laptop", "huddle", "conference", "hall"];
+    var VENUE_META_LIFT = Object.freeze(Object.fromEntries(ROOM_VENUES.map((v) => [v, VENUE_TYPE.wide[v].metaLift])));
+    var VENUE_COMPACT_LIFT = Object.freeze(Object.fromEntries(ROOM_VENUES.map((v) => [v, VENUE_TYPE.wide[v].compactLift])));
     var VENUE_BACK_ROW = Object.freeze({ laptop: 3, huddle: 4.5, conference: 6, hall: 8 });
     function venueOfTokens(classTokens) {
       const tokens = Array.isArray(classTokens) ? classTokens : String(classTokens || "").trim().split(/\s+/);

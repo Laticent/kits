@@ -7616,6 +7616,8 @@ ${decodeNumericRefs(text2)}` : text2;
       var formBox = () => active ? { ...active.box } : null;
       var formActive = () => !!active;
       var body = "clean";
+      var ROW_OF_FAMILY = Object.freeze({ Outfit: "clean", Inter: "inter", "Shantell Sans": "hand" });
+      var rowOfFamily = (family) => ROW_OF_FAMILY[family] || "clean";
       function withBodyFace(face, fn) {
         const prev = body;
         body = face;
@@ -7626,7 +7628,7 @@ ${decodeNumericRefs(text2)}` : text2;
         }
       }
       var bodyFace = () => body;
-      module.exports = { FORM_W, withForm, formBox, formActive, withBodyFace, bodyFace };
+      module.exports = { FORM_W, withForm, formBox, formActive, withBodyFace, bodyFace, rowOfFamily, ROW_OF_FAMILY };
     }
   });
 
@@ -26534,8 +26536,7 @@ ${cr}` : "";
   // lib/plugins/chart-family/shared/chart-phone.js
   var require_chart_phone = __commonJS({
     "lib/plugins/chart-family/shared/chart-phone.js"(exports, module) {
-      var { withForm, FORM_W, withBodyFace } = require_chart_form_state();
-      var { readsHandBody } = require_transform_utils();
+      var { withForm, FORM_W, withBodyFace, rowOfFamily } = require_chart_form_state();
       var { collectLabelDrops, encodeLabelDrops } = require_label_drops();
       var { stepPx, withRoles, stampRoles } = require_chart_roles();
       var { chartBoxAspect } = require_chart_box();
@@ -26720,13 +26721,8 @@ ${cr}` : "";
         }
         return px;
       }
-      var INTER_SETS = ["typography-editorial", "typography-condensed", "typography-festival"];
-      function bodyFaceOf(tokens2 = []) {
-        if (readsHandBody(tokens2)) return "hand";
-        return !tokens2.includes("typography-classic") && tokens2.some((t) => INTER_SETS.includes(t)) ? "inter" : "clean";
-      }
       function drawPhone(kind, html, ctx, draw, opts) {
-        return withBodyFace(bodyFaceOf(ctx.classTokens), () => drawPhoneIn(kind, html, ctx, draw, opts));
+        return withBodyFace(rowOfFamily(ctx.voice?.face?.body), () => drawPhoneIn(kind, html, ctx, draw, opts));
       }
       function drawPhoneIn(kind, html, ctx, draw, { FORM_KINDS, FORM_HERO_KINDS, trialIds }) {
         const px = stepPx();
@@ -26859,7 +26855,7 @@ ${cr}` : "";
         }
         return null;
       }
-      module.exports = { drawPhone, formBoxPx, heroBoxPx, phoneSteps, bodyFaceOf, INTER_SETS };
+      module.exports = { drawPhone, formBoxPx, heroBoxPx, phoneSteps };
     }
   });
 
@@ -36425,6 +36421,121 @@ ${html.slice(h)}`;
     }
   });
 
+  // lib/typography/venue-type.js
+  var require_venue_type = __commonJS({
+    "lib/typography/venue-type.js"(exports, module) {
+      var DESIGNED = Object.freeze({ scale: 1, metaLift: 1, compactLift: 1, chromeCut: 1 });
+      var step = (scale, metaLift = 1, compactLift = 1, chromeCut = 1) => Object.freeze({ scale, metaLift, compactLift, chromeCut });
+      var ROOMS = Object.freeze({
+        huddle: step(1.15),
+        conference: step(1.3, 1.15, 1.15, 0.85),
+        hall: step(1.5, 1.3, 1.14, 0.85)
+      });
+      var TALL_ROOMS = Object.freeze({
+        huddle: step(1.1),
+        conference: step(1.17, 1.15, 1.15, 0.85),
+        hall: step(1.22, 1.3, 1.14, 0.85)
+      });
+      var VENUE_TYPE = Object.freeze({
+        wide: Object.freeze({ laptop: DESIGNED, ...ROOMS, phone: DESIGNED, tablet: DESIGNED }),
+        square: Object.freeze({ laptop: DESIGNED, ...ROOMS, phone: step(1.4, 1.16, 1.14, 1.13), tablet: step(0.75, 1.04, 1.03, 1.03) }),
+        tall: Object.freeze({ laptop: DESIGNED, ...TALL_ROOMS, phone: step(1, 1.2, 1.03, 1.15), tablet: step(0.6, 1.2, 1.03, 1.15) }),
+        strip: Object.freeze({ laptop: DESIGNED, ...TALL_ROOMS, phone: step(1, 1.2, 1.03, 1.15), tablet: step(0.72, 1.2, 1.03, 1.15) })
+      });
+      var SCALE_STEPS = Object.freeze([["scale-l", 1.15], ["scale-xl", 1.3], ["scale-2xl", 1.5]]);
+      var HANDHELD_EXEMPT = Object.freeze(["chart-frame", "keeps-laptop"]);
+      var QR_MIN = Object.freeze({ huddle: 0.12, conference: 0.16, hall: 0.22 });
+      var OPT_OUT_VENUES = Object.freeze(["laptop", "huddle", "conference", "hall", "tablet"]);
+      var FAMILIES = Object.freeze(["wide", "square", "tall", "strip"]);
+      function typeVenue(family, tokens2) {
+        const own2 = OPT_OUT_VENUES.filter((v) => tokens2.includes(`venue-${v}`));
+        const ruled = own2.filter((v) => v !== "laptop" && !(v === "tablet" && family === "wide"));
+        if (ruled.length) return ruled.includes("tablet") ? "tablet" : ruled[ruled.length - 1];
+        if (own2.length) return own2[0];
+        if (family !== "wide" && VENUE_TYPE[family] && !tokens2.some((t) => HANDHELD_EXEMPT.includes(t))) return "phone";
+        return "laptop";
+      }
+      function typeScale(tokens2) {
+        let hit = "";
+        for (const [cls] of SCALE_STEPS) if (tokens2.includes(cls)) hit = cls.slice("scale-".length);
+        return hit;
+      }
+      function typeStep({ family = "wide", venue = "laptop", scale = "" } = {}) {
+        const fam = VENUE_TYPE[family] ? family : "wide";
+        const base = VENUE_TYPE[fam][venue] || VENUE_TYPE[fam].laptop;
+        const rung = SCALE_STEPS.find(([cls]) => cls === `scale-${scale}`);
+        return rung ? Object.freeze({ ...base, scale: rung[1] }) : base;
+      }
+      var PROPS = Object.freeze([["scale", "--fs-scale"], ["metaLift", "--venue-meta-lift"], ["compactLift", "--venue-compact-lift"], ["chromeCut", "--venue-chrome-cut"]]);
+      function decls(next, base, always = false) {
+        return PROPS.filter(([k]) => always && k === "scale" || next[k] !== base[k]).map(([k, prop]) => `${prop}: ${next[k]};`);
+      }
+      var familyWhere = (fams) => `:where(${fams.map((f) => `[data-family="${f}"]`).join(", ")})`;
+      function grouped(entries) {
+        const out = [];
+        for (const [fam, body] of entries) {
+          if (!body.length) continue;
+          const same = out.find((g) => g.body.join(" ") === body.join(" "));
+          if (same) same.fams.push(fam);
+          else out.push({ fams: [fam], body });
+        }
+        return out;
+      }
+      function venueTypeCss() {
+        const lines = [];
+        for (const room of Object.keys(ROOMS)) {
+          const body = decls(VENUE_TYPE.wide[room], DESIGNED, true);
+          lines.push(`section.venue-${room} { ${[...body, `--qr-min: ${QR_MIN[room]};`].join(" ")} }`);
+        }
+        const notList = [...OPT_OUT_VENUES.map((v) => `.venue-${v}`), ...HANDHELD_EXEMPT.map((c) => `.${c}`)].join(", ");
+        for (const g of grouped(FAMILIES.filter((f) => f !== "wide").map((f) => [f, decls(VENUE_TYPE[f].phone, DESIGNED)]))) {
+          lines.push(`section${familyWhere(g.fams)}:not(${notList}) { ${g.body.join(" ")} }`);
+        }
+        for (const venue of [...Object.keys(ROOMS), "tablet"]) {
+          const base = venue === "tablet" ? DESIGNED : VENUE_TYPE.wide[venue];
+          const own2 = decls(VENUE_TYPE.wide[venue], DESIGNED);
+          if (venue === "tablet" && own2.length) throw new Error("venue-type: a wide tablet step needs its own rule; add one before the family rules");
+          for (const g of grouped(FAMILIES.filter((f) => f !== "wide").map((f) => [f, decls(VENUE_TYPE[f][venue], base)]))) {
+            lines.push(`section.venue-${venue}${familyWhere(g.fams)} { ${g.body.join(" ")} }`);
+          }
+        }
+        lines.push("");
+        for (const [cls, s3] of SCALE_STEPS) lines.push(`section.${cls} { --fs-scale: ${s3}; }`);
+        return lines.join("\n");
+      }
+      var REGION_BEGIN = "/* \u2500\u2500 BEGIN GENERATED VENUE TYPE";
+      var REGION_HEAD_TAIL = "DO NOT EDIT: change the table and rebuild. \u2500\u2500 */";
+      var REGION_END = "/* \u2500\u2500 END GENERATED VENUE TYPE \u2500\u2500 */";
+      function withVenueTypeRegion(css) {
+        const begin = css.indexOf(REGION_BEGIN);
+        const head = begin < 0 ? -1 : css.indexOf(REGION_HEAD_TAIL, begin);
+        const end = css.indexOf(REGION_END);
+        if (begin < 0 || head < 0 || end < head) {
+          throw new Error(`venue-type: base.modifiers.css has lost its markers ("${REGION_BEGIN}" \u2026 "${REGION_END}")`);
+        }
+        const bodyStart = head + REGION_HEAD_TAIL.length;
+        return `${css.slice(0, bodyStart)}
+${venueTypeCss()}
+${css.slice(end)}`;
+      }
+      module.exports = {
+        DESIGNED,
+        VENUE_TYPE,
+        SCALE_STEPS,
+        HANDHELD_EXEMPT,
+        QR_MIN,
+        OPT_OUT_VENUES,
+        typeVenue,
+        typeScale,
+        typeStep,
+        venueTypeCss,
+        withVenueTypeRegion,
+        REGION_BEGIN,
+        REGION_END
+      };
+    }
+  });
+
   // lib/core/resolve-venue.js
   var require_resolve_venue = __commonJS({
     "lib/core/resolve-venue.js"(exports, module) {
@@ -36440,13 +36551,10 @@ ${html.slice(h)}`;
       });
       var VENUE_NAMES = Object.freeze(Object.keys(VENUE_REGISTER));
       var VENUE_TOKENS = Object.freeze(Object.values(VENUE_REGISTER).filter(Boolean));
-      var VENUE_SCALE = Object.freeze({ laptop: 1, huddle: 1.15, conference: 1.3, hall: 1.5, phone: 1, tablet: 1 });
-      var VENUE_SCALE_BY_FAMILY = Object.freeze({
-        wide: VENUE_SCALE,
-        square: Object.freeze({ laptop: 1, huddle: 1.15, conference: 1.3, hall: 1.5, phone: 1.4, tablet: 0.75 }),
-        tall: Object.freeze({ laptop: 1, huddle: 1.1, conference: 1.17, hall: 1.22, phone: 1, tablet: 0.6 }),
-        strip: Object.freeze({ laptop: 1, huddle: 1.1, conference: 1.17, hall: 1.22, phone: 1, tablet: 0.72 })
-      });
+      var { VENUE_TYPE } = require_venue_type();
+      var scalesOf = (family) => Object.freeze(Object.fromEntries(Object.entries(VENUE_TYPE[family]).map(([v, s3]) => [v, s3.scale])));
+      var VENUE_SCALE = scalesOf("wide");
+      var VENUE_SCALE_BY_FAMILY = Object.freeze({ wide: VENUE_SCALE, square: scalesOf("square"), tall: scalesOf("tall"), strip: scalesOf("strip") });
       function defaultVenue(family) {
         return family === "square" || family === "tall" || family === "strip" ? "phone" : "laptop";
       }
@@ -36473,8 +36581,9 @@ ${html.slice(h)}`;
         const rung = venueRung(venue, family);
         return rung === "1" ? rest : [...rest, RUNG_ROOM[rung]];
       }
-      var VENUE_META_LIFT = Object.freeze({ laptop: 1, huddle: 1, conference: 1.15, hall: 1.3 });
-      var VENUE_COMPACT_LIFT = Object.freeze({ laptop: 1, huddle: 1, conference: 1.15, hall: 1.14 });
+      var ROOM_VENUES = ["laptop", "huddle", "conference", "hall"];
+      var VENUE_META_LIFT = Object.freeze(Object.fromEntries(ROOM_VENUES.map((v) => [v, VENUE_TYPE.wide[v].metaLift])));
+      var VENUE_COMPACT_LIFT = Object.freeze(Object.fromEntries(ROOM_VENUES.map((v) => [v, VENUE_TYPE.wide[v].compactLift])));
       var VENUE_BACK_ROW = Object.freeze({ laptop: 3, huddle: 4.5, conference: 6, hall: 8 });
       function venueOfTokens(classTokens) {
         const tokens2 = Array.isArray(classTokens) ? classTokens : String(classTokens || "").trim().split(/\s+/);
@@ -36640,6 +36749,436 @@ ${html.slice(h)}`;
     }
   });
 
+  // lib/typography/scale.js
+  var require_scale = __commonJS({
+    "lib/typography/scale.js"(exports, module) {
+      var ROLES = [
+        "meta",
+        // chrome: eyebrows, citations, pills, corner tags, captions
+        "body-compact",
+        // code, chart keys, label boards (tables read at body since 2026-09-29)
+        "body",
+        // container default — prose
+        "message",
+        // slide-level statement / lead line
+        "emphasis",
+        // lead callout
+        "h6",
+        "h5",
+        "h4",
+        "h3",
+        "h2",
+        "h1",
+        "hero"
+        // big-number / monumental
+      ];
+      var SCALES = {
+        // ── LANDSCAPE — unchanged from the historical scale (byte-identical exports).
+        //    Reference: HD 1280 wide (1cqi = 12.8px). pt values are the documented HD pts.
+        landscape: {
+          "meta": 1.17,
+          // 11.25pt — chrome
+          "body-compact": 1.4,
+          // 13.5pt
+          "body": 1.67,
+          // 16pt — container default
+          "message": 2.1875,
+          // 21pt — slide statement
+          "emphasis": 3.125,
+          // 30pt — lead callout
+          "h6": 1.17,
+          // 11.25pt
+          "h5": 1.67,
+          // 16pt
+          "h4": 2.1875,
+          // 21pt
+          "h3": 2.3958,
+          // 23pt
+          "h2": 2.9167,
+          // 28pt — standard slide title
+          "h1": 5,
+          // 48pt — dominant slide title
+          "hero": 8.9583
+          // 86pt — big-number hero
+        },
+        // ── PORTRAIT — curated for the tall frame (portrait · story · mobile).
+        //    Reference: 1080 wide (1cqi = 10.8px); on a phone the frame maps ×0.36, so
+        //    in-frame px × 0.36 ≈ on-device px. Recurated 2026-06-21 to anchor on the
+        //    DEVICE, not the room: `body` = 47px ⇒ ~17px on a phone (the iOS body floor),
+        //    so an emailed-link reader can actually read it. Three rules hold the ramp
+        //    together: (1) every readable tier rises with body; (2) the title ramp is
+        //    COMPRESSED — display tiers rise less than body (body→h1 span 2.44×→2.08×) so
+        //    a 2-line h1 still fits a 9:16 frame; (3) the role aliases are locked —
+        //    h6=meta, h5=body, h4=message — matching the landscape/square scales and the
+        //    base contract (the old portrait set had drifted h4 below message).
+        portrait: {
+          "meta": 2.78,
+          // ≈30px — labels/pills/eyebrows: glasses-on legible
+          "body-compact": 3.7,
+          // ≈40px — dense reference cells
+          "body": 4.35,
+          // ≈47px — prose; ~17px on a phone (iOS body floor)
+          "message": 5.2,
+          // ≈56px — statement
+          "emphasis": 6.3,
+          // ≈68px — lead callout
+          "h6": 2.78,
+          // ≈30px (= meta)
+          "h5": 4.35,
+          // ≈47px (= body)
+          "h4": 5.2,
+          // ≈56px (= message)
+          "h3": 5.75,
+          // ≈62px — subheading / column header
+          "h2": 7.05,
+          // ≈76px — slide title
+          "h1": 9.05,
+          // ≈98px — dominant title (pulled DOWN; fits two lines)
+          "hero": 13.9
+          // ≈150px — big-number hero
+        },
+        // ── SQUARE — 1:1 social. Reference: 1080 wide (1cqi = 10.8px). Between
+        //    landscape and portrait: punchier than landscape (read at distance) but
+        //    NOT as tall-frame-generous as portrait — a 1:1 box has limited height, so
+        //    titles especially stay smaller than portrait to leave room for content.
+        square: {
+          "meta": 2.05,
+          // ≈22px
+          "body-compact": 2.4,
+          // ≈26px
+          "body": 2.8,
+          // ≈30px
+          "message": 3.5,
+          // ≈38px
+          "emphasis": 4.45,
+          // ≈48px
+          "h6": 2.05,
+          // ≈22px
+          "h5": 2.8,
+          // ≈30px
+          "h4": 3.35,
+          // ≈36px
+          "h3": 3.8,
+          // ≈41px
+          "h2": 4.45,
+          // ≈48px
+          "h1": 6.3,
+          // ≈68px — smaller than portrait (less vertical room)
+          "hero": 10.2
+          // ≈110px
+        }
+      };
+      var CATEGORY_SELECTOR = {
+        landscape: ":root, section",
+        square: 'section[data-orientation="square"]',
+        portrait: 'section[data-orientation="portrait"]'
+      };
+      var NO_FS_SCALE = /* @__PURE__ */ new Set();
+      module.exports = { ROLES, SCALES, CATEGORY_SELECTOR, NO_FS_SCALE };
+    }
+  });
+
+  // lib/adaptive/families.js
+  var require_families = __commonJS({
+    "lib/adaptive/families.js"(exports, module) {
+      var FAMILIES = Object.freeze([
+        { name: "wide", min: 1.05, max: Infinity, intent: "horizontal \u2014 side-by-side, multi-column" },
+        { name: "square", min: 0.9, max: 1.05, intent: "balanced \u2014 2\xD72 grids, 2-up" },
+        { name: "tall", min: 0.5, max: 0.9, intent: "vertical-leaning \u2014 1\u20132 columns, paired rows" },
+        { name: "strip", min: 0, max: 0.5, intent: "single-column stream, biggest type, shed tertiary" }
+      ]);
+      var FAMILY_NAMES = Object.freeze(FAMILIES.map((f) => f.name));
+      var BOUNDARIES = Object.freeze([0.5, 0.9, 1.05]);
+      function familySelector(name) {
+        if (!FAMILY_NAMES.includes(name)) throw new Error(`unknown family: ${name}`);
+        if (name === "wide") return ":where(section:not([data-family]))";
+        return `:where([data-family="${name}"])`;
+      }
+      function familyFor2(aspect) {
+        for (const f of FAMILIES) if (aspect > f.min && aspect <= f.max) return f.name;
+        return "strip";
+      }
+      var ORIENTATION_TO_FAMILIES = Object.freeze({
+        landscape: Object.freeze(["wide", "square"]),
+        portrait: Object.freeze(["tall", "strip"])
+      });
+      var FAMILY_TO_ORIENTATION = Object.freeze({
+        wide: "landscape",
+        square: "square",
+        tall: "portrait",
+        strip: "portrait"
+      });
+      function orientationFor(aspect) {
+        return FAMILY_TO_ORIENTATION[familyFor2(aspect)];
+      }
+      function aspectStamp2(aspect) {
+        if (!Number.isFinite(aspect) || aspect <= 0) return null;
+        const v = Math.round(aspect * 100) / 100;
+        return Math.abs(v - 16 / 9) < 0.01 ? null : v.toFixed(2);
+      }
+      function canvasScaleFor2(aspect) {
+        const name = orientationFor(aspect);
+        if (name === "landscape") return 1;
+        if (name === "square") return 1.65;
+        return Math.min(2.4, Math.round((1.75 + (1 - aspect) * 1) * 100) / 100);
+      }
+      module.exports = {
+        FAMILIES,
+        FAMILY_NAMES,
+        BOUNDARIES,
+        familySelector,
+        familyFor: familyFor2,
+        ORIENTATION_TO_FAMILIES,
+        FAMILY_TO_ORIENTATION,
+        orientationFor,
+        aspectStamp: aspectStamp2,
+        canvasScaleFor: canvasScaleFor2
+      };
+    }
+  });
+
+  // lib/core/resolve-typography.js
+  var require_resolve_typography = __commonJS({
+    "lib/core/resolve-typography.js"(exports, module) {
+      var TYPOGRAPHY_SETS = Object.freeze({
+        classic: Object.freeze({
+          label: "Classic",
+          desc: "Playfair Display headings over Outfit \u2014 the house default.",
+          display: "Playfair Display",
+          body: "Outfit",
+          cls: ""
+        }),
+        editorial: Object.freeze({
+          label: "Editorial",
+          desc: "Newsreader headings over Inter \u2014 quiet and exact, for reports.",
+          display: "Newsreader",
+          body: "Inter",
+          figure: "display",
+          cls: "typography-editorial"
+        }),
+        condensed: Object.freeze({
+          label: "Condensed",
+          desc: "Barlow Condensed headings over Inter \u2014 a campaign voice for launches.",
+          display: "Barlow Condensed",
+          body: "Inter",
+          cls: "typography-condensed"
+        }),
+        festival: Object.freeze({
+          label: "Festival",
+          desc: "Fraunces headings over Inter \u2014 warm, for culture and donor decks.",
+          display: "Fraunces",
+          body: "Inter",
+          cls: "typography-festival"
+        })
+      });
+      var TYPOGRAPHY_NAMES = Object.freeze(Object.keys(TYPOGRAPHY_SETS));
+      var TYPOGRAPHY_TOKENS = Object.freeze(TYPOGRAPHY_NAMES.map((n3) => `typography-${n3}`));
+      var TYPOGRAPHY_DEFAULT = "classic";
+      function isTypographyToken2(token) {
+        return TYPOGRAPHY_TOKENS.includes(String(token || ""));
+      }
+      function isKnownTypography(value2) {
+        return typeof value2 === "string" && Object.hasOwn(TYPOGRAPHY_SETS, value2.trim().toLowerCase());
+      }
+      function typographyClass2(value2) {
+        if (!isKnownTypography(value2)) return "";
+        return TYPOGRAPHY_SETS[value2.trim().toLowerCase()].cls;
+      }
+      var FALLBACK = { display: { condensed: "'Arial Narrow', sans-serif" }, body: {} };
+      function articleTypographyCss(scope) {
+        const stack = (role, name) => {
+          const face = TYPOGRAPHY_SETS[name][role];
+          const tail = FALLBACK[role][name] || (role === "display" ? "Georgia, serif" : "system-ui, sans-serif");
+          return `'${face}', 'Lattice Symbols', 'Lattice Symbols Mono', 'Noto Color Emoji', ${tail}`;
+        };
+        let css = `${scope}{--eyebrow-face:var(--font-display);--chart-text-face:var(--font-body);--chart-figure-face:var(--font-body)}`;
+        for (const name of TYPOGRAPHY_NAMES) {
+          const set2 = TYPOGRAPHY_SETS[name];
+          css += `${scope}.typography-${name}{--font-display:${stack("display", name)};--font-body:${stack("body", name)}${set2.figure === "display" ? ";--chart-figure-face:var(--font-display)" : ""}}`;
+        }
+        return css;
+      }
+      var SET_ONLY_FAMILIES = Object.freeze([...new Set(
+        TYPOGRAPHY_NAMES.filter((n3) => n3 !== TYPOGRAPHY_DEFAULT).flatMap((n3) => [TYPOGRAPHY_SETS[n3].display, TYPOGRAPHY_SETS[n3].body])
+      )].filter((f) => f !== TYPOGRAPHY_SETS[TYPOGRAPHY_DEFAULT].display && f !== TYPOGRAPHY_SETS[TYPOGRAPHY_DEFAULT].body));
+      function setFamiliesFor(deckValue, source) {
+        const names = /* @__PURE__ */ new Set();
+        if (isKnownTypography(deckValue)) names.add(deckValue.trim().toLowerCase());
+        for (const m of String(source || "").matchAll(/\btypography-(editorial|condensed|festival)\b/g)) names.add(m[1]);
+        const fams = /* @__PURE__ */ new Set();
+        for (const n3 of names) for (const f of [TYPOGRAPHY_SETS[n3].display, TYPOGRAPHY_SETS[n3].body]) if (SET_ONLY_FAMILIES.includes(f)) fams.add(f);
+        return [...fams];
+      }
+      module.exports = {
+        SET_ONLY_FAMILIES,
+        setFamiliesFor,
+        articleTypographyCss,
+        TYPOGRAPHY_SETS,
+        TYPOGRAPHY_NAMES,
+        TYPOGRAPHY_TOKENS,
+        TYPOGRAPHY_DEFAULT,
+        isTypographyToken: isTypographyToken2,
+        isKnownTypography,
+        typographyClass: typographyClass2
+      };
+    }
+  });
+
+  // lib/core/resolve-drawing.js
+  var require_resolve_drawing = __commonJS({
+    "lib/core/resolve-drawing.js"(exports, module) {
+      var { frontMatterName: frontMatterName2 } = require_front_matter_key();
+      var { frontMatterMatch: frontMatterMatch2 } = (init_front_matter_fence(), __toCommonJS(front_matter_fence_exports));
+      var DRAWING_REGISTER = Object.freeze({
+        clean: "",
+        sketch: "sketch",
+        "sketch-headings": "sketch-headings"
+      });
+      var DRAWING_NAMES = Object.freeze(Object.keys(DRAWING_REGISTER));
+      var DRAWING_TOKENS2 = Object.freeze(["sketch", "sketch-headings", "no-sketch"]);
+      var HAND_DRAWING_TOKENS = Object.freeze(["sketch", "sketch-headings"]);
+      function drawsByHand(tokens2) {
+        return HAND_DRAWING_TOKENS.some((t) => tokens2.includes(t));
+      }
+      function writesBodyByHand(tokens2) {
+        return tokens2.includes("sketch") && !tokens2.includes("sketch-headings");
+      }
+      function readFrontMatterDrawing(md) {
+        if (!md) return null;
+        const m = frontMatterMatch2(md);
+        if (!m) return null;
+        return frontMatterName2(m[1], "drawing");
+      }
+      function isKnownDrawing(value2) {
+        return typeof value2 === "string" && Object.hasOwn(DRAWING_REGISTER, value2.trim().toLowerCase());
+      }
+      function drawingClasses2(value2) {
+        if (typeof value2 !== "string") return "";
+        const key = value2.trim().toLowerCase();
+        return Object.hasOwn(DRAWING_REGISTER, key) ? DRAWING_REGISTER[key] : "";
+      }
+      function drawingClassesFromSource(md) {
+        return drawingClasses2(readFrontMatterDrawing(md) || "");
+      }
+      var FINISH_WORDS_THAT_ARE_DRAWINGS = Object.freeze({ sketch: "sketch", "sketch-headings": "sketch-headings", clean: "clean", "sketch-clean": "sketch-headings", boardroom: "clean" });
+      function drawingFromFinish(value2) {
+        const key = String(value2).toLowerCase();
+        return Object.hasOwn(FINISH_WORDS_THAT_ARE_DRAWINGS, key) ? FINISH_WORDS_THAT_ARE_DRAWINGS[key] : null;
+      }
+      module.exports = {
+        DRAWING_REGISTER,
+        DRAWING_NAMES,
+        DRAWING_TOKENS: DRAWING_TOKENS2,
+        HAND_DRAWING_TOKENS,
+        drawsByHand,
+        writesBodyByHand,
+        readFrontMatterDrawing,
+        isKnownDrawing,
+        drawingClasses: drawingClasses2,
+        drawingClassesFromSource,
+        drawingFromFinish
+      };
+    }
+  });
+
+  // lib/theme/voice.js
+  var require_voice = __commonJS({
+    "lib/theme/voice.js"(exports, module) {
+      var { SCALES, NO_FS_SCALE } = require_scale();
+      var { typeStep } = require_venue_type();
+      var { FAMILY_TO_ORIENTATION } = require_families();
+      var { TYPOGRAPHY_SETS } = require_resolve_typography();
+      var { writesBodyByHand } = require_resolve_drawing();
+      var VOICE_COLOR = Object.freeze({
+        text: Object.freeze({ ink: "text-body", ground: "bg" }),
+        heading: Object.freeze({ ink: "text-heading", ground: "bg" }),
+        muted: Object.freeze({ ink: "text-muted", ground: "bg" }),
+        label: Object.freeze({ ink: "text-label", ground: "bg" }),
+        // The error ink every plugin error surface already uses (math, function-plot): `--warn`, not `--fail`.
+        error: Object.freeze({ ink: "warn", ground: "bg" })
+      });
+      var VOICE_TEXT = Object.freeze({
+        label: "meta",
+        title: "body-compact",
+        key: "body",
+        value: "body"
+      });
+      var VOICE_FACE = Object.freeze({
+        body: "font-body",
+        mono: "font-mono"
+      });
+      var REFERENCE_WIDTH = Object.freeze({ landscape: 1280, square: 1080, portrait: 1080 });
+      var round1 = (n3) => Math.round(n3 * 10) / 10;
+      var liftOf = (fs, step) => fs === "meta" || fs === "h6" ? step.metaLift : fs === "body-compact" ? step.compactLift : 1;
+      function textPx(role, { family = "wide", venue = "laptop", scale = "" } = {}) {
+        const fs = VOICE_TEXT[role];
+        if (!fs) throw new Error(`voice: no text role "${role}" (roles: ${Object.keys(VOICE_TEXT).join(", ")})`);
+        const cat = FAMILY_TO_ORIENTATION[family] || "landscape";
+        const step = typeStep({ family, venue, scale });
+        const factor = NO_FS_SCALE.has(fs) ? 1 : step.scale * liftOf(fs, step);
+        return round1(SCALES[cat][fs] * REFERENCE_WIDTH[cat] * factor / 100);
+      }
+      function missingTokenDiagnostic(name) {
+        return Object.freeze({
+          code: "voice/missing-token",
+          token: name,
+          message: `voice/missing-token: the theme defines no --${name}, so the library falls back to its own default for it`
+        });
+      }
+      function resolveVoice(read, opts = {}) {
+        const pending = [];
+        const missing = [];
+        const get = (name, kind) => {
+          const v = read(name, kind);
+          if (v == null) {
+            if (!missing.includes(name)) missing.push(name);
+            return "";
+          }
+          const s3 = String(v).trim();
+          if (!s3 && !pending.includes(name)) pending.push(name);
+          return s3;
+        };
+        const color = {};
+        for (const [role, pair] of Object.entries(VOICE_COLOR)) color[role] = Object.freeze({ ink: get(pair.ink, "color"), ground: get(pair.ground, "color") });
+        const face = {};
+        for (const [role, token] of Object.entries(VOICE_FACE)) face[role] = get(token, "text");
+        const type = {};
+        for (const role of Object.keys(VOICE_TEXT)) type[role] = Object.freeze({ fs: `fs-${VOICE_TEXT[role]}`, px: textPx(role, opts), face: face.body });
+        return Object.freeze({
+          state: missing.length ? "missing" : pending.length ? "pending" : "resolved",
+          color: Object.freeze(color),
+          face: Object.freeze(face),
+          type: Object.freeze(type),
+          pending: Object.freeze(pending),
+          missing: Object.freeze(missing),
+          diagnostics: Object.freeze(missing.map(missingTokenDiagnostic))
+        });
+      }
+      function firstFamily(stack) {
+        const head = String(stack || "").split(",")[0].trim();
+        return head.replace(/^["']|["']$/g, "");
+      }
+      function bodyFamilyOf(classTokens = []) {
+        const tokens2 = Array.isArray(classTokens) ? classTokens : String(classTokens || "").split(/\s+/);
+        if (writesBodyByHand(tokens2)) return "Shantell Sans";
+        if (tokens2.includes("typography-classic")) return TYPOGRAPHY_SETS.classic.body;
+        const set2 = Object.values(TYPOGRAPHY_SETS).find((s3) => s3.cls && tokens2.includes(s3.cls));
+        return (set2 || TYPOGRAPHY_SETS.classic).body;
+      }
+      module.exports = {
+        VOICE_COLOR,
+        VOICE_TEXT,
+        VOICE_FACE,
+        REFERENCE_WIDTH,
+        textPx,
+        resolveVoice,
+        missingTokenDiagnostic,
+        firstFamily,
+        bodyFamilyOf
+      };
+    }
+  });
+
   // lib/core/closed-comments.js
   var require_closed_comments = __commonJS({
     "lib/core/closed-comments.js"(exports, module) {
@@ -36724,6 +37263,7 @@ ${html.slice(h)}`;
       var { findMatchingClose: findMatchingClose2, mapSections: mapSections2 } = (init_dist(), __toCommonJS(dist_exports));
       var { chartTextScale, chartTextCanvas, keepsEveryLabel } = require_chart_text_venue();
       var { venueOfTokens, VENUE_SCALE } = require_resolve_venue();
+      var { bodyFamilyOf } = require_voice();
       var { trailingCodeParagraph } = require_code_paragraph();
       var { commentCloser } = require_closed_comments();
       var { attrRunReader } = require_attr_run();
@@ -36970,7 +37510,11 @@ ${html.slice(h)}`;
           // The box an exported phone chart was drawn in (its `data-form-box`), when a redraw must reproduce it.
           formBoxPx: opts.formBoxPx,
           textScale: k,
-          textCanvas: chartTextCanvas(k, { classTokens, chrome, orientation, aspect, paneView })
+          textCanvas: chartTextCanvas(k, { classTokens, chrome, orientation, aspect, paneView }),
+          // THE DESIGN VOICE's face half, read offline (lib/theme/voice.js `bodyFamilyOf`, #3666 S5): the family the slide's
+          // `--font-body` resolves to, which keys the text-width table (text-measure.js). The chart's sizes are its own
+          // (`textScale`, above), and its colors are `var()` references the page resolves, so this is the half it needs.
+          voice: { face: { body: bodyFamilyOf(classTokens) } }
         });
         let { built, drops } = drawAt(1);
         if (fullScale > 1 && built != null) {
@@ -45739,65 +46283,6 @@ ${html.slice(h)}`;
     }
   });
 
-  // lib/adaptive/families.js
-  var require_families = __commonJS({
-    "lib/adaptive/families.js"(exports, module) {
-      var FAMILIES = Object.freeze([
-        { name: "wide", min: 1.05, max: Infinity, intent: "horizontal \u2014 side-by-side, multi-column" },
-        { name: "square", min: 0.9, max: 1.05, intent: "balanced \u2014 2\xD72 grids, 2-up" },
-        { name: "tall", min: 0.5, max: 0.9, intent: "vertical-leaning \u2014 1\u20132 columns, paired rows" },
-        { name: "strip", min: 0, max: 0.5, intent: "single-column stream, biggest type, shed tertiary" }
-      ]);
-      var FAMILY_NAMES = Object.freeze(FAMILIES.map((f) => f.name));
-      var BOUNDARIES = Object.freeze([0.5, 0.9, 1.05]);
-      function familySelector(name) {
-        if (!FAMILY_NAMES.includes(name)) throw new Error(`unknown family: ${name}`);
-        if (name === "wide") return ":where(section:not([data-family]))";
-        return `:where([data-family="${name}"])`;
-      }
-      function familyFor2(aspect) {
-        for (const f of FAMILIES) if (aspect > f.min && aspect <= f.max) return f.name;
-        return "strip";
-      }
-      var ORIENTATION_TO_FAMILIES = Object.freeze({
-        landscape: Object.freeze(["wide", "square"]),
-        portrait: Object.freeze(["tall", "strip"])
-      });
-      var FAMILY_TO_ORIENTATION = Object.freeze({
-        wide: "landscape",
-        square: "square",
-        tall: "portrait",
-        strip: "portrait"
-      });
-      function orientationFor(aspect) {
-        return FAMILY_TO_ORIENTATION[familyFor2(aspect)];
-      }
-      function aspectStamp2(aspect) {
-        if (!Number.isFinite(aspect) || aspect <= 0) return null;
-        const v = Math.round(aspect * 100) / 100;
-        return Math.abs(v - 16 / 9) < 0.01 ? null : v.toFixed(2);
-      }
-      function canvasScaleFor2(aspect) {
-        const name = orientationFor(aspect);
-        if (name === "landscape") return 1;
-        if (name === "square") return 1.65;
-        return Math.min(2.4, Math.round((1.75 + (1 - aspect) * 1) * 100) / 100);
-      }
-      module.exports = {
-        FAMILIES,
-        FAMILY_NAMES,
-        BOUNDARIES,
-        familySelector,
-        familyFor: familyFor2,
-        ORIENTATION_TO_FAMILIES,
-        FAMILY_TO_ORIENTATION,
-        orientationFor,
-        aspectStamp: aspectStamp2,
-        canvasScaleFor: canvasScaleFor2
-      };
-    }
-  });
-
   // lib/core/logo-wall-pack.js
   var require_logo_wall_pack = __commonJS({
     "lib/core/logo-wall-pack.js"(exports, module) {
@@ -53962,7 +54447,13 @@ ${source.join("\n")}`;
         }) } : {},
         decodeConfig: (node2) => fromBase642(node2.getAttribute("data-lattice-config") || ""),
         settle,
-        token: (node2, name) => win.getComputedStyle(node2).getPropertyValue(name).trim()
+        token: (node2, name) => win.getComputedStyle(node2).getPropertyValue(name).trim(),
+        // THE DESIGN VOICE's type half for the placeholder's slide (#3666 S5): each text role's px at the slide's
+        // orientation and venue, and `slidePx`, the section's px per reference px (lib/plugins/host-voice.js `typeVoiceOf`).
+        // A getter, so a plugin that never asks costs no layout read.
+        get voice() {
+          return opts.typeVoiceOf ? opts.typeVoiceOf(el.closest ? el.closest("section") : null, opts.voiceTable) : null;
+        }
       };
       const done = () => {
         if (isFinal(el)) release(el, fromBase642, true);
@@ -54337,16 +54828,13 @@ ${source.join("\n")}`;
         try {
           const cfg = JSON.parse(ctx.decodeConfig(el));
           const rect = el.getBoundingClientRect();
+          const PLOT_WIDTHS_PER_LABEL = 45;
           let k = 1;
-          let metaPx = 0;
-          const doc0 = el.ownerDocument;
-          if (doc0 && el.closest && el.closest("section") && !cfg.width && !cfg.height && el.offsetWidth > 0) {
-            const probe = doc0.createElement("span");
-            probe.style.cssText = "position:absolute;visibility:hidden;font-size:var(--fs-meta)";
-            el.appendChild(probe);
-            metaPx = parseFloat(getComputedStyle(probe).fontSize);
-            probe.remove();
-            if (metaPx > 0) k = Math.max(1, metaPx * 45 / el.offsetWidth);
+          let labelPx = 0;
+          const voice = ctx.voice;
+          if (voice && el.closest?.("section") && !cfg.width && !cfg.height && el.offsetWidth > 0) {
+            labelPx = voice.live && voice.live.label || voice.type.label.px * voice.slidePx;
+            if (labelPx > 0) k = Math.max(1, labelPx * PLOT_WIDTHS_PER_LABEL / el.offsetWidth);
           }
           if (k > 1.05) el.style.setProperty("--fp-scale", k.toFixed(3));
           else {
@@ -54386,7 +54874,7 @@ ${source.join("\n")}`;
           try {
             const chart = ctx.lib(cfg);
             if (k > 1 && chart && chart.meta && chart.meta.xAxis && chart.meta.yAxis && typeof chart.draw === "function") {
-              const label = metaPx / k;
+              const label = labelPx / k;
               chart.meta.xAxis.ticks(Math.max(2, Math.round(chart.meta.width / (label * 3))));
               chart.meta.yAxis.ticks(Math.max(2, Math.round(chart.meta.height / (label * 2))));
               chart.draw();
@@ -54430,7 +54918,7 @@ ${source.join("\n")}`;
         const themeFor = (key, scope) => {
           let vars = themeByKey.get(key);
           if (!vars) {
-            vars = buildTheme((name) => readToken(scope, name));
+            vars = buildTheme((name) => readToken(scope, name), scope);
             themeByKey.set(key, vars);
           }
           return vars;
@@ -54490,8 +54978,15 @@ ${source.join("\n")}`;
         // `rgb(31, 74, 110)` — measured. Mermaid then gets a color as its font family, and the
         // damage hides because `mermaid.css` sets `font-family` on most label elements anyway;
         // it surfaced on gantt axis ticks, the one text our CSS does not cover.
-        fontFamily: { var: "font-body", text: true },
-        fontSize: { literal: "14px" },
+        //
+        // THE TYPE COMES FROM THE VOICE (`ctx.voice`, lib/theme/voice.js; #3666 S5). The face is the voice's body face,
+        // which the host reads by token (`--font-body`, as a font stack, never through the color probe). The size is a
+        // text ROLE, not a px literal: `label` is `--fs-meta`, so the diagram's labels print at the slide's own label size
+        // (15 px on a 1280 px laptop slide, where they were 14) on every shape, venue and `scale-*`
+        // do. Until 2026-12-05 Mermaid was "independent of the scale" (engineering/typography.md); the owner reversed that
+        // in the plan for #3666 (2026-11-29).
+        fontFamily: { face: "body" },
+        fontSize: { size: "label" },
         // Canvas
         background: { var: "bg" },
         // Primary/secondary/tertiary fills (pale band)
@@ -54692,13 +55187,16 @@ ${source.join("\n")}`;
         pie10: { var: "cat-10-pale" },
         pie11: { var: "cat-11-pale" },
         pie12: { var: "cat-12-pale" },
-        pieTitleTextSize: { literal: "18px" },
+        pieTitleTextSize: { size: "title" },
+        // --fs-body-compact: 17.9 px on a laptop slide (was 18)
         pieTitleTextColor: { var: "text-heading" },
         // CANVAS-SITED — on canvas
-        pieSectionTextSize: { literal: "22px" },
+        pieSectionTextSize: { size: "value" },
+        // --fs-body: 21.4 px (was 22)
         pieSectionTextColor: { var: "on-cat-pale" },
         // text on pie slices, on fill
-        pieLegendTextSize: { literal: "20px" },
+        pieLegendTextSize: { size: "key" },
+        // --fs-body: 21.4 px (was 20)
         pieLegendTextColor: { var: "text-heading" },
         // CANVAS-SITED — on canvas
         pieStrokeColor: { var: "bg" },
@@ -54948,11 +55446,16 @@ ${source.join("\n")}`;
           plotColorPalette: { joinVars: ["cat-1-edge", "cat-2-edge", "cat-3-edge", "cat-4-edge", "cat-5-edge", "cat-6-edge"] }
         } }
       };
-      function buildDiagramTheme(readToken) {
+      function buildDiagramTheme(readToken, voice) {
         const resolve = (entry) => {
           if (entry.literal !== void 0) return entry.literal;
+          if (entry.face !== void 0) return voice ? voice.face[entry.face] : void 0;
+          if (entry.size !== void 0) return voice ? `${voice.type[entry.size].px}px` : void 0;
           if (entry.var !== void 0) return readToken(entry.var);
-          if (entry.joinVars !== void 0) return entry.joinVars.map((name) => readToken(name)).join(",");
+          if (entry.joinVars !== void 0) {
+            const parts = entry.joinVars.map((name) => readToken(name));
+            return parts.every(Boolean) ? parts.join(",") : "";
+          }
           return void 0;
         };
         const result = {};
@@ -54987,26 +55490,8 @@ ${source.join("\n")}`;
         for (const entry of Object.values(MERMAID_VAR_MAP)) walk(entry);
         return [...names];
       }
-      function srgbToRgba(value2) {
-        const m = /^color\(srgb\s+([^\s/()]+)\s+([^\s/()]+)\s+([^\s/()]+)(?:\s*\/\s*([^\s/()]+))?\s*\)$/i.exec(String(value2).trim());
-        if (!m) return value2;
-        const unit = (x) => {
-          if (/^none$/i.test(x)) return 0;
-          const pct = /^([\d.e+-]+)%$/.exec(x);
-          const n3 = pct ? Number(pct[1]) / 100 : Number(x);
-          return Number.isFinite(n3) ? Math.min(1, Math.max(0, n3)) : NaN;
-        };
-        const parts = [m[1], m[2], m[3]].map(unit);
-        const a = m[4] === void 0 ? 1 : unit(m[4]);
-        if (parts.some(Number.isNaN) || Number.isNaN(a)) return value2;
-        const ch = parts.map((x) => Math.round(x * 255));
-        if (a >= 0.9995) return `rgb(${ch.join(", ")})`;
-        if (a <= 0) return "rgba(0, 0, 0, 0)";
-        return `rgba(${ch.join(",")},${a.toFixed(3)})`;
-      }
       module.exports = {
         MERMAID_VAR_MAP,
-        srgbToRgba,
         textValueTokens,
         buildDiagramTheme,
         diagramThemeTokens
@@ -55552,9 +56037,48 @@ ${source.join("\n")}`;
         if (!text2.includes('<g class="links"')) return text2;
         return text2.replace(/(<text\b[^>]*>)([\s\S]*?)(<\/text>)/g, (_m, open, inner, close) => `${open}${inner.replace(/\s*\n\s*/g, " ").trim()}${close}`);
       }
+      var PIE_ROW = 22;
+      var PIE_SWATCH = 18;
+      var PIE_GAP = 4;
+      function spacePieLegend(svg) {
+        const text2 = String(svg);
+        if (!text2.includes('aria-roledescription="pie"')) return text2;
+        const at = text2.indexOf(".legend text{");
+        const rule = at < 0 ? "" : text2.slice(at, text2.indexOf("}", at) + 1);
+        const size = /font-size:([\d.]+)px/.exec(rule.replace(/font-size:\s+/g, "font-size:"));
+        const key = size ? Number(size[1]) : 0;
+        const pitch = Math.max(PIE_ROW, Math.ceil(key * 1.2));
+        const swatch = Math.max(PIE_SWATCH, Math.round(key * 0.75));
+        const gap = Math.max(PIE_GAP, Math.floor(key * 0.25));
+        if (pitch === PIE_ROW && swatch === PIE_SWATCH && gap === PIE_GAP) return text2;
+        const row = /<g class="legend" transform="translate\(([-\d.]+),\s*([-\d.]+)\)"><rect width="18" height="18"([^>]*)\/><text x="22" y="14">/g;
+        const rows = [...text2.matchAll(row)];
+        const n3 = rows.length;
+        if (!n3 || Number(rows[0][1]) <= 0 || rows.some((m, i4) => m[1] !== rows[0][1] || Number(m[2]) !== i4 * PIE_ROW - PIE_ROW * n3 / 2)) return text2;
+        const baseline = Math.round((swatch / 2 + key * 0.35) * 10) / 10;
+        let i3 = 0;
+        let out = text2.replace(row, (_m, x, _y, rest) => {
+          const y = i3++ * pitch - pitch * n3 / 2;
+          return `<g class="legend" transform="translate(${x},${y})"><rect width="${swatch}" height="${swatch}"${rest}/><text x="${swatch + gap}" y="${baseline}">`;
+        });
+        const grow3 = swatch - PIE_SWATCH + gap - PIE_GAP;
+        const half = pitch * n3 / 2;
+        const reach = Math.max(half, half - pitch + Math.max(swatch, baseline + key * 0.25));
+        if (grow3 > 0 || reach > 0) {
+          const end = out.indexOf(">") + 1;
+          const root = out.slice(0, end).replace(/viewBox="([^"]*)"/, (_m, box2) => {
+            const v = box2.split(" ").map(Number);
+            if (v.length !== 4) return `viewBox="${box2}"`;
+            const over = Math.max(0, Math.ceil(reach + PIE_GAP - v[3] / 2));
+            return `viewBox="${v[0]} ${v[1] - over} ${v[2] + grow3} ${v[3] + 2 * over}"`;
+          }).replace(/max-width: ?([\d.]+)px/, (_m, w) => `max-width: ${Number(w) + grow3}px`);
+          out = root + out.slice(end);
+        }
+        return out;
+      }
       var DIAGRAM_STAGE_WIDTH = 784;
       var STAGE_TEXT_RESET = "all:initial;direction:ltr;display:block;";
-      module.exports = { MERMAID_KINDS, mermaidKindLabel, labelDiagramSvg, collapseSankeyText, DIAGRAM_STAGE_WIDTH, STAGE_TEXT_RESET };
+      module.exports = { MERMAID_KINDS, mermaidKindLabel, labelDiagramSvg, collapseSankeyText, spacePieLegend, DIAGRAM_STAGE_WIDTH, STAGE_TEXT_RESET };
     }
   });
 
@@ -55674,12 +56198,12 @@ ${source.join("\n")}`;
   var require_mermaid_hydrate = __commonJS({
     "lib/plugins/mermaid/mermaid.hydrate.js"(exports, module) {
       var { renderDiagrams } = require_render_diagrams();
-      var { buildDiagramTheme, textValueTokens, srgbToRgba } = require_mermaid_theme_map();
+      var { buildDiagramTheme, textValueTokens } = require_mermaid_theme_map();
       var { diagramCacheKey, groupDiagramsBySlide } = require_diagram_scope();
       var { engineInitConfig } = require_init_directive();
       var { reorientMermaidForPortrait } = require_reorient();
       var { overlongLabelText, overlongMessage } = require_label_length();
-      var { labelDiagramSvg, collapseSankeyText, DIAGRAM_STAGE_WIDTH, STAGE_TEXT_RESET } = require_baked_figure();
+      var { labelDiagramSvg, collapseSankeyText, spacePieLegend, DIAGRAM_STAGE_WIDTH, STAGE_TEXT_RESET } = require_baked_figure();
       var { tagMermaidMotion } = require_motion_roles();
       var { tagNestedClusters } = require_nested_clusters();
       function createPass(ctx) {
@@ -55699,62 +56223,18 @@ ${source.join("\n")}`;
           const cls = typeof sectionEl.className === "string" ? sectionEl.className : "";
           let usesTexture = false;
           try {
-            usesTexture = !!getComputedStyle(sectionEl).getPropertyValue("--cat-1-texture").trim();
+            usesTexture = !!sectionReaderFor(sectionEl).raw("cat-1-texture");
           } catch {
             usesTexture = true;
           }
           return ctx.diagramLook({ slideClass: cls, paletteUsesTexture: usesTexture });
-        }
-        function writtenSide(value2, probed) {
-          for (const hex of String(value2).match(/#(?:[0-9a-f]{6}|[0-9a-f]{3})\b/gi) || []) {
-            const h = hex.length === 4 ? hex.slice(1).replace(/./g, (d) => d + d) : hex.slice(1);
-            const rgb = `rgb(${parseInt(h.slice(0, 2), 16)}, ${parseInt(h.slice(2, 4), 16)}, ${parseInt(h.slice(4, 6), 16)})`;
-            if (rgb === probed) return hex;
-          }
-          return "";
-        }
-        function openSectionReader(scopeEl) {
-          if (typeof document === "undefined") return { read: () => "", raw: () => "", close() {
-          } };
-          const el = scopeEl || document.querySelector("section") || document.documentElement;
-          const s3 = getComputedStyle(el);
-          const raw = (name) => s3.getPropertyValue("--" + name).trim();
-          let probe = null;
-          const read = (name) => {
-            const literal = raw(name);
-            if (/^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(literal)) return literal;
-            if (!probe) {
-              probe = document.createElement("span");
-              probe.style.cssText = "position:absolute;visibility:hidden;pointer-events:none;";
-              el.appendChild(probe);
-            }
-            probe.style.color = "";
-            probe.style.color = `var(--${name})`;
-            const c = srgbToRgba(getComputedStyle(probe).color);
-            if (c && c !== "rgba(0, 0, 0, 0)") return writtenSide(literal, c) || c;
-            const rawValue = raw(name);
-            const ld = /^light-dark\(\s*([^,]+?)\s*,\s*(.+?)\s*\)$/i.exec(rawValue);
-            if (ld) {
-              const isDark = (getComputedStyle(el).colorScheme || "").includes("dark");
-              return isDark ? ld[2].trim() : ld[1].trim();
-            }
-            return rawValue;
-          };
-          return {
-            read,
-            raw,
-            close() {
-              if (probe?.parentNode) probe.parentNode.removeChild(probe);
-              probe = null;
-            }
-          };
         }
         let sectionReaders = /* @__PURE__ */ new Map();
         function sectionReaderFor(scopeEl) {
           const key = diagramScopeKey(scopeEl);
           let reader = sectionReaders.get(key);
           if (!reader) {
-            reader = openSectionReader(scopeEl);
+            reader = ctx.voice(scopeEl);
             sectionReaders.set(key, reader);
           }
           return reader;
@@ -55770,7 +56250,8 @@ ${source.join("\n")}`;
         }
         function diagramThemePorts() {
           return {
-            buildTheme: buildDiagramTheme,
+            // The slide's voice sizes the labels and names the face (the map's `size` and `face` entries).
+            buildTheme: (read, sectionEl) => buildDiagramTheme(read, sectionReaderFor(sectionEl)),
             scopeKey: diagramScopeKey,
             // `raw` for a NON-COLOR token, `read` for everything else. `read` is the color
             // resolver (it probes `color: var(--token)` so `light-dark(...)` comes back flat);
@@ -55779,7 +56260,8 @@ ${source.join("\n")}`;
             // expected. Mermaid then had a color as its font family. It hid almost completely,
             // because `mermaid.css` sets `font-family` on most label elements regardless; the
             // gantt axis ticks were the one text it does not cover, and they rendered in
-            // generic sans-serif on a hand-drawn slide.
+            // generic sans-serif on a hand-drawn slide. The face now comes from the voice, which
+            // reads it as text; the set below stays for any later non-color key.
             //
             // The set comes from the MAP's own `text` flags, so a second non-color token needs
             // no edit here.
@@ -55796,8 +56278,8 @@ ${source.join("\n")}`;
             // `mermaid.initialize`'s `sanitize` is permissive.
             //
             // The export renders in an engine-owned page now and calls `initialize` too, so
-            // it reads the same `--font-body` this path does, straight out of
-            // `MERMAID_VAR_MAP`. The port is GONE rather than left empty: an empty override
+            // it reads the same `--font-body` this path does, through the voice. The port is GONE
+            // rather than left empty: an empty override
             // hook is an invitation, and the parity gate now asserts the two paths' palettes
             // are equal with no exception set at all.
           };
@@ -55969,8 +56451,9 @@ ${source.join("\n")}`;
         }
         function themeSettled({ force = false } = {}) {
           if (globalScope.__llMermaidThemeSettled) return true;
-          const scopeEl = document.querySelector("section") ?? document.documentElement;
-          const haveTheme = !!getComputedStyle(scopeEl).getPropertyValue("--cat-1-pale").trim();
+          const voice = ctx.voice(document.querySelector("section"));
+          const haveTheme = !!voice.raw("cat-1-pale");
+          voice.close();
           if (!haveTheme && !force) return false;
           if (!haveTheme && force && typeof console !== "undefined") {
             console.warn("[lattice-runtime] theme CSS vars not resolved after retry budget; proceeding with Mermaid defaults");
@@ -56168,8 +56651,10 @@ ${source.join("\n")}`;
         function diagramFontReady(target) {
           try {
             const fonts = typeof document !== "undefined" ? document.fonts : null;
-            if (!fonts || typeof fonts.load !== "function" || typeof getComputedStyle !== "function") return null;
-            const family = getComputedStyle(target.closest?.("section") || target).getPropertyValue("--font-body").trim();
+            if (!fonts || typeof fonts.load !== "function") return null;
+            const voice = ctx.voice(target.closest?.("section") || null);
+            const family = voice.face.body;
+            voice.close();
             if (!family) return null;
             let timer;
             const cap = new Promise((r) => {
@@ -56249,7 +56734,7 @@ ${source.join("\n")}`;
                 attachErrorSafely(preEl, target, new Error("Mermaid produced no SVG"));
                 return;
               }
-              const svg = labelDiagramSvg(collapseSankeyText(result.svg), source);
+              const svg = labelDiagramSvg(spacePieLegend(collapseSankeyText(result.svg)), source);
               target.innerHTML = svg;
               tagDiagramMotion(target);
               rememberDrawnScope(target);
@@ -59393,63 +59878,6 @@ ${body}
     }
   });
 
-  // lib/core/resolve-drawing.js
-  var require_resolve_drawing = __commonJS({
-    "lib/core/resolve-drawing.js"(exports, module) {
-      var { frontMatterName: frontMatterName2 } = require_front_matter_key();
-      var { frontMatterMatch: frontMatterMatch2 } = (init_front_matter_fence(), __toCommonJS(front_matter_fence_exports));
-      var DRAWING_REGISTER = Object.freeze({
-        clean: "",
-        sketch: "sketch",
-        "sketch-headings": "sketch-headings"
-      });
-      var DRAWING_NAMES = Object.freeze(Object.keys(DRAWING_REGISTER));
-      var DRAWING_TOKENS2 = Object.freeze(["sketch", "sketch-headings", "no-sketch"]);
-      var HAND_DRAWING_TOKENS = Object.freeze(["sketch", "sketch-headings"]);
-      function drawsByHand(tokens2) {
-        return HAND_DRAWING_TOKENS.some((t) => tokens2.includes(t));
-      }
-      function writesBodyByHand(tokens2) {
-        return tokens2.includes("sketch") && !tokens2.includes("sketch-headings");
-      }
-      function readFrontMatterDrawing(md) {
-        if (!md) return null;
-        const m = frontMatterMatch2(md);
-        if (!m) return null;
-        return frontMatterName2(m[1], "drawing");
-      }
-      function isKnownDrawing(value2) {
-        return typeof value2 === "string" && Object.hasOwn(DRAWING_REGISTER, value2.trim().toLowerCase());
-      }
-      function drawingClasses2(value2) {
-        if (typeof value2 !== "string") return "";
-        const key = value2.trim().toLowerCase();
-        return Object.hasOwn(DRAWING_REGISTER, key) ? DRAWING_REGISTER[key] : "";
-      }
-      function drawingClassesFromSource(md) {
-        return drawingClasses2(readFrontMatterDrawing(md) || "");
-      }
-      var FINISH_WORDS_THAT_ARE_DRAWINGS = Object.freeze({ sketch: "sketch", "sketch-headings": "sketch-headings", clean: "clean", "sketch-clean": "sketch-headings", boardroom: "clean" });
-      function drawingFromFinish(value2) {
-        const key = String(value2).toLowerCase();
-        return Object.hasOwn(FINISH_WORDS_THAT_ARE_DRAWINGS, key) ? FINISH_WORDS_THAT_ARE_DRAWINGS[key] : null;
-      }
-      module.exports = {
-        DRAWING_REGISTER,
-        DRAWING_NAMES,
-        DRAWING_TOKENS: DRAWING_TOKENS2,
-        HAND_DRAWING_TOKENS,
-        drawsByHand,
-        writesBodyByHand,
-        readFrontMatterDrawing,
-        isKnownDrawing,
-        drawingClasses: drawingClasses2,
-        drawingClassesFromSource,
-        drawingFromFinish
-      };
-    }
-  });
-
   // lib/core/resolve-claim.js
   var require_resolve_claim = __commonJS({
     "lib/core/resolve-claim.js"(exports, module) {
@@ -61095,93 +61523,6 @@ ${body}
         return moves;
       }
       module.exports = { liftCoverText: liftCoverText2, LIFT_COVER_TEXT_SRC: liftCoverText2.toString() };
-    }
-  });
-
-  // lib/core/resolve-typography.js
-  var require_resolve_typography = __commonJS({
-    "lib/core/resolve-typography.js"(exports, module) {
-      var TYPOGRAPHY_SETS = Object.freeze({
-        classic: Object.freeze({
-          label: "Classic",
-          desc: "Playfair Display headings over Outfit \u2014 the house default.",
-          display: "Playfair Display",
-          body: "Outfit",
-          cls: ""
-        }),
-        editorial: Object.freeze({
-          label: "Editorial",
-          desc: "Newsreader headings over Inter \u2014 quiet and exact, for reports.",
-          display: "Newsreader",
-          body: "Inter",
-          figure: "display",
-          cls: "typography-editorial"
-        }),
-        condensed: Object.freeze({
-          label: "Condensed",
-          desc: "Barlow Condensed headings over Inter \u2014 a campaign voice for launches.",
-          display: "Barlow Condensed",
-          body: "Inter",
-          cls: "typography-condensed"
-        }),
-        festival: Object.freeze({
-          label: "Festival",
-          desc: "Fraunces headings over Inter \u2014 warm, for culture and donor decks.",
-          display: "Fraunces",
-          body: "Inter",
-          cls: "typography-festival"
-        })
-      });
-      var TYPOGRAPHY_NAMES = Object.freeze(Object.keys(TYPOGRAPHY_SETS));
-      var TYPOGRAPHY_TOKENS = Object.freeze(TYPOGRAPHY_NAMES.map((n3) => `typography-${n3}`));
-      var TYPOGRAPHY_DEFAULT = "classic";
-      function isTypographyToken2(token) {
-        return TYPOGRAPHY_TOKENS.includes(String(token || ""));
-      }
-      function isKnownTypography(value2) {
-        return typeof value2 === "string" && Object.hasOwn(TYPOGRAPHY_SETS, value2.trim().toLowerCase());
-      }
-      function typographyClass2(value2) {
-        if (!isKnownTypography(value2)) return "";
-        return TYPOGRAPHY_SETS[value2.trim().toLowerCase()].cls;
-      }
-      var FALLBACK = { display: { condensed: "'Arial Narrow', sans-serif" }, body: {} };
-      function articleTypographyCss(scope) {
-        const stack = (role, name) => {
-          const face = TYPOGRAPHY_SETS[name][role];
-          const tail = FALLBACK[role][name] || (role === "display" ? "Georgia, serif" : "system-ui, sans-serif");
-          return `'${face}', 'Lattice Symbols', 'Lattice Symbols Mono', 'Noto Color Emoji', ${tail}`;
-        };
-        let css = `${scope}{--eyebrow-face:var(--font-display);--chart-text-face:var(--font-body);--chart-figure-face:var(--font-body)}`;
-        for (const name of TYPOGRAPHY_NAMES) {
-          const set2 = TYPOGRAPHY_SETS[name];
-          css += `${scope}.typography-${name}{--font-display:${stack("display", name)};--font-body:${stack("body", name)}${set2.figure === "display" ? ";--chart-figure-face:var(--font-display)" : ""}}`;
-        }
-        return css;
-      }
-      var SET_ONLY_FAMILIES = Object.freeze([...new Set(
-        TYPOGRAPHY_NAMES.filter((n3) => n3 !== TYPOGRAPHY_DEFAULT).flatMap((n3) => [TYPOGRAPHY_SETS[n3].display, TYPOGRAPHY_SETS[n3].body])
-      )].filter((f) => f !== TYPOGRAPHY_SETS[TYPOGRAPHY_DEFAULT].display && f !== TYPOGRAPHY_SETS[TYPOGRAPHY_DEFAULT].body));
-      function setFamiliesFor(deckValue, source) {
-        const names = /* @__PURE__ */ new Set();
-        if (isKnownTypography(deckValue)) names.add(deckValue.trim().toLowerCase());
-        for (const m of String(source || "").matchAll(/\btypography-(editorial|condensed|festival)\b/g)) names.add(m[1]);
-        const fams = /* @__PURE__ */ new Set();
-        for (const n3 of names) for (const f of [TYPOGRAPHY_SETS[n3].display, TYPOGRAPHY_SETS[n3].body]) if (SET_ONLY_FAMILIES.includes(f)) fams.add(f);
-        return [...fams];
-      }
-      module.exports = {
-        SET_ONLY_FAMILIES,
-        setFamiliesFor,
-        articleTypographyCss,
-        TYPOGRAPHY_SETS,
-        TYPOGRAPHY_NAMES,
-        TYPOGRAPHY_TOKENS,
-        TYPOGRAPHY_DEFAULT,
-        isTypographyToken: isTypographyToken2,
-        isKnownTypography,
-        typographyClass: typographyClass2
-      };
     }
   });
 
@@ -63073,6 +63414,156 @@ ${src}`;
     }
   });
 
+  // lib/theme/voice-reader.js
+  var require_voice_reader = __commonJS({
+    "lib/theme/voice-reader.js"(exports, module) {
+      function srgbToRgba(value2) {
+        const m = /^color\(srgb\s+([^\s/()]+)\s+([^\s/()]+)\s+([^\s/()]+)(?:\s*\/\s*([^\s/()]+))?\s*\)$/i.exec(String(value2).trim());
+        if (!m) return value2;
+        const unit = (x) => {
+          if (/^none$/i.test(x)) return 0;
+          const pct = /^([\d.e+-]+)%$/.exec(x);
+          const n3 = pct ? Number(pct[1]) / 100 : Number(x);
+          return Number.isFinite(n3) ? Math.min(1, Math.max(0, n3)) : NaN;
+        };
+        const parts = [m[1], m[2], m[3]].map(unit);
+        const a = m[4] === void 0 ? 1 : unit(m[4]);
+        if (parts.some(Number.isNaN) || Number.isNaN(a)) return value2;
+        const ch = parts.map((x) => Math.round(x * 255));
+        if (a >= 0.9995) return `rgb(${ch.join(", ")})`;
+        if (a <= 0) return "rgba(0, 0, 0, 0)";
+        return `rgba(${ch.join(",")},${a.toFixed(3)})`;
+      }
+      function writtenSide(value2, probed) {
+        for (const hex of String(value2).match(/#(?:[0-9a-f]{6}|[0-9a-f]{3})\b/gi) || []) {
+          const h = hex.length === 4 ? hex.slice(1).replace(/./g, (d) => d + d) : hex.slice(1);
+          const rgb = `rgb(${parseInt(h.slice(0, 2), 16)}, ${parseInt(h.slice(2, 4), 16)}, ${parseInt(h.slice(4, 6), 16)})`;
+          if (rgb === probed) return hex;
+        }
+        return "";
+      }
+      function openVoiceReader(win, scopeEl) {
+        const document2 = win?.document;
+        if (!document2) return { read: () => "", raw: () => "", token: () => "", close() {
+        } };
+        const el = scopeEl || document2.querySelector("section") || document2.documentElement;
+        const s3 = win.getComputedStyle(el);
+        const raw = (name) => s3.getPropertyValue("--" + name).trim();
+        let probe = null;
+        const read = (name) => {
+          const literal = raw(name);
+          if (/^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(literal)) return literal;
+          if (!probe) {
+            probe = document2.createElement("span");
+            probe.style.cssText = "position:absolute;visibility:hidden;pointer-events:none;";
+            el.appendChild(probe);
+          }
+          probe.style.color = "";
+          probe.style.color = `var(--${name})`;
+          const c = srgbToRgba(win.getComputedStyle(probe).color);
+          if (c && c !== "rgba(0, 0, 0, 0)") return writtenSide(literal, c) || c;
+          const rawValue = raw(name);
+          const ld = /^light-dark\(\s*([^,]+?)\s*,\s*(.+?)\s*\)$/i.exec(rawValue);
+          if (ld) {
+            const isDark = (win.getComputedStyle(el).colorScheme || "").includes("dark");
+            return isDark ? ld[2].trim() : ld[1].trim();
+          }
+          return rawValue;
+        };
+        return {
+          read,
+          raw,
+          token: (name, kind) => kind === "text" ? raw(name) : read(name),
+          close() {
+            if (probe?.parentNode) probe.parentNode.removeChild(probe);
+            probe = null;
+          }
+        };
+      }
+      module.exports = { openVoiceReader, srgbToRgba, writtenSide };
+    }
+  });
+
+  // lib/plugins/host-voice.js
+  var require_host_voice = __commonJS({
+    "lib/plugins/host-voice.js"(exports, module) {
+      var { resolveVoice, textPx, VOICE_TEXT, REFERENCE_WIDTH } = require_voice();
+      var { openVoiceReader } = require_voice_reader();
+      var { VENUE_NAMES } = require_resolve_venue();
+      var { OPT_OUT_VENUES, HANDHELD_EXEMPT, SCALE_STEPS } = require_venue_type();
+      var { FAMILY_NAMES, FAMILY_TO_ORIENTATION } = require_families();
+      var SCALE_KEYS = ["", ...SCALE_STEPS.map(([cls]) => cls.slice("scale-".length))];
+      var VOICE_TYPE_TABLE = Object.freeze({
+        fs: Object.fromEntries(Object.entries(VOICE_TEXT).map(([role, fs]) => [role, `fs-${fs}`])),
+        ref: { ...REFERENCE_WIDTH },
+        orientation: { ...FAMILY_TO_ORIENTATION },
+        optOut: [...OPT_OUT_VENUES],
+        exempt: [...HANDHELD_EXEMPT],
+        scales: SCALE_STEPS.map(([cls]) => cls),
+        px: Object.fromEntries(FAMILY_NAMES.map((family) => [family, Object.fromEntries(VENUE_NAMES.map((venue) => [
+          venue,
+          Object.fromEntries(SCALE_KEYS.map((scale) => [
+            scale || "1",
+            Object.fromEntries(Object.keys(VOICE_TEXT).map((role) => [role, textPx(role, { family, venue, scale })]))
+          ]))
+        ]))]))
+      });
+      function typeVoiceOf(sectionEl, table) {
+        let family = sectionEl?.getAttribute?.("data-family") || "wide";
+        if (!table.px[family]) family = "wide";
+        const o = table.orientation[family];
+        const tokens2 = sectionEl && typeof sectionEl.className === "string" ? sectionEl.className.split(/\s+/) : [];
+        const own2 = table.optOut.filter((v) => tokens2.includes(`venue-${v}`));
+        const ruled = own2.filter((v) => v !== "laptop" && !(v === "tablet" && family === "wide"));
+        const venue = ruled.length ? ruled.includes("tablet") ? "tablet" : ruled[ruled.length - 1] : own2.length ? own2[0] : family !== "wide" && !tokens2.some((t) => table.exempt.includes(t)) ? "phone" : "laptop";
+        let scale = "";
+        for (const cls of table.scales) if (tokens2.includes(cls)) scale = cls.slice("scale-".length);
+        const px = table.px[family][venue][scale || "1"];
+        const type = {};
+        for (const role of Object.keys(px)) type[role] = { fs: table.fs[role], px: px[role] };
+        const w = sectionEl?.offsetWidth;
+        let livePx = 0;
+        const doc = sectionEl?.ownerDocument;
+        const view = doc?.defaultView;
+        if (view && sectionEl.appendChild) {
+          const probe = doc.createElement("span");
+          probe.style.cssText = "position:absolute;visibility:hidden;font-size:var(--fs-meta)";
+          sectionEl.appendChild(probe);
+          livePx = parseFloat(view.getComputedStyle(probe).fontSize) || 0;
+          probe.remove();
+        }
+        return { orientation: o, family, venue, scale, type, slidePx: w > 0 ? w / table.ref[o] : 1, live: { label: livePx } };
+      }
+      function bakeVoice(read, { family = "wide", venue = "laptop", scale = "", warn = (m) => console.warn(m), warned = /* @__PURE__ */ new Set() } = {}) {
+        const onMiss = (name) => {
+          if (warned.has(name)) return;
+          warned.add(name);
+          warn(`  \u26A0 voice/missing-token: the palette defines no --${name}; the library falls back to its own default for it`);
+        };
+        const voice = resolveVoice((name) => read(name), { family, venue, scale });
+        for (const name of voice.missing) onMiss(name);
+        return Object.freeze({
+          ...voice,
+          read: (name) => {
+            const v = read(name);
+            if (v == null) {
+              onMiss(name);
+              return "";
+            }
+            return v;
+          }
+        });
+      }
+      function browserVoice(win, sectionEl) {
+        const reader = openVoiceReader(win, sectionEl);
+        const at = typeVoiceOf(sectionEl, VOICE_TYPE_TABLE);
+        const voice = resolveVoice(reader.token, { family: at.family, venue: at.venue, scale: at.scale });
+        return Object.freeze({ ...voice, read: reader.read, raw: reader.raw, close: reader.close });
+      }
+      module.exports = { VOICE_TYPE_TABLE, typeVoiceOf, bakeVoice, browserVoice };
+    }
+  });
+
   // lib/runtime/axis-dom-catalog.generated.js
   var require_axis_dom_catalog_generated = __commonJS({
     "lib/runtime/axis-dom-catalog.generated.js"(exports, module) {
@@ -63716,6 +64207,7 @@ ${src}`;
     globalScope.__llLatticeRuntimeLoaded = true;
     let drawPassList = null;
     const { resolveDiagramLook } = require_diagram_look();
+    const { browserVoice, typeVoiceOf, VOICE_TYPE_TABLE } = require_host_voice();
     function drawPasses() {
       if (!drawPassList) {
         drawPassList = PASSES.map((p) => {
@@ -63728,6 +64220,9 @@ ${src}`;
             diagramLook: (input) => resolveDiagramLook(input),
             // The slide's cascade-context key, which every preview figure cache matches on (lib/plugins/figure-scope.mjs).
             scopeKey: (sectionEl) => figureScopeKey2(sectionEl),
+            // The slide's design voice, its reader open (lib/plugins/host-voice.js `browserVoice`, #3666 S5): every token a
+            // pass hands its library, read here rather than by the plugin.
+            voice: (sectionEl) => browserVoice(globalScope, sectionEl),
             win: globalScope,
             ownScript: OWN_SCRIPT,
             host: getPluginHost,
@@ -65417,7 +65912,11 @@ ${fm}
           runtimeDrawn: Object.keys(RUNTIME_DRAWN2).map((name) => ({ name, payload: RUNTIME_DRAWN2[name].payload })),
           // Turns on the host's figure memory (lib/plugins/host-browser.mjs `settleSwap`): a live preview's flicker
           // protections, keyed on the slide's cascade context. The serialized CLI page passes none.
-          scopeKey: (sectionEl) => figureScopeKey2(sectionEl)
+          scopeKey: (sectionEl) => figureScopeKey2(sectionEl),
+          // The design voice's type half for a placeholder's slide (`ctx.voice` in a hydrate; lib/plugins/host-voice.js).
+          // The serialized CLI page passes the same function and table (lib/plugins/hydrate-script.js).
+          typeVoiceOf,
+          voiceTable: VOICE_TYPE_TABLE
         });
       }
       return pluginHost;

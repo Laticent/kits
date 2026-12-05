@@ -1439,7 +1439,7 @@
       }
     ],
     "modifierUsage": {
-      "silent": 388,
+      "silent": 390,
       "trim-spectrum-mono": 2,
       "spectrum-left": 8,
       "spectrum-bottom": 4,
@@ -1482,7 +1482,7 @@
       "mirror": 11,
       "bracket": 2,
       "trail": 4,
-      "scale-xl": 4,
+      "scale-xl": 5,
       "scale-2xl": 2,
       "pyramid": 2,
       "register": 3,
@@ -1612,6 +1612,7 @@
       "card-lift-on": 2,
       "spectrum-solid": 1,
       "trim-spectrum-solid": 1,
+      "canvas": 10,
       "note-warn": 1,
       "list-tabular": 2,
       "finish-savile": 2,
@@ -1628,7 +1629,6 @@
       "confidential": 13,
       "wip": 4,
       "no-note": 1,
-      "canvas": 9,
       "flex-meta": 1,
       "milestone": 2,
       "lettered": 2,
@@ -8917,6 +8917,7 @@
       "excludedModifiers": [],
       "modifierUsage": {
         "dark": 14,
+        "scale-xl": 1,
         "sketch": 3,
         "light": 1,
         "no-motion": 1,
@@ -16673,7 +16674,7 @@
         "compare": 3,
         "matrix": 4,
         "theorem": 4,
-        "canvas": 9,
+        "canvas": 10,
         "align-left": 1,
         "align-middle": 3,
         "align-right": 2,
@@ -26218,7 +26219,7 @@
         "compact"
       ],
       "modifierUsage": {
-        "silent": 276,
+        "silent": 278,
         "finish-atrium": 2,
         "spectrum": 4,
         "cover-masthead": 2,
