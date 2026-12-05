@@ -15,7 +15,7 @@ you never have to chase a link mid-task. Each opens with front matter (`name`,
 | Use when reviewing a deck for accessibility: contrast, alt text and @alt notes, reading order, color as the only signal, type size, captions and motion. (≈3.5k tokens) | [`accessibility-review.md`](./accessibility-review.md) |
 | Use when adding a new chart kind to the chart family: manifest, pure SVG kernel, palette-blind chart CSS and the contrast contract. (≈6.2k tokens) | [`chart-component.md`](./chart-component.md) |
 | Use when the author has numbers (pasted rows, a CSV, a table) and needs the right chart on a slide: pick the kind from the question, author the data, write the claim. (≈3.3k tokens) | [`chart-from-data.md`](./chart-from-data.md) |
-| Use when rendering, exporting, sharing or checking a finished deck from a terminal: PDF, PowerPoint, images, player, handouts. (≈3.4k tokens) | [`cli.md`](./cli.md) |
+| Use when rendering, exporting, sharing or checking a finished deck from a terminal: PDF, PowerPoint, images, player, handouts. (≈3.6k tokens) | [`cli.md`](./cli.md) |
 | Use when writing the gallery slides that teach one component: word budgets per slide form, sized before you render. (≈2.1k tokens) | [`component-showcase.md`](./component-showcase.md) |
 | Use when adding a new layout to the catalog: manifest, palette-blind CSS, optional transform, generated docs. (≈3.8k tokens) | [`component.md`](./component.md) |
 | Use when writing a whole deck from a blank file: narrative arc, front matter, picking layouts, the 10/10 bar and the ship checklist. (≈3.4k tokens) | [`deck.md`](./deck.md) |
