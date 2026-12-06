@@ -66,7 +66,7 @@ discards folders. Both exist because those two consumers cannot be served by one
 | the authoring path: canon → rules → picker | **~9.3k** once |
 | …then one `components/<name>.md` per layout you use | + ~2.3k each |
 | drafting a whole deck in one pass: canon → primer | ~28k |
-| creating a theme, component, finish or lens | 1.4k–6.2k each |
+| creating a theme, component, finish or lens | 1.3k–6.2k each |
 
 The per-layout row is the one that matters: a nine-slide deck reads nine of those files,
 so the fixed figure alone describes a one-slide deck and understates a real one by about 3x.
