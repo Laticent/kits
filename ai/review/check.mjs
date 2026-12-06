@@ -31936,21 +31936,28 @@ var require_content_policy = __commonJS({
     var URL_PAINT_ATTRS = /* @__PURE__ */ new Set(["fill", "stroke", "filter", "mask", "clip-path", "marker-start", "marker-mid", "marker-end", "cursor"]);
     var SMIL = /* @__PURE__ */ new Set(["set", "animate", "animatemotion", "animatetransform", "animatecolor"]);
     var VENDORED_SCRIPTS = Object.freeze([
-      "mermaid-v11-min.js",
       "lattice-dagre-min.js",
       "lattice-runtime-min.js",
       "lattice-runtime.js",
-      "mermaid-v11.min.js",
       "lattice-dagre.min.js",
-      "lattice-runtime.min.js"
+      "lattice-runtime.min.js",
+      // A plugin's library, under the name an exported kit ships it by (its manifest's `payload.<lib>.exportName`) and the
+      // old `.min.js` spelling of that name. Written by tools/build-plugin-registry.js; `--check` refuses a hand edit.
+      // BEGIN GENERATED PLUGIN SCRIPT NAMES
+      "mermaid-v11-min.js",
+      "mermaid-v11.min.js"
+      // END GENERATED PLUGIN SCRIPT NAMES
     ]);
     var VENDORED_SCRIPT_PATHS = /* @__PURE__ */ new Set([
       ...VENDORED_SCRIPTS,
       ...VENDORED_SCRIPTS.map((n3) => `dist/${n3}`),
+      // Each plugin library's published build (its manifest's `payload.<lib>.from`, an `npm:` path, under node_modules/) and
+      // the plugin's OWN copy (`payload.<lib>.vendored.file`, under its folder), which every surface ships: the paths a deck
+      // in a development tree and the diagram gallery's VS Code preview load it by. Written by tools/build-plugin-registry.js.
+      // BEGIN GENERATED PLUGIN SCRIPT PATHS
       "node_modules/mermaid/dist/mermaid.min.js",
-      // The mermaid plugin's OWN copy (its manifest's `payload.vendored`), which every surface ships —
-      // the path the diagram gallery loads it by for a VS Code preview of the tree.
       "lib/plugins/mermaid/vendor/mermaid.min.js"
+      // END GENERATED PLUGIN SCRIPT PATHS
     ]);
     function isVendoredScript(ref2) {
       const path = String(ref2).replace(/^[\u0000-\u0020]+|[\u0000-\u0020]+$/g, "").replace(/[?#].*$/s, "").replace(/^(?:\.\.?\/)+/, "");
@@ -35092,13 +35099,13 @@ var require_flowchart_grammar = __commonJS({
         }
       }
       if (sub === ROW_KIND.labeled) {
-        return { heavy, label: s3.slice(subFrom, to - (headed ? 2 : 1)), dir: headed ? left ? "both" : "out" : left ? "in" : "none", mermaid: false };
+        return { heavy, label: s3.slice(subFrom, to - (headed ? 2 : 1)), dir: headed ? left ? "both" : "out" : left ? "in" : "none", foreignArrow: false };
       }
       if (sub === ROW_KIND.doubled) {
-        if (headed) return { heavy, label: "", dir: left ? "both" : "out", mermaid: true };
-        return { heavy, label: "", dir: left ? "in" : "none", mermaid: left || third };
+        if (headed) return { heavy, label: "", dir: left ? "both" : "out", foreignArrow: true };
+        return { heavy, label: "", dir: left ? "in" : "none", foreignArrow: left || third };
       }
-      return { heavy, label: "", dir: headed ? left ? "both" : "out" : "in", mermaid: false };
+      return { heavy, label: "", dir: headed ? left ? "both" : "out" : "in", foreignArrow: false };
     }
     function splitRow(segs) {
       const parts = [{ text: "", spans: [] }];
@@ -35375,7 +35382,7 @@ var require_flowchart_grammar = __commonJS({
           src = [row.thing];
         }
         row.arrows.forEach((a, ai) => {
-          if (a.mermaid) diag("info", "flowchart-mermaid-arrow", "a Mermaid-style arrow is read as the house form", "Use the house arrows: `->`, `=>`, `<->`, `--`.", row.line);
+          if (a.foreignArrow) diag("info", "flowchart-mermaid-arrow", "a Mermaid-style arrow is read as the house form", "Use the house arrows: `->`, `=>`, `<->`, `--`.", row.line);
           const part2 = row.parts[ai + 1];
           const targetsText = part2.text.split(/\s+&\s+/);
           if (targetsText.length === 1 && !tidy2(part2.text)) {

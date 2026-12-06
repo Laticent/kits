@@ -21637,13 +21637,13 @@ ${cr}` : "";
           }
         }
         if (sub === ROW_KIND.labeled) {
-          return { heavy, label: s3.slice(subFrom, to - (headed ? 2 : 1)), dir: headed ? left ? "both" : "out" : left ? "in" : "none", mermaid: false };
+          return { heavy, label: s3.slice(subFrom, to - (headed ? 2 : 1)), dir: headed ? left ? "both" : "out" : left ? "in" : "none", foreignArrow: false };
         }
         if (sub === ROW_KIND.doubled) {
-          if (headed) return { heavy, label: "", dir: left ? "both" : "out", mermaid: true };
-          return { heavy, label: "", dir: left ? "in" : "none", mermaid: left || third };
+          if (headed) return { heavy, label: "", dir: left ? "both" : "out", foreignArrow: true };
+          return { heavy, label: "", dir: left ? "in" : "none", foreignArrow: left || third };
         }
-        return { heavy, label: "", dir: headed ? left ? "both" : "out" : "in", mermaid: false };
+        return { heavy, label: "", dir: headed ? left ? "both" : "out" : "in", foreignArrow: false };
       }
       function splitRow(segs) {
         const parts = [{ text: "", spans: [] }];
@@ -21920,7 +21920,7 @@ ${cr}` : "";
             src = [row.thing];
           }
           row.arrows.forEach((a, ai) => {
-            if (a.mermaid) diag("info", "flowchart-mermaid-arrow", "a Mermaid-style arrow is read as the house form", "Use the house arrows: `->`, `=>`, `<->`, `--`.", row.line);
+            if (a.foreignArrow) diag("info", "flowchart-mermaid-arrow", "a Mermaid-style arrow is read as the house form", "Use the house arrows: `->`, `=>`, `<->`, `--`.", row.line);
             const part2 = row.parts[ai + 1];
             const targetsText = part2.text.split(/\s+&\s+/);
             if (targetsText.length === 1 && !tidy2(part2.text)) {
