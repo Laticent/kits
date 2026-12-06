@@ -31340,20 +31340,53 @@ var require_waterfall_markers = __commonJS({
 // lib/core/web-ref-readers.js
 var require_web_ref_readers = __commonJS({
   "lib/core/web-ref-readers.js"(exports, module) {
+    var BASE_FENCE_FORBIDDEN = Object.freeze([
+      Object.freeze(["an HTML media tag in a label", /<\s*\/?\s*(?:img|image|svg|iframe|frame|object|embed|link|style|video|audio|source|picture|use|feimage|portal|meta|base)\b/i]),
+      Object.freeze(["a src/href/srcset attribute", /\b(?:src|href|srcset|xlink:href|data|poster|background)\s*=/i]),
+      Object.freeze(["a markdown image in a label", /!\[/]),
+      Object.freeze(["a url()", /\burl\s*\(/i]),
+      Object.freeze(["an image-set()", /image-set\s*\(/i]),
+      Object.freeze(["an `@import`", /@import/i]),
+      Object.freeze(["a protocol-relative or UNC path", /[/\\]{2}/]),
+      // Numeric needs no `;` in HTML; a named one does, so `R&D` in a label stays legal. A drawn library's own ampersand-less
+      // spelling (Mermaid's `#58;`, `#colon;`) counts too: the floor reads every drawn text as such a library would.
+      Object.freeze(["an entity code", /&#x?[0-9a-f]+;?|&[a-z][a-z0-9]*;|#[a-z0-9]+;/i])
+    ]);
+    var BASE_FENCE_NAMED = Object.freeze({ colon: ":", sol: "/", bsol: "\\", period: ".", tab: "", newline: "", lpar: "(", rpar: ")", quot: '"', apos: "'", amp: "&" });
+    function mergeFenceRefs(policies) {
+      const rows = BASE_FENCE_FORBIDDEN.map(([what, re]) => ({ what, res: [re] }));
+      const named2 = { ...BASE_FENCE_NAMED };
+      for (const p of policies || []) {
+        if (!p) continue;
+        for (const [k, v] of Object.entries(p.named || {})) if (!Object.hasOwn(named2, k)) named2[k] = v;
+        for (const [what, re, before] of p.forbidden || []) {
+          const same = rows.find((r) => r.what === what);
+          if (same) {
+            if (!same.res.some((r) => r.source === re.source && r.flags === re.flags)) same.res.push(re);
+            continue;
+          }
+          const at = before ? rows.findIndex((r) => r.what === before) : -1;
+          const row = { what, res: [re] };
+          if (at < 0) rows.push(row);
+          else rows.splice(at, 0, row);
+        }
+      }
+      return Object.freeze({ named: Object.freeze(named2), rows: Object.freeze(rows.map((r) => Object.freeze([r.what, Object.freeze(r.res)]))) });
+    }
     function makeWebRefReaders({ isRemoteUrl, cssEscape, cssString, makeCssRefSpans, cssParser, makeScanHtml, rawTextEnd, htmlParser }) {
       const cssRefSpans = makeCssRefSpans(cssParser, { cssEscape, cssString });
       const cssDeclSpans = makeCssRefSpans(cssParser, { cssEscape, cssString }, { urlArg: true, decls: true });
       function remoteCssRefs(css) {
         return cssRefSpans(css).flatMap((sp) => sp.kind === "string" && css.slice(sp.from + 1, sp.to - 1).includes("\\") ? [sp.value, css.slice(sp.from + 1, sp.to - 1).replace(/\\/g, "/")] : [sp.value]).filter(isRemoteUrl);
       }
-      const MERMAID_NAMED = { colon: ":", sol: "/", bsol: "\\", period: ".", tab: "", newline: "", lpar: "(", rpar: ")", quot: '"', apos: "'", amp: "&" };
-      function mermaidDecoded(text3) {
+      function fenceDecoded(text3, policy) {
+        const named2 = policy.named;
         let t = String(text3 || "");
         for (let pass = 0; pass < 2; pass++) {
           t = t.replace(/&#(?:x([0-9a-f]+)|(\d+));?|#(\d+);/gi, (m, hex, dec, mdec) => {
             const cp = Number.parseInt(hex ?? dec ?? mdec, hex ? 16 : 10);
             return cp > 0 && cp <= 1114111 ? String.fromCodePoint(cp) : m;
-          }).replace(/[&#]([a-z]+);/gi, (m, name) => MERMAID_NAMED[name.toLowerCase()] ?? m);
+          }).replace(/[&#]([a-z]+);/gi, (m, name) => Object.hasOwn(named2, name.toLowerCase()) ? named2[name.toLowerCase()] : m);
         }
         return t;
       }
@@ -31370,29 +31403,15 @@ var require_web_ref_readers = __commonJS({
         }
         return out;
       }
-      const MERMAID_FORBIDDEN = [
-        ["an image shape (`img:`)", /\bimg\s*:/i],
-        ["an HTML media tag in a label", /<\s*\/?\s*(?:img|image|svg|iframe|frame|object|embed|link|style|video|audio|source|picture|use|feimage|portal|meta|base)\b/i],
-        ["a src/href/srcset attribute", /\b(?:src|href|srcset|xlink:href|data|poster|background)\s*=/i],
-        ["a markdown image in a label", /!\[/],
-        ["a `click` directive", /(?:^|[\n;])\s*click\s/i],
-        ["a url()", /\burl\s*\(/i],
-        ["an image-set()", /image-set\s*\(/i],
-        ["`themeCSS`", /themeCSS/i],
-        ["an `@import`", /@import/i],
-        ["a protocol-relative or UNC path", /[/\\]{2}/],
-        // Numeric needs no `;` in HTML; a named one does, so `R&D` in a label stays legal.
-        ["an entity code", /&#x?[0-9a-f]+;?|&[a-z][a-z0-9]*;|#[a-z0-9]+;/i]
-      ];
-      function mermaidRemoteRefs(text3) {
-        const t = mermaidDecoded(text3);
+      function fenceRemoteRefs(text3, policy) {
+        const t = fenceDecoded(text3, policy);
         const out = [];
         const raw = String(text3 || "");
         for (const body of [raw, raw.replace(/[\t\n\r]/g, ""), t, t.replace(/[\t\n\r]/g, "")]) {
-          for (const [what, re] of MERMAID_FORBIDDEN) if (re.test(body)) out.push(`policy:${what}`);
+          for (const [what, res] of policy.rows) if (res.some((re) => re.test(body))) out.push(`policy:${what}`);
           if (body.includes("\\")) {
             const plain = cssUnescapeAll(body);
-            for (const [what, re] of MERMAID_FORBIDDEN) if (re.test(plain) && !re.test(body)) out.push(`policy:${what}`);
+            for (const [what, res] of policy.rows) if (res.some((re) => re.test(plain)) && !res.some((re) => re.test(body))) out.push(`policy:${what}`);
           }
         }
         out.push(...remoteCssRefs(t));
@@ -31536,9 +31555,9 @@ var require_web_ref_readers = __commonJS({
         }
         return rest.trim();
       }
-      return { cssEscape, cssString, cssRefSpans, cssDeclSpans, remoteCssRefs, mermaidRemoteRefs, decodeEntitiesMapped, decodeEntities, ASCII_NAMED, scanHtml, rawTextEnd, refreshTarget };
+      return { cssEscape, cssString, cssRefSpans, cssDeclSpans, remoteCssRefs, fenceRemoteRefs, decodeEntitiesMapped, decodeEntities, ASCII_NAMED, scanHtml, rawTextEnd, refreshTarget };
     }
-    module.exports = { makeWebRefReaders };
+    module.exports = { makeWebRefReaders, mergeFenceRefs, BASE_FENCE_FORBIDDEN, BASE_FENCE_NAMED };
   }
 });
 
@@ -31808,6 +31827,30 @@ var require_css_ref_reader = __commonJS({
       return i3 === n3;
     };
     module.exports = { makeCssRefSpans, isValidUrlToken, NEEDED };
+  }
+});
+
+// lib/core/fence-refs.generated.js
+var require_fence_refs_generated = __commonJS({
+  "lib/core/fence-refs.generated.js"(exports, module) {
+    "use strict";
+    var FENCE_REFS = Object.freeze({
+      "mermaid": Object.freeze({
+        noun: "a Mermaid diagram",
+        named: Object.freeze({}),
+        forbidden: Object.freeze([
+          ["an image shape (`img:`)", /\bimg\s*:/i, "an HTML media tag in a label"],
+          ["a `click` directive", /(?:^|[\n;])\s*click\s/i, "a url()"],
+          ["`themeCSS`", /themeCSS/i, "an `@import`"]
+        ])
+      })
+    });
+    var DRAWN = Object.freeze([
+      Object.freeze({ fence: "mermaid", plugin: "mermaid", marks: /language-(?:mermaid)|(?:^|\s)(?:mermaid)(?:\s|$)/i, info: /^mermaid\b/i, opener: /^(`{3,}|~{3,})\s*(?:mermaid)/ })
+    ]);
+    var CLASS_PART = /functionplot|mermaid|language-/i;
+    var DRAWN_HINT = /mermaid/i;
+    module.exports = { FENCE_REFS, DRAWN, CLASS_PART, DRAWN_HINT };
   }
 });
 
@@ -39192,6 +39235,14 @@ var require_lint_core = __commonJS({
       rawTextEnd: require_html_ref_reader().rawTextEnd,
       htmlParser: require_html_ref_generated()
     });
+    var { FENCE_REFS: LINT_FENCE_REFS, DRAWN: LINT_DRAWN, DRAWN_HINT: LINT_DRAWN_HINT } = require_fence_refs_generated();
+    var { mergeFenceRefs: mergeLintFenceRefs } = require_web_ref_readers();
+    var LINT_FENCE_POLICY = /* @__PURE__ */ new Map();
+    var lintFencePolicy = (drawn) => {
+      const key = drawn.map((d) => d.fence).join("\n");
+      if (!LINT_FENCE_POLICY.has(key)) LINT_FENCE_POLICY.set(key, mergeLintFenceRefs(drawn.map((d) => LINT_FENCE_REFS[d.plugin])));
+      return LINT_FENCE_POLICY.get(key);
+    };
     var POLICY = require_content_policy();
     var META_KEYS = require_meta_keys();
     var { parseFrontMatter } = require_directives();
@@ -44892,8 +44943,8 @@ ${item[1]}  > ${prose}` });
     }
     function findWebMarkup(source) {
       const text3 = normalizeSource2(String(source || ""));
-      if (!/<(?!!--)[A-Za-z!?/]|url\(|^style[ \t]*:|mermaid/im.test(text3)) return [];
-      const { scanHtml, cssRefSpans, decodeEntities, mermaidRemoteRefs, refreshTarget } = WEB_READERS;
+      if (!/<(?!!--)[A-Za-z!?/]|url\(|^style[ \t]*:/im.test(text3) && !LINT_DRAWN_HINT.test(text3)) return [];
+      const { scanHtml, cssRefSpans, decodeEntities, fenceRemoteRefs, refreshTarget } = WEB_READERS;
       const lines = text3.split("\n");
       const seps = separatorLines(lines);
       const fm = fmChunks(text3);
@@ -45052,8 +45103,9 @@ ${item[1]}  > ${prose}` });
           markup(tok.content, map[0], map[1]);
           continue;
         }
-        if (tok.type === "fence" && /^mermaid\b/i.test(String(tok.info || "").trim())) {
-          for (const u of new Set(mermaidRemoteRefs(tok.content))) if (!u.startsWith("policy:")) fetches(lineWith(map[0], map[1], u), "This diagram", u, true);
+        const drawn = tok.type === "fence" ? LINT_DRAWN.filter((d) => d.info.test(String(tok.info || "").trim())) : [];
+        if (drawn.length) {
+          for (const u of new Set(fenceRemoteRefs(tok.content, lintFencePolicy(drawn)))) if (!u.startsWith("policy:")) fetches(lineWith(map[0], map[1], u), "This diagram", u, true);
           continue;
         }
         if (tok.type !== "inline" || !tok.children?.some((c) => c.type === "html_inline")) continue;
