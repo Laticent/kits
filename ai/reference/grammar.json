@@ -3,7 +3,7 @@
   "spec": "LFM 1.0",
   "version": "1.0",
   "specHref": "https://github.com/Laticent/lattice/blob/main/spec/LFM-1.0.md",
-  "classDirective": "<!-- @meta{<name>, class=\"<modifier …>\"} -->",
+  "slideRecord": "<!-- @meta{<name>, class=\"<modifier …>\"} -->",
   "stateMarkers": {
     "[x]": {
       "semantic": "pass",
@@ -70,9 +70,6 @@
       "body": "json",
       "usedBy": [
         "math"
-      ],
-      "deprecatedAliases": [
-        "latticeplot"
       ],
       "degradesTo": "code-block"
     },

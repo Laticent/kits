@@ -838,7 +838,7 @@ body{counter-reset:katexEqnNo mmlEqnNo}
 
   /* ── On-accent text tier ──────────────────────────────────────────────
    * Paired ink for `--accent` backgrounds (corner tags, timeline circles,
-   * split-panel left rail, banner-tags, badges). Themes can override any
+   * split-panel left rail, card-tag bands, badges). Themes can override any
    * tier; the defaults below adapt automatically via light-dark() so
    * dark-canvas modes (where many palettes flip --accent to a brighter
    * value) do not inherit a white-on-bright-pastel collision.
@@ -5938,7 +5938,7 @@ section.compare-prose:not(:has(.compare-prose-inner)) > .cell-stage > ol > li > 
 
 /* These verdict modifiers target the LIVE DOM — bare `> :is(ul,ol) > li` cards
  * with the `❯` chevron as the list's `::before`, the same structure the
- * `transition` / `banner-tag` variants target. (`.compare-prose-inner / .card`
+ * `transition` / `card-tag-band` variants target. (`.compare-prose-inner / .card`
  * is a retired structure no render path emits — see the base layout's
  * `:not(:has(.compare-prose-inner))` guard above.) The two cards are
  * `li:first-child` (considered) and `li:last-child` (the choice). */
@@ -6027,7 +6027,7 @@ section.compare-prose :is(ul,ol) > li > .lat-label ~ * { font-weight: 400; }
 /* ── corner tag + banner tag — relocated from the retired before-after
  * component on 2026-06-07. Shared by compare-prose (incl. its `transition`
  * variant) and decision: lifts each top-level card label into a flush
- * corner tag; `.banner-tag` converts it to a full-width header strip. */
+ * corner tag; `card-tag-band` converts it to a full-width header strip. */
 /* ── corner tag, labeled variant ──────────────────────────────────────────
  * decision and compare-prose lift the leading text of
  * each top-level <li> into a flush top-left corner tag — same recipe
@@ -6046,12 +6046,12 @@ section.compare-prose :is(ul,ol) > li > .lat-label ~ * { font-weight: 400; }
  * the kernel's padding is in em of the tag's own font, so it follows the frame.) */
 
 
-/* ── corner tag, banner variant (.banner-tag modifier) ────────────────────
+/* ── corner tag, band placement (`card-tag-band`) ──────────────────────────
  * Turns the flush-corner label into a full-width header strip. Use it when the slot label
  * is the card's architectural signal (`BUILD` / `WHY NOT BUY` / `WHY NOT DELAY`) rather
- * than a quiet marker. `banner-tag` is now an alias of the `card-tag-band` placement, drawn in
- * lib/base/base.card-tag.css on every tagged layout: the band stretches across the card top,
- * and the card keeps its own padding and reserves the band's height above the body. */
+ * than a quiet marker. Drawn in lib/base/base.card-tag.css on every tagged layout: the band
+ * stretches across the card top, and the card keeps its own padding and reserves the band's
+ * height above the body. */
 
 
 /* ── transition variant — former `before-after` component (comparison.compare-prose.transition) ──
@@ -7064,7 +7064,7 @@ section.decision:where(:not(.compare-prose)) > .cell-stage > :is(ul, ol) > li:nt
 section.decision:where(:not(.compare-prose)) > .cell-stage > :is(ul, ol) > li:nth-child(8n)   { --decision-accent:var(--cat-8-edge);  --decision-accent-deep:var(--cat-8-edge); }
 /* The card's tag wears the categorical pair: the per-card mark and its paired ink,
  * AA-gated per theme and mode (test/unit/palette/contrast.test.js). The tag is drawn
- * by lib/base/base.card-tag.css, flush corner or `banner-tag` band. */
+ * by lib/base/base.card-tag.css, flush corner or `card-tag-band` band. */
 section.decision:where(:not(.compare-prose)) > .cell-stage > :is(ul, ol) > li {
   --card-tag-fill: var(--decision-accent-deep, var(--accent));
   --card-tag-ink: var(--on-cat-edge);
@@ -23638,8 +23638,8 @@ section.split-compare:not([data-orientation="portrait"]):not([data-orientation="
  * background so that finish shows through it, and the rail keeps its `--bg-inverse` field
  * and paints the finish re-mixed for that field (base.finish.css § FINISH SURFACES). Without a
  * painted finish nothing here matches. */
-section.split-compare.finish:not(.no-finish, .no-backdrop, .print) .compare-right { background-color: transparent; }
-section.split-compare.finish:not(.no-finish, .no-backdrop, .print) .compare-left {
+section.split-compare.finish:not(.no-finish, .print) .compare-right { background-color: transparent; }
+section.split-compare.finish:not(.no-finish, .print) .compare-left {
   --fin-canvas: var(--bg-inverse);
   background-image: var(--fin-surface-image);
   background-size: var(--fin-surface-size);
@@ -23654,10 +23654,10 @@ section.split-compare.finish > .backdrop::before { content: none; }
 section.split-compare.finish:not([data-orientation="portrait"]):not([data-orientation="square"]) > .backdrop > .backdrop-mask::before {
   padding: var(--sp-lg) var(--sp-xl) var(--sp-xl) calc(var(--_panel-outer) + var(--sp-lg));
 }
-section.split-compare.finish:not(.no-finish, .no-backdrop, .print) .compare-left { isolation: isolate; }
+section.split-compare.finish:not(.no-finish, .print) .compare-left { isolation: isolate; }
 /* The rail is a flex column: its children take local band 1 without being positioned. */
-section.split-compare.finish:not(.no-finish, .no-backdrop, .print) .compare-left > * { z-index: 1; }
-section.split-compare.finish:not(.no-finish, .no-backdrop, .print) .compare-left::before {
+section.split-compare.finish:not(.no-finish, .print) .compare-left > * { z-index: 1; }
+section.split-compare.finish:not(.no-finish, .print) .compare-left::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -24614,20 +24614,20 @@ section.split-panel.steps:not(.mirror):not([data-orientation="portrait"]):has(> 
  * on a light panel, `--on-accent` on `watermark`'s accent field, `--on-cat-pale` on a category
  * tint. The corner mark is slide-level and is drawn once, by the slide.
  *
- * "A finish" means a backdrop that is actually PAINTED: `no-finish` / `no-backdrop` slides
+ * "A finish" means a backdrop that is actually PAINTED: `no-finish` slides
  * and a `print` canvas keep the bare `finish` class while base.finish.css zeroes every layer, so
  * they are excluded and keep both opaque panels. Without a finish nothing here matches. The
  * stacked orientations need no exception: the section is an ordinary slide, so whatever the
  * stacked layout leaves uncovered is the slide's own finish. */
-section.split-panel.finish:not(.no-finish, .no-backdrop, .print) { --_field-fill: var(--bg-inverse); --_field-accent: var(--accent); }
-section.split-panel.finish:not(.no-finish, .no-backdrop, .print).watermark { --_field-fill: var(--accent); --_field-accent: var(--on-accent); }
-section.split-panel.finish:not(.no-finish, .no-backdrop, .print):is(.cat-1, .cat-2, .cat-3, .cat-4, .cat-5, .cat-6, .cat-7, .cat-8) { --_field-fill: var(--panel-fill); --_field-accent: var(--on-cat-pale); }
-section.split-panel.finish:not(.no-finish, .no-backdrop, .print).steps { --_field-fill: var(--bg-alt); }
-section.split-panel.finish:not(.no-finish, .no-backdrop, .print):not(.metric) .panel-right,
-section.split-panel.finish:not(.no-finish, .no-backdrop, .print).metric .panel-left {
+section.split-panel.finish:not(.no-finish, .print) { --_field-fill: var(--bg-inverse); --_field-accent: var(--accent); }
+section.split-panel.finish:not(.no-finish, .print).watermark { --_field-fill: var(--accent); --_field-accent: var(--on-accent); }
+section.split-panel.finish:not(.no-finish, .print):is(.cat-1, .cat-2, .cat-3, .cat-4, .cat-5, .cat-6, .cat-7, .cat-8) { --_field-fill: var(--panel-fill); --_field-accent: var(--on-cat-pale); }
+section.split-panel.finish:not(.no-finish, .print).steps { --_field-fill: var(--bg-alt); }
+section.split-panel.finish:not(.no-finish, .print):not(.metric) .panel-right,
+section.split-panel.finish:not(.no-finish, .print).metric .panel-left {
   background-color: transparent;
 }
-section.split-panel.finish:not(.no-finish, .no-backdrop, .print):not(.metric) .panel-left {
+section.split-panel.finish:not(.no-finish, .print):not(.metric) .panel-left {
   --fin-canvas: var(--_field-fill);
   --field-accent: var(--_field-accent);
   background-image: var(--fin-surface-image);
@@ -24639,7 +24639,7 @@ section.split-panel.finish:not(.no-finish, .no-backdrop, .print):not(.metric) .p
  * `.panel-left`. So on `metric` the dark `.panel-right` is the feature panel, and the light number
  * panel is the side with no background. That panel also draws the spectrum ribbon, which stays on
  * top of its finish. `.mirror` only reorders, so the ribbon anchors to the other edge. */
-section.split-panel.finish:not(.no-finish, .no-backdrop, .print).metric .panel-right {
+section.split-panel.finish:not(.no-finish, .print).metric .panel-right {
   --fin-canvas: var(--_field-fill);
   --field-accent: var(--_field-accent);
   background-image: var(--_ribbon, none), var(--fin-surface-image);
@@ -24647,7 +24647,7 @@ section.split-panel.finish:not(.no-finish, .no-backdrop, .print).metric .panel-r
   background-position: right top, var(--fin-surface-position);
   background-repeat: no-repeat, var(--fin-surface-repeat);
 }
-section.split-panel.finish:not(.no-finish, .no-backdrop, .print).metric.mirror .panel-right {
+section.split-panel.finish:not(.no-finish, .print).metric.mirror .panel-right {
   background-position: left top, var(--fin-surface-position);
 }
 /* The finish's MARK (strata's corner tick, meridian's ghost numeral) is placed in the frame
@@ -24683,17 +24683,17 @@ section.split-panel.finish.metric:not([data-orientation="portrait"]):not([data-o
 section.split-panel.finish.metric.mirror:not([data-orientation="portrait"]):not([data-orientation="square"]) > .backdrop > .backdrop-mask::before {
   inset: var(--sp-xl) var(--sp-lg) var(--sp-xl) auto;
 }
-section.split-panel.finish:not(.no-finish, .no-backdrop, .print):not(.metric):not(.pullquote) .panel-left,
-section.split-panel.finish:not(.no-finish, .no-backdrop, .print).metric .panel-right {
+section.split-panel.finish:not(.no-finish, .print):not(.metric):not(.pullquote) .panel-left,
+section.split-panel.finish:not(.no-finish, .print).metric .panel-right {
   position: relative;
   isolation: isolate;
 }
-section.split-panel.finish:not(.no-finish, .no-backdrop, .print):not(.metric):not(.pullquote) .panel-left > *,
-section.split-panel.finish:not(.no-finish, .no-backdrop, .print).metric .panel-right > * {
+section.split-panel.finish:not(.no-finish, .print):not(.metric):not(.pullquote) .panel-left > *,
+section.split-panel.finish:not(.no-finish, .print).metric .panel-right > * {
   z-index: 1;
 }
-section.split-panel.finish:not(.no-finish, .no-backdrop, .print):not(.metric):not(.pullquote) .panel-left::before,
-section.split-panel.finish:not(.no-finish, .no-backdrop, .print).metric .panel-right::before {
+section.split-panel.finish:not(.no-finish, .print):not(.metric):not(.pullquote) .panel-left::before,
+section.split-panel.finish:not(.no-finish, .print).metric .panel-right::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -29603,7 +29603,7 @@ section.word-cloud .wc-word[data-rotated="1"], figure.chart-frame .wc-word[data-
  *
  * Six components name their cards with a small tag: cards-grid and cards-stack
  * (the `ol` counter), compare-prose and decision (the lifted slot label, flush
- * corner or `banner-tag` band), the split-compare verdict, and list-steps (the
+ * corner or `card-tag-band` band), the split-compare verdict, and list-steps (the
  * `STEP 01` label). Each used to carry its own copy of the corner recipe, and the
  * copies drifted: three paddings, three trackings, four reserve sums. This file is
  * the one copy. The components keep only what is theirs — the counter or the
@@ -29757,12 +29757,6 @@ section.split-compare .verdict {
   padding-top: calc(max(var(--card-tag-h), var(--card-tag-block)) + var(--card-tag-gap));
 }
 
-/* ── Placement: band — `banner-tag` is an alias of the register's `band` (§ PLACEMENT) ──
- * It used to be its own in-flow recipe on decision and compare-prose; it now draws through
- * the band rules below on every tagged layout, and lint suggests `card-tag-band`. A placement word
- * on the same slide still wins over it. engineering/decisions/2026-09-27-card-tag-register.md
- * §6 phase 4. */
-
 /* ── Placement: inline — in the text flow above the title, no box (list-steps) ──
  * The voice is the kernel's; the ink is --card-tag-inline-ink, which the component's rule
  * reads, so the register can re-point it. */
@@ -29823,7 +29817,6 @@ section.card-tag-bare .card > .lat-label:first-child {
  *           page fill behind bare text, so the card's edge does not strike through it.
  *   band    a full-width strip across the card top — the corner tag stretched to both
  *           sides, with a header strip's padding and line height (the tokens below).
- *           `banner-tag` is the same placement under its old name.
  *   inline  in the text flow above the card's first line, as a chip; the card's top
  *           padding returns to --card-tag-rest. On a flex-row card (cards-grid,
  *           cards-stack) the card's own ::after breaks the line after the chip.
@@ -29835,14 +29828,14 @@ section.card-tag-bare .card > .lat-label:first-child {
 section.card-tag-foot { --card-tag-radius: 0 var(--radius-sm) 0 var(--radius-card, var(--radius-md)); }
 section.card-tag-notch,
 section.card-tag-inline { --card-tag-radius: var(--radius-sm); }
-section:is(.card-tag-band, .banner-tag:not(.card-tag-corner, .card-tag-foot, .card-tag-notch, .card-tag-inline)) {
+section.card-tag-band {
   --card-tag-lh: var(--card-tag-band-lh);
   --card-tag-pad-y: var(--card-tag-band-pad-y);
   --card-tag-pad-x: var(--sp-md);   /* a header strip lines up with the body text */
 }
 
 /* list-steps leaves its inline label for a box: the corner recipe, on its step cards. */
-section:is(.card-tag-corner, .card-tag-foot, .card-tag-notch, .card-tag-band, .banner-tag:not(.card-tag-inline)).list-steps:not(.timeline, .chevron, .converge, .ghost) ol:where(.cell-stage > *):where(:not([data-ordered="false"])) > li::before {
+section:is(.card-tag-corner, .card-tag-foot, .card-tag-notch, .card-tag-band).list-steps:not(.timeline, .chevron, .converge, .ghost) ol:where(.cell-stage > *):where(:not([data-ordered="false"])) > li::before {
   position: absolute;
   top: 0;
   left: 0;
@@ -29858,7 +29851,7 @@ section:is(.card-tag-corner, .card-tag-foot, .card-tag-notch, .card-tag-band, .b
   color: var(--card-tag-ink, var(--on-accent, var(--on-bg-inverse)));
   box-shadow: var(--card-tag-edge);
 }
-section:is(.card-tag-corner, .card-tag-band, .banner-tag:not(.card-tag-foot, .card-tag-notch, .card-tag-inline)).list-steps:not(.timeline, .chevron, .converge, .ghost) ol:where(.cell-stage > *):where(:not([data-ordered="false"])) > li {
+section:is(.card-tag-corner, .card-tag-band).list-steps:not(.timeline, .chevron, .converge, .ghost) ol:where(.cell-stage > *):where(:not([data-ordered="false"])) > li {
   padding-top: calc(max(var(--card-tag-h), var(--card-tag-block)) + var(--card-tag-gap));
 }
 
@@ -29937,16 +29930,16 @@ section.card-tag-notch.card-tag-bare .card > .lat-label:first-child {
 }
 
 /* band */
-section:is(.card-tag-band, .banner-tag:not(.card-tag-corner, .card-tag-foot, .card-tag-notch, .card-tag-inline)).cards-grid > .cell-stage > ol > li::before,
-section:is(.card-tag-band, .banner-tag:not(.card-tag-corner, .card-tag-foot, .card-tag-notch, .card-tag-inline)).cards-grid .cards-grid-inner--ordered > .card::before,
-section:is(.card-tag-band, .banner-tag:not(.card-tag-corner, .card-tag-foot, .card-tag-notch, .card-tag-inline)).cards-grid:not(:has(.cards-grid-inner)) > .cell-stage > ol > li::before,
-section:is(.card-tag-band, .banner-tag:not(.card-tag-corner, .card-tag-foot, .card-tag-notch, .card-tag-inline)).cards-stack > .cell-stage > ol > li::before,
-section:is(.card-tag-band, .banner-tag:not(.card-tag-corner, .card-tag-foot, .card-tag-notch, .card-tag-inline)).cards-stack .cards-stack-inner--ordered > .card::before,
-section:is(.card-tag-band, .banner-tag:not(.card-tag-corner, .card-tag-foot, .card-tag-notch, .card-tag-inline)).decision > .cell-stage > :is(ul, ol) > li:has(> .lat-label:first-child) > .lat-label:first-child,
-section:is(.card-tag-band, .banner-tag:not(.card-tag-corner, .card-tag-foot, .card-tag-notch, .card-tag-inline)).compare-prose:not(.axis):not(:has(.compare-prose-inner)) > .cell-stage > :is(ul, ol) > li:has(> .lat-label:first-child) > .lat-label:first-child,
-section:is(.card-tag-band, .banner-tag:not(.card-tag-corner, .card-tag-foot, .card-tag-notch, .card-tag-inline)).compare-prose:not(.axis) .compare-prose-inner .card:has(> .lat-label:first-child) > .lat-label:first-child,
-section:is(.card-tag-band, .banner-tag:not(.card-tag-corner, .card-tag-foot, .card-tag-notch, .card-tag-inline)).split-compare .verdict::before,
-section:is(.card-tag-band, .banner-tag:not(.card-tag-corner, .card-tag-foot, .card-tag-notch, .card-tag-inline)).list-steps:not(.timeline, .chevron, .converge, .ghost) ol:where(.cell-stage > *):where(:not([data-ordered="false"])) > li::before {
+section.card-tag-band.cards-grid > .cell-stage > ol > li::before,
+section.card-tag-band.cards-grid .cards-grid-inner--ordered > .card::before,
+section.card-tag-band.cards-grid:not(:has(.cards-grid-inner)) > .cell-stage > ol > li::before,
+section.card-tag-band.cards-stack > .cell-stage > ol > li::before,
+section.card-tag-band.cards-stack .cards-stack-inner--ordered > .card::before,
+section.card-tag-band.decision > .cell-stage > :is(ul, ol) > li:has(> .lat-label:first-child) > .lat-label:first-child,
+section.card-tag-band.compare-prose:not(.axis):not(:has(.compare-prose-inner)) > .cell-stage > :is(ul, ol) > li:has(> .lat-label:first-child) > .lat-label:first-child,
+section.card-tag-band.compare-prose:not(.axis) .compare-prose-inner .card:has(> .lat-label:first-child) > .lat-label:first-child,
+section.card-tag-band.split-compare .verdict::before,
+section.card-tag-band.list-steps:not(.timeline, .chevron, .converge, .ghost) ol:where(.cell-stage > *):where(:not([data-ordered="false"])) > li::before {
   right: 0;
   border-radius: var(--radius-card, var(--radius-md)) var(--radius-card, var(--radius-md)) 0 0;
 }
@@ -30896,7 +30889,7 @@ section.dark {
    * here is either a `background:` shorthand at higher specificity (which resets ALL
    * longhands, so `no-spectrum` / `print` / the `*-cover` classes behave exactly as before)
    * or a `background-image`-only rule the split does not affect (`no-finish`,
-   * `no-backdrop`, the `tint-*`/`mark-*` treatments) — 81 matching rules enumerated by
+   * the `tint-*`/`mark-*` treatments) — 81 matching rules enumerated by
    * CSSOM, then measured across 7 themes x 88 class combinations with zero substantive
    * computed differences (#1528). */
 }
@@ -30945,8 +30938,8 @@ section.dark {
  * Painting var(--bg) does NOT count, and that distinction matters: image and
  * scene declare a background, but it is the deck ground -- the same surface this
  * rule would paint -- so the cascade taking it over costs nothing. Only a frame
- * painting a DIFFERENT surface is erased. Nor does `none`: no-finish and
- * no-backdrop CLEAR a texture, and exempting them would hand them back a
+ * painting a DIFFERENT surface is erased. Nor does `none`: no-finish
+ * CLEARS a texture, and exempting them would hand them back a
  * spectrum hairline they are not asking to drop.
  *
  * Keying on sovereignty instead (via the .form class the engine stamps on every
@@ -30973,8 +30966,7 @@ section.dark {
  * That is not a rounding error in the write-up, because (0,2,1) beats a frame's
  * own (0,1,1) REGARDLESS OF ORDER. The plain form would therefore have taken
  * lat-split-cover's accent -- the 1.52:1 defect above, on the most common cover
- * in the catalog -- and stripped the background-image from no-finish and
- * no-backdrop. An earlier draft described the alternative as a stray
+ * in the catalog -- and stripped the background-image from no-finish. An earlier draft described the alternative as a stray
  * background-size slot on paper, which is the wrong risk signal entirely.
  *
  * ONE VISIBLE SIDE EFFECT, deliberate. This block also carries border-top: none,
@@ -31207,10 +31199,10 @@ section.print {
 /* ── LIGHT VARIANT ──
  * The mirror of `.dark`: a per-slide LIGHT canvas. Forces this section's
  * color-scheme to light, so the palette's light-dark() surface tokens resolve to
- * the light side for every descendant — regardless of a dark deck (`class: dark`,
+ * the light side for every descendant — regardless of a dark deck (`color-mode: dark`,
  * a `-dark` theme, or `:root{color-scheme:dark}`) or a dark website mode. This is
- * the escape hatch for a bright slide inside a dark deck (and, deck-wide, `class:
- * light` propagates it to every slide). The base `section` rule already paints
+ * the escape hatch for a bright slide inside a dark deck (and, deck-wide, `color-mode:
+ * light` puts it on every slide). The base `section` rule already paints
  * `var(--bg)` + the spectrum border-top, which now resolve light — so flipping the
  * scheme is all that's needed (no dark-canvas background override like `.dark`).
  * (`divider.light` is a PRE-EXISTING, unrelated bright-canvas divider variant; a
@@ -34840,7 +34832,7 @@ section.split-panel.qr .panel-right {
  * (per-layer placement modifiers) also match harmlessly — they set no
  * slot values so the compositor renders `none, none` if they're alone.
  */
-section:where([class*="tint-"], [class*="mark-"], [class~="no-backdrop"]) {
+section:where([class*="tint-"], [class*="mark-"]) {
   background-image: var(--_bg-radial, none), var(--_bg-linear, none);
 }
 
@@ -36761,12 +36753,11 @@ section.print.finish[class] {
 }
 
 /* ── Per-slide opt-out ────────────────────────────────────────────────
- * `<!-- _class: no-finish -->` (or the back-compat `no-backdrop`) clears a
+ * `<!-- @meta{class=no-finish} -->` clears a
  * deck-wide finish on one slide (a title/cover/image or a busy chart). Zeroes
  * every layer slot (rich AND opaque mirror); wins by source order over the
  * finish-* setters above and over the opaque flip (it follows them). */
-section.no-finish,
-section.no-backdrop {
+section.no-finish {
   --fin-wash: none;
   --fin-texture: none;
   --fin-mark: none;
@@ -37528,8 +37519,7 @@ section:is(.sketch, .sketch-headings).pricing > .cell-stage > ul > li:nth-child(
  * (lib/base/base.card-tag.css) reads --card-tag-radius and --card-tag-num-font, so
  * every card tag — numbered, labeled, the split-compare verdict — takes the wobble,
  * and no selector contest (the old `:has()` specificity fight that needed an
- * !important here) can put a crisp corner back. A band (`card-tag-band`, or its alias
- * `banner-tag`) sets its own radius — the card's top corners — so it stays a straight strip. */
+ * !important here) can put a crisp corner back. A band (`card-tag-band`) sets its own radius — the card's top corners — so it stays a straight strip. */
 section:is(.sketch, .sketch-headings) {
   --card-tag-num-font: var(--sketch-font-display);
   --card-tag-radius: 15px 2px 12px 3px / 3px 12px 2px 15px;
@@ -37900,15 +37890,6 @@ section:is(.sketch, .sketch-headings).quote blockquote p {
  * heading (the header hoisted into the standard masthead band), so the sketch override
  * that suppressed that straight rule next to the hand-drawn wavy underline is retired —
  * the element no longer exists. */
-
-/* The full-bleed / contain image caption is clamped to ~2 lines via a tuned
- * `max-height` calibrated for the clean body face. The hand sans sets a
- * slightly taller line, so the 2nd line was guillotined; give the clamp a
- * little more room under the finish. */
-section:is(.sketch, .sketch-headings).image.full p:last-of-type,
-section:is(.sketch, .sketch-headings).image.contain p:last-of-type {
-  max-height: 5.6cqi;
-}
 
 /* ── RESPONSIVE GUARDS ────────────────────────────────────────────────────
  * The hand sans sets a wider/taller footprint than the engine body face, so

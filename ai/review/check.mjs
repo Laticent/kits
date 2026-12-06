@@ -6514,7 +6514,7 @@ var init_blocks_generated = __esm({
     FORWARD_SCAN_LINES = Object.freeze({ "math_block": "^[ \\t]*\\$\\$|\\$\\$[ \\t]*$" });
     BLOCK_TRIGGERS = /* @__PURE__ */ Object.freeze({ "code_record": "`", "math_block": "$" });
     PLUGIN_NAMES = Object.freeze(["anima", "avatars", "callout", "chart-family", "code", "function-plot", "icons", "image", "legend", "math", "mermaid", "meta", "pills", "checks", "sparks", "video"]);
-    PLUGIN_FENCES = /* @__PURE__ */ Object.freeze(["anima", "functionplot", "latticeplot", "math", "mermaid"]);
+    PLUGIN_FENCES = /* @__PURE__ */ Object.freeze(["anima", "functionplot", "math", "mermaid"]);
   }
 });
 
@@ -11427,10 +11427,10 @@ var init_grammar_generated = __esm({
         embedded: false,
         optional: Object.freeze([]),
         degradesTo: "source",
-        diagnostics: Object.freeze({ "function-plot/deprecated-alias": "```latticeplot is a deprecated name for ```functionplot; rename the fence." }),
+        diagnostics: Object.freeze({}),
         syntax: Object.freeze({}),
         fences: Object.freeze({
-          "functionplot": Object.freeze({ body: "json", aliases: Object.freeze([Object.freeze({ name: "latticeplot", deprecated: true })]) })
+          "functionplot": Object.freeze({ body: "json", aliases: Object.freeze([]) })
         }),
         hydrate: true,
         pass: false,
@@ -14221,7 +14221,24 @@ var require_fence_opener = __commonJS({
       const out = lead === "blank" || lead === "space" ? [s3, s3.slice(0, i3), s3.slice(i3, j), rest] : [s3, s3.slice(i3, j), rest];
       return Object.assign(out, { index: 0, input: s3 });
     }
-    module.exports = { fenceOpener: fenceOpener2 };
+    function fenceOpenerLines(lines) {
+      const out = /* @__PURE__ */ new Set();
+      let open = null;
+      lines.forEach((raw, i3) => {
+        const line = String(raw).endsWith("\r") ? String(raw).slice(0, -1) : String(raw);
+        const m = fenceOpener2(line, 3);
+        if (!m) return;
+        const [, run, rest] = m;
+        if (open) {
+          if (run[0] === open[0] && run.length >= open.length && !rest.trim()) open = null;
+          return;
+        }
+        open = run;
+        out.add(i3);
+      });
+      return out;
+    }
+    module.exports = { fenceOpener: fenceOpener2, fenceOpenerLines };
   }
 });
 
@@ -14372,7 +14389,7 @@ var init_layout_names = __esm({
 var META_FIELDS, META_MARKERS, META_COMMENTS, META_NOTES, META_REGISTERS, META_HOST_REGISTERS;
 var init_meta_generated = __esm({
   "lib/plugins/meta.generated.mjs"() {
-    META_FIELDS = /* @__PURE__ */ Object.freeze({ "theme": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "deck", "applied": true }), "pagination": /* @__PURE__ */ Object.freeze({ "type": "enum", "values": /* @__PURE__ */ Object.freeze(["true", "false", "skip", "hold"]), "local": true, "applied": true }), "paginate": /* @__PURE__ */ Object.freeze({ "type": "enum", "values": /* @__PURE__ */ Object.freeze(["true", "false", "skip", "hold"]), "local": true, "applied": true }), "header": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "slide", "local": true, "applied": true, "complete": true }), "footer": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "slide", "local": true, "applied": true, "complete": true }), "hide": /* @__PURE__ */ Object.freeze({ "type": "text", "bare": true, "scope": "slide", "complete": true }), "class": /* @__PURE__ */ Object.freeze({ "type": "classes", "local": true, "applied": true, "complete": true }), "backgroundColor": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true, "complete": true }), "backgroundImage": /* @__PURE__ */ Object.freeze({ "type": "url", "local": true, "applied": true }), "backgroundPosition": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true }), "backgroundRepeat": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true }), "backgroundSize": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true }), "color": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true, "complete": true }), "size": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "deck" }), "style": /* @__PURE__ */ Object.freeze({ "type": "css" }), "lang": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "deck", "applied": true }), "marp": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "deck" }), "logo": /* @__PURE__ */ Object.freeze({ "type": "url" }), "focus": /* @__PURE__ */ Object.freeze({ "type": "text", "applied": true, "complete": true }), "focusStyle": /* @__PURE__ */ Object.freeze({ "type": "enum", "values": /* @__PURE__ */ Object.freeze(["spotlight", "blur", "ring", "list-fill", "highlight"]), "applied": true, "complete": true }), "focusSteps": /* @__PURE__ */ Object.freeze({ "type": "steps", "scope": "slide", "applied": true, "customProp": false, "complete": true }), "build": /* @__PURE__ */ Object.freeze({ "type": "text", "bare": true, "applied": true, "customProp": false }), "debug": /* @__PURE__ */ Object.freeze({ "type": "text", "bare": true, "applied": true, "customProp": false }), "lens": /* @__PURE__ */ Object.freeze({ "type": "words", "bare": true }), "track": /* @__PURE__ */ Object.freeze({ "type": "text", "applied": true, "customProp": false }) });
+    META_FIELDS = /* @__PURE__ */ Object.freeze({ "theme": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "deck", "applied": true }), "pagination": /* @__PURE__ */ Object.freeze({ "type": "enum", "values": /* @__PURE__ */ Object.freeze(["true", "false", "skip", "hold"]), "local": true, "applied": true }), "header": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "slide", "local": true, "applied": true, "complete": true }), "footer": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "slide", "local": true, "applied": true, "complete": true }), "hide": /* @__PURE__ */ Object.freeze({ "type": "text", "bare": true, "scope": "slide", "complete": true }), "class": /* @__PURE__ */ Object.freeze({ "type": "classes", "local": true, "applied": true, "complete": true }), "backgroundColor": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true, "complete": true }), "backgroundImage": /* @__PURE__ */ Object.freeze({ "type": "url", "local": true, "applied": true }), "backgroundPosition": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true }), "backgroundRepeat": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true }), "backgroundSize": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true }), "color": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true, "complete": true }), "size": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "deck" }), "style": /* @__PURE__ */ Object.freeze({ "type": "css" }), "lang": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "deck", "applied": true }), "marp": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "deck" }), "logo": /* @__PURE__ */ Object.freeze({ "type": "url" }), "focus": /* @__PURE__ */ Object.freeze({ "type": "text", "applied": true, "complete": true }), "focusStyle": /* @__PURE__ */ Object.freeze({ "type": "enum", "values": /* @__PURE__ */ Object.freeze(["spotlight", "blur", "ring", "list-fill", "highlight"]), "applied": true, "complete": true }), "focusSteps": /* @__PURE__ */ Object.freeze({ "type": "steps", "scope": "slide", "applied": true, "customProp": false, "complete": true }), "build": /* @__PURE__ */ Object.freeze({ "type": "text", "bare": true, "applied": true, "customProp": false }), "debug": /* @__PURE__ */ Object.freeze({ "type": "text", "bare": true, "applied": true, "customProp": false }), "lens": /* @__PURE__ */ Object.freeze({ "type": "words", "bare": true }), "track": /* @__PURE__ */ Object.freeze({ "type": "text", "applied": true, "customProp": false }) });
     META_MARKERS = /* @__PURE__ */ Object.freeze(["stress-slide"]);
     META_COMMENTS = /* @__PURE__ */ Object.freeze({ "pane": /* @__PURE__ */ Object.freeze({ "kind": "structure" }), "panes": /* @__PURE__ */ Object.freeze({ "kind": "structure" }) });
     META_NOTES = /* @__PURE__ */ Object.freeze(["note", "say", "alt", "handout"]);
@@ -20830,10 +20847,8 @@ var init_switches = __esm({
       // the stripe on each card (`card-spectrum:`)
       "treatment",
       //     tints and marks (the atmospheric treatments)
-      "finish",
+      "finish"
       //        the finish (backdrop preset)
-      "backdrop"
-      //      the finish backdrop
     ].map((name) => Object.freeze({ name, silent: SILENCED_NAMES.includes(name), no: `no-${name}`, with: `with-${name}` })));
     BY_NAME = new Map(SWITCHES.map((s3) => [s3.name, s3]));
     SILENCED = Object.freeze(SWITCHES.filter((s3) => s3.silent));
@@ -20877,7 +20892,8 @@ var init_switches_retired = __esm({
       ["spectrum-card", "with-card-spectrum"],
       ["spectrum-trim", "trim-spectrum-rainbow"],
       ["row-label", "with-row-label"],
-      ...["treatment", "finish", "backdrop"].map((x) => [`${x}-none`, `no-${x}`]),
+      ...["treatment", "finish"].map((x) => [`${x}-none`, `no-${x}`]),
+      ["backdrop-none", "no-finish"],
       ["no-rule", "no-spine"],
       ["rule-none", "no-heading-rule"],
       ["tag-none", "card-tag-bare"]
@@ -25341,7 +25357,6 @@ var require_notes_core = __commonJS({
       size: /^[A-Za-z0-9_:.-]+$/,
       lang: /^[A-Za-z0-9-]+$/,
       marp: /^(true|false)$/i,
-      paginate: /^(true|false|skip|hold)$/i,
       pagination: /^(true|false|skip|hold)$/i,
       color: COLOR_VALUE,
       backgroundColor: COLOR_VALUE
@@ -26226,7 +26241,7 @@ var require_legend = __commonJS({
           continue;
         }
         if (it.name === "layout" || it.name === null && v.kind === "scalar" && !v.quoted && LAYOUTS.includes(v.text)) {
-          if (LAYOUTS.includes(v.text)) layout = v.text;
+          if (LAYOUTS.includes(v.text) && !(kind === "legend" && v.text === "anchored")) layout = v.text;
           else diagnostics.push(diag("legend/layout", { word: v.text }));
           continue;
         }
@@ -26245,7 +26260,7 @@ var require_legend = __commonJS({
         diagnostics.push(diag("legend/empty"));
         return { ok: false, legend: null, diagnostics };
       }
-      const resolved = kind === "callout" ? "anchored" : layout || (entries.some((e) => e.for !== void 0) ? "anchored" : "key");
+      const resolved = kind === "callout" ? "anchored" : layout || (kind !== "legend" && entries.some((e) => e.for !== void 0) ? "anchored" : "key");
       if (resolved === "anchored") {
         for (const e of entries) {
           if (e.for === void 0) diagnostics.push(diag("legend/no-target", { text: e.text }));
@@ -26359,11 +26374,9 @@ var require_resolve_color_mode = __commonJS({
       if (!fm) return null;
       return deckColorModeValue(fm);
     }
-    var LEGACY_COLOR_CLASS = new Set(require_color_mode().COLOR_MODE_TOKENS);
     function deckColorModeValue(fmBody) {
       const own2 = topLevelFrontMatterValue(fmBody, "color-mode");
       if (own2 !== null && own2 !== "" && !own2.startsWith("#")) return own2;
-      if (classTokens(topLevelFrontMatterValue(fmBody, "class")).some((t) => LEGACY_COLOR_CLASS.has(t))) return own2;
       if (/-dark$/.test(topLevelFrontMatterValue(fmBody, "theme") || "")) return own2;
       return topLevelRegisterValue(fmBody, "color-mode");
     }
@@ -26397,9 +26410,7 @@ var require_resolve_color_mode = __commonJS({
       if (flagPrint) return true;
       const fm = frontMatterBody2(md);
       if (!fm) return false;
-      const token = deckColorModeToken(fm);
-      if (token) return token === "print";
-      return classTokens(topLevelFrontMatterValue(fm, "class")).includes("print");
+      return deckColorModeToken(fm) === "print";
     }
     function withColorMode(source, mode) {
       if (!["print", "light", "dark"].includes(mode)) throw new Error(`withColorMode: '${mode}' is not print, light or dark`);
@@ -26485,42 +26496,37 @@ var require_resolve_component = __commonJS({
 var require_deck_class_register = __commonJS({
   "lib/core/deck-class-register.js"(exports, module) {
     var { COLOR_MODE_TOKENS } = require_color_mode();
-    var { classTokens, colorModeClass, deckColorModeToken } = require_resolve_color_mode();
+    var { classTokens } = require_resolve_color_mode();
     var { isComponentToken } = require_resolve_component();
     var { topLevelFrontMatterValue } = require_front_matter_key();
     var COLOR_AXIS = new Set(COLOR_MODE_TOKENS);
-    function deckClassRefusal(token, colorModeToken = "") {
+    function deckClassRefusal(token) {
       if (isComponentToken(token)) return "component";
-      if (colorModeToken && COLOR_AXIS.has(token)) return "color-mode";
+      if (COLOR_AXIS.has(token)) return "color-mode";
       return null;
     }
-    function deckClassTokens2(value2, colorModeToken = "") {
-      return classTokens(value2).filter((t) => !deckClassRefusal(t, colorModeToken));
+    function deckClassTokens2(value2) {
+      return classTokens(value2).filter((t) => !deckClassRefusal(t));
     }
-    function deckClassValue(value2, colorModeToken = "") {
-      return deckClassTokens2(value2, colorModeToken).join(" ");
+    function deckClassValue(value2) {
+      return deckClassTokens2(value2).join(" ");
     }
-    function deckClassRefusals(value2, colorModeToken = "") {
+    function deckClassRefusals(value2) {
       const out = [];
       for (const token of classTokens(value2)) {
-        const reason = deckClassRefusal(token, colorModeToken);
+        const reason = deckClassRefusal(token);
         if (reason) out.push({ token, reason });
       }
       return out;
     }
     function deckClassTokensFromFrontMatter(fmBody) {
-      return deckClassTokens2(topLevelFrontMatterValue(fmBody, "class") || "", deckColorModeToken(fmBody));
+      return deckClassTokens2(topLevelFrontMatterValue(fmBody, "class") || "");
     }
     function deckClassRefusalsFromFrontMatter(fmBody) {
-      return deckClassRefusals(topLevelFrontMatterValue(fmBody, "class") || "", deckColorModeToken(fmBody));
+      return deckClassRefusals(topLevelFrontMatterValue(fmBody, "class") || "");
     }
     var CLASS_LINE = /^class[ \t]*:[ \t]*([^\r\n]*?)[ \t]*(\r?)$/;
     var FRONT_MATTER_FENCE2 = /^(\uFEFF?---\r?\n)([\s\S]*?)(\r?\n---)/;
-    var COLOR_MODE_LINE = /^color-mode[ \t]*:[ \t]*([^\r\n]*?)[ \t]*\r?$/;
-    function topLevelColorModeToken(lines) {
-      const line = lines.findLast((l) => COLOR_MODE_LINE.test(l));
-      return line === void 0 ? "" : colorModeClass(COLOR_MODE_LINE.exec(line)[1]);
-    }
     function withSanitizedDeckClass(source) {
       const src = String(source ?? "");
       const m = FRONT_MATTER_FENCE2.exec(src);
@@ -26529,7 +26535,7 @@ var require_deck_class_register = __commonJS({
       const lines = body.split("\n");
       const last = lines.findLast((line) => CLASS_LINE.test(line));
       if (last === void 0) return src;
-      const next = deckClassValue(CLASS_LINE.exec(last)[1], topLevelColorModeToken(lines));
+      const next = deckClassValue(CLASS_LINE.exec(last)[1]);
       const out = [];
       let seen = false;
       for (const line of lines) {
@@ -27091,20 +27097,10 @@ var require_deck_settings = __commonJS({
       { key: "pagination", label: "Pagination", kind: "flag", complete: ["true", "false"], rule: "pagination-unsupported-value", group: "chrome", default: "true" },
       { key: "meta", label: "Meta", kind: "text", group: "chrome", default: "none" },
       { key: "logo", label: "Logo", axisLabels: { placement: "Placement", color: "Color", size: "Size", scope: "Show On" }, kind: "axis", file: true, rule: "unknown-logo", spec: "4.2", vocab: "logoNames", group: "chrome", default: "none \xB7 top-right auto md all" },
-      { key: "logo-finish", kind: "retired", replacement: "logo", offer: false, rule: "key-renamed", group: "chrome", default: "none" },
       { key: "progress-track", label: "Progress Track", axisLabels: { placement: "Placement", style: "Style" }, kind: "axis", rule: "unknown-progress-track", spec: "4.2", vocab: "progressTrackNames", group: "chrome", default: "right dots on" },
-      { key: "logo-style", kind: "retired", replacement: "logo", offer: false, rule: "retired-logo-key", group: "chrome", default: "none" },
-      { key: "logo-on", kind: "retired", replacement: "logo", offer: false, rule: "retired-logo-key", group: "chrome", default: "none" },
-      { key: "logo-scale", kind: "retired", replacement: "logo", offer: false, rule: "retired-logo-key", group: "chrome", default: "none" },
-      { key: "logo-x", kind: "retired", replacement: "logo", offer: false, rule: "retired-logo-key", group: "chrome", default: "none" },
-      { key: "logo-y", kind: "retired", replacement: "logo", offer: false, rule: "retired-logo-key", group: "chrome", default: "none" },
       { key: "spectrum", label: "Spectrum", axisLabels: { edge: "Edge", weight: "Weight" }, kind: "axis", rule: "unknown-spectrum", spec: "4.2", vocab: "spectrumNames", group: "accent", default: "rainbow top regular" },
       { key: "card-spectrum", label: "Card Spectrum", axisLabels: { edge: "Edge", weight: "Weight" }, kind: "axis", rule: "unknown-card-spectrum", spec: "4.2", vocab: "cardSpectrumNames", group: "accent", default: "off left regular" },
       { key: "trim-spectrum", label: "Trim Spectrum", kind: "axis", rule: "unknown-trim-spectrum", spec: "4.2", vocab: "trimSpectrumNames", group: "accent", default: "quiet" },
-      { key: "spectrum-edge", kind: "retired", replacement: "spectrum", offer: false, rule: "retired-spectrum-key", group: "accent", default: "none" },
-      { key: "spectrum-card", kind: "retired", replacement: "card-spectrum", offer: false, rule: "retired-spectrum-key", group: "accent", default: "none" },
-      { key: "spectrum-card-edge", kind: "retired", replacement: "card-spectrum", offer: false, rule: "retired-spectrum-key", group: "accent", default: "none" },
-      { key: "spectrum-trim", kind: "retired", replacement: "trim-spectrum", offer: false, rule: "retired-spectrum-key", group: "accent", default: "none" },
       { key: "heading-rule", label: "Heading Rule", kind: "register", rule: "unknown-heading-rule", spec: "4.2", vocab: "headingRuleNames", group: "accent", default: "auto" },
       { key: "eyebrow", label: "Eyebrow", kind: "register", rule: "unknown-eyebrow", spec: "4.2", vocab: "eyebrowNames", group: "accent", default: "plain" },
       { key: "headline-align", label: "Headline Align", kind: "register", rule: "unknown-headline-align", spec: "4.2", vocab: "headlineAlignNames", group: "accent", default: "auto" },
@@ -27117,9 +27113,6 @@ var require_deck_settings = __commonJS({
       { key: "pace", label: "Pace", kind: "register", rule: "unknown-pace", spec: "4.2", vocab: "paceNames", group: "speech", default: "natural" },
       { key: "delivery", label: "Delivery", kind: "register", rule: "unknown-delivery", spec: "4.2", vocab: "deliveryNames", group: "speech", default: "restrained" },
       { key: "terms", label: "Terms", kind: "map", group: "speech", default: "none" },
-      { key: "lexicon", kind: "retired", replacement: "terms", offer: false, rule: "terms-key-renamed", group: "speech", default: "none" },
-      { key: "acronyms", kind: "retired", replacement: "terms", offer: false, rule: "terms-key-renamed", group: "speech", default: "none" },
-      { key: "say", kind: "retired", replacement: "@say", offer: false, rule: "note-key-retired", group: "speech", default: "none" },
       { key: "style", label: "Style", kind: "css", group: "raw", default: "none" },
       { key: "color", label: "Color", kind: "css", group: "raw", default: "the theme\u2019s" },
       { key: "backgroundColor", label: "Background Color", kind: "css", group: "raw", default: "the theme\u2019s" },
@@ -27157,27 +27150,7 @@ var require_deck_settings = __commonJS({
       { key: "keywords", label: "Keywords", kind: "marp", offer: false, group: "raw", default: "none" },
       { key: "url", label: "URL", kind: "marp", offer: false, group: "raw", default: "none" },
       { key: "transition", label: "Transition", kind: "marp", offer: false, group: "raw", default: "none" },
-      { key: "image", label: "Image", kind: "marp", offer: false, group: "raw", default: "none" },
-      // Retired keys. Each has its own rule that names the migration, so `unknown-key` stays
-      // quiet about them rather than saying "check the spelling" of a correctly spelled key.
-      { key: "paginate", kind: "retired", replacement: "pagination", offer: false, rule: "key-renamed", group: "chrome", default: "none" },
-      { key: "guards", kind: "retired", replacement: "fit", offer: false, rule: "key-renamed", group: "look", default: "none" },
-      { key: "tag", kind: "retired", replacement: "card-tag", offer: false, rule: "key-renamed", group: "look", default: "none" },
-      { key: "lift", kind: "retired", replacement: "card-lift", offer: false, rule: "key-renamed", group: "look", default: "none" },
-      { key: "corners", kind: "retired", replacement: "slide-corners", offer: false, rule: "key-renamed", group: "look", default: "none" },
-      { key: "rule", kind: "retired", replacement: "heading-rule", offer: false, rule: "key-renamed", group: "accent", default: "none" },
-      { key: "headline", kind: "retired", replacement: "headline-align", offer: false, rule: "key-renamed", group: "accent", default: "none" },
-      { key: "stamp", kind: "retired", replacement: "stamp-shape", offer: false, rule: "key-renamed", group: "accent", default: "none" },
-      { key: "mode", kind: "retired", replacement: "drawing", offer: false, rule: "key-renamed", group: "look", default: "none" },
-      { key: "tone", kind: "retired", replacement: "status-shape", offer: false, rule: "key-renamed", group: "accent", default: "none" },
-      { key: "progress-rail", kind: "retired", replacement: "progress-track", offer: false, rule: "key-renamed", group: "chrome", default: "none" },
-      { key: "marks", kind: "retired", replacement: "chart-finish color-intensity", offer: false, rule: "marks-split", group: "look", default: "none" },
-      { key: "autosplit", kind: "retired", offer: false, rule: "autosplit-retired", group: "look", default: "none" },
-      { key: "captions", kind: "retired", replacement: "@say", offer: false, rule: "note-key-retired", group: "speech", default: "none" },
-      { key: "fonts", kind: "retired", replacement: "font-embedding", offer: false, rule: "key-renamed", group: "export", default: "none" },
-      { key: "cover", kind: "retired", replacement: "cover-layout", offer: false, rule: "key-renamed", group: "look", default: "none" },
-      { key: "form", kind: "retired", offer: false, rule: "retired-form-key", group: "look", default: "none" },
-      { key: "overflow-marker", kind: "retired", offer: false, rule: "stray-overflow-marker", group: "developer", default: "none" }
+      { key: "image", label: "Image", kind: "marp", offer: false, group: "raw", default: "none" }
     ]);
     function withPluginRegisters(pluginRegisters) {
       const own2 = new Set(DECK_SETTINGS.map((r) => r.key));
@@ -27222,7 +27195,7 @@ var require_deck_settings = __commonJS({
       return null;
     }
     function settingLabel(key, axis) {
-      const row = DECK_SETTINGS.find((r) => r.key === key && r.kind !== "retired");
+      const row = DECK_SETTINGS.find((r) => r.key === key);
       if (!row?.label) throw new Error(`deck-settings: no label for the key "${key}"`);
       if (axis === void 0) return row.label;
       const word = row.axisLabels?.[axis];
@@ -27231,6 +27204,51 @@ var require_deck_settings = __commonJS({
     }
     var PREFIXED_KEY = "^[a-z][a-z0-9-]*\\.[a-z][a-z0-9-]*$";
     module.exports = { DECK_SETTINGS, withPluginRegisters, deckSetting, isDeckSettingKey, settingValues, settingLabel, PREFIXED_KEY };
+  }
+});
+
+// lib/authoring/retired-deck-keys.js
+var require_retired_deck_keys = __commonJS({
+  "lib/authoring/retired-deck-keys.js"(exports, module) {
+    var RETIRED_DECK_KEYS = Object.freeze([
+      { key: "logo-finish", replacement: "logo", rule: "key-renamed" },
+      { key: "logo-style", replacement: "logo", rule: "retired-logo-key" },
+      { key: "logo-on", replacement: "logo", rule: "retired-logo-key" },
+      { key: "logo-scale", replacement: "logo", rule: "retired-logo-key" },
+      { key: "logo-x", replacement: "logo", rule: "retired-logo-key" },
+      { key: "logo-y", replacement: "logo", rule: "retired-logo-key" },
+      { key: "spectrum-edge", replacement: "spectrum", rule: "retired-spectrum-key" },
+      { key: "spectrum-card", replacement: "card-spectrum", rule: "retired-spectrum-key" },
+      { key: "spectrum-card-edge", replacement: "card-spectrum", rule: "retired-spectrum-key" },
+      { key: "spectrum-trim", replacement: "trim-spectrum", rule: "retired-spectrum-key" },
+      { key: "lexicon", replacement: "terms", rule: "terms-key-renamed" },
+      { key: "acronyms", replacement: "terms", rule: "terms-key-renamed" },
+      { key: "say", replacement: "@say", rule: "note-key-retired" },
+      { key: "paginate", replacement: "pagination", rule: "key-renamed" },
+      { key: "guards", replacement: "fit", rule: "key-renamed" },
+      { key: "tag", replacement: "card-tag", rule: "key-renamed" },
+      { key: "lift", replacement: "card-lift", rule: "key-renamed" },
+      { key: "corners", replacement: "slide-corners", rule: "key-renamed" },
+      { key: "rule", replacement: "heading-rule", rule: "key-renamed" },
+      { key: "headline", replacement: "headline-align", rule: "key-renamed" },
+      { key: "stamp", replacement: "stamp-shape", rule: "key-renamed" },
+      { key: "mode", replacement: "drawing", rule: "key-renamed" },
+      { key: "tone", replacement: "status-shape", rule: "key-renamed" },
+      { key: "progress-rail", replacement: "progress-track", rule: "key-renamed" },
+      { key: "marks", replacement: "chart-finish color-intensity", rule: "marks-split" },
+      { key: "autosplit", rule: "autosplit-retired" },
+      { key: "captions", replacement: "@say", rule: "note-key-retired" },
+      { key: "fonts", replacement: "font-embedding", rule: "key-renamed" },
+      { key: "cover", replacement: "cover-layout", rule: "key-renamed" },
+      { key: "form", rule: "retired-form-key" },
+      { key: "overflow-marker", rule: "stray-overflow-marker" }
+    ]);
+    var RETIRED_DIRECTIVE_KEYS = Object.freeze(["paginate"]);
+    var RETIRED_DIRECTIVE_BODY = new RegExp(`^\\s*_?(?:${RETIRED_DIRECTIVE_KEYS.join("|")})\\s*:`);
+    function isRetiredDirectiveComment2(body) {
+      return RETIRED_DIRECTIVE_BODY.test(String(body ?? ""));
+    }
+    module.exports = { RETIRED_DECK_KEYS, RETIRED_DIRECTIVE_KEYS, isRetiredDirectiveComment: isRetiredDirectiveComment2 };
   }
 });
 
@@ -27445,7 +27463,7 @@ var require_resolve_card_tag = __commonJS({
     function slideCardTagAxes(classes) {
       const axes = /* @__PURE__ */ new Set();
       for (const c of classes || []) {
-        const axis = c === "banner-tag" ? "placement" : cardTagTokenAxis(c);
+        const axis = cardTagTokenAxis(c);
         if (axis) axes.add(axis);
       }
       return axes;
@@ -27680,10 +27698,9 @@ function needsInk(slideClasses, deckClasses = [], composition) {
 }
 function compositionOf(tokens) {
   for (const t of tokens) if (COMPOSITIONS.includes(t)) return t;
-  for (const t of tokens) if (LEGACY[t]) return LEGACY[t];
   return null;
 }
-var THIN_BACKING, NAMED_BACKING, PAINTED_LEVELS, PAINTED_CLASS, INK_CLASSES, COMPOSITIONS, LEGACY;
+var THIN_BACKING, NAMED_BACKING, PAINTED_LEVELS, PAINTED_CLASS, INK_CLASSES, COMPOSITIONS;
 var init_card_ink_policy = __esm({
   "lib/core/card-ink-policy.mjs"() {
     THIN_BACKING = 60;
@@ -27692,7 +27709,6 @@ var init_card_ink_policy = __esm({
     PAINTED_CLASS = new Map(PAINTED_LEVELS.map((n3) => [`image-card-${n3}`, n3]));
     INK_CLASSES = ["image-card-light", "image-card-dark"];
     COMPOSITIONS = ["clean", "split", "statement", "gallery", "full-bleed"];
-    LEGACY = { full: "full-bleed", contain: "gallery", museum: "gallery" };
   }
 });
 
@@ -38549,6 +38565,7 @@ var require_bridge = __commonJS({
   "lib/authoring/squadra/bridge.js"(exports, module) {
     var { fix: fix2, fixAsync: fixAsync2, rulesetOf: rulesetOf2 } = (init_driver(), __toCommonJS(driver_exports));
     var { latticeLineEngine } = require_lattice_line();
+    var { fenceOpenerLines } = require_fence_opener();
     var LANGUAGE = "lattice-deck-bridge";
     var FRONT_MATTER2 = /^---\r?\n[\s\S]*?\r?\n---[ \t]*(\r?\n|$)/;
     var MAX_PASSES = 500;
@@ -38572,13 +38589,15 @@ var require_bridge = __commonJS({
           const fenced = fencedLines(text3);
           let pos = 0;
           let open = -1;
+          const openers = fenceOpenerLines(lines);
+          const close = () => {
+            if (open >= 0 && open <= pos - 1) fences.push({ kind: "fence", from: open, to: pos - 1, kids: [] });
+            open = -1;
+          };
           for (let i3 = 0; i3 <= lines.length; i3++) {
             const inRun = i3 < lines.length && fenced[i3] && (!header || pos >= header.to);
-            if (inRun && open < 0) open = pos;
-            if (!inRun && open >= 0) {
-              fences.push({ kind: "fence", from: open, to: pos - 1, kids: [] });
-              open = -1;
-            }
+            if (!inRun || openers.has(i3)) close();
+            if (inRun && open < 0) open = openers.has(i3) ? pos + lines[i3].length + 1 : pos;
             if (i3 < lines.length) pos += lines[i3].length + 1;
           }
           const kids = header ? [{ kind: "front-matter", from: header.from, to: header.to, kids: [] }, ...fences] : fences;
@@ -38687,7 +38706,7 @@ function oldNote(body, { grammar: { noteShape: noteShape2, NOTE_NAMES: NOTE_NAME
   if (!t || shape && !(shape.kind === "unknown" && !NOTE_NAMES2.includes(shape.name.toLowerCase()))) return null;
   const key = OLD_KEY.exec(t) || OLD_KEY_ANY_CASE.exec(t);
   if (key) return { name: NOTE_FOR_KEY[key[1].toLowerCase()], text: key[1].toLowerCase() === "caption" ? t : key[2].trim() };
-  return notesCore.isPrivateComment(body) ? { name: "note", text: t } : null;
+  return notesCore.isPrivateComment(body) && !isRetiredDirectiveComment(body) ? { name: "note", text: t } : null;
 }
 function splitRecord(body) {
   const parts = recordParts(body);
@@ -38884,7 +38903,7 @@ function unmigrateNotesSource(source, kit) {
       if (!n3) {
         const shape = noteShape2(b);
         if (shape) review2.push(`not a note in 2.0, a speaker note in 1.x: <!--${b.split("\n")[0].slice(0, 60)}`);
-        else if (notesCore.isPrivateComment(b)) review2.push(`a plain comment, a speaker note in 1.x: <!--${b.split("\n")[0].slice(0, 60)}`);
+        else if (notesCore.isPrivateComment(b) && !isRetiredDirectiveComment(b)) review2.push(`a plain comment, a speaker note in 1.x: <!--${b.split("\n")[0].slice(0, 60)}`);
         return false;
       }
       converted++;
@@ -38903,11 +38922,13 @@ function unmigrateNotesSource(source, kit) {
 function makeNotesKit(boundaries, notesCore, grammar) {
   return { slideBoundaries: boundaries.slideBoundaries, frontMatterBlockOf: boundaries.frontMatterBlockOf, notesCore, grammar };
 }
-var OLD_KEY, OLD_KEY_ANY_CASE, NOTE_FOR_KEY;
+var import_retired_deck_keys, isRetiredDirectiveComment, OLD_KEY, OLD_KEY_ANY_CASE, NOTE_FOR_KEY;
 var init_notes_migrate = __esm({
   "lib/authoring/notes-migrate.mjs"() {
     init_meta_door();
     init_meta_internal();
+    import_retired_deck_keys = __toESM(require_retired_deck_keys(), 1);
+    ({ isRetiredDirectiveComment } = import_retired_deck_keys.default);
     OLD_KEY = /^(say|reader|note)\s*:\s*([\s\S]*)$/;
     OLD_KEY_ANY_CASE = /^(describe|caption)\s*:\s*([\s\S]*)$/i;
     NOTE_FOR_KEY = { say: "say", caption: "note", describe: "alt", reader: "handout", note: "note" };
@@ -39139,6 +39160,9 @@ var require_lint_core = __commonJS({
     var { frontMatterMatch: frontMatterMatch2 } = (init_front_matter_fence(), __toCommonJS(front_matter_fence_exports));
     var { withoutBlockScalarBodies, lastFrontMatterMatch } = require_front_matter_scans();
     var { DECK_SETTINGS, withPluginRegisters, settingValues, PREFIXED_KEY } = require_deck_settings();
+    var { RETIRED_DECK_KEYS, RETIRED_DIRECTIVE_KEYS, isRetiredDirectiveComment: isRetiredDirectiveComment2 } = require_retired_deck_keys();
+    var { KNOWN_KEYS: ENGINE_DIRECTIVE_KEYS, FLAG_KEYS: ENGINE_FLAG_KEYS } = (init_meta_keys(), __toCommonJS(meta_keys_exports));
+    var LINT_DIRECTIVE_VOCAB = Object.freeze({ known: /* @__PURE__ */ new Set([...ENGINE_DIRECTIVE_KEYS, ...RETIRED_DIRECTIVE_KEYS]), flags: ENGINE_FLAG_KEYS });
     var PREFIXED_KEY_RE = new RegExp(PREFIXED_KEY);
     var { LOGO_REGISTER, splitLogoValue, commentAt } = require_resolve_logo();
     var { TINTS, MARKS, PLACEMENT_REQUIRED, TINT_PLACEMENTS } = require_treatments();
@@ -39179,7 +39203,7 @@ var require_lint_core = __commonJS({
     var metaScanMemo = { source: null, scan: null, classes: null };
     function metaScan(source) {
       const s3 = String(source ?? "");
-      if (metaScanMemo.source !== s3) metaScanMemo = { source: s3, scan: scanMetaSource2(s3), classes: null };
+      if (metaScanMemo.source !== s3) metaScanMemo = { source: s3, scan: scanMetaSource2(s3, { vocab: LINT_DIRECTIVE_VOCAB }), classes: null };
       return metaScanMemo;
     }
     function slideClassDirectives2(source) {
@@ -39346,7 +39370,6 @@ var require_lint_core = __commonJS({
       return null;
     }
     var MODIFIER_PREFIXES = ["tint-", "mark-", "with-", "at-", "no-", "tone-", "treatment-", "checks-", "fill-", "finish", "backdrop"];
-    var DEPRECATED_CLASSES = Object.freeze(/* @__PURE__ */ new Set(["full", "contain", "museum"]));
     var RETIRED_WITH_OWN_RULE = Object.freeze(/* @__PURE__ */ new Set(["form", "no-form"]));
     var RENAMED_CLASSES = Object.freeze(new Map([
       // RETIRED 2026-11 with the `marks:` key (renames decision Q4): the per-slide classes follow the two keys it split
@@ -39387,6 +39410,11 @@ var require_lint_core = __commonJS({
         ["progress-track-bar", "progress-track-line"],
         ["eyebrow-bar", "eyebrow-stroke"],
         ["stamp-shape-bar", "stamp-shape-stroke"],
+        // Pre-1.0 (owner, 2026-12-04: Lattice 1.0 reads 1.0 forms only): the band placement's old name, and the
+        // finish switch's old spelling (`with-backdrop` drew nothing; `with-finish` is what it meant).
+        ["banner-tag", "card-tag-band"],
+        ["no-backdrop", "no-finish"],
+        ["with-backdrop", "with-finish"],
         // RETIRED 2026-12 with the value-word renames (renames decision §5): one word, one meaning.
         ["typography-ledger", "typography-editorial"],
         ["typography-poster", "typography-condensed"],
@@ -39462,8 +39490,9 @@ var require_lint_core = __commonJS({
     ]));
     var RENAMED_VARIANTS = Object.freeze({
       kpi: Object.freeze({ spotlight: "lead" }),
-      image: Object.freeze({ spotlight: "full-bleed" }),
-      scene: Object.freeze({ spotlight: "full-bleed" }),
+      // Pre-1.0: the pre-adaptive image modes, now compositions (owner, 2026-12-04: 1.0 reads 1.0 forms only).
+      image: Object.freeze({ spotlight: "full-bleed", full: "full-bleed", contain: "gallery", museum: "gallery" }),
+      scene: Object.freeze({ spotlight: "full-bleed", full: "full-bleed", contain: "gallery", museum: "gallery" }),
       "word-cloud": Object.freeze({ spectrum: "gradient" })
     });
     function renamedVariant(layout, t) {
@@ -39599,7 +39628,7 @@ var require_lint_core = __commonJS({
           named2++;
           return null;
         }
-        return isPrivateComment(body) ? {} : null;
+        return isPrivateComment(body) && !isRetiredDirectiveComment2(body) ? {} : null;
       });
       if (named2 || plain.length < 2) return [];
       return [{
@@ -39839,7 +39868,7 @@ var require_lint_core = __commonJS({
             }
           }
           if (c.kind === "directive") {
-            if (c.folded || c.record) continue;
+            if (c.folded || c.record || c.key === "paginate" || c.key === "pagination") continue;
             const written = `${c.spot ? "_" : ""}${c.key}`;
             const message = `\`${written}:\` is the old comment form and sets nothing; Lattice reads only \`<!-- @meta{\u2026} -->\`.`;
             const kept = c.prefixed || c.nested || !ownLines ? "Move it to its own line" : String(c.value ?? "").includes("\n") ? "Write one comment per directive" : null;
@@ -40044,7 +40073,7 @@ var require_lint_core = __commonJS({
     var FONT_SCALE_ORDER = Object.freeze(["1", "l", "xl", "2xl"]);
     var LAPTOP_JUDGED = /* @__PURE__ */ new Set(["list-tabular", "glossary", "premise", "timeline-list"]);
     var VENUE_CAPACITY = require_venue_capacity_generated();
-    var { fenceOpener: fenceOpener2 } = require_fence_opener();
+    var { fenceOpener: fenceOpener2, fenceOpenerLines } = require_fence_opener();
     var SCALE_CAPACITY = VENUE_CAPACITY.items;
     var CODE_LINES_AT_SCALE = VENUE_CAPACITY.code;
     function codeHeadingLines(slide, literal = false) {
@@ -40619,7 +40648,7 @@ var require_lint_core = __commonJS({
     function isKnownModifier(token, vocab) {
       if (vocab.modifiers.has(token)) return true;
       if (DRAWING_TOKENS.includes(token)) return true;
-      if (token.startsWith("backdrop-")) return token === "no-backdrop";
+      if (token.startsWith("backdrop-")) return false;
       return token === "finish" || token.startsWith("finish-");
     }
     function autofixNestedTitle(line) {
@@ -40750,11 +40779,31 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       const next = retiredQuadrantAxis(m[2]);
       return next ? `${m[1]}\`${next}\`${m[3]}` : null;
     }
-    function replaceToken(line, from, to) {
+    function replaceToken(line, from, to, { present = null } = {}) {
       if (!line || !from || !to) return null;
       const escaped = String(from).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       const re = new RegExp(`(^|[^A-Za-z0-9_-])${escaped}(?![A-Za-z0-9_-])`);
       if (!re.test(line)) return null;
+      if (present?.has(to)) {
+        const m = re.exec(line);
+        const start = m.index + m[1].length;
+        const end = start + String(from).length;
+        const blank = (c) => c === " " || c === "	";
+        const word = (c) => c !== void 0 && /[A-Za-z0-9_-]/.test(c);
+        let after = end;
+        while (blank(line[after])) after++;
+        if (word(line[after])) return line.slice(0, start) + line.slice(after);
+        let before = start;
+        while (before > 0 && blank(line[before - 1])) before--;
+        if (line[after] === "," && (line[before - 1] === "[" || line[before - 1] === ",")) {
+          after++;
+          while (blank(line[after])) after++;
+          return line.slice(0, start) + line.slice(after);
+        }
+        if (line[before - 1] === ",") before--;
+        while (before > 0 && blank(line[before - 1])) before--;
+        return line.slice(0, before) + line.slice(end);
+      }
       return line.replace(re, (_m, pre) => `${pre}${to}`);
     }
     function withTokenSuggestion(finding, candidates) {
@@ -40767,8 +40816,17 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
     }
     function fixReplacement(finding, line) {
       if (typeof finding?.replaceLine === "string") return finding.replaceLine && line.endsWith("\r") ? `${finding.replaceLine}\r` : finding.replaceLine;
-      if (finding?.replaceAll) return finding.replaceAll.reduce((out, [from, to]) => replaceToken(out, from, to), line);
-      if (finding?.replace) return replaceToken(line, finding.replace.from, finding.replace.to);
+      const present = Array.isArray(finding?.classWords) ? new Set(finding.classWords) : null;
+      const step = (out, [from, to]) => {
+        const next = replaceToken(out, from, to, { present });
+        if (present && next !== null) {
+          present.delete(from);
+          present.add(to);
+        }
+        return next;
+      };
+      if (finding?.replaceAll) return finding.replaceAll.reduce((out, pair) => out === null ? null : step(out, pair), line);
+      if (finding?.replace) return step(line, [finding.replace.from, finding.replace.to]);
       switch (finding?.rule) {
         case "list-steps-inline-body":
           return autofixStepInlineBody(line);
@@ -40828,6 +40886,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       }
       const target = finding.line.trim();
       const targetChunk = finding.slide + fm - 1;
+      let openers = null;
       let chunk = 0;
       let inChunk = 0;
       const from = finding.chunkLine || 0;
@@ -40837,7 +40896,8 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
           inChunk = 0;
           continue;
         }
-        if (chunk === targetChunk && inChunk++ >= from && !fenced[i3] && lines[i3].trim() === target) return i3;
+        const opener = !!finding.fenceOpener && fenced[i3] && (openers ??= fenceOpenerLines(lines)).has(i3);
+        if (chunk === targetChunk && inChunk++ >= from && (!fenced[i3] || opener) && lines[i3].trim() === target) return i3;
       }
       return -1;
     }
@@ -41865,7 +41925,16 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       const fm = source.match(/^---\r?\n([\s\S]*?)\r?\n---/);
       const frontMatter2 = fm ? fm[1] : "";
       const drawnOn = /* @__PURE__ */ new Map();
-      return renderedInlineSpans(source, (t) => spanKind(t) ? readLegend(t) : null).flatMap(({ slide, classToken, tokens, line, lineIdx, span: span2, payload: read }) => {
+      const found = renderedInlineSpans(source, (t) => spanKind(t) ? readLegend(t) : null);
+      const pinnedOn = /* @__PURE__ */ new Map();
+      for (const { slide, lineIdx, span: span2, payload: read } of found) {
+        if (!read.ok || read.kind !== "legend" || !read.legend.entries.some((e) => e.for !== void 0)) continue;
+        if (read.diagnostics.some((d) => d.code === "legend/layout" && d.args?.word === "anchored")) continue;
+        const key = `${slide}:${lineIdx}`;
+        pinnedOn.set(key, [...pinnedOn.get(key) || [], span2]);
+      }
+      const calloutLine = (line, spans) => [...spans].sort((x, y) => y.start - x.start).reduce((out, sp) => `${out.slice(0, sp.start)}${sp.raw.replace("@legend{", "@callout{")}${out.slice(sp.start + sp.raw.length)}`, line);
+      return found.flatMap(({ slide, classToken, tokens, line, lineIdx, span: span2, payload: read }) => {
         const at = { slide, rule: "legend-span", severity: "warning", classToken, line: line.trim(), span: span2.raw, col: span2.start };
         if (!read.ok) {
           return [{ ...at, message: `\`${span2.text}\` renders as code: ${read.diagnostics[0] ? legendMessage(read.diagnostics[0]) : "it is not a callout or a legend"}`, fix: "Write each callout in braces, `@callout{{Label, row=\u2026, col=\u2026}}`, or a key as a list, `@legend{[{A, c1}, {B, c2}], key}`." }];
@@ -41894,8 +41963,19 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
         if (reader && calloutsOff({ tokens: words, frontMatter: frontMatter2 })) {
           return [{ ...at, rule: "legend-off", severity: "info", message: "Callouts are off on this slide, so this callout is not drawn or read aloud. A detail on a callout that names a cell still reaches its hover card and the speaker note.", fix: "Remove `callout: off` from the front matter, or add `with-callout` to this slide, to show it." }];
         }
-        if (reader && read.kind === "legend" && read.legend.layout === "anchored") {
-          out.push({ ...at, rule: "callout-spelling", severity: "info", message: "A `@legend{\u2026}` span that pins a mark is a callout, written the way it was before callouts had a plugin of their own. It still draws.", fix: "Write `@callout{\u2026}` instead of `@legend{\u2026}`." });
+        const anchoredWord = read.kind === "legend" && read.diagnostics.some((d) => d.code === "legend/layout" && d.args?.word === "anchored");
+        if (read.kind === "legend" && (anchoredWord || read.legend.entries.some((e) => e.for !== void 0))) {
+          const kept = out.filter((f) => !(anchoredWord && f.message.includes("`anchored` is not a legend layout")));
+          out.length = 0;
+          out.push(...kept, {
+            ...at,
+            rule: "callout-spelling",
+            severity: "error",
+            message: "A `@legend{\u2026}` span that pins a mark is the pre-1.0 spelling of a callout. A legend is a key, so this draws as a key and pins nothing.",
+            fix: anchoredWord ? "Write `@callout{\u2026}` instead of `@legend{\u2026}`, and delete the `anchored` word." : "Write `@callout{\u2026}` instead of `@legend{\u2026}`.",
+            ...anchoredWord ? {} : { autofixable: true, replaceLine: calloutLine(line, pinnedOn.get(`${slide}:${lineIdx}`) || [span2]) }
+          });
+          return out;
         }
         if (reader) out.push(...legendOnGrid(read.legend, source, slide, at, reader));
         if (reader && liftedAlone(source, slide, lineIdx, line)) out.push(...pastTheCap(read.legend, source, slide, at, drawnOn, reader));
@@ -42319,9 +42399,8 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
         const tokens = [...deckTokens, ...own2];
         if (!TAG_LABEL_LAYOUTS.some((l) => tokens.includes(l)) || tokens.includes("axis")) return;
         const placeRe = /^card-tag-(corner|foot|notch|band|inline)$/;
-        const ownPlacement = own2.find((t) => placeRe.test(t)) || (own2.includes("banner-tag") ? "banner-tag" : "");
-        const placement = ownPlacement || deckTag.find((t) => placeRe.test(t)) || "";
-        const band = placement === "card-tag-band" || placement === "banner-tag" || tokens.includes("banner-tag") && !placement;
+        const placement = own2.find((t) => placeRe.test(t)) || deckTag.find((t) => placeRe.test(t)) || "";
+        const band = placement === "card-tag-band";
         const sizeWord = own2.find((t) => /^card-tag-(small|regular|large)$/.test(t)) || deckTag.find((t) => /^card-tag-(small|regular|large)$/.test(t)) || "card-tag-regular";
         const scale = { "card-tag-small": 0.85, "card-tag-regular": 1, "card-tag-large": 1.2 }[sizeWord];
         const lines = blankHiddenComments(normalizeSource2(slide)).split("\n");
@@ -42366,27 +42445,6 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
             line: line.trim(),
             message: band ? `The band label "${label}" is ${count} characters; over ${budget} it runs past two lines and every band on the slide grows to match.` : `The tag "${label}" is ${count} characters; over ${budget} it wraps and pushes every card on the slide down.`,
             fix: band ? `Shorten it to ${budget} characters and move the detail into the card.` : `Shorten it to ${budget} characters and move the detail into the card, or add \`card-tag-band\`.`
-          });
-        }
-      });
-      return findings;
-    }
-    function findCardTagAliases(source) {
-      const findings = [];
-      const slides = splitTopLevel(source);
-      const directives = slideClassDirectives2(source);
-      const fm = fmChunks(source);
-      slides.forEach((_slide, idx) => {
-        if (idx < fm) return;
-        const own2 = (directives[idx]?.payload || "").split(/\s+/).filter(Boolean);
-        if (own2.some((t) => /^card-tag-(corner|foot|notch|band|inline)$/.test(t))) return;
-        const at = { slide: Math.max(1, idx - fm + 1), rule: "tag-alias", severity: "info", line: directives[idx]?.text || null };
-        if (own2.includes("banner-tag")) {
-          findings.push({
-            ...at,
-            classToken: "banner-tag",
-            message: "`banner-tag` is an old name for `card-tag-band`.",
-            fix: "Replace it with `card-tag-band`."
           });
         }
       });
@@ -42729,7 +42787,6 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
           const variantRename = renamedVariant(variantLayout, t);
           if (vocab.names.has(t) && !variantRename) continue;
           if (isKnownModifier(t, vocab) && !RENAMED_CLASSES.has(t) && !variantRename) continue;
-          if (DEPRECATED_CLASSES.has(t)) continue;
           if (RETIRED_WITH_OWN_RULE.has(t)) continue;
           if (cardRenames.some((f) => f.classToken === t)) continue;
           const renamed = renamedClass(t);
@@ -42742,7 +42799,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
               line: m[0],
               message: renamed.message || `'${t}' was renamed to '${renamed.to}'; the old name renders as a plain slide.`,
               fix: `Replace '${t}' with '${renamed.to}'. ${renamed.loses}`,
-              ...renamed.autofix ? { autofixable: true, replace: { from: t, to: renamed.to }, ...renamesHere.length > 1 ? { replaceAll: renamesHere } : {} } : {}
+              ...renamed.autofix ? { autofixable: true, classWords: classTokens, replace: { from: t, to: renamed.to }, ...renamesHere.length > 1 ? { replaceAll: renamesHere } : {} } : {}
             });
             continue;
           }
@@ -43533,6 +43590,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       findings.push(...findChartDescriptionPlace(source));
       findings.push(...findHubSpokeIssues(source));
       findings.push(...findShellFenceTags(source));
+      findings.push(...findLatticeplotFences(source));
       findings.push(...findWebImages(source));
       findings.push(...findWebMarkup(source));
       findings.push(...findCodeRecords(source));
@@ -43557,7 +43615,6 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       findings.push(...findMixedSpellings(source));
       findings.push(...findTagBudgetIssues(source));
       findings.push(...findTrailBudgetIssues(source));
-      findings.push(...findCardTagAliases(source));
       return findings;
     }
     var SPLIT_RULE = /^[ \t]*split:[ \t]*["']?rule["']?[ \t]*(?:#.*)?$/im;
@@ -45170,6 +45227,40 @@ ${item[1]}  > ${prose}` });
       }
       return findings;
     }
+    function findLatticeplotFences(source) {
+      const findings = [];
+      const fm = fmChunks(source);
+      splitTopLevel(source).forEach((slide, idx) => {
+        let open = null;
+        for (const raw of slide.split("\n")) {
+          const line = raw.endsWith("\r") ? raw.slice(0, -1) : raw;
+          const m = fenceOpener2(line, 3);
+          if (!m) continue;
+          const [, run, rest] = m;
+          if (open) {
+            if (run[0] === open[0] && run.length >= open.length && !rest.trim()) open = null;
+            continue;
+          }
+          open = run;
+          const info = rest.trim();
+          const word = "latticeplot";
+          if (!info.startsWith(word) || !(info.length === word.length || info[word.length] === " " || info[word.length] === "	" || info[word.length] === "{")) continue;
+          const at = line.indexOf(word, line.indexOf(run) + run.length);
+          findings.push({
+            slide: idx - fm + 1,
+            rule: "latticeplot-fence",
+            severity: "error",
+            line,
+            autofixable: true,
+            fenceOpener: true,
+            replaceLine: `${line.slice(0, at)}functionplot${line.slice(at + word.length)}`,
+            message: "```latticeplot is the pre-1.0 name of the function plot; Lattice draws only ```functionplot, so this renders as code.",
+            fix: "Rename the fence to ```functionplot."
+          });
+        }
+      });
+      return findings;
+    }
     function findShellFenceTags(source) {
       const findings = [];
       const slides = splitTopLevel(source);
@@ -45719,7 +45810,8 @@ ${item[1]}  > ${prose}` });
     }
     function findRetiredDeckSwitch(source) {
       const cm = lastFrontMatterMatch(source.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] || "", /^class:.*$/m);
-      const words = !cm ? [] : cm[0].slice(6).replace(/#.*$/, "").split(/[\s,[\]"']+/).filter((t) => retiredSwitch2(t) || retiredSpectrumClass2(t) || RENAMED_CLASSES.get(t)?.autofix);
+      const listed = !cm ? [] : cm[0].slice(6).replace(/#.*$/, "").split(/[\s,[\]"']+/).filter(Boolean);
+      const words = listed.filter((t) => retiredSwitch2(t) || retiredSpectrumClass2(t) || RENAMED_CLASSES.get(t)?.autofix);
       const all = words.map((t) => [t, RENAMED_CLASSES.get(t).to]);
       return words.map((t) => {
         const r = RENAMED_CLASSES.get(t);
@@ -45732,6 +45824,7 @@ ${item[1]}  > ${prose}` });
           message: r.message,
           fix: `Replace '${t}' with '${r.to}'. ${r.loses}`,
           autofixable: true,
+          classWords: listed,
           replace: { from: t, to: r.to },
           ...all.length > 1 ? { replaceAll: all } : {}
         };
@@ -45744,16 +45837,39 @@ ${item[1]}  > ${prose}` });
       const cm = [...body.matchAll(/^class[ \t]*:.*$/gm)].pop();
       if (!cm) return [];
       const mode = topLevelFrontMatterValue(body, "color-mode");
-      return deckClassRefusalsFromFrontMatter(body).filter(({ token }) => !Object.hasOwn(PANE_LAYOUTS, token)).map(({ token, reason }) => ({
-        slide: 0,
-        rule: "deck-wide-component",
-        severity: "warning",
-        classToken: token,
-        line: cm[0].trim(),
-        message: reason === "component" ? `\`class: ${token}\` names a COMPONENT deck-wide \u2014 every slide would be a ${token} slide. It is ignored.` : `\`${token}\` is ignored because \`color-mode: ${String(mode || "").trim()}\` is set.`,
-        fix: reason === "component" ? `Name the layout per slide with \`${slideRecord(token)}\`, or once for a run with \`${slideRecord(token, { carry: true })}\`.` : `Remove \`${token}\` from \`class:\`.`
-      }));
+      const line = cm[0].trim();
+      return deckClassRefusalsFromFrontMatter(body).filter(({ token }) => !Object.hasOwn(PANE_LAYOUTS, token)).map(({ token, reason }) => {
+        if (reason === "component") {
+          return {
+            slide: 0,
+            rule: "deck-wide-component",
+            severity: "warning",
+            classToken: token,
+            line,
+            message: `\`class: ${token}\` names a COMPONENT deck-wide \u2014 every slide would be a ${token} slide. It is ignored.`,
+            fix: `Name the layout per slide with \`${slideRecord(token)}\`, or once for a run with \`${slideRecord(token, { carry: true })}\`.`
+          };
+        }
+        const words = line.replace(/^class[ \t]*:/, "");
+        const hash = words.indexOf("#");
+        const listed = (hash < 0 ? words : words.slice(0, hash)).split(/[\s,[\]"']+/).filter(Boolean);
+        const value2 = listed.includes("print") ? "print" : COLOR_WORD_MODE[token];
+        const set3 = mode !== null && String(mode).trim() !== "" && !String(mode).trim().startsWith("#");
+        const rest = listed.filter((t) => t !== token);
+        const kept = rest.length ? `class: ${rest.join(" ")}${hash < 0 ? "" : ` ${words.slice(hash)}`}` : "";
+        return {
+          slide: 0,
+          rule: "deck-class-color-mode",
+          severity: "error",
+          classToken: token,
+          line,
+          message: set3 ? `\`${token}\` in the deck-wide \`class:\` does nothing; \`color-mode: ${String(mode).trim()}\` sets the deck's color.` : `\`${token}\` in the deck-wide \`class:\` does nothing; the deck's color is \`color-mode:\`.`,
+          fix: set3 ? `Remove \`${token}\` from \`class:\`.` : `Write \`color-mode: ${value2}\` and remove \`${token}\` from \`class:\`.`,
+          ...set3 ? { autofixable: true, replaceLine: kept } : mode === null && value2 ? { autofixable: true, replaceLine: [`color-mode: ${value2}`, kept].filter(Boolean).join("\n") } : {}
+        };
+      });
     }
+    var COLOR_WORD_MODE = Object.freeze({ dark: "dark", light: "light", print: "print", "color-light": "light", "color-system": "system", "color-inherited": "inherited" });
     function findUnknownClaim(source, claimNames) {
       const fmBlock = source.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
       if (!fmBlock) return [];
@@ -46538,8 +46654,8 @@ ${item[1]}  > ${prose}` });
       const block2 = String(source || "").match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
       if (!block2) return [];
       const rows = withPluginRegisters([...vocab?.pluginRegisters || [], ...SHIPPED_PLUGIN_REGISTERS]);
-      const known = new Set(rows.map((r) => r.key));
-      const offered = rows.filter((r) => r.offer !== false && r.kind !== "retired").map((r) => r.key);
+      const known = /* @__PURE__ */ new Set([...rows.map((r) => r.key), ...RETIRED_DECK_KEYS.map((r) => r.key)]);
+      const offered = rows.filter((r) => r.offer !== false).map((r) => r.key);
       const out = [];
       const seen = /* @__PURE__ */ Object.create(null);
       for (const line of withoutBlockScalarBodies(block2[1]).split("\n")) {

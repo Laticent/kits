@@ -1377,8 +1377,6 @@
           "with-spine",
           "no-finish",
           "with-finish",
-          "no-backdrop",
-          "with-backdrop",
           "with-treatment"
         ]
       },
@@ -1432,8 +1430,7 @@
           "numbered",
           "overflow",
           "briefing",
-          "horizontal",
-          "banner-tag"
+          "horizontal"
         ],
         "offer": false
       }
@@ -1496,7 +1493,7 @@
       "metric": 22,
       "backdrop-clear": 3,
       "backdrop-full": 3,
-      "no-finish": 11,
+      "no-finish": 12,
       "backdrop-spot-tr": 2,
       "finish-graph": 3,
       "backdrop-40": 1,
@@ -1519,7 +1516,7 @@
       "capsule": 2,
       "theorem": 4,
       "state-cells": 16,
-      "scale": 8,
+      "scale": 9,
       "row": 7,
       "dumbbell": 2,
       "donut": 12,
@@ -1529,14 +1526,13 @@
       "card-tag-foot": 1,
       "four": 15,
       "card-tag-notch": 2,
-      "card-tag-band": 2,
+      "card-tag-band": 5,
       "card-tag-center": 1,
       "transition": 6,
       "card-tag-inline": 1,
       "card-tag-corner": 1,
       "card-tag-end": 1,
       "card-tag-bare": 2,
-      "banner-tag": 2,
       "sketch": 7,
       "card-tag-neutral": 2,
       "card-tag-large": 1,
@@ -8655,11 +8651,10 @@
       "excludedModifiers": [],
       "modifierUsage": {
         "card-tag-foot": 1,
-        "card-tag-band": 1,
+        "card-tag-band": 4,
         "card-tag-center": 1,
         "card-tag-notch": 1,
         "card-tag-bare": 1,
-        "banner-tag": 2,
         "card-tag-neutral": 1,
         "card-tag-large": 1,
         "finish": 1,
@@ -10983,9 +10978,10 @@
         "motion-together": 1,
         "motion-rise": 1,
         "no-motion": 1,
-        "scale": 8,
+        "scale": 9,
         "chart-finish-tone": 1,
         "chart-finish-etch": 2,
+        "no-finish": 1,
         "dark": 1,
         "chart-finish-accent": 1,
         "diverging": 1

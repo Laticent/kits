@@ -1358,10 +1358,8 @@
         // the stripe on each card (`card-spectrum:`)
         "treatment",
         //     tints and marks (the atmospheric treatments)
-        "finish",
+        "finish"
         //        the finish (backdrop preset)
-        "backdrop"
-        //      the finish backdrop
       ].map((name) => Object.freeze({ name, silent: SILENCED_NAMES.includes(name), no: `no-${name}`, with: `with-${name}` })));
       BY_NAME = new Map(SWITCHES.map((s3) => [s3.name, s3]));
       SILENCED = Object.freeze(SWITCHES.filter((s3) => s3.silent));
@@ -6449,7 +6447,24 @@
         const out = lead === "blank" || lead === "space" ? [s3, s3.slice(0, i3), s3.slice(i3, j), rest] : [s3, s3.slice(i3, j), rest];
         return Object.assign(out, { index: 0, input: s3 });
       }
-      module.exports = { fenceOpener: fenceOpener2 };
+      function fenceOpenerLines(lines) {
+        const out = /* @__PURE__ */ new Set();
+        let open = null;
+        lines.forEach((raw, i3) => {
+          const line = String(raw).endsWith("\r") ? String(raw).slice(0, -1) : String(raw);
+          const m = fenceOpener2(line, 3);
+          if (!m) return;
+          const [, run, rest] = m;
+          if (open) {
+            if (run[0] === open[0] && run.length >= open.length && !rest.trim()) open = null;
+            return;
+          }
+          open = run;
+          out.add(i3);
+        });
+        return out;
+      }
+      module.exports = { fenceOpener: fenceOpener2, fenceOpenerLines };
     }
   });
 
@@ -6565,7 +6580,7 @@
   var META_FIELDS, META_MARKERS, META_COMMENTS, META_NOTES, META_REGISTERS, META_HOST_REGISTERS;
   var init_meta_generated = __esm({
     "lib/plugins/meta.generated.mjs"() {
-      META_FIELDS = /* @__PURE__ */ Object.freeze({ "theme": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "deck", "applied": true }), "pagination": /* @__PURE__ */ Object.freeze({ "type": "enum", "values": /* @__PURE__ */ Object.freeze(["true", "false", "skip", "hold"]), "local": true, "applied": true }), "paginate": /* @__PURE__ */ Object.freeze({ "type": "enum", "values": /* @__PURE__ */ Object.freeze(["true", "false", "skip", "hold"]), "local": true, "applied": true }), "header": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "slide", "local": true, "applied": true, "complete": true }), "footer": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "slide", "local": true, "applied": true, "complete": true }), "hide": /* @__PURE__ */ Object.freeze({ "type": "text", "bare": true, "scope": "slide", "complete": true }), "class": /* @__PURE__ */ Object.freeze({ "type": "classes", "local": true, "applied": true, "complete": true }), "backgroundColor": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true, "complete": true }), "backgroundImage": /* @__PURE__ */ Object.freeze({ "type": "url", "local": true, "applied": true }), "backgroundPosition": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true }), "backgroundRepeat": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true }), "backgroundSize": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true }), "color": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true, "complete": true }), "size": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "deck" }), "style": /* @__PURE__ */ Object.freeze({ "type": "css" }), "lang": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "deck", "applied": true }), "marp": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "deck" }), "logo": /* @__PURE__ */ Object.freeze({ "type": "url" }), "focus": /* @__PURE__ */ Object.freeze({ "type": "text", "applied": true, "complete": true }), "focusStyle": /* @__PURE__ */ Object.freeze({ "type": "enum", "values": /* @__PURE__ */ Object.freeze(["spotlight", "blur", "ring", "list-fill", "highlight"]), "applied": true, "complete": true }), "focusSteps": /* @__PURE__ */ Object.freeze({ "type": "steps", "scope": "slide", "applied": true, "customProp": false, "complete": true }), "build": /* @__PURE__ */ Object.freeze({ "type": "text", "bare": true, "applied": true, "customProp": false }), "debug": /* @__PURE__ */ Object.freeze({ "type": "text", "bare": true, "applied": true, "customProp": false }), "lens": /* @__PURE__ */ Object.freeze({ "type": "words", "bare": true }), "track": /* @__PURE__ */ Object.freeze({ "type": "text", "applied": true, "customProp": false }) });
+      META_FIELDS = /* @__PURE__ */ Object.freeze({ "theme": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "deck", "applied": true }), "pagination": /* @__PURE__ */ Object.freeze({ "type": "enum", "values": /* @__PURE__ */ Object.freeze(["true", "false", "skip", "hold"]), "local": true, "applied": true }), "header": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "slide", "local": true, "applied": true, "complete": true }), "footer": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "slide", "local": true, "applied": true, "complete": true }), "hide": /* @__PURE__ */ Object.freeze({ "type": "text", "bare": true, "scope": "slide", "complete": true }), "class": /* @__PURE__ */ Object.freeze({ "type": "classes", "local": true, "applied": true, "complete": true }), "backgroundColor": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true, "complete": true }), "backgroundImage": /* @__PURE__ */ Object.freeze({ "type": "url", "local": true, "applied": true }), "backgroundPosition": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true }), "backgroundRepeat": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true }), "backgroundSize": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true }), "color": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true, "complete": true }), "size": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "deck" }), "style": /* @__PURE__ */ Object.freeze({ "type": "css" }), "lang": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "deck", "applied": true }), "marp": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "deck" }), "logo": /* @__PURE__ */ Object.freeze({ "type": "url" }), "focus": /* @__PURE__ */ Object.freeze({ "type": "text", "applied": true, "complete": true }), "focusStyle": /* @__PURE__ */ Object.freeze({ "type": "enum", "values": /* @__PURE__ */ Object.freeze(["spotlight", "blur", "ring", "list-fill", "highlight"]), "applied": true, "complete": true }), "focusSteps": /* @__PURE__ */ Object.freeze({ "type": "steps", "scope": "slide", "applied": true, "customProp": false, "complete": true }), "build": /* @__PURE__ */ Object.freeze({ "type": "text", "bare": true, "applied": true, "customProp": false }), "debug": /* @__PURE__ */ Object.freeze({ "type": "text", "bare": true, "applied": true, "customProp": false }), "lens": /* @__PURE__ */ Object.freeze({ "type": "words", "bare": true }), "track": /* @__PURE__ */ Object.freeze({ "type": "text", "applied": true, "customProp": false }) });
       META_MARKERS = /* @__PURE__ */ Object.freeze(["stress-slide"]);
       META_COMMENTS = /* @__PURE__ */ Object.freeze({ "pane": /* @__PURE__ */ Object.freeze({ "kind": "structure" }), "panes": /* @__PURE__ */ Object.freeze({ "kind": "structure" }) });
       META_NOTES = /* @__PURE__ */ Object.freeze(["note", "say", "alt", "handout"]);
@@ -13481,7 +13496,7 @@ ${decodeNumericRefs(text2)}` : text2;
             continue;
           }
           if (it.name === "layout" || it.name === null && v.kind === "scalar" && !v.quoted && LAYOUTS.includes(v.text)) {
-            if (LAYOUTS.includes(v.text)) layout2 = v.text;
+            if (LAYOUTS.includes(v.text) && !(kind === "legend" && v.text === "anchored")) layout2 = v.text;
             else diagnostics.push(diag("legend/layout", { word: v.text }));
             continue;
           }
@@ -13500,7 +13515,7 @@ ${decodeNumericRefs(text2)}` : text2;
           diagnostics.push(diag("legend/empty"));
           return { ok: false, legend: null, diagnostics };
         }
-        const resolved = kind === "callout" ? "anchored" : layout2 || (entries.some((e) => e.for !== void 0) ? "anchored" : "key");
+        const resolved = kind === "callout" ? "anchored" : layout2 || (kind !== "legend" && entries.some((e) => e.for !== void 0) ? "anchored" : "key");
         if (resolved === "anchored") {
           for (const e of entries) {
             if (e.for === void 0) diagnostics.push(diag("legend/no-target", { text: e.text }));
@@ -16168,10 +16183,10 @@ ${text2}`;
           embedded: false,
           optional: Object.freeze([]),
           degradesTo: "source",
-          diagnostics: Object.freeze({ "function-plot/deprecated-alias": "```latticeplot is a deprecated name for ```functionplot; rename the fence." }),
+          diagnostics: Object.freeze({}),
           syntax: Object.freeze({}),
           fences: Object.freeze({
-            "functionplot": Object.freeze({ body: "json", aliases: Object.freeze([Object.freeze({ name: "latticeplot", deprecated: true })]) })
+            "functionplot": Object.freeze({ body: "json", aliases: Object.freeze([]) })
           }),
           hydrate: true,
           pass: false,
@@ -37778,7 +37793,6 @@ ${css.slice(end)}`;
       var RESOLVE_LANDSCAPE = Object.freeze({ pano: "full-bleed", wide: "clean", square: "clean", tall: "split", column: "split" });
       var RESOLVE_PORTRAIT = Object.freeze({ pano: "split", wide: "split", square: "clean", tall: "full-bleed", column: "full-bleed" });
       var COMPOSITIONS = Object.freeze(["clean", "split", "statement", "gallery", "full-bleed"]);
-      var LEGACY_ALIASES = Object.freeze({ full: "full-bleed", contain: "gallery", museum: "gallery" });
       function resolveComposition(bucket, orientation) {
         if (!bucket) return "clean";
         const table = orientation === "portrait" ? RESOLVE_PORTRAIT : RESOLVE_LANDSCAPE;
@@ -37788,7 +37802,6 @@ ${css.slice(end)}`;
         if (typeof classStr !== "string" || !classStr) return null;
         const classes = classStr.split(/\s+/);
         for (const c of classes) if (COMPOSITIONS.includes(c)) return c;
-        for (const c of classes) if (LEGACY_ALIASES[c]) return LEGACY_ALIASES[c];
         return null;
       }
       var SECTION_OPEN = /<section\b[^>]*>/gi;
@@ -37835,7 +37848,6 @@ ${css.slice(end)}`;
         bucketForAspect,
         aspectFromSvgTag,
         COMPOSITIONS,
-        LEGACY_ALIASES,
         resolveComposition,
         compositionFromClass,
         stampImageSections
@@ -45034,9 +45046,6 @@ ${css.slice(end)}`;
         }
         return spans.sort((x, y) => x[0] - y[0]);
       }
-      function isHalfCanvasImage(cls = "") {
-        return /\bimage\b/.test(cls) && !/\b(?:full|contain|museum)\b/.test(cls);
-      }
       function wrapImageText(sectionHtml) {
         if (typeof sectionHtml !== "string") return sectionHtml;
         const open = sectionHtml.match(/^<section\b[^>]*>/i);
@@ -45123,7 +45132,7 @@ ${css.slice(end)}`;
           for (const node2 of fold) panel.appendChild(node2);
         }
       }
-      module.exports = { BG_RE, bgSide, bgDiv, resolveAssetUrl, sampleName, resolveInlineImageSrcs, isHalfCanvasImage, wrapImageText, wrapImageTextToDom };
+      module.exports = { BG_RE, bgSide, bgDiv, resolveAssetUrl, sampleName, resolveInlineImageSrcs, wrapImageText, wrapImageTextToDom };
     }
   });
 
@@ -61205,7 +61214,7 @@ ${body}
       function slideCardTagAxes2(classes) {
         const axes = /* @__PURE__ */ new Set();
         for (const c of classes || []) {
-          const axis = c === "banner-tag" ? "placement" : cardTagTokenAxis2(c);
+          const axis = cardTagTokenAxis2(c);
           if (axis) axes.add(axis);
         }
         return axes;
@@ -61326,7 +61335,6 @@ ${body}
           "section.compare-prose:not(.axis) > .cell-stage > :is(ul, ol) > li:has(> .lat-label:first-child)",
           "section.compare-prose:not(.axis) .compare-prose-inner .card:has(> .lat-label:first-child)"
         ].join(", ");
-        const PLACEMENTS = ["card-tag-corner", "card-tag-foot", "card-tag-notch", "card-tag-band", "card-tag-inline"];
         const view = doc.defaultView;
         if (!view || typeof view.getComputedStyle !== "function") return 0;
         const num2 = (v) => {
@@ -61361,8 +61369,7 @@ ${body}
           const section = host.closest("section");
           if (!section) return;
           const cl = section.classList;
-          const placed = PLACEMENTS.some((p) => cl.contains(p));
-          const band = cl.contains("card-tag-band") || cl.contains("banner-tag") && !placed;
+          const band = cl.contains("card-tag-band");
           const boxed = cs.position === "absolute" || band && cs.display === "block" || hasBox(cs);
           if (!boxed) return;
           const { w, h } = contentBox(cs);
@@ -62089,11 +62096,9 @@ ${pairs.map(([k, v]) => `  ${k}: ${v};`).join("\n")}
         if (!fm) return null;
         return deckColorModeValue(fm);
       }
-      var LEGACY_COLOR_CLASS = new Set(require_color_mode().COLOR_MODE_TOKENS);
       function deckColorModeValue(fmBody) {
         const own2 = topLevelFrontMatterValue2(fmBody, "color-mode");
         if (own2 !== null && own2 !== "" && !own2.startsWith("#")) return own2;
-        if (classTokens(topLevelFrontMatterValue2(fmBody, "class")).some((t) => LEGACY_COLOR_CLASS.has(t))) return own2;
         if (/-dark$/.test(topLevelFrontMatterValue2(fmBody, "theme") || "")) return own2;
         return topLevelRegisterValue(fmBody, "color-mode");
       }
@@ -62127,9 +62132,7 @@ ${pairs.map(([k, v]) => `  ${k}: ${v};`).join("\n")}
         if (flagPrint) return true;
         const fm = frontMatterBody(md);
         if (!fm) return false;
-        const token = deckColorModeToken2(fm);
-        if (token) return token === "print";
-        return classTokens(topLevelFrontMatterValue2(fm, "class")).includes("print");
+        return deckColorModeToken2(fm) === "print";
       }
       function withColorMode(source, mode) {
         if (!["print", "light", "dark"].includes(mode)) throw new Error(`withColorMode: '${mode}' is not print, light or dark`);
@@ -62178,42 +62181,37 @@ color-mode: ${mode}`;
   var require_deck_class_register = __commonJS({
     "lib/core/deck-class-register.js"(exports, module) {
       var { COLOR_MODE_TOKENS: COLOR_MODE_TOKENS2 } = require_color_mode();
-      var { classTokens, colorModeClass, deckColorModeToken: deckColorModeToken2 } = require_resolve_color_mode();
+      var { classTokens } = require_resolve_color_mode();
       var { isComponentToken } = require_resolve_component();
       var { topLevelFrontMatterValue: topLevelFrontMatterValue2 } = require_front_matter_key();
       var COLOR_AXIS = new Set(COLOR_MODE_TOKENS2);
-      function deckClassRefusal(token, colorModeToken = "") {
+      function deckClassRefusal(token) {
         if (isComponentToken(token)) return "component";
-        if (colorModeToken && COLOR_AXIS.has(token)) return "color-mode";
+        if (COLOR_AXIS.has(token)) return "color-mode";
         return null;
       }
-      function deckClassTokens(value2, colorModeToken = "") {
-        return classTokens(value2).filter((t) => !deckClassRefusal(t, colorModeToken));
+      function deckClassTokens(value2) {
+        return classTokens(value2).filter((t) => !deckClassRefusal(t));
       }
-      function deckClassValue(value2, colorModeToken = "") {
-        return deckClassTokens(value2, colorModeToken).join(" ");
+      function deckClassValue(value2) {
+        return deckClassTokens(value2).join(" ");
       }
-      function deckClassRefusals(value2, colorModeToken = "") {
+      function deckClassRefusals(value2) {
         const out = [];
         for (const token of classTokens(value2)) {
-          const reason = deckClassRefusal(token, colorModeToken);
+          const reason = deckClassRefusal(token);
           if (reason) out.push({ token, reason });
         }
         return out;
       }
       function deckClassTokensFromFrontMatter2(fmBody) {
-        return deckClassTokens(topLevelFrontMatterValue2(fmBody, "class") || "", deckColorModeToken2(fmBody));
+        return deckClassTokens(topLevelFrontMatterValue2(fmBody, "class") || "");
       }
       function deckClassRefusalsFromFrontMatter(fmBody) {
-        return deckClassRefusals(topLevelFrontMatterValue2(fmBody, "class") || "", deckColorModeToken2(fmBody));
+        return deckClassRefusals(topLevelFrontMatterValue2(fmBody, "class") || "");
       }
       var CLASS_LINE = /^class[ \t]*:[ \t]*([^\r\n]*?)[ \t]*(\r?)$/;
       var FRONT_MATTER_FENCE2 = /^(\uFEFF?---\r?\n)([\s\S]*?)(\r?\n---)/;
-      var COLOR_MODE_LINE = /^color-mode[ \t]*:[ \t]*([^\r\n]*?)[ \t]*\r?$/;
-      function topLevelColorModeToken(lines) {
-        const line = lines.findLast((l) => COLOR_MODE_LINE.test(l));
-        return line === void 0 ? "" : colorModeClass(COLOR_MODE_LINE.exec(line)[1]);
-      }
       function withSanitizedDeckClass(source) {
         const src = String(source ?? "");
         const m = FRONT_MATTER_FENCE2.exec(src);
@@ -62222,7 +62220,7 @@ color-mode: ${mode}`;
         const lines = body.split("\n");
         const last = lines.findLast((line) => CLASS_LINE.test(line));
         if (last === void 0) return src;
-        const next = deckClassValue(CLASS_LINE.exec(last)[1], topLevelColorModeToken(lines));
+        const next = deckClassValue(CLASS_LINE.exec(last)[1]);
         const out = [];
         let seen = false;
         for (const line of lines) {
