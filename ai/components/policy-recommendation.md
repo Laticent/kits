@@ -1,6 +1,6 @@
 # policy-recommendation
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > A legislative recommendation — a stance verdict beside the recommendation, its evidence, and the specific ask to lawmakers.
 
@@ -57,7 +57,7 @@ Use to put ONE policy recommendation before lawmakers. The stance variant (`adop
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=policy-recommendation, class=adopt} -->
+<!-- @meta{policy-recommendation, class=adopt} -->
 
 ## The recommendation as a complete sentence.
 
@@ -80,7 +80,7 @@ One line naming the problem or the stakes.
 Support — green verdict badge and rail.
 
 ```markdown
-<!-- @meta{layout=policy-recommendation, class=adopt} -->
+<!-- @meta{policy-recommendation, class=adopt} -->
 
 `HB 214 · Consumer Data Protection`
 
@@ -101,7 +101,7 @@ Consumers now learn of a breach 78 days late on average.
 Conditional support — amber badge and rail.
 
 ```markdown
-<!-- @meta{layout=policy-recommendation, class=amend} -->
+<!-- @meta{policy-recommendation, class=amend} -->
 
 `SB 88 · Algorithmic Hiring`
 
@@ -122,7 +122,7 @@ Post-hoc audits catch bias only after applicants are screened out.
 Against — red verdict badge and rail.
 
 ```markdown
-<!-- @meta{layout=policy-recommendation, class=oppose} -->
+<!-- @meta{policy-recommendation, class=oppose} -->
 
 `AB 402 · Encryption Backdoors`
 
@@ -143,7 +143,7 @@ A state-held decryption key is a single point of failure for every resident's da
 Study first — neutral badge and rail.
 
 ```markdown
-<!-- @meta{layout=policy-recommendation, class=defer} -->
+<!-- @meta{policy-recommendation, class=defer} -->
 
 `HR 19 · Municipal Facial Recognition`
 

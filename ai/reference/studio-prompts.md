@@ -1,6 +1,6 @@
 # The Studio's generator prompts
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > These are the instructions Lattice's own product sends its model when it GENERATES a
 > theme or a component. They are here so an outside agent can reproduce what the Studio

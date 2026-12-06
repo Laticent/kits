@@ -1,10 +1,10 @@
 ---
-# Each slide opens with its record, @meta{layout=NAME}, written inside an HTML comment.
+# Each slide opens with its record, @meta{NAME}, written inside an HTML comment.
 theme: cuoio
 pagination: true
 ---
 
-<!-- @meta{layout=title, class=silent} -->
+<!-- @meta{title, class=silent} -->
 
 # Move billing to the new platform in March
 
@@ -14,7 +14,7 @@ One migration window replaces four years of manual reconciliation.
 
 ---
 
-<!-- @meta{layout=agenda} -->
+<!-- @meta{agenda} -->
 
 ## What this deck covers.
 
@@ -25,7 +25,7 @@ One migration window replaces four years of manual reconciliation.
 
 ---
 
-<!-- @meta{layout=big-number} -->
+<!-- @meta{big-number} -->
 
 `Cost of the status quo`
 
@@ -34,7 +34,7 @@ One migration window replaces four years of manual reconciliation.
 
 ---
 
-<!-- @meta{layout=cards-grid} -->
+<!-- @meta{cards-grid} -->
 
 ## Three failures repeat every quarter.
 
@@ -47,7 +47,7 @@ One migration window replaces four years of manual reconciliation.
 
 ---
 
-<!-- @meta{layout=kpi} -->
+<!-- @meta{kpi} -->
 
 ## The pilot beat every target it was set.
 
@@ -63,7 +63,7 @@ One migration window replaces four years of manual reconciliation.
 
 ---
 
-<!-- @meta{layout=quote} -->
+<!-- @meta{quote} -->
 
 > We stopped arguing about whose number was right and started closing on time.
 
@@ -71,7 +71,7 @@ One migration window replaces four years of manual reconciliation.
 
 ---
 
-<!-- @meta{layout=table} -->
+<!-- @meta{table} -->
 
 ## March costs less and carries less risk than June.
 
@@ -83,7 +83,7 @@ One migration window replaces four years of manual reconciliation.
 
 ---
 
-<!-- @meta{layout=decision} -->
+<!-- @meta{decision} -->
 
 ## We recommend the March window.
 
@@ -94,7 +94,7 @@ One migration window replaces four years of manual reconciliation.
 
 ---
 
-<!-- @meta{layout=list-steps} -->
+<!-- @meta{list-steps} -->
 
 ## Four steps take us from freeze to retirement.
 
@@ -109,7 +109,7 @@ One migration window replaces four years of manual reconciliation.
 
 ---
 
-<!-- @meta{layout=closing, class=silent} -->
+<!-- @meta{closing, class=silent} -->
 
 ## Approve the March window and the $1.4M migration budget.
 

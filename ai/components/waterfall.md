@@ -1,6 +1,6 @@
 # waterfall
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > A bridge from one total to another through signed contributions, each bar starting where the last one ended.
 
@@ -56,7 +56,7 @@ Use for a variance walk — budget to actual, an EBITDA bridge, price/volume/mix
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=waterfall} -->
+<!-- @meta{waterfall} -->
 
 ## How the number moved.
 
@@ -93,7 +93,7 @@ Use for a variance walk — budget to actual, an EBITDA bridge, price/volume/mix
 Re-bases the axis on the walk; the tear marks the clipped anchors.
 
 ```markdown
-<!-- @meta{layout=waterfall, class=zoom} -->
+<!-- @meta{waterfall, class=zoom} -->
 
 `FY26 · cash`
 
@@ -112,7 +112,7 @@ Re-bases the axis on the walk; the tear marks the clipped anchors.
 For walks where a rise is bad news: a rise wears the fail hue.
 
 ```markdown
-<!-- @meta{layout=waterfall, class=lower-is-better} -->
+<!-- @meta{waterfall, class=lower-is-better} -->
 
 `Combined ratio · %`
 

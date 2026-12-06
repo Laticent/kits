@@ -1,6 +1,6 @@
 # cards-grid
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > 2–4 parallel items, similar weight, scannable in a grid.
 
@@ -58,7 +58,7 @@ Use when the audience needs to compare or scan a small set of options at a glanc
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=cards-grid} -->
+<!-- @meta{cards-grid} -->
 
 ## Slide heading.
 
@@ -99,7 +99,7 @@ Use when the audience needs to compare or scan a small set of options at a glanc
 Four columns; pair with compact.
 
 ```markdown
-<!-- @meta{layout=cards-grid, class=four compact} -->
+<!-- @meta{cards-grid, class=four compact} -->
 
 ## four locks a two-by-two, compact tightens it.
 
@@ -118,7 +118,7 @@ Four columns; pair with compact.
 Three equal columns.
 
 ```markdown
-<!-- @meta{layout=cards-grid, class=three} -->
+<!-- @meta{cards-grid, class=three} -->
 
 ## three widens the grid to three columns.
 
@@ -135,7 +135,7 @@ Three equal columns.
 Ordered source stamps corner tags.
 
 ```markdown
-<!-- @meta{layout=cards-grid} -->
+<!-- @meta{cards-grid} -->
 
 ## An ordered list numbers the cards.
 

@@ -1,6 +1,6 @@
 # contact
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > An identity card that encodes a vCard: name, title and contact lines beside a QR that saves the presenter to a phone.
 
@@ -43,7 +43,7 @@ Use as the "scan to add me" close or a speaker-intro slide. The QR encodes a vCa
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=contact} -->
+<!-- @meta{contact} -->
 
 ## Add me.
 

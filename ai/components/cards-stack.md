@@ -1,6 +1,6 @@
 # cards-stack
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > Parallel items stacked vertically, full-width cards.
 
@@ -53,7 +53,7 @@ Use when the items want vertical reading order — sequential exploration rather
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=cards-stack} -->
+<!-- @meta{cards-stack} -->
 
 ## Slide heading.
 
@@ -90,7 +90,7 @@ Use when the items want vertical reading order — sequential exploration rather
 The stack pivots sideways.
 
 ```markdown
-<!-- @meta{layout=cards-stack, class=horizontal} -->
+<!-- @meta{cards-stack, class=horizontal} -->
 
 ## horizontal lays the stack on its side.
 
@@ -107,7 +107,7 @@ The stack pivots sideways.
 Corner numbers make rank explicit.
 
 ```markdown
-<!-- @meta{layout=cards-stack} -->
+<!-- @meta{cards-stack} -->
 
 ## An ordered list makes the ranking explicit.
 

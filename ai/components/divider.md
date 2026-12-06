@@ -1,6 +1,6 @@
 # divider
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > Section boundary slide. Dark canvas with a single heading.
 
@@ -51,7 +51,7 @@ Marks the start of a major section. Use sparingly — every divider is a context
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=divider} -->
+<!-- @meta{divider} -->
 
 `Section 01`
 
@@ -80,7 +80,7 @@ Marks the start of a major section. Use sparingly — every divider is a context
 Masthead — the running section number over a hairline, top-left.
 
 ```markdown
-<!-- @meta{layout=divider, class=silent numbered} -->
+<!-- @meta{divider, class=silent numbered} -->
 
 `divider numbered`
 
@@ -92,7 +92,7 @@ Masthead — the running section number over a hairline, top-left.
 Bright canvas, sentence-length waypoint.
 
 ```markdown
-<!-- @meta{layout=divider, class=light} -->
+<!-- @meta{divider, class=light} -->
 
 `divider light`
 
@@ -104,7 +104,7 @@ Bright canvas, sentence-length waypoint.
 The payload bullet becomes a code.
 
 ```markdown
-<!-- @meta{layout=divider, class=qr} -->
+<!-- @meta{divider, class=qr} -->
 
 `divider qr`
 

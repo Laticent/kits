@@ -1,9 +1,9 @@
 # chart-family
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 Draw a chart slide from what the author wrote. A section whose class names a member of the chart
-bucket (`<!-- @meta{layout=bar} -->`, `line`, `gantt`, `radar`, … 24 of them) is handed to that member's kernel,
+bucket (`<!-- @meta{bar} -->`, `line`, `gantt`, `radar`, … 24 of them) is handed to that member's kernel,
 which builds the figure from the section's first list or table; the family then wraps the figure
 in the chart frame (eyebrow, title, subtitle, figure, caption). Authors never name this plugin:
 they write a chart slide, and every chart's own page (`../components/<name>.md`)

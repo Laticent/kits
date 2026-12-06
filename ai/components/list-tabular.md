@@ -1,6 +1,6 @@
 # list-tabular
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > Hairline-ruled ledger of items — name on the left, body on the right.
 
@@ -63,7 +63,7 @@ Use for compact reference tables: glossary-style entries, key/value pairs, specs
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=list-tabular} -->
+<!-- @meta{list-tabular} -->
 
 ## Slide heading.
 
@@ -100,7 +100,7 @@ Use for compact reference tables: glossary-style entries, key/value pairs, specs
 Counter spans rows; eyebrow above.
 
 ```markdown
-<!-- @meta{layout=list-tabular, class=def} -->
+<!-- @meta{list-tabular, class=def} -->
 
 ## def pairs each term with its role.
 
@@ -117,7 +117,7 @@ Counter spans rows; eyebrow above.
 Values in bordered tiles.
 
 ```markdown
-<!-- @meta{layout=list-tabular, class=metric} -->
+<!-- @meta{list-tabular, class=metric} -->
 
 ## metric turns the chips into figures.
 
@@ -131,7 +131,7 @@ Values in bordered tiles.
 Mono keys for flags and params.
 
 ```markdown
-<!-- @meta{layout=list-tabular, class=spec} -->
+<!-- @meta{list-tabular, class=spec} -->
 
 ## spec documents flags and their types.
 
@@ -146,7 +146,7 @@ Mono keys for flags and params.
 Status pills on each row.
 
 ```markdown
-<!-- @meta{layout=list-tabular, class=register} -->
+<!-- @meta{list-tabular, class=register} -->
 
 ## register pairs names with status chips.
 
@@ -161,7 +161,7 @@ Status pills on each row.
 Accent rail down the left edge.
 
 ```markdown
-<!-- @meta{layout=list-tabular, class=def rule} -->
+<!-- @meta{list-tabular, class=def rule} -->
 
 ## rule draws a hairline under every row.
 
@@ -176,7 +176,7 @@ Accent rail down the left edge.
 Filled value tiles for headlines.
 
 ```markdown
-<!-- @meta{layout=list-tabular, class=metric solid} -->
+<!-- @meta{list-tabular, class=metric solid} -->
 
 ## solid fills the register with panel color.
 
@@ -190,7 +190,7 @@ Filled value tiles for headlines.
 Clause drops below the name.
 
 ```markdown
-<!-- @meta{layout=list-tabular, class=spec stacked} -->
+<!-- @meta{list-tabular, class=spec stacked} -->
 
 ## stacked drops the clause under its label.
 
@@ -205,7 +205,7 @@ Clause drops below the name.
 Outline pills — a lighter register.
 
 ```markdown
-<!-- @meta{layout=list-tabular, class=register outline} -->
+<!-- @meta{list-tabular, class=register outline} -->
 
 ## outline boxes each row in a keyline.
 
@@ -219,7 +219,7 @@ Outline pills — a lighter register.
 The label column hugs its content, uncapped.
 
 ```markdown
-<!-- @meta{layout=list-tabular, class=fit-name} -->
+<!-- @meta{list-tabular, class=fit-name} -->
 
 ## fit-name lets short labels keep their own width.
 
@@ -236,7 +236,7 @@ The label column hugs its content, uncapped.
 The clause column hugs; the trailing column takes the slack.
 
 ```markdown
-<!-- @meta{layout=list-tabular, class=fit-body} -->
+<!-- @meta{list-tabular, class=fit-body} -->
 
 ## fit-body hugs the clause and holds the right edge.
 
@@ -253,7 +253,7 @@ The clause column hugs; the trailing column takes the slack.
 The trailing column hugs its content, uncapped.
 
 ```markdown
-<!-- @meta{layout=list-tabular, class=fit-meta} -->
+<!-- @meta{list-tabular, class=fit-meta} -->
 
 ## fit-meta keeps a long trailing value on one line.
 
@@ -267,7 +267,7 @@ The trailing column hugs its content, uncapped.
 The label column takes the leftover.
 
 ```markdown
-<!-- @meta{layout=list-tabular, class=flex-name} -->
+<!-- @meta{list-tabular, class=flex-name} -->
 
 ## flex-name hands the slack to the label.
 
@@ -284,7 +284,7 @@ The label column takes the leftover.
 The trailing column takes the leftover.
 
 ```markdown
-<!-- @meta{layout=list-tabular, class=flex-meta} -->
+<!-- @meta{list-tabular, class=flex-meta} -->
 
 ## flex-meta gives the trailing column the room.
 
@@ -301,7 +301,7 @@ The trailing column takes the leftover.
 The pre-responsive fixed-width tracks.
 
 ```markdown
-<!-- @meta{layout=list-tabular, class=fixed} -->
+<!-- @meta{list-tabular, class=fixed} -->
 
 ## fixed pins the columns to their old widths.
 

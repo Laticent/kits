@@ -1,6 +1,6 @@
 # stats
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > Row of 3–5 stat tiles, each with a big number and a label.
 
@@ -48,7 +48,7 @@ Use for at-a-glance metric rows — quarterly results, headline KPIs. Each tile 
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=stats} -->
+<!-- @meta{stats} -->
 
 `Impact · Pilot Results`
 

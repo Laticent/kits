@@ -1,6 +1,6 @@
 # map
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > A world-countries (or US-states) basemap that fills regions by value (choropleth) or category (highlight) so the audience leaves knowing where.
 
@@ -60,7 +60,7 @@ Use when the story is geographic — program reach, service territories, where t
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=map} -->
+<!-- @meta{map} -->
 
 ## Where the program runs.
 
@@ -77,7 +77,7 @@ Use when the story is geographic — program reach, service territories, where t
 The US-states basemap, with insets.
 
 ```markdown
-<!-- @meta{layout=map, class=us} -->
+<!-- @meta{map, class=us} -->
 
 ## us swaps in the US-states basemap.
 
@@ -96,7 +96,7 @@ The US-states basemap, with insets.
 The Basemap axis default, spelled out.
 
 ```markdown
-<!-- @meta{layout=map, class=world} -->
+<!-- @meta{map, class=world} -->
 
 ## The same engine, pinned to the world basemap.
 
@@ -115,7 +115,7 @@ The Basemap axis default, spelled out.
 Category fills instead of values.
 
 ```markdown
-<!-- @meta{layout=map, class=highlight} -->
+<!-- @meta{map, class=highlight} -->
 
 ## highlight fills by category, not value.
 
@@ -130,7 +130,7 @@ Category fills instead of values.
 Signed values around zero on the theme's diverging ramp: below zero one hue, above it the other, near zero the neutral middle.
 
 ```markdown
-<!-- @meta{layout=map, class=us diverging} -->
+<!-- @meta{map, class=us diverging} -->
 
 ## diverging colors each state by which way it moved.
 
@@ -148,7 +148,7 @@ Signed values around zero on the theme's diverging ramp: below zero one hue, abo
 The Robinson projection swap.
 
 ```markdown
-<!-- @meta{layout=map, class=robinson} -->
+<!-- @meta{map, class=robinson} -->
 
 ## robinson swaps the projection.
 
@@ -167,7 +167,7 @@ The Robinson projection swap.
 Whole blocs fill as one.
 
 ```markdown
-<!-- @meta{layout=map, class=highlight grouped} -->
+<!-- @meta{map, class=highlight grouped} -->
 
 ## grouped fills whole blocs at once.
 

@@ -1,6 +1,6 @@
 # actors
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > Roster of responsibilities owned by named actors.
 
@@ -45,7 +45,7 @@ Use to show 'who owns what' across a process, scoring policy, or org chart. Two-
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=actors} -->
+<!-- @meta{actors} -->
 
 ## Who owns each part of the process.
 

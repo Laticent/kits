@@ -1,6 +1,6 @@
 # funnel
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > Tapering stages that show where a flow drops off, with the conversion rate between each.
 
@@ -48,7 +48,7 @@ Use for a pipeline that narrows — a sales / conversion funnel, a hiring or gra
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=funnel} -->
+<!-- @meta{funnel} -->
 
 ## Where the flow drops off.
 

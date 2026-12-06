@@ -1,6 +1,6 @@
 # collage
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > Four to six photos of any shape packed edge to edge into a mood board, with the usual eyebrow, title, subtitle and description beside them.
 
@@ -45,7 +45,7 @@ Use when several photographs make the argument together: a product line, a site,
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=collage} -->
+<!-- @meta{collage} -->
 
 `The atelier`
 
@@ -69,7 +69,7 @@ Each pair starts as a last carved to one foot. Leather is cut by hand and finish
 Keep the photos in the order written.
 
 ```markdown
-<!-- @meta{layout=collage, class=ordered} -->
+<!-- @meta{collage, class=ordered} -->
 
 `The atelier`
 
@@ -91,7 +91,7 @@ Each pair starts as a last carved to one foot. Leather is cut by hand and finish
 Allow a small crop to close empty space.
 
 ```markdown
-<!-- @meta{layout=collage, class=fill} -->
+<!-- @meta{collage, class=fill} -->
 
 `The atelier`
 
@@ -113,7 +113,7 @@ Each pair starts as a last carved to one foot. Leather is cut by hand and finish
 Text above the photos instead of beside them.
 
 ```markdown
-<!-- @meta{layout=collage, class=above} -->
+<!-- @meta{collage, class=above} -->
 
 `The atelier`
 
@@ -135,7 +135,7 @@ Each pair starts as a last carved to one foot. Leather is cut by hand and finish
 The collage runs edge to edge. Each photo loses a share of its edges to fill the slide: about 4% on average, up to a sixth for an awkward mix.
 
 ```markdown
-<!-- @meta{layout=collage, class=bleed} -->
+<!-- @meta{collage, class=bleed} -->
 
 `The atelier`
 
@@ -157,7 +157,7 @@ Each pair starts as a last carved to one foot. Leather is cut by hand and finish
 Text on the other side.
 
 ```markdown
-<!-- @meta{layout=collage, class=mirror} -->
+<!-- @meta{collage, class=mirror} -->
 
 `The atelier`
 

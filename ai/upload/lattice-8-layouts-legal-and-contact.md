@@ -1,6 +1,6 @@
 # Lattice layouts — legal, connect
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 
 
@@ -66,7 +66,7 @@ Use when the audience needs to see how a rule descends: what the statute says, h
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=authority-chain} -->
+<!-- @meta{authority-chain} -->
 
 ## Rule name — the chain, tier by tier.
 
@@ -107,7 +107,7 @@ Use when the audience needs to see how a rule descends: what the statute says, h
 The chain forks.
 
 ```markdown
-<!-- @meta{layout=authority-chain, class=branching} -->
+<!-- @meta{authority-chain, class=branching} -->
 
 ## branching forks the chain where authority splits.
 
@@ -124,7 +124,7 @@ The chain forks.
 A breadcrumb walk.
 
 ```markdown
-<!-- @meta{layout=authority-chain, class=trail} -->
+<!-- @meta{authority-chain, class=trail} -->
 
 ## trail walks the chain as a breadcrumb.
 
@@ -147,7 +147,7 @@ A breadcrumb walk.
 Tiers weighted by force.
 
 ```markdown
-<!-- @meta{layout=authority-chain, class=pyramid} -->
+<!-- @meta{authority-chain, class=pyramid} -->
 
 ## pyramid weights the tiers by force.
 
@@ -170,7 +170,7 @@ Tiers weighted by force.
 Tiers grouped by actor.
 
 ```markdown
-<!-- @meta{layout=authority-chain, class=bracket} -->
+<!-- @meta{authority-chain, class=bracket} -->
 
 ## bracket groups the tiers by actor.
 
@@ -256,7 +256,7 @@ Use when one citation IS the slide. The blockquote carries the verbatim language
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=citation-card} -->
+<!-- @meta{citation-card} -->
 
 ## Headline framing what this citation establishes.
 
@@ -292,7 +292,7 @@ Use when one citation IS the slide. The blockquote carries the verbatim language
 The operative phrase, lifted.
 
 ```markdown
-<!-- @meta{layout=citation-card, class=pull-quote} -->
+<!-- @meta{citation-card, class=pull-quote} -->
 
 ## pull-quote lifts the operative phrase.
 
@@ -309,7 +309,7 @@ The operative phrase, lifted.
 Quote beside plain reading.
 
 ```markdown
-<!-- @meta{layout=citation-card, class=split} -->
+<!-- @meta{citation-card, class=split} -->
 
 ## split pairs the quote with its plain reading.
 
@@ -326,7 +326,7 @@ Quote beside plain reading.
 The cite in the gutter.
 
 ```markdown
-<!-- @meta{layout=citation-card, class=margin} -->
+<!-- @meta{citation-card, class=margin} -->
 
 ## margin hangs the cite in the gutter.
 
@@ -343,7 +343,7 @@ The cite in the gutter.
 Three authorities abreast.
 
 ```markdown
-<!-- @meta{layout=citation-card, class=triptych} -->
+<!-- @meta{citation-card, class=triptych} -->
 
 ## triptych sets three authorities abreast.
 
@@ -426,7 +426,7 @@ Use when many regimes need comparing across the same obligations. Cells carry th
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=obligation-matrix} -->
+<!-- @meta{obligation-matrix} -->
 
 ## Headline framing what the matrix compares.
 
@@ -463,7 +463,7 @@ Use when many regimes need comparing across the same obligations. Cells carry th
 Cells shaded by burden.
 
 ```markdown
-<!-- @meta{layout=obligation-matrix, class=heat} -->
+<!-- @meta{obligation-matrix, class=heat} -->
 
 ## heat shades the cells by burden.
 
@@ -484,7 +484,7 @@ Heat marks burden, not relief — exempt cells stay neutral.
 Regimes differ in kind.
 
 ```markdown
-<!-- @meta{layout=obligation-matrix, class=asymmetric} -->
+<!-- @meta{obligation-matrix, class=asymmetric} -->
 
 ## asymmetric admits the regimes differ in kind.
 
@@ -502,7 +502,7 @@ Each row promotes to a card with body-level breathing room.
 Cells as status words.
 
 ```markdown
-<!-- @meta{layout=obligation-matrix, class=pills} -->
+<!-- @meta{obligation-matrix, class=pills} -->
 
 ## pills spell each cell as a status word.
 
@@ -523,7 +523,7 @@ Same data, neutral chrome — the state pills carry the meaning without the heat
 One regime per band.
 
 ```markdown
-<!-- @meta{layout=obligation-matrix, class=lanes} -->
+<!-- @meta{obligation-matrix, class=lanes} -->
 
 ## lanes walks one regime per band.
 
@@ -614,7 +614,7 @@ Use to put ONE policy recommendation before lawmakers. The stance variant (`adop
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=policy-recommendation, class=adopt} -->
+<!-- @meta{policy-recommendation, class=adopt} -->
 
 ## The recommendation as a complete sentence.
 
@@ -637,7 +637,7 @@ One line naming the problem or the stakes.
 Support — green verdict badge and rail.
 
 ```markdown
-<!-- @meta{layout=policy-recommendation, class=adopt} -->
+<!-- @meta{policy-recommendation, class=adopt} -->
 
 `HB 214 · Consumer Data Protection`
 
@@ -658,7 +658,7 @@ Consumers now learn of a breach 78 days late on average.
 Conditional support — amber badge and rail.
 
 ```markdown
-<!-- @meta{layout=policy-recommendation, class=amend} -->
+<!-- @meta{policy-recommendation, class=amend} -->
 
 `SB 88 · Algorithmic Hiring`
 
@@ -679,7 +679,7 @@ Post-hoc audits catch bias only after applicants are screened out.
 Against — red verdict badge and rail.
 
 ```markdown
-<!-- @meta{layout=policy-recommendation, class=oppose} -->
+<!-- @meta{policy-recommendation, class=oppose} -->
 
 `AB 402 · Encryption Backdoors`
 
@@ -700,7 +700,7 @@ A state-held decryption key is a single point of failure for every resident's da
 Study first — neutral badge and rail.
 
 ```markdown
-<!-- @meta{layout=policy-recommendation, class=defer} -->
+<!-- @meta{policy-recommendation, class=defer} -->
 
 `HR 19 · Municipal Facial Recognition`
 
@@ -788,7 +788,7 @@ Use when a quarter's regulatory motion needs a single-slide digest. Each row car
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=regulatory-update} -->
+<!-- @meta{regulatory-update} -->
 
 ## Headline naming the period or theme.
 
@@ -830,7 +830,7 @@ Use when a quarter's regulatory motion needs a single-slide digest. Each row car
 Ordered by effective date.
 
 ```markdown
-<!-- @meta{layout=regulatory-update, class=timeline} -->
+<!-- @meta{regulatory-update, class=timeline} -->
 
 ## timeline orders the changes by effective date.
 
@@ -859,7 +859,7 @@ Ordered by effective date.
 Ranked by exposure.
 
 ```markdown
-<!-- @meta{layout=regulatory-update, class=priority} -->
+<!-- @meta{regulatory-update, class=priority} -->
 
 ## priority ranks the changes by exposure.
 
@@ -884,7 +884,7 @@ Ranked by exposure.
 One tile per change.
 
 ```markdown
-<!-- @meta{layout=regulatory-update, class=cards} -->
+<!-- @meta{regulatory-update, class=cards} -->
 
 ## cards deals each change its own tile.
 
@@ -913,7 +913,7 @@ One tile per change.
 Changed versus stayed.
 
 ```markdown
-<!-- @meta{layout=regulatory-update, class=diff-bands} -->
+<!-- @meta{regulatory-update, class=diff-bands} -->
 
 ## diff-bands shades what changed versus stayed.
 
@@ -1017,7 +1017,7 @@ Under a variant, a slot changes shape:
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=statute-stack} -->
+<!-- @meta{statute-stack} -->
 
 ## Jurisdiction comparison framing the three obligations.
 
@@ -1057,7 +1057,7 @@ Under a variant, a slot changes shape:
 Ordered by supremacy.
 
 ```markdown
-<!-- @meta{layout=statute-stack, class=hierarchy} -->
+<!-- @meta{statute-stack, class=hierarchy} -->
 
 ## hierarchy orders the stack by supremacy.
 
@@ -1074,7 +1074,7 @@ Ordered by supremacy.
 Full-width strips.
 
 ```markdown
-<!-- @meta{layout=statute-stack, class=bands} -->
+<!-- @meta{statute-stack, class=bands} -->
 
 ## bands strips each jurisdiction full-width.
 
@@ -1091,7 +1091,7 @@ Full-width strips.
 Which law yields.
 
 ```markdown
-<!-- @meta{layout=statute-stack, class=preemption} -->
+<!-- @meta{statute-stack, class=preemption} -->
 
 ## preemption marks which law yields.
 
@@ -1108,7 +1108,7 @@ Which law yields.
 One column stack.
 
 ```markdown
-<!-- @meta{layout=statute-stack, class=lane} -->
+<!-- @meta{statute-stack, class=lane} -->
 
 ## lane runs the stack in one column.
 
@@ -1179,7 +1179,7 @@ Use as the "scan to add me" close or a speaker-intro slide. The QR encodes a vCa
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=contact} -->
+<!-- @meta{contact} -->
 
 ## Add me.
 
@@ -1247,7 +1247,7 @@ Printed QR gift card. `tools/gift-cards.mjs` writes one card per slide at the `c
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=gift-card} -->
+<!-- @meta{gift-card} -->
 
 `A deck on us`
 
@@ -1314,7 +1314,7 @@ Use to get a room onto the Wi-Fi without reading a password aloud. The QR encode
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=wifi} -->
+<!-- @meta{wifi} -->
 
 `Room Wi-Fi`
 

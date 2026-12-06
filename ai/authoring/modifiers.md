@@ -1,13 +1,13 @@
 # Universal modifiers
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 The core class tokens no layout has to declare. Nearly every layout honors them (the poster
 layouts `contact`, `wifi`, `gift-card` and `video` do not render several). Compose them in
 the record's `class` field, space-separated:
 
 ```
-<!-- @meta{layout=cards-grid, class=dark tone-warn insight-the-ask} -->
+<!-- @meta{cards-grid, class=dark tone-warn insight-the-ask} -->
 ```
 
 This page lists the 62 core tokens, in 11 groups; a layout never has to declare them.

@@ -1,6 +1,6 @@
 # gantt
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > Gantt chart — task bars across a date axis.
 
@@ -61,7 +61,7 @@ Use for project plans with overlapping or staggered tasks. Each task is a bar on
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=gantt} -->
+<!-- @meta{gantt} -->
 
 `[{Timeline, 2026 Q1 .. 2026 Q4, today=Q3}]`
 

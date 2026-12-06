@@ -1,16 +1,16 @@
 # Lattice for AI
 
 **Lattice turns plain Markdown into boardroom-quality slides.** One layout per slide,
-chosen with `<!-- @meta{layout=NAME} -->`; slides separated by a line containing only `---`.
+chosen with `<!-- @meta{NAME} -->`; slides separated by a line containing only `---`.
 
 This kit teaches any model to write them, and `npx @laticent/lattice deck.md deck.pdf`
 renders the result. Nothing vendor-specific.
 
 ## An agent that can read files: start here
 
-Read [`start.md`](./start.md) (990 tokens). It is the short contract: the file shape, what a
+Read [`start.md`](./start.md) (981 tokens). It is the short contract: the file shape, what a
 good deck is, the rules, the common layouts, the modifiers, and how to check and render.
-[`layouts.md`](./layouts.md) (10,655 tokens) has every layout, part and skeleton. Then open
+[`layouts.md`](./layouts.md) (10,590 tokens) has every layout, part and skeleton. Then open
 `components/<name>.md` for each layout you use.
 
 ## Setting the kit up in a product
@@ -31,7 +31,7 @@ to upload**. Nothing else is required to get a working setup.
 
 ## In a hurry
 
-Paste [`paste/lattice-instructions-solo.md`](./paste/lattice-instructions-solo.md) (9,066 characters)
+Paste [`paste/lattice-instructions-solo.md`](./paste/lattice-instructions-solo.md) (8,877 characters)
 into any chat and ask for a deck. It is self-contained — 19 layouts with their real
 skeletons, the rules that break a deck, and a worked example. Nothing to upload.
 
@@ -44,7 +44,7 @@ skeletons, the rules that break a deck, and a worked example. Nothing to upload.
 | [`upload/`](./upload/) | Ten knowledge files, ready to drag into a knowledge uploader |
 | [`repo/`](./repo/) | Drop-ins for a coding agent — `AGENTS.md`, `CLAUDE.md`, a Cursor rule, a skill |
 | [`plugin/`](./plugin/) | The same skill as an installable Claude Code plugin |
-| [`examples/`](./examples/) | Five complete, renderable decks, each also as a `.txt` copy that a Markdown preview shows with its `@meta{layout=…}` records |
+| [`examples/`](./examples/) | Five complete, renderable decks, each also as a `.txt` copy that a Markdown preview shows with its `@meta{…}` records |
 | [`render/`](./render/) | How to turn a finished `.md` into a PDF |
 | [`review/`](./review/) | A runnable checker — code, not a model |
 | [`components/`](./components/) | The deep reference — all 80 layouts, one file each |
@@ -60,11 +60,11 @@ discards folders. Both exist because those two consumers cannot be served by one
 
 | Reading… | ~tokens |
 |---|---|
-| `start.md` — the short contract, 19 common layouts (exact o200k count) | **990** |
-| `layouts.md` — all 80 layouts, every part and skeleton (exact o200k count) | 10,655 |
-| `paste/lattice-instructions-solo.md` — 19 layouts, self-contained, for a small model | ~2.3k |
-| the authoring path: canon → rules → picker | **~9.4k** once |
-| …then one `components/<name>.md` per layout you use | + ~2.3k each |
+| `start.md` — the short contract, 19 common layouts (exact o200k count) | **981** |
+| `layouts.md` — all 80 layouts, every part and skeleton (exact o200k count) | 10,590 |
+| `paste/lattice-instructions-solo.md` — 19 layouts, self-contained, for a small model | ~2.2k |
+| the authoring path: canon → rules → picker | **~9.3k** once |
+| …then one `components/<name>.md` per layout you use | + ~2.2k each |
 | drafting a whole deck in one pass: canon → primer | ~28k |
 | creating a theme, component, finish or lens | 1.8k–6.2k each |
 

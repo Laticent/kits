@@ -7,7 +7,7 @@ Read these in order. The first one matters most.
    stereotyped bookends. Ends with the traps a reviewer flags, each with its fix. This is
    what the Lattice Studio sends its own model on every turn. **If you read one file
    before writing slides, read this one.**
-2. **[`rules.md`](./rules.md)** (~1.2k tokens) — the mechanics that apply to every slide:
+2. **[`rules.md`](./rules.md)** (~1.1k tokens) — the mechanics that apply to every slide:
    how classes compose, how card layouts nest, what a title slide is.
 3. **[`../components/`](../components/)** — pick the layout, then author it from its own file.
 4. **[`../review/`](../review/)** — run the checker before you hand it over.

@@ -1,6 +1,6 @@
 # piechart
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > Pie or donut chart with legend — proportional wedges.
 
@@ -55,7 +55,7 @@ Use for part-to-whole breakdowns with three to six slices. Add the `donut` modif
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=piechart, class=donut} -->
+<!-- @meta{piechart, class=donut} -->
 
 `Eyebrow · context`
 
@@ -90,7 +90,7 @@ Use for part-to-whole breakdowns with three to six slices. Add the `donut` modif
 The center carries the total.
 
 ```markdown
-<!-- @meta{layout=piechart, class=donut} -->
+<!-- @meta{piechart, class=donut} -->
 
 `H1 2026 · 1,840 person-hours`
 

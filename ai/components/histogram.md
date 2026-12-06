@@ -1,6 +1,6 @@
 # histogram
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > One quantity cut into bands that join end to end: each bar is as wide as its band and its area is the band's share, with an optional log axis for bands that widen toward the tail.
 
@@ -48,7 +48,7 @@ Use when the question is how a quantity is spread: annual losses, claim sizes, d
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=histogram} -->
+<!-- @meta{histogram} -->
 
 ## Most values sit in the first band.
 

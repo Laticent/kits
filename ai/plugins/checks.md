@@ -1,11 +1,11 @@
 # checks
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 The six answers a criterion can have, drawn as a disc:
 
 ```markdown
-<!-- @meta{layout=verdict-grid} -->
+<!-- @meta{verdict-grid} -->
 
 - Build in-house
   - [x] Certified

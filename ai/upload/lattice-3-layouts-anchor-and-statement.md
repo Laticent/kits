@@ -68,7 +68,7 @@ Last slide of every deck. Restates the takeaway or call-to-action. Drops the pag
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=closing} -->
+<!-- @meta{closing} -->
 
 ## Closing takeaway or call to action
 
@@ -97,7 +97,7 @@ Last slide of every deck. Restates the takeaway or call-to-action. Drops the pag
 Scan to take the deck with you.
 
 ```markdown
-<!-- @meta{layout=closing, class=qr} -->
+<!-- @meta{closing, class=qr} -->
 
 `closing qr`
 
@@ -114,7 +114,7 @@ The payload bullet renders as a QR code sized for the back row.
 Ends on a reference list — see also, next steps.
 
 ```markdown
-<!-- @meta{layout=closing, class=silent index} -->
+<!-- @meta{closing, class=silent index} -->
 
 ## Where to go next.
 
@@ -130,7 +130,7 @@ Ends on a reference list — see also, next steps.
 Mirrors title's generated gradient bar — the deck's color story, one last time.
 
 ```markdown
-<!-- @meta{layout=closing, class=silent spectrum} -->
+<!-- @meta{closing, class=silent spectrum} -->
 
 ## The closing echoes the same six-step spectrum.
 
@@ -142,7 +142,7 @@ Mirrors title's generated gradient bar — the deck's color story, one last time
 A heavy rule over the title, set left.
 
 ```markdown
-<!-- @meta{layout=closing, class=silent cover-masthead} -->
+<!-- @meta{closing, class=silent cover-masthead} -->
 
 ## The back cover composes as a masthead.
 
@@ -154,7 +154,7 @@ A heavy rule over the title, set left.
 A small-caps title over a double rule.
 
 ```markdown
-<!-- @meta{layout=closing, class=silent cover-ledger} -->
+<!-- @meta{closing, class=silent cover-ledger} -->
 
 ## The back cover composes as a ledger.
 
@@ -166,7 +166,7 @@ A small-caps title over a double rule.
 An accent column at the right edge, the title set left.
 
 ```markdown
-<!-- @meta{layout=closing, class=silent cover-column} -->
+<!-- @meta{closing, class=silent cover-column} -->
 
 ## The back cover composes as a column.
 
@@ -178,7 +178,7 @@ An accent column at the right edge, the title set left.
 A gallery wall label: a smaller title low on the left under a hairline.
 
 ```markdown
-<!-- @meta{layout=closing, class=silent cover-label} -->
+<!-- @meta{closing, class=silent cover-label} -->
 
 ## The back cover composes as a label.
 
@@ -190,7 +190,7 @@ A gallery wall label: a smaller title low on the left under a hairline.
 A stage-size centered title.
 
 ```markdown
-<!-- @meta{layout=closing, class=silent cover-stage} -->
+<!-- @meta{closing, class=silent cover-stage} -->
 
 ## Thank you.
 
@@ -202,7 +202,7 @@ A stage-size centered title.
 The title boxed in a keyline.
 
 ```markdown
-<!-- @meta{layout=closing, class=silent cover-frame} -->
+<!-- @meta{closing, class=silent cover-frame} -->
 
 ## The back cover composes as a frame.
 
@@ -214,7 +214,7 @@ The title boxed in a keyline.
 A giant title set left.
 
 ```markdown
-<!-- @meta{layout=closing, class=silent cover-poster} -->
+<!-- @meta{closing, class=silent cover-poster} -->
 
 ## Make it yours.
 
@@ -288,7 +288,7 @@ Marks the start of a major section. Use sparingly — every divider is a context
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=divider} -->
+<!-- @meta{divider} -->
 
 `Section 01`
 
@@ -317,7 +317,7 @@ Marks the start of a major section. Use sparingly — every divider is a context
 Masthead — the running section number over a hairline, top-left.
 
 ```markdown
-<!-- @meta{layout=divider, class=silent numbered} -->
+<!-- @meta{divider, class=silent numbered} -->
 
 `divider numbered`
 
@@ -329,7 +329,7 @@ Masthead — the running section number over a hairline, top-left.
 Bright canvas, sentence-length waypoint.
 
 ```markdown
-<!-- @meta{layout=divider, class=light} -->
+<!-- @meta{divider, class=light} -->
 
 `divider light`
 
@@ -341,7 +341,7 @@ Bright canvas, sentence-length waypoint.
 The payload bullet becomes a code.
 
 ```markdown
-<!-- @meta{layout=divider, class=qr} -->
+<!-- @meta{divider, class=qr} -->
 
 `divider qr`
 
@@ -411,7 +411,7 @@ First slide of every deck. Sets the topic and the visual tone. Drops the running
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=title} -->
+<!-- @meta{title} -->
 
 # Deck title goes here
 
@@ -441,7 +441,7 @@ One-line subtitle that frames the deck.
 A generated gradient bar below the subtitle, in the theme's own six-step palette.
 
 ```markdown
-<!-- @meta{layout=title, class=silent spectrum} -->
+<!-- @meta{title, class=silent spectrum} -->
 
 # A deck built on a color-coded spectrum.
 
@@ -455,7 +455,7 @@ The title echoes the same six-step story the deck's own components carry.
 A heavy rule over the title, set left.
 
 ```markdown
-<!-- @meta{layout=title, class=silent cover-masthead} -->
+<!-- @meta{title, class=silent cover-masthead} -->
 
 # The cover composes as a masthead.
 
@@ -469,7 +469,7 @@ The heading sits under a heavy rule as wide as its measure.
 A small-caps title over a double rule.
 
 ```markdown
-<!-- @meta{layout=title, class=silent cover-ledger} -->
+<!-- @meta{title, class=silent cover-ledger} -->
 
 # The cover composes as a ledger.
 
@@ -483,7 +483,7 @@ Small capitals over a double rule, centered.
 An accent column at the right edge, the title set left.
 
 ```markdown
-<!-- @meta{layout=title, class=silent cover-column} -->
+<!-- @meta{title, class=silent cover-column} -->
 
 # The cover composes as a column.
 
@@ -497,7 +497,7 @@ The accent column runs between the header and footer bands.
 A gallery wall label: a smaller title low on the left under a hairline.
 
 ```markdown
-<!-- @meta{layout=title, class=silent cover-label} -->
+<!-- @meta{title, class=silent cover-label} -->
 
 # The cover composes as a label.
 
@@ -511,7 +511,7 @@ A quiet caption sits under the hairline, the way a museum labels a work.
 A stage-size centered title.
 
 ```markdown
-<!-- @meta{layout=title, class=silent cover-stage} -->
+<!-- @meta{title, class=silent cover-stage} -->
 
 # Built for the back row.
 
@@ -525,7 +525,7 @@ One short line, sized for the back of the hall.
 The title boxed in a keyline.
 
 ```markdown
-<!-- @meta{layout=title, class=silent cover-frame} -->
+<!-- @meta{title, class=silent cover-frame} -->
 
 # The cover composes as a frame.
 
@@ -539,7 +539,7 @@ The keyline follows the deck's rule weight.
 A giant title set left.
 
 ```markdown
-<!-- @meta{layout=title, class=silent cover-poster} -->
+<!-- @meta{title, class=silent cover-poster} -->
 
 # Say it loud.
 
@@ -619,7 +619,7 @@ Marks a topic WITHIN a section, where `divider` marks the boundary BETWEEN secti
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=topic} -->
+<!-- @meta{topic} -->
 
 `Section 02 · Unit economics`
 
@@ -651,7 +651,7 @@ Fourteen months blended, against a nine-month plan.
 One flat canvas. The claim becomes the display line, the name a label on a rule, and a mono basis line states what the claim rests on.
 
 ```markdown
-<!-- @meta{layout=topic, class=fact} -->
+<!-- @meta{topic, class=fact} -->
 
 `Section 02 · Unit economics`
 
@@ -722,7 +722,7 @@ Use to make one metric land. The number should be the headline — supporting te
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=big-number} -->
+<!-- @meta{big-number} -->
 
 `Optional eyebrow`
 
@@ -771,7 +771,7 @@ Every variant rendered, with a live preview and an in-browser editor:
 
 **Tags** `walkthrough` · `overview` · `summary`
 
-The catch-all for explanatory content that doesn't fit a more structured layout. Resist using it when a more specific component (cards-grid, stats, compare-prose) would shape the content better. **`content` is also the DEFAULT**: a slide that names no component at all resolves to it (#1292), so writing nothing and writing `@meta{layout=content}` are the same thing. That is why its prose reads at the body tier rather than the slide-statement tier — it has to sit correctly beside a Key Insight, a below-note and a table, all of which are body-tier.
+The catch-all for explanatory content that doesn't fit a more structured layout. Resist using it when a more specific component (cards-grid, stats, compare-prose) would shape the content better. **`content` is also the DEFAULT**: a slide that names no component at all resolves to it (#1292), so writing nothing and writing `@meta{content}` are the same thing. That is why its prose reads at the body tier rather than the slide-statement tier — it has to sit correctly beside a Key Insight, a below-note and a table, all of which are body-tier.
 
 ### Agent contract
 
@@ -789,7 +789,7 @@ The catch-all for explanatory content that doesn't fit a more structured layout.
 #### Common mistakes
 
 - **Nesting a second level of bullets to add sub-points, expecting them to read with the same weight as the top level.** A nested list steps DOWN one type tier (top level is --fs-body, nested is --fs-body-compact) — nested items read as supporting asides, not equal peers. If the items should carry equal weight, keep them all at the top level.
-- **Expecting a trailing paragraph to stay body copy after a list or a table.** It is promoted to a below-note — hairline rule, muted ink. A paragraph after a PARAGRAPH is never promoted, so ordinary prose is unaffected. When the trailing sentence really is the conclusion of the list rather than a footnote to it, add `no-note` to the slide's class (`@meta{layout=content, class=no-note}`) and it stays body copy. A deck-wide `class: no-note` in front matter works too, and reaches every slide — including the ones that set their own class (on the Lattice engine; in a deck Marp renders, put it in the settings block).
+- **Expecting a trailing paragraph to stay body copy after a list or a table.** It is promoted to a below-note — hairline rule, muted ink. A paragraph after a PARAGRAPH is never promoted, so ordinary prose is unaffected. When the trailing sentence really is the conclusion of the list rather than a footnote to it, add `no-note` to the slide's class (`@meta{content, class=no-note}`) and it stays body copy. A deck-wide `class: no-note` in front matter works too, and reaches every slide — including the ones that set their own class (on the Lattice engine; in a deck Marp renders, put it in the settings block).
 
 ### When to use
 
@@ -806,7 +806,7 @@ The catch-all for explanatory content that doesn't fit a more structured layout.
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=content} -->
+<!-- @meta{content} -->
 
 ## Slide heading.
 
@@ -903,7 +903,7 @@ Use when a deck needs to introduce an ORDERED vocabulary — a maturity ladder, 
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=premise} -->
+<!-- @meta{premise} -->
 
 ## The claim the ledger exists to support.
 
@@ -994,7 +994,7 @@ Use to land a phrase verbatim — customer voice, expert claim, mission statemen
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=quote} -->
+<!-- @meta{quote} -->
 
 > The quoted sentence sits here, kept short enough to read in one breath.
 
@@ -1023,7 +1023,7 @@ Use to land a phrase verbatim — customer voice, expert claim, mission statemen
 No card, no quotation marks — a plain display-scale line.
 
 ```markdown
-<!-- @meta{layout=quote, class=bare} -->
+<!-- @meta{quote, class=bare} -->
 
 > The difference between a senior engineer and a staff engineer isn't what they ship — it's how they think about what to ship.
 
@@ -1117,7 +1117,7 @@ Under a variant, a slot changes shape:
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=split-panel} -->
+<!-- @meta{split-panel} -->
 
 `Eyebrow context`
 
@@ -1155,7 +1155,7 @@ One-sentence framing paragraph explaining what the points cover.
 Light panel behind one hero number.
 
 ```markdown
-<!-- @meta{layout=split-panel, class=metric} -->
+<!-- @meta{split-panel, class=metric} -->
 
 `split-panel metric`
 
@@ -1174,7 +1174,7 @@ Words per item — the budget this layout holds its supporting column to.
 Half the slide to one quotation.
 
 ```markdown
-<!-- @meta{layout=split-panel, class=pullquote} -->
+<!-- @meta{split-panel, class=pullquote} -->
 
 > pullquote gives half the slide to one voice, and the other half to what it means.
 
@@ -1191,7 +1191,7 @@ Half the slide to one quotation.
 The panel anchors a numbered phase.
 
 ```markdown
-<!-- @meta{layout=split-panel, class=steps} -->
+<!-- @meta{split-panel, class=steps} -->
 
 `02`
 
@@ -1212,7 +1212,7 @@ The left panel anchors a phase; the column numbers its moves.
 Accent panel, letterform, h3 rubric.
 
 ```markdown
-<!-- @meta{layout=split-panel, class=watermark} -->
+<!-- @meta{split-panel, class=watermark} -->
 
 ## Watermark
 
@@ -1231,7 +1231,7 @@ Accent panel, letterform, h3 rubric.
 Scenario signal + two paired proof cards, filling the column top to bottom. Narrows the claim panel to 31% and steps the claim heading to the h2 tier — the evidence side carries three stacked regions where the base carries one list.
 
 ```markdown
-<!-- @meta{layout=split-panel, class=proof} -->
+<!-- @meta{split-panel, class=proof} -->
 
 `Level 1 · Remembering`
 
@@ -1252,7 +1252,7 @@ Scenario signal + two paired proof cards, filling the column top to bottom. Narr
 Composes with `proof`: the signal reads as a quoted card, the two proof points read as plain top-rule pillars — the sequence's climactic, most-earned entry.
 
 ```markdown
-<!-- @meta{layout=split-panel, class=capstone} -->
+<!-- @meta{split-panel, class=capstone} -->
 
 `Level 6 · Creating`
 
@@ -1273,7 +1273,7 @@ Composes with `proof`: the signal reads as a quoted card, the two proof points r
 Featured panel moves right.
 
 ```markdown
-<!-- @meta{layout=split-panel, class=mirror} -->
+<!-- @meta{split-panel, class=mirror} -->
 
 `split-panel mirror`
 
@@ -1292,7 +1292,7 @@ Same anatomy, flipped — for when the deck's rhythm wants the claim to land lat
 Payload bullet becomes a code.
 
 ```markdown
-<!-- @meta{layout=split-panel, class=qr} -->
+<!-- @meta{split-panel, class=qr} -->
 
 `split-panel qr`
 
@@ -1309,7 +1309,7 @@ A bare URL auto-resolves; the caption line labels the scan.
 Override: pins this slide to the theme's categorical slot #1 — the claim panel's fill, and under `proof` the checkpoint labels' ink. Normally unnecessary — `proof` slides are tinted automatically by deck order.
 
 ```markdown
-<!-- @meta{layout=split-panel, class=cat-1} -->
+<!-- @meta{split-panel, class=cat-1} -->
 
 `Stage 1 of 8`
 
@@ -1326,7 +1326,7 @@ Override: pins this slide to the theme's categorical slot #1 — the claim panel
 Override: pins this slide to the theme's categorical slot #2 — the claim panel's fill, and under `proof` the checkpoint labels' ink. Normally unnecessary — `proof` slides are tinted automatically by deck order.
 
 ```markdown
-<!-- @meta{layout=split-panel, class=cat-2} -->
+<!-- @meta{split-panel, class=cat-2} -->
 
 `Stage 2 of 8`
 
@@ -1343,7 +1343,7 @@ Override: pins this slide to the theme's categorical slot #2 — the claim panel
 Override: pins this slide to the theme's categorical slot #3 — the claim panel's fill, and under `proof` the checkpoint labels' ink. Normally unnecessary — `proof` slides are tinted automatically by deck order.
 
 ```markdown
-<!-- @meta{layout=split-panel, class=cat-3} -->
+<!-- @meta{split-panel, class=cat-3} -->
 
 `Stage 3 of 8`
 
@@ -1360,7 +1360,7 @@ Override: pins this slide to the theme's categorical slot #3 — the claim panel
 Override: pins this slide to the theme's categorical slot #4 — the claim panel's fill, and under `proof` the checkpoint labels' ink. Normally unnecessary — `proof` slides are tinted automatically by deck order.
 
 ```markdown
-<!-- @meta{layout=split-panel, class=cat-4} -->
+<!-- @meta{split-panel, class=cat-4} -->
 
 `Stage 4 of 8`
 
@@ -1377,7 +1377,7 @@ Override: pins this slide to the theme's categorical slot #4 — the claim panel
 Override: pins this slide to the theme's categorical slot #5 — the claim panel's fill, and under `proof` the checkpoint labels' ink. Normally unnecessary — `proof` slides are tinted automatically by deck order.
 
 ```markdown
-<!-- @meta{layout=split-panel, class=cat-5} -->
+<!-- @meta{split-panel, class=cat-5} -->
 
 `Stage 5 of 8`
 
@@ -1394,7 +1394,7 @@ Override: pins this slide to the theme's categorical slot #5 — the claim panel
 Override: pins this slide to the theme's categorical slot #6 — the claim panel's fill, and under `proof` the checkpoint labels' ink. Normally unnecessary — `proof` slides are tinted automatically by deck order.
 
 ```markdown
-<!-- @meta{layout=split-panel, class=cat-6} -->
+<!-- @meta{split-panel, class=cat-6} -->
 
 `Stage 6 of 8`
 
@@ -1411,7 +1411,7 @@ Override: pins this slide to the theme's categorical slot #6 — the claim panel
 Override: pins this slide to the theme's categorical slot #7 — the claim panel's fill, and under `proof` the checkpoint labels' ink. Normally unnecessary — `proof` slides are tinted automatically by deck order.
 
 ```markdown
-<!-- @meta{layout=split-panel, class=cat-7} -->
+<!-- @meta{split-panel, class=cat-7} -->
 
 `Stage 7 of 8`
 
@@ -1428,7 +1428,7 @@ Override: pins this slide to the theme's categorical slot #7 — the claim panel
 Override: pins this slide to the theme's categorical slot #8 — the claim panel's fill, and under `proof` the checkpoint labels' ink. Normally unnecessary — `proof` slides are tinted automatically by deck order.
 
 ```markdown
-<!-- @meta{layout=split-panel, class=cat-8} -->
+<!-- @meta{split-panel, class=cat-8} -->
 
 `Stage 8 of 8`
 
@@ -1445,7 +1445,7 @@ Override: pins this slide to the theme's categorical slot #8 — the claim panel
 Narrows the panel to 0.8 of the variant's width; the supporting column takes the room.
 
 ```markdown
-<!-- @meta{layout=split-panel, class=panel-narrow} -->
+<!-- @meta{split-panel, class=panel-narrow} -->
 
 `split-panel panel-narrow`
 
@@ -1464,7 +1464,7 @@ The panel still carries the claim; the column carries the detail.
 Widens the panel to 1.3 of the variant's width (at most 62%); for a claim that is the argument.
 
 ```markdown
-<!-- @meta{layout=split-panel, class=panel-wide} -->
+<!-- @meta{split-panel, class=panel-wide} -->
 
 `split-panel panel-wide`
 

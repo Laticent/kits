@@ -1,6 +1,6 @@
 # pricing
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > Side-by-side plan tiers with prices, feature checklists, and one recommended column.
 
@@ -52,7 +52,7 @@ Use for the plans / packages slide — two to four tiers compared on price and f
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=pricing} -->
+<!-- @meta{pricing} -->
 
 ## Pick the plan that fits the team.
 
@@ -93,7 +93,7 @@ Use for the plans / packages slide — two to four tiers compared on price and f
 A pair of plans, head to head.
 
 ```markdown
-<!-- @meta{layout=pricing, class=two} -->
+<!-- @meta{pricing, class=two} -->
 
 ## two sets a pair of plans head to head.
 
@@ -112,7 +112,7 @@ A pair of plans, head to head.
 The whole ladder, compact.
 
 ```markdown
-<!-- @meta{layout=pricing, class=four compact} -->
+<!-- @meta{pricing, class=four compact} -->
 
 ## four compact fits the whole ladder.
 

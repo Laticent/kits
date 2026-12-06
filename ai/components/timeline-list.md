@@ -1,6 +1,6 @@
 # timeline-list
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > Date-stamped event list rendered as a horizontal spine — a dot per event with its date pill above and title, status pill, and body stacked below.
 
@@ -45,7 +45,7 @@ Use for milestone history or annotated timelines. Each event sits on a left-to-r
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=timeline-list} -->
+<!-- @meta{timeline-list} -->
 
 `Eyebrow · context`
 

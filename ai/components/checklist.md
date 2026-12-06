@@ -1,6 +1,6 @@
 # checklist
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > Items with state markers — done, partial, failed, unknown, to do, skipped.
 
@@ -45,7 +45,7 @@ Use for completion reports, readiness audits, or pre-flight checks. State marker
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=checklist} -->
+<!-- @meta{checklist} -->
 
 ## Pre-launch readiness.
 

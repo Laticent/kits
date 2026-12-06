@@ -1,6 +1,6 @@
 # big-number
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > Single oversized number as the focal claim.
 
@@ -44,7 +44,7 @@ Use to make one metric land. The number should be the headline — supporting te
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=big-number} -->
+<!-- @meta{big-number} -->
 
 `Optional eyebrow`
 

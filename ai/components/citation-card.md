@@ -1,6 +1,6 @@
 # citation-card
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > Single authoritative reference — heading + citation + verbatim quote + plain-English gloss.
 
@@ -52,7 +52,7 @@ Use when one citation IS the slide. The blockquote carries the verbatim language
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=citation-card} -->
+<!-- @meta{citation-card} -->
 
 ## Headline framing what this citation establishes.
 
@@ -88,7 +88,7 @@ Use when one citation IS the slide. The blockquote carries the verbatim language
 The operative phrase, lifted.
 
 ```markdown
-<!-- @meta{layout=citation-card, class=pull-quote} -->
+<!-- @meta{citation-card, class=pull-quote} -->
 
 ## pull-quote lifts the operative phrase.
 
@@ -105,7 +105,7 @@ The operative phrase, lifted.
 Quote beside plain reading.
 
 ```markdown
-<!-- @meta{layout=citation-card, class=split} -->
+<!-- @meta{citation-card, class=split} -->
 
 ## split pairs the quote with its plain reading.
 
@@ -122,7 +122,7 @@ Quote beside plain reading.
 The cite in the gutter.
 
 ```markdown
-<!-- @meta{layout=citation-card, class=margin} -->
+<!-- @meta{citation-card, class=margin} -->
 
 ## margin hangs the cite in the gutter.
 
@@ -139,7 +139,7 @@ The cite in the gutter.
 Three authorities abreast.
 
 ```markdown
-<!-- @meta{layout=citation-card, class=triptych} -->
+<!-- @meta{citation-card, class=triptych} -->
 
 ## triptych sets three authorities abreast.
 

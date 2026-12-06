@@ -1,6 +1,6 @@
 # quadrant
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > Native 2×2 scatter chart — items plotted on two continuous axes.
 
@@ -60,7 +60,7 @@ Use to position items by two numeric attributes (cost × value, effort × impact
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=quadrant} -->
+<!-- @meta{quadrant} -->
 
 `[{Effort, 0..10}, {Reach, 0..100}]`
 
@@ -106,7 +106,7 @@ Effort estimated in story-points; reach as percent of addressable teams.
 A third value sizes each point.
 
 ```markdown
-<!-- @meta{layout=quadrant, class=bubble} -->
+<!-- @meta{quadrant, class=bubble} -->
 
 `[{Effort, 0..10}, {Reach, 0..100}]`
 
@@ -129,7 +129,7 @@ A third value sizes each point.
 Arrows show where points moved from.
 
 ```markdown
-<!-- @meta{layout=quadrant, class=trail} -->
+<!-- @meta{quadrant, class=trail} -->
 
 `[{Effort, 0..10}, {Reach, 0..100}]`
 
@@ -149,7 +149,7 @@ Arrows show where points moved from.
 Points color by group.
 
 ```markdown
-<!-- @meta{layout=quadrant, class=cohort} -->
+<!-- @meta{quadrant, class=cohort} -->
 
 `[{Effort, 0..10}, {Reach, 0..100}]`
 
@@ -174,7 +174,7 @@ Points color by group.
 The lines that matter, drawn.
 
 ```markdown
-<!-- @meta{layout=quadrant, class=threshold} -->
+<!-- @meta{quadrant, class=threshold} -->
 
 `[{Effort, 0..10, 5}, {Reach, 0..100, 50}]`
 
@@ -196,7 +196,7 @@ The lines that matter, drawn.
 All four quadrants named.
 
 ```markdown
-<!-- @meta{layout=quadrant, class=magic} -->
+<!-- @meta{quadrant, class=magic} -->
 
 `[{Completeness of vision, 0..100}, {Ability to execute, 0..100}]`
 
@@ -218,7 +218,7 @@ All four quadrants named.
 Just the points.
 
 ```markdown
-<!-- @meta{layout=quadrant, class=minimal} -->
+<!-- @meta{quadrant, class=minimal} -->
 
 `[{Effort, 0..10}, {Reach, 0..100}]`
 

@@ -1,6 +1,6 @@
 # closing
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > Final slide. Dark canvas mirror of title.
 
@@ -58,7 +58,7 @@ Last slide of every deck. Restates the takeaway or call-to-action. Drops the pag
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=closing} -->
+<!-- @meta{closing} -->
 
 ## Closing takeaway or call to action
 
@@ -87,7 +87,7 @@ Last slide of every deck. Restates the takeaway or call-to-action. Drops the pag
 Scan to take the deck with you.
 
 ```markdown
-<!-- @meta{layout=closing, class=qr} -->
+<!-- @meta{closing, class=qr} -->
 
 `closing qr`
 
@@ -104,7 +104,7 @@ The payload bullet renders as a QR code sized for the back row.
 Ends on a reference list — see also, next steps.
 
 ```markdown
-<!-- @meta{layout=closing, class=silent index} -->
+<!-- @meta{closing, class=silent index} -->
 
 ## Where to go next.
 
@@ -120,7 +120,7 @@ Ends on a reference list — see also, next steps.
 Mirrors title's generated gradient bar — the deck's color story, one last time.
 
 ```markdown
-<!-- @meta{layout=closing, class=silent spectrum} -->
+<!-- @meta{closing, class=silent spectrum} -->
 
 ## The closing echoes the same six-step spectrum.
 
@@ -132,7 +132,7 @@ Mirrors title's generated gradient bar — the deck's color story, one last time
 A heavy rule over the title, set left.
 
 ```markdown
-<!-- @meta{layout=closing, class=silent cover-masthead} -->
+<!-- @meta{closing, class=silent cover-masthead} -->
 
 ## The back cover composes as a masthead.
 
@@ -144,7 +144,7 @@ A heavy rule over the title, set left.
 A small-caps title over a double rule.
 
 ```markdown
-<!-- @meta{layout=closing, class=silent cover-ledger} -->
+<!-- @meta{closing, class=silent cover-ledger} -->
 
 ## The back cover composes as a ledger.
 
@@ -156,7 +156,7 @@ A small-caps title over a double rule.
 An accent column at the right edge, the title set left.
 
 ```markdown
-<!-- @meta{layout=closing, class=silent cover-column} -->
+<!-- @meta{closing, class=silent cover-column} -->
 
 ## The back cover composes as a column.
 
@@ -168,7 +168,7 @@ An accent column at the right edge, the title set left.
 A gallery wall label: a smaller title low on the left under a hairline.
 
 ```markdown
-<!-- @meta{layout=closing, class=silent cover-label} -->
+<!-- @meta{closing, class=silent cover-label} -->
 
 ## The back cover composes as a label.
 
@@ -180,7 +180,7 @@ A gallery wall label: a smaller title low on the left under a hairline.
 A stage-size centered title.
 
 ```markdown
-<!-- @meta{layout=closing, class=silent cover-stage} -->
+<!-- @meta{closing, class=silent cover-stage} -->
 
 ## Thank you.
 
@@ -192,7 +192,7 @@ A stage-size centered title.
 The title boxed in a keyline.
 
 ```markdown
-<!-- @meta{layout=closing, class=silent cover-frame} -->
+<!-- @meta{closing, class=silent cover-frame} -->
 
 ## The back cover composes as a frame.
 
@@ -204,7 +204,7 @@ The title boxed in a keyline.
 A giant title set left.
 
 ```markdown
-<!-- @meta{layout=closing, class=silent cover-poster} -->
+<!-- @meta{closing, class=silent cover-poster} -->
 
 ## Make it yours.
 

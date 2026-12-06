@@ -1,6 +1,6 @@
 # radar
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > Native radar / spider chart — items rated across multiple axes.
 
@@ -56,7 +56,7 @@ Use to compare 2–4 options across the same 4–8 criteria. Each option becomes
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=radar} -->
+<!-- @meta{radar} -->
 
 `[{Scale, 0..10}]`
 
@@ -105,7 +105,7 @@ Use to compare 2–4 options across the same 4–8 criteria. Each option becomes
 The bar the shape must clear.
 
 ```markdown
-<!-- @meta{layout=radar, class=target} -->
+<!-- @meta{radar, class=target} -->
 
 `[{Scale, 0..100}]`
 
@@ -132,7 +132,7 @@ The bar the shape must clear.
 The gap between two shapes, shaded.
 
 ```markdown
-<!-- @meta{layout=radar, class=delta} -->
+<!-- @meta{radar, class=delta} -->
 
 `[{Scale, 0..10}]`
 
@@ -157,7 +157,7 @@ The gap between two shapes, shaded.
 A reference shape overlaid.
 
 ```markdown
-<!-- @meta{layout=radar, class=benchmark} -->
+<!-- @meta{radar, class=benchmark} -->
 
 `[{Scale, 0..10}]`
 
@@ -198,7 +198,7 @@ A reference shape overlaid.
 The compass quarters, shaded.
 
 ```markdown
-<!-- @meta{layout=radar, class=quadrant} -->
+<!-- @meta{radar, class=quadrant} -->
 
 `[{Scale, 0..5}]`
 
@@ -226,7 +226,7 @@ The compass quarters, shaded.
 One radar per option.
 
 ```markdown
-<!-- @meta{layout=radar, class=small-multiples} -->
+<!-- @meta{radar, class=small-multiples} -->
 
 `[{Scale, 0..10}]`
 
@@ -263,7 +263,7 @@ One radar per option.
 Rings stripped to the shape.
 
 ```markdown
-<!-- @meta{layout=radar, class=minimal} -->
+<!-- @meta{radar, class=minimal} -->
 
 `[{Scale, 0..10}]`
 

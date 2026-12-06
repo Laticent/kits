@@ -1,6 +1,6 @@
 # diagram
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > Mermaid diagram as the slide's centerpiece.
 
@@ -44,7 +44,7 @@ Use for relational or topological visuals — flowcharts, sequence diagrams, sta
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=diagram} -->
+<!-- @meta{diagram} -->
 
 ## How signals move from input to decision.
 

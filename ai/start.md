@@ -10,7 +10,7 @@ theme: cuoio
 pagination: true
 ---
 
-<!-- @meta{layout=title, class=silent} -->
+<!-- @meta{title, class=silent} -->
 
 # Deck title goes here
 
@@ -20,7 +20,7 @@ One-line subtitle that frames the deck.
 
 ---
 
-<!-- @meta{layout=list} -->
+<!-- @meta{list} -->
 
 ## Slide heading.
 
@@ -32,14 +32,14 @@ One-line subtitle that frames the deck.
 
 ---
 
-<!-- @meta{layout=closing, class=silent} -->
+<!-- @meta{closing, class=silent} -->
 
 ## Closing takeaway or call to action
 
 `Optional eyebrow`
 ```
 
-`theme:` picks the palette; `color-mode: dark` goes dark. Slides open with a @meta{layout=} record: `<!-- @meta{layout=NAME} -->`.
+`theme:` picks the palette; `color-mode: dark` goes dark. Slides open with a @meta{NAME} record: `<!-- @meta{NAME} -->`.
 
 ## 2. What a good deck is
 
@@ -82,7 +82,7 @@ Skeletons: components/NAME.md. Nothing fits? `content` or `list`; never invent a
 
 ## 5. Modifiers
 
-As `<!-- @meta{layout=cards-grid, class=dark} -->`: `dark` (mood), `tone-pass` (tone), `insight-key` (insight); more in [authoring/modifiers.md](./authoring/modifiers.md).
+As `<!-- @meta{cards-grid, class=dark} -->`: `dark` (mood), `tone-pass` (tone), `insight-key` (insight); more in [authoring/modifiers.md](./authoring/modifiers.md).
 
 ## 6. Check, render, read more
 

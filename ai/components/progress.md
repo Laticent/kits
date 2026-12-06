@@ -1,6 +1,6 @@
 # progress
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > Horizontal progress bars — one row per item, percentage filled.
 
@@ -45,7 +45,7 @@ Use for status-tracking across multiple parallel items (project readiness, OKR p
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=progress} -->
+<!-- @meta{progress} -->
 
 `Eyebrow · context`
 

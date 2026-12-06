@@ -1,6 +1,6 @@
 # math
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 Typeset math on any slide. `$…$` renders inline, and a paragraph that is exactly `$$…$$`
 renders as a centered display equation. [KaTeX](https://katex.org/) draws both, synchronously,
@@ -20,7 +20,7 @@ figure; that component declares `"plugins": { "requires": ["math"] }`, not the o
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=math} -->
+<!-- @meta{math} -->
 
 ## The energy-mass equivalence.
 

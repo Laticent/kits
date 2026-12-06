@@ -1,6 +1,6 @@
 # cycle
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > A closed loop of 3-6 stages that returns to its start — for a process with no beginning or end, where the last stage feeds the first.
 
@@ -47,7 +47,7 @@ Use when the sequence is CIRCULAR: a natural cycle, a feedback loop, a recurring
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=cycle} -->
+<!-- @meta{cycle} -->
 
 ## The heading names the loop.
 

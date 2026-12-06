@@ -1,6 +1,6 @@
 # list-steps
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > Horizontal row of ordered step cards, each with a full description body (the `vertical` variant stacks them instead).
 
@@ -63,7 +63,7 @@ Use for richer sequential processes where each step needs a paragraph rather tha
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=list-steps} -->
+<!-- @meta{list-steps} -->
 
 ## How to roll this out.
 
@@ -100,7 +100,7 @@ Use for richer sequential processes where each step needs a paragraph rather tha
 Steps stack down the page.
 
 ```markdown
-<!-- @meta{layout=list-steps, class=vertical compact} -->
+<!-- @meta{list-steps, class=vertical compact} -->
 
 ## vertical stacks the steps down the page.
 
@@ -117,7 +117,7 @@ Steps stack down the page.
 Down-chevron tabs cascade into keyed description cards.
 
 ```markdown
-<!-- @meta{layout=list-steps, class=chevron} -->
+<!-- @meta{list-steps, class=chevron} -->
 
 ## Make the case, one stage at a time.
 
@@ -136,7 +136,7 @@ Down-chevron tabs cascade into keyed description cards.
 Tapering bands narrow onto the final stage (a qualitative funnel).
 
 ```markdown
-<!-- @meta{layout=list-steps, class=converge} -->
+<!-- @meta{list-steps, class=converge} -->
 
 ## Many concerns narrow onto one plan.
 
@@ -153,7 +153,7 @@ Tapering bands narrow onto the final stage (a qualitative funnel).
 Faint chevron watermark, eyebrow label, hero description — editorial.
 
 ```markdown
-<!-- @meta{layout=list-steps, class=ghost} -->
+<!-- @meta{list-steps, class=ghost} -->
 
 ## The argument, stated plainly.
 
@@ -170,7 +170,7 @@ Faint chevron watermark, eyebrow label, hero description — editorial.
 Steps string along a line.
 
 ```markdown
-<!-- @meta{layout=list-steps, class=timeline} -->
+<!-- @meta{list-steps, class=timeline} -->
 
 ## timeline strings the steps along a line.
 
@@ -187,7 +187,7 @@ Steps string along a line.
 Each step blocks as an era.
 
 ```markdown
-<!-- @meta{layout=list-steps, class=phase} -->
+<!-- @meta{list-steps, class=phase} -->
 
 ## phase blocks each step as an era.
 
@@ -204,7 +204,7 @@ Each step blocks as an era.
 Steps mark as checkpoints.
 
 ```markdown
-<!-- @meta{layout=list-steps, class=milestone lettered} -->
+<!-- @meta{list-steps, class=milestone lettered} -->
 
 ## milestone marks the steps as checkpoints.
 
@@ -221,7 +221,7 @@ Steps mark as checkpoints.
 Letters count the steps.
 
 ```markdown
-<!-- @meta{layout=list-steps, class=lettered} -->
+<!-- @meta{list-steps, class=lettered} -->
 
 ## lettered counts the steps with letters.
 
@@ -238,7 +238,7 @@ Letters count the steps.
 Stage tags prefix each step.
 
 ```markdown
-<!-- @meta{layout=list-steps, class=stage} -->
+<!-- @meta{list-steps, class=stage} -->
 
 ## stage prefixes each step with its stage tag.
 
@@ -255,7 +255,7 @@ Stage tags prefix each step.
 Numbers read as standings.
 
 ```markdown
-<!-- @meta{layout=list-steps, class=rank} -->
+<!-- @meta{list-steps, class=rank} -->
 
 ## rank reads the numbers as standings.
 
@@ -272,7 +272,7 @@ Numbers read as standings.
 Steps render as service tiers.
 
 ```markdown
-<!-- @meta{layout=list-steps, class=tier roman} -->
+<!-- @meta{list-steps, class=tier roman} -->
 
 ## tier renders the steps as service tiers.
 
@@ -289,7 +289,7 @@ Steps render as service tiers.
 Numerals count the phases.
 
 ```markdown
-<!-- @meta{layout=list-steps, class=phase roman} -->
+<!-- @meta{list-steps, class=phase roman} -->
 
 ## roman counts the phases in numerals.
 
@@ -306,7 +306,7 @@ Numerals count the phases.
 Centered, editorial: pill badges, serif titles, no connectors.
 
 ```markdown
-<!-- @meta{layout=list-steps, class=capsule} -->
+<!-- @meta{list-steps, class=capsule} -->
 
 ## Turn the framework into a habit.
 

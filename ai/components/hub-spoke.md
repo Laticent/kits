@@ -1,6 +1,6 @@
 # hub-spoke
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > Hub and spoke — one center, its satellites, and what flows between them.
 
@@ -69,7 +69,7 @@ Use bar or stacked-bar instead when the claim is a ranking or a share: a length 
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=hub-spoke} -->
+<!-- @meta{hub-spoke} -->
 
 `Eyebrow · context`
 
@@ -105,7 +105,7 @@ Use bar or stacked-bar instead when the claim is a ranking or a share: a length 
 Disc area carries each value.
 
 ```markdown
-<!-- @meta{layout=hub-spoke, class=sized} -->
+<!-- @meta{hub-spoke, class=sized} -->
 
 `FY2026 · Partner channel revenue · share of $120M`
 
@@ -125,7 +125,7 @@ Disc area carries each value.
 Arrowheads and stepped connector weight.
 
 ```markdown
-<!-- @meta{layout=hub-spoke, class=flow-out} -->
+<!-- @meta{hub-spoke, class=flow-out} -->
 
 `Memphis distribution center · Pallets per week`
 
@@ -145,7 +145,7 @@ Arrowheads and stepped connector weight.
 Heads point at the hub.
 
 ```markdown
-<!-- @meta{layout=hub-spoke, class=flow-in} -->
+<!-- @meta{hub-spoke, class=flow-in} -->
 
 `Data platform · Records ingested per day`
 
@@ -164,7 +164,7 @@ Heads point at the hub.
 Two-way flow on every spoke.
 
 ```markdown
-<!-- @meta{layout=hub-spoke, class=flow-both} -->
+<!-- @meta{hub-spoke, class=flow-both} -->
 
 `Shared services · Tickets per month`
 
@@ -183,7 +183,7 @@ Two-way flow on every spoke.
 Branches, with leaves off each one.
 
 ```markdown
-<!-- @meta{layout=hub-spoke, class=tiered} -->
+<!-- @meta{hub-spoke, class=tiered} -->
 
 `Platform organization · Service ownership · 2026`
 

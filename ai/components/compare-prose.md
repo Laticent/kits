@@ -1,6 +1,6 @@
 # compare-prose
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > Two prose options side-by-side with a labeled corner tag on each.
 
@@ -62,7 +62,7 @@ Under a variant, a slot changes shape:
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=compare-prose} -->
+<!-- @meta{compare-prose} -->
 
 ## Heading framing the comparison.
 
@@ -97,7 +97,7 @@ Under a variant, a slot changes shape:
 Left reads as before, right as after.
 
 ```markdown
-<!-- @meta{layout=compare-prose, class=transition} -->
+<!-- @meta{compare-prose, class=transition} -->
 
 ## transition reads left as before, right as after.
 
@@ -112,7 +112,7 @@ Left reads as before, right as after.
 Swaps the reading order.
 
 ```markdown
-<!-- @meta{layout=compare-prose, class=mirror} -->
+<!-- @meta{compare-prose, class=mirror} -->
 
 ## mirror swaps the reading order.
 
@@ -127,7 +127,7 @@ Swaps the reading order.
 Crowns the right pane the winner.
 
 ```markdown
-<!-- @meta{layout=compare-prose, class=chosen} -->
+<!-- @meta{compare-prose, class=chosen} -->
 
 ## chosen crowns the right pane the winner.
 
@@ -142,7 +142,7 @@ Crowns the right pane the winner.
 Stamps the verdict banner across the pair.
 
 ```markdown
-<!-- @meta{layout=compare-prose, class=decision} -->
+<!-- @meta{compare-prose, class=decision} -->
 
 ## decision stamps the verdict banner across the pair.
 
@@ -157,7 +157,7 @@ Stamps the verdict banner across the pair.
 Stacks the panes for longer cases.
 
 ```markdown
-<!-- @meta{layout=compare-prose, class=vertical} -->
+<!-- @meta{compare-prose, class=vertical} -->
 
 ## vertical stacks the panes for longer cases.
 
@@ -172,7 +172,7 @@ Stacks the panes for longer cases.
 Corner tags become banners.
 
 ```markdown
-<!-- @meta{layout=compare-prose, class=card-tag-band} -->
+<!-- @meta{compare-prose, class=card-tag-band} -->
 
 ## card-tag-band fills the corner tags at banner weight.
 
@@ -187,7 +187,7 @@ Corner tags become banners.
 Strikes the losing pane.
 
 ```markdown
-<!-- @meta{layout=compare-prose, class=rejected} -->
+<!-- @meta{compare-prose, class=rejected} -->
 
 ## rejected strikes the losing pane.
 
@@ -202,7 +202,7 @@ Strikes the losing pane.
 A lede above, numeral-led facet cards, a closing note below.
 
 ```markdown
-<!-- @meta{layout=compare-prose, class=axis} -->
+<!-- @meta{compare-prose, class=axis} -->
 
 ## The second axis: how far it reaches.
 

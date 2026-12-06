@@ -1,6 +1,6 @@
 # wifi
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > A network join card: readable Wi-Fi credentials beside a QR a phone scans to connect in one tap.
 
@@ -41,7 +41,7 @@ Use to get a room onto the Wi-Fi without reading a password aloud. The QR encode
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=wifi} -->
+<!-- @meta{wifi} -->
 
 `Room Wi-Fi`
 

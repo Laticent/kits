@@ -1,6 +1,6 @@
 # risk-matrix
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > A 5 × 5 likelihood × impact grid shaded by severity, with each risk as a numbered marker and a key that lists them worst first.
 
@@ -46,7 +46,7 @@ Use for a risk register a board or risk committee reviews: enterprise risk, a pr
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=risk-matrix} -->
+<!-- @meta{risk-matrix} -->
 
 ## Where our top risks sit.
 

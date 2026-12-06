@@ -14263,6 +14263,111 @@ var init_fence_ranges = __esm({
   }
 });
 
+// lib/forms/cell/masthead/stage-catalog.generated.js
+var require_stage_catalog_generated = __commonJS({
+  "lib/forms/cell/masthead/stage-catalog.generated.js"(exports, module) {
+    module.exports = {
+      "actors": "flow",
+      "agenda": "flow",
+      "authority-chain": "flow",
+      "bar": "canvas",
+      "big-number": "flow",
+      "bullet": "canvas",
+      "cards-grid": "flow",
+      "cards-stack": "flow",
+      "checklist": "flow",
+      "citation-card": "flow",
+      "closing": "sovereign",
+      "code": "flow",
+      "collage": "canvas",
+      "columns": "flow",
+      "compare-code": "sovereign",
+      "compare-prose": "flow",
+      "contact": "canvas",
+      "content": "flow",
+      "cycle": "flow",
+      "decision": "flow",
+      "diagram": "canvas",
+      "divider": "sovereign",
+      "ep-curve": "canvas",
+      "flowchart": "canvas",
+      "funnel": "canvas",
+      "gantt": "canvas",
+      "gift-card": "canvas",
+      "glossary": "flow",
+      "heatmap": "canvas",
+      "histogram": "canvas",
+      "hub-spoke": "canvas",
+      "image": "sovereign",
+      "inventory": "flow",
+      "journey": "canvas",
+      "kanban": "canvas",
+      "kpi": "flow",
+      "line": "canvas",
+      "list": "flow",
+      "list-steps": "flow",
+      "list-tabular": "flow",
+      "logo-wall": "flow",
+      "map": "canvas",
+      "math": "canvas",
+      "matrix-2x2": "flow",
+      "matrix-grid": "canvas",
+      "obligation-matrix": "flow",
+      "piechart": "canvas",
+      "policy-recommendation": "flow",
+      "premise": "sovereign",
+      "pricing": "flow",
+      "progress": "canvas",
+      "q-and-a": "flow",
+      "quadrant": "canvas",
+      "quote": "flow",
+      "radar": "canvas",
+      "redline": "flow",
+      "regulatory-update": "flow",
+      "risk-matrix": "canvas",
+      "roadmap": "canvas",
+      "rows": "flow",
+      "scatter": "canvas",
+      "scene": "sovereign",
+      "slope": "canvas",
+      "split-compare": "sovereign",
+      "split-panel": "sovereign",
+      "stacked-bar": "canvas",
+      "state-chart": "canvas",
+      "stats": "flow",
+      "statute-stack": "flow",
+      "table": "flow",
+      "team-profile": "flow",
+      "timeline-list": "canvas",
+      "title": "sovereign",
+      "topic": "sovereign",
+      "tower": "canvas",
+      "verdict-grid": "flow",
+      "video": "canvas",
+      "waterfall": "canvas",
+      "wifi": "canvas",
+      "word-cloud": "canvas"
+    };
+  }
+});
+
+// lib/core/layout-names.mjs
+var layout_names_exports = {};
+__export(layout_names_exports, {
+  GRANDFATHERED_FIELD_CLASHES: () => GRANDFATHERED_FIELD_CLASHES,
+  LAYOUT_NAMES: () => LAYOUT_NAMES,
+  isLayoutWord: () => isLayoutWord
+});
+var import_stage_catalog_generated, LAYOUT_NAMES, GRANDFATHERED_FIELD_CLASHES, isLayoutWord;
+var init_layout_names = __esm({
+  "lib/core/layout-names.mjs"() {
+    import_stage_catalog_generated = __toESM(require_stage_catalog_generated(), 1);
+    LAYOUT_NAMES = /* @__PURE__ */ new Set(Object.keys(import_stage_catalog_generated.default));
+    GRANDFATHERED_FIELD_CLASHES = Object.freeze(["agenda", "closing", "code", "glossary", "image", "math", "title", "video"]);
+    isLayoutWord = (word) => LAYOUT_NAMES.has(String(word));
+  }
+});
+
 // lib/plugins/meta.generated.mjs
 var META_FIELDS, META_MARKERS, META_COMMENTS, META_NOTES, META_REGISTERS, META_HOST_REGISTERS;
 var init_meta_generated = __esm({
@@ -14642,7 +14747,7 @@ function readRecordUncached(body) {
       diagnostics.push({ code: "meta-field-type", message: `\`${item.name ?? "?"}\` holds a ${v.kind}; a field holds one value` });
       continue;
     }
-    entries.push({ name: item.name, value: v.text.replace(UNSAFE_CHARS, "") });
+    entries.push({ name: item.name, value: v.text.replace(UNSAFE_CHARS, ""), quoted: Boolean(v.quoted) });
   }
   for (let i3 = entries.length - 1; i3 >= 0; i3--) {
     const e = entries[i3];
@@ -14662,11 +14767,24 @@ function readRecordUncached(body) {
   const holdClassSlot = () => {
     if (!Object.hasOwn(d, "class")) d.class = "";
   };
-  for (const { name, value: value2 } of entries) {
-    if (name !== null && (CLASS_FIELDS.includes(name) || name === "class" || PLUGIN_REGISTERS.has(name) || HOST_RECORD_REGISTERS.has(name))) holdClassSlot();
+  let layoutSetter = null;
+  const setLayout = (spelling, value2) => {
+    if (layoutSetter) {
+      diagnostics.push({
+        code: "meta-layout-twice",
+        message: `the record names its layout twice (${layoutSetter} and ${spelling}); a slide has one layout, so keep one`
+      });
+    }
+    layoutSetter = spelling;
+    typed.layout = value2;
+  };
+  const layoutWord = (name, quoted, word) => name === null && !quoted && isLayoutWord(word);
+  for (const { name, value: value2, quoted } of entries) {
+    const word = name === null ? value2.trim() : "";
+    if (name === null ? layoutWord(name, quoted, word) : CLASS_FIELDS.includes(name) || name === "class" || PLUGIN_REGISTERS.has(name) || HOST_RECORD_REGISTERS.has(name)) holdClassSlot();
     if (name === null) {
-      const word = value2.trim();
-      if (word === "carry") carry = true;
+      if (layoutWord(name, quoted, word)) setLayout(`\`${word}\``, word);
+      else if (word === "carry") carry = true;
       else if (FLAG_KEYS.has(camel(word)) && SLIDE_KEYS.has(camel(word))) d[camel(word)] = "";
       else if (MARKER_NAMES.has(word)) markers.push(word);
       else diagnostics.push({ code: "meta-unknown-key", message: `\`${word}\` is not a record field or flag` });
@@ -14675,6 +14793,10 @@ function readRecordUncached(body) {
     if (Object.hasOwn(RETIRED_NOTE_FIELDS, name)) {
       const note = RETIRED_NOTE_FIELDS[name];
       diagnostics.push({ code: "meta-note-field", message: `a record no longer holds \`${name}\`: write it as its own comment, \`<!-- @${note}{\u2026} -->\`` });
+      continue;
+    }
+    if (name === "layout") {
+      setLayout(`\`layout=${value2.trim()}\``, value2);
       continue;
     }
     if (CLASS_FIELDS.includes(name)) {
@@ -14689,9 +14811,9 @@ function readRecordUncached(body) {
     if (host) {
       if (hostSeen.has(name)) diagnostics.push({ code: "meta-repeated-key", message: `\`${name}\` is set twice; keep one` });
       hostSeen.add(name);
-      const word = value2.trim().toLowerCase();
-      if (Object.hasOwn(host, word)) classWords.registers.push(...host[word].split(" "));
-      else diagnostics.push({ code: "meta-field-value", message: `\`${word}\` is not a \`${name}\` value; use one of ${Object.keys(host).join(", ")}` });
+      const word2 = value2.trim().toLowerCase();
+      if (Object.hasOwn(host, word2)) classWords.registers.push(...host[word2].split(" "));
+      else diagnostics.push({ code: "meta-field-value", message: `\`${word2}\` is not a \`${name}\` value; use one of ${Object.keys(host).join(", ")}` });
       continue;
     }
     const reg = PLUGIN_REGISTERS.get(name);
@@ -14922,6 +15044,7 @@ var init_meta_door = __esm({
   "lib/core/meta-door.mjs"() {
     init_read();
     init_fence_ranges();
+    init_layout_names();
     init_meta_internal();
     init_meta_keys();
     init_meta_memo();
@@ -15292,94 +15415,6 @@ var require_placed_picture = __commonJS({
   }
 });
 
-// lib/forms/cell/masthead/stage-catalog.generated.js
-var require_stage_catalog_generated = __commonJS({
-  "lib/forms/cell/masthead/stage-catalog.generated.js"(exports, module) {
-    module.exports = {
-      "actors": "flow",
-      "agenda": "flow",
-      "authority-chain": "flow",
-      "bar": "canvas",
-      "big-number": "flow",
-      "bullet": "canvas",
-      "cards-grid": "flow",
-      "cards-stack": "flow",
-      "checklist": "flow",
-      "citation-card": "flow",
-      "closing": "sovereign",
-      "code": "flow",
-      "collage": "canvas",
-      "columns": "flow",
-      "compare-code": "sovereign",
-      "compare-prose": "flow",
-      "contact": "canvas",
-      "content": "flow",
-      "cycle": "flow",
-      "decision": "flow",
-      "diagram": "canvas",
-      "divider": "sovereign",
-      "ep-curve": "canvas",
-      "flowchart": "canvas",
-      "funnel": "canvas",
-      "gantt": "canvas",
-      "gift-card": "canvas",
-      "glossary": "flow",
-      "heatmap": "canvas",
-      "histogram": "canvas",
-      "hub-spoke": "canvas",
-      "image": "sovereign",
-      "inventory": "flow",
-      "journey": "canvas",
-      "kanban": "canvas",
-      "kpi": "flow",
-      "line": "canvas",
-      "list": "flow",
-      "list-steps": "flow",
-      "list-tabular": "flow",
-      "logo-wall": "flow",
-      "map": "canvas",
-      "math": "canvas",
-      "matrix-2x2": "flow",
-      "matrix-grid": "canvas",
-      "obligation-matrix": "flow",
-      "piechart": "canvas",
-      "policy-recommendation": "flow",
-      "premise": "sovereign",
-      "pricing": "flow",
-      "progress": "canvas",
-      "q-and-a": "flow",
-      "quadrant": "canvas",
-      "quote": "flow",
-      "radar": "canvas",
-      "redline": "flow",
-      "regulatory-update": "flow",
-      "risk-matrix": "canvas",
-      "roadmap": "canvas",
-      "rows": "flow",
-      "scatter": "canvas",
-      "scene": "sovereign",
-      "slope": "canvas",
-      "split-compare": "sovereign",
-      "split-panel": "sovereign",
-      "stacked-bar": "canvas",
-      "state-chart": "canvas",
-      "stats": "flow",
-      "statute-stack": "flow",
-      "table": "flow",
-      "team-profile": "flow",
-      "timeline-list": "canvas",
-      "title": "sovereign",
-      "topic": "sovereign",
-      "tower": "canvas",
-      "verdict-grid": "flow",
-      "video": "canvas",
-      "waterfall": "canvas",
-      "wifi": "canvas",
-      "word-cloud": "canvas"
-    };
-  }
-});
-
 // lib/core/meta-comment.mjs
 function noCommentEnd(value2) {
   const out = [];
@@ -15403,7 +15438,7 @@ function classFields(value2) {
   if (!words.length) return [];
   if (LAYOUT_NAMES.has(words[0]) && new Set(words).size === words.length) {
     const rest = words.slice(1).join(" ");
-    return [`layout=${words[0]}`, ...rest ? [`class=${recordValue(rest)}`] : []];
+    return [words[0], ...rest ? [`class=${recordValue(rest)}`] : []];
   }
   return [`class=${recordValue(words.join(" "))}`];
 }
@@ -15424,12 +15459,11 @@ function metaComment(fields, opts) {
   const rec = metaRecord(fields, opts);
   return rec === "{}" ? "" : `<!-- @meta${rec} -->`;
 }
-var import_stage_catalog_generated, LAYOUT_NAMES, kebab2, oneLine, metaClass;
+var kebab2, oneLine, metaClass;
 var init_meta_comment = __esm({
   "lib/core/meta-comment.mjs"() {
-    import_stage_catalog_generated = __toESM(require_stage_catalog_generated(), 1);
+    init_layout_names();
     init_meta_internal();
-    LAYOUT_NAMES = /* @__PURE__ */ new Set(Object.keys(import_stage_catalog_generated.default));
     kebab2 = (s3) => String(s3).replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`);
     oneLine = (v) => noCommentEnd(String(v)).split("\n").map((s3) => s3.trim()).filter(Boolean).join(" ");
     metaClass = (value2) => metaComment({ class: value2 });
@@ -18955,7 +18989,7 @@ var require_pane_spec = __commonJS({
     function mayHavePanes(text3) {
       const s3 = String(text3 || "");
       if (s3.includes("pane:") || /\bpanes?\s*=|"panes?"/.test(s3)) return true;
-      return (s3.includes("_class") || s3.includes("class") || s3.includes("layout")) && /\b(?:columns|rows)\b/.test(s3);
+      return (s3.includes("class") || s3.includes("layout") || s3.includes("@meta{")) && /\b(?:columns|rows)\b/.test(s3);
     }
     var LABEL_SEP = " \xB7 ";
     function labelOf(pillHtml) {
@@ -38907,7 +38941,7 @@ function recordFor(inner, { components } = {}) {
     const words = String(dir.value).trim().split(/\s+/).filter(Boolean);
     if (words.length && components.has(words[0]) && new Set(words).size === words.length) {
       const rest = words.slice(1).join(" ");
-      return `{layout=${words[0]}${rest ? `, class=${recordValue(rest)}` : ""}${carry}}`;
+      return `{${isLayoutWord(words[0]) ? words[0] : `layout=${words[0]}`}${rest ? `, class=${recordValue(rest)}` : ""}${carry}}`;
     }
   }
   return hasValue ? `{${name}=${recordValue(dir.value)}${carry}}` : `{${name}${carry}}`;
@@ -38995,7 +39029,7 @@ function mergeAdjacentRecords(source) {
       run = null;
       continue;
     }
-    const names2 = parts.items.map((it) => it.name !== null && CLASS_SHAPED.has(it.name) ? "class" : it.name ?? it.text.trim());
+    const names2 = parts.items.map((it) => (it.name !== null ? CLASS_SHAPED.has(it.name) : isLayoutWord(it.text.trim())) ? "class" : it.name ?? it.text.trim());
     const carry = names2.includes("carry");
     const fields = names2.filter((n3) => n3 !== "carry");
     if (run && site.line === run.lastLine + 1 && run.carry === carry && !fields.some((n3) => run.names.has(n3))) {
@@ -39042,6 +39076,7 @@ var init_meta_migrate = __esm({
     init_fence_ranges();
     init_meta_door();
     init_meta_internal();
+    init_layout_names();
     init_meta_keys();
     CLASS_SHAPED = /* @__PURE__ */ new Set(["layout", "variant", "universal", "modifiers", "class", ...REGISTERS.map((r) => r.key)]);
     PANE_RE = /^\s*(_?)(pane|panes)\s*:([\s\S]*)$/;
@@ -39170,6 +39205,7 @@ var require_lint_core = __commonJS({
     var { readDirectiveComment: readDirectiveComment2, readSettingEntries: readSettingEntries2, isLegacySetting: isLegacySetting2, commentBodies: commentBodies2 } = (init_comment_directive(), __toCommonJS(comment_directive_exports));
     var MARKS_TONE_VOCAB = { known: /* @__PURE__ */ new Set(["class"]) };
     var { readRecord: readRecord2, isRecordOpener: isRecordOpener2 } = (init_meta_door(), __toCommonJS(meta_door_exports));
+    var { isLayoutWord: isLayoutWord2, LAYOUT_NAMES: LAYOUT_NAMES2 } = (init_layout_names(), __toCommonJS(layout_names_exports));
     var { termsIssues: termsIssues2, termEntries: termEntries2 } = (init_resolve_narration(), __toCommonJS(resolve_narration_exports));
     var { replaceClosedComments } = require_closed_comments();
     var { splitPaneMarkdown, scanPanes, parseLayout, specOf, arrangePanes, paneBudgetLimit, classLayout, mayHavePanes, paneHeadText, paneInsights, headedBudget, chromeBudget, isPillLine, ownsHeadings, LABEL_SEP, RATIO_WORD_RE, LAYOUTS: PANE_LAYOUTS } = require_pane_spec();
@@ -39665,7 +39701,7 @@ var require_lint_core = __commonJS({
           const line = c.raw.trim();
           const once = !c.record && chunk.split(/\r?\n/).filter((l) => l.trim() === line).length === 1;
           const meant = on === shows;
-          const fix2 = meant ? `${c.record ? `Remove the \`${c.key}\` field from the record` : "Delete it"}: ${on ? "this slide is numbered already." : "this slide already shows no page number."}` : c.record ? `Add \`${on ? "with-pagination" : "no-pagination"}\` to the record's \`modifiers\` field, then remove its \`${c.key}\` field.` : on ? toks.length ? "Add `with-pagination` to this slide's class, then delete this line." : "Replace it with `<!-- @meta{layout=content, class=with-pagination} -->`." : toks.length ? "Add `no-pagination` to this slide's class, then delete this line." : "Replace it with `<!-- @meta{layout=content, class=no-pagination} -->`.";
+          const fix2 = meant ? `${c.record ? `Remove the \`${c.key}\` field from the record` : "Delete it"}: ${on ? "this slide is numbered already." : "this slide already shows no page number."}` : c.record ? `Add \`${on ? "with-pagination" : "no-pagination"}\` to the record's \`modifiers\` field, then remove its \`${c.key}\` field.` : on ? toks.length ? "Add `with-pagination` to this slide's class, then delete this line." : "Replace it with `<!-- @meta{content, class=with-pagination} -->`." : toks.length ? "Add `no-pagination` to this slide's class, then delete this line." : "Replace it with `<!-- @meta{content, class=no-pagination} -->`.";
           out.push({
             slide: idx - fm + 1,
             rule: "pagination-comment-retired",
@@ -39685,7 +39721,7 @@ var require_lint_core = __commonJS({
     function slideRecord(words, { carry = false } = {}) {
       const [first, ...rest] = String(words).trim().split(/\s+/);
       const more = rest.length ? `, class=${rest.length > 1 ? `"${rest.join(" ")}"` : rest[0]}` : "";
-      return `<!-- @meta{layout=${first}${more}${carry ? ", carry" : ""}} -->`;
+      return `<!-- @meta{${isLayoutWord2(first) ? first : `layout=${first}`}${more}${carry ? ", carry" : ""}} -->`;
     }
     var LEGACY_META_SEVERITY = "error";
     var metaComponents = null;
@@ -39699,7 +39735,8 @@ var require_lint_core = __commonJS({
       "meta-comment-unsafe": "Remove the `-->` from the field, or move the text into `note`.",
       "meta-field-type": "Give the field one value, not a list or a record.",
       "meta-block-line": "Write each line after the record as `key: value` or `key: |`.",
-      "meta-repeated-key": "Keep one; the last one wins."
+      "meta-repeated-key": "Keep one; the last one wins.",
+      "meta-layout-twice": "Keep one layout: the bare word (`<!-- @meta{title} -->`) or `layout=`, not both, and never two layout words."
     };
     var RENAMED_RECORD_FIELDS = Object.freeze(Object.fromEntries([
       ["tag", "card-tag"],
@@ -39762,6 +39799,25 @@ var require_lint_core = __commonJS({
               const old = d.code === "meta-unknown-key" && /^`([a-z-]+)`/.exec(d.message)?.[1];
               const to = old && Object.hasOwn(RENAMED_RECORD_FIELDS, old) ? RENAMED_RECORD_FIELDS[old] : "";
               const raw = (lines[c.line - 1] ?? "").replace(/\r$/, "");
+              const bareWord = d.code === "meta-unknown-key" && d.message.endsWith("is not a record field or flag") ? old : "";
+              const local = bareWord && metaComponents?.has?.(bareWord) && !isLayoutWord2(bareWord) ? `layout=${bareWord}` : "";
+              const near = bareWord && !local ? nearestRegion(bareWord, [...LAYOUT_NAMES2]) : null;
+              const swap = local || near;
+              if (swap) {
+                const item = new RegExp(`([{,]\\s*)${bareWord}(?=\\s*[,}])`);
+                out.push({
+                  slide,
+                  rule: "meta-record",
+                  severity: "error",
+                  classToken: d.code,
+                  line,
+                  message: local ? `\`${bareWord}\` is a local component, and only a catalog layout is named by its bare word; the engine skips it.` : `\`${bareWord}\` is not a layout or a record field; the engine skips it.`,
+                  fix: local ? `Write \`layout=${bareWord}\`.` : `Did you mean \`${near}\`?`,
+                  ...near ? { didYouMean: near } : {},
+                  ...raw.trim() === whole && item.test(raw) ? { autofixable: true, replaceLine: raw.replace(item, (_m, pre) => `${pre}${swap}`) } : {}
+                });
+                continue;
+              }
               out.push(to ? {
                 slide,
                 rule: "meta-record",
@@ -39777,7 +39833,7 @@ var require_lint_core = __commonJS({
                 severity: "error",
                 classToken: d.code,
                 line,
-                message: `${d.message.charAt(0).toUpperCase()}${d.message.slice(1)}${d.code === "meta-repeated-key" ? "." : ". The engine skips it."}`,
+                message: `${d.message.charAt(0).toUpperCase()}${d.message.slice(1)}${d.code === "meta-repeated-key" ? "." : d.code === "meta-layout-twice" ? ". The last one wins." : ". The engine skips it."}`,
                 fix: META_RECORD_FIX[d.code] ?? "Correct the field, or remove it."
               });
             }

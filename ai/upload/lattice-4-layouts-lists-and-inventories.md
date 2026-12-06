@@ -1,6 +1,6 @@
 # Lattice layouts — inventory
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 
 
@@ -57,7 +57,7 @@ Use to show 'who owns what' across a process, scoring policy, or org chart. Two-
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=actors} -->
+<!-- @meta{actors} -->
 
 ## Who owns each part of the process.
 
@@ -157,7 +157,7 @@ Use as the second slide of any multi-section deck. Numbers are generated; author
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=agenda} -->
+<!-- @meta{agenda} -->
 
 ## What this deck covers.
 
@@ -190,7 +190,7 @@ Use as the second slide of any multi-section deck. Numbers are generated; author
 Stop 1 is current; the rest dim or wait.
 
 ```markdown
-<!-- @meta{layout=agenda, class=progress-1} -->
+<!-- @meta{agenda, class=progress-1} -->
 
 ## progress-1 marks stop 1 as the current one.
 
@@ -207,7 +207,7 @@ Stop 1 is current; the rest dim or wait.
 Stop 2 is current; the rest dim or wait.
 
 ```markdown
-<!-- @meta{layout=agenda, class=progress-2} -->
+<!-- @meta{agenda, class=progress-2} -->
 
 ## progress-2 marks stop 2 as the current one.
 
@@ -224,7 +224,7 @@ Stop 2 is current; the rest dim or wait.
 Stop 3 is current; the rest dim or wait.
 
 ```markdown
-<!-- @meta{layout=agenda, class=progress-3} -->
+<!-- @meta{agenda, class=progress-3} -->
 
 ## progress-3 marks stop 3 as the current one.
 
@@ -241,7 +241,7 @@ Stop 3 is current; the rest dim or wait.
 Stop 4 is current; the rest dim or wait.
 
 ```markdown
-<!-- @meta{layout=agenda, class=progress-4} -->
+<!-- @meta{agenda, class=progress-4} -->
 
 ## progress-4 marks stop 4 as the current one.
 
@@ -258,7 +258,7 @@ Stop 4 is current; the rest dim or wait.
 Stop 5 is current; the rest dim or wait.
 
 ```markdown
-<!-- @meta{layout=agenda, class=progress-5} -->
+<!-- @meta{agenda, class=progress-5} -->
 
 ## progress-5 marks stop 5 as the current one.
 
@@ -275,7 +275,7 @@ Stop 5 is current; the rest dim or wait.
 Stop 6 is current; the rest dim or wait.
 
 ```markdown
-<!-- @meta{layout=agenda, class=progress-6} -->
+<!-- @meta{agenda, class=progress-6} -->
 
 ## progress-6 marks stop 6 as the current one.
 
@@ -292,7 +292,7 @@ Stop 6 is current; the rest dim or wait.
 Numbers become rings; current fills.
 
 ```markdown
-<!-- @meta{layout=agenda, class=circles progress-3} -->
+<!-- @meta{agenda, class=circles progress-3} -->
 
 ## circles sets each number in a drawn ring.
 
@@ -308,7 +308,7 @@ Numbers become rings; current fills.
 Done gets a tick, current an arrow.
 
 ```markdown
-<!-- @meta{layout=agenda, class=checks progress-3} -->
+<!-- @meta{agenda, class=checks progress-3} -->
 
 ## checks ticks the stops already behind you.
 
@@ -393,7 +393,7 @@ Use when the audience needs to compare or scan a small set of options at a glanc
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=cards-grid} -->
+<!-- @meta{cards-grid} -->
 
 ## Slide heading.
 
@@ -434,7 +434,7 @@ Use when the audience needs to compare or scan a small set of options at a glanc
 Four columns; pair with compact.
 
 ```markdown
-<!-- @meta{layout=cards-grid, class=four compact} -->
+<!-- @meta{cards-grid, class=four compact} -->
 
 ## four locks a two-by-two, compact tightens it.
 
@@ -453,7 +453,7 @@ Four columns; pair with compact.
 Three equal columns.
 
 ```markdown
-<!-- @meta{layout=cards-grid, class=three} -->
+<!-- @meta{cards-grid, class=three} -->
 
 ## three widens the grid to three columns.
 
@@ -470,7 +470,7 @@ Three equal columns.
 Ordered source stamps corner tags.
 
 ```markdown
-<!-- @meta{layout=cards-grid} -->
+<!-- @meta{cards-grid} -->
 
 ## An ordered list numbers the cards.
 
@@ -552,7 +552,7 @@ Use when the items want vertical reading order — sequential exploration rather
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=cards-stack} -->
+<!-- @meta{cards-stack} -->
 
 ## Slide heading.
 
@@ -589,7 +589,7 @@ Use when the items want vertical reading order — sequential exploration rather
 The stack pivots sideways.
 
 ```markdown
-<!-- @meta{layout=cards-stack, class=horizontal} -->
+<!-- @meta{cards-stack, class=horizontal} -->
 
 ## horizontal lays the stack on its side.
 
@@ -606,7 +606,7 @@ The stack pivots sideways.
 Corner numbers make rank explicit.
 
 ```markdown
-<!-- @meta{layout=cards-stack} -->
+<!-- @meta{cards-stack} -->
 
 ## An ordered list makes the ranking explicit.
 
@@ -679,7 +679,7 @@ Use for completion reports, readiness audits, or pre-flight checks. State marker
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=checklist} -->
+<!-- @meta{checklist} -->
 
 ## Pre-launch readiness.
 
@@ -767,7 +767,7 @@ Use for jargon-heavy decks where the audience needs a reference page. The runtim
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=glossary} -->
+<!-- @meta{glossary} -->
 
 ## Glossary
 
@@ -870,7 +870,7 @@ Use for a small register of related items where each carries similar weight. Aut
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=inventory} -->
+<!-- @meta{inventory} -->
 
 `Eyebrow`
 
@@ -915,7 +915,7 @@ Use for a small register of related items where each carries similar weight. Aut
 The register as tiles with a pull-quote.
 
 ```markdown
-<!-- @meta{layout=inventory, class=cards} -->
+<!-- @meta{inventory, class=cards} -->
 
 `inventory cards`
 
@@ -936,7 +936,7 @@ The register as tiles with a pull-quote.
 A numbered run along a line.
 
 ```markdown
-<!-- @meta{layout=inventory, class=timeline} -->
+<!-- @meta{inventory, class=timeline} -->
 
 `inventory timeline`
 
@@ -957,7 +957,7 @@ A numbered run along a line.
 A magazine split with a sidebar takeaway.
 
 ```markdown
-<!-- @meta{layout=inventory, class=magazine} -->
+<!-- @meta{inventory, class=magazine} -->
 
 `inventory magazine`
 
@@ -1053,7 +1053,7 @@ Under a variant, a slot changes shape:
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=list} -->
+<!-- @meta{list} -->
 
 ## Slide heading.
 
@@ -1087,7 +1087,7 @@ Under a variant, a slot changes shape:
 Ruled single lines for conclusions.
 
 ```markdown
-<!-- @meta{layout=list, class=takeaway} -->
+<!-- @meta{list, class=takeaway} -->
 
 ## takeaway boxes the list as findings.
 
@@ -1102,7 +1102,7 @@ Ruled single lines for conclusions.
 Numbered declarations at display weight.
 
 ```markdown
-<!-- @meta{layout=list, class=principles} -->
+<!-- @meta{list, class=principles} -->
 
 ## principles numbers the house rules.
 
@@ -1117,7 +1117,7 @@ Numbered declarations at display weight.
 Letters replace the counters.
 
 ```markdown
-<!-- @meta{layout=list, class=principles lettered} -->
+<!-- @meta{list, class=principles lettered} -->
 
 ## lettered counts the rules with letters.
 
@@ -1131,7 +1131,7 @@ Letters replace the counters.
 Roman numerals replace counters.
 
 ```markdown
-<!-- @meta{layout=list, class=principles roman} -->
+<!-- @meta{list, class=principles roman} -->
 
 ## roman sets the rules in numerals.
 
@@ -1145,7 +1145,7 @@ Roman numerals replace counters.
 Dots replace the counters.
 
 ```markdown
-<!-- @meta{layout=list, class=principles bullet} -->
+<!-- @meta{list, class=principles bullet} -->
 
 ## bullet strips the markers back to dots.
 
@@ -1233,7 +1233,7 @@ Use for compact reference tables: glossary-style entries, key/value pairs, specs
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=list-tabular} -->
+<!-- @meta{list-tabular} -->
 
 ## Slide heading.
 
@@ -1270,7 +1270,7 @@ Use for compact reference tables: glossary-style entries, key/value pairs, specs
 Counter spans rows; eyebrow above.
 
 ```markdown
-<!-- @meta{layout=list-tabular, class=def} -->
+<!-- @meta{list-tabular, class=def} -->
 
 ## def pairs each term with its role.
 
@@ -1287,7 +1287,7 @@ Counter spans rows; eyebrow above.
 Values in bordered tiles.
 
 ```markdown
-<!-- @meta{layout=list-tabular, class=metric} -->
+<!-- @meta{list-tabular, class=metric} -->
 
 ## metric turns the chips into figures.
 
@@ -1301,7 +1301,7 @@ Values in bordered tiles.
 Mono keys for flags and params.
 
 ```markdown
-<!-- @meta{layout=list-tabular, class=spec} -->
+<!-- @meta{list-tabular, class=spec} -->
 
 ## spec documents flags and their types.
 
@@ -1316,7 +1316,7 @@ Mono keys for flags and params.
 Status pills on each row.
 
 ```markdown
-<!-- @meta{layout=list-tabular, class=register} -->
+<!-- @meta{list-tabular, class=register} -->
 
 ## register pairs names with status chips.
 
@@ -1331,7 +1331,7 @@ Status pills on each row.
 Accent rail down the left edge.
 
 ```markdown
-<!-- @meta{layout=list-tabular, class=def rule} -->
+<!-- @meta{list-tabular, class=def rule} -->
 
 ## rule draws a hairline under every row.
 
@@ -1346,7 +1346,7 @@ Accent rail down the left edge.
 Filled value tiles for headlines.
 
 ```markdown
-<!-- @meta{layout=list-tabular, class=metric solid} -->
+<!-- @meta{list-tabular, class=metric solid} -->
 
 ## solid fills the register with panel color.
 
@@ -1360,7 +1360,7 @@ Filled value tiles for headlines.
 Clause drops below the name.
 
 ```markdown
-<!-- @meta{layout=list-tabular, class=spec stacked} -->
+<!-- @meta{list-tabular, class=spec stacked} -->
 
 ## stacked drops the clause under its label.
 
@@ -1375,7 +1375,7 @@ Clause drops below the name.
 Outline pills — a lighter register.
 
 ```markdown
-<!-- @meta{layout=list-tabular, class=register outline} -->
+<!-- @meta{list-tabular, class=register outline} -->
 
 ## outline boxes each row in a keyline.
 
@@ -1389,7 +1389,7 @@ Outline pills — a lighter register.
 The label column hugs its content, uncapped.
 
 ```markdown
-<!-- @meta{layout=list-tabular, class=fit-name} -->
+<!-- @meta{list-tabular, class=fit-name} -->
 
 ## fit-name lets short labels keep their own width.
 
@@ -1406,7 +1406,7 @@ The label column hugs its content, uncapped.
 The clause column hugs; the trailing column takes the slack.
 
 ```markdown
-<!-- @meta{layout=list-tabular, class=fit-body} -->
+<!-- @meta{list-tabular, class=fit-body} -->
 
 ## fit-body hugs the clause and holds the right edge.
 
@@ -1423,7 +1423,7 @@ The clause column hugs; the trailing column takes the slack.
 The trailing column hugs its content, uncapped.
 
 ```markdown
-<!-- @meta{layout=list-tabular, class=fit-meta} -->
+<!-- @meta{list-tabular, class=fit-meta} -->
 
 ## fit-meta keeps a long trailing value on one line.
 
@@ -1437,7 +1437,7 @@ The trailing column hugs its content, uncapped.
 The label column takes the leftover.
 
 ```markdown
-<!-- @meta{layout=list-tabular, class=flex-name} -->
+<!-- @meta{list-tabular, class=flex-name} -->
 
 ## flex-name hands the slack to the label.
 
@@ -1454,7 +1454,7 @@ The label column takes the leftover.
 The trailing column takes the leftover.
 
 ```markdown
-<!-- @meta{layout=list-tabular, class=flex-meta} -->
+<!-- @meta{list-tabular, class=flex-meta} -->
 
 ## flex-meta gives the trailing column the room.
 
@@ -1471,7 +1471,7 @@ The trailing column takes the leftover.
 The pre-responsive fixed-width tracks.
 
 ```markdown
-<!-- @meta{layout=list-tabular, class=fixed} -->
+<!-- @meta{list-tabular, class=fixed} -->
 
 ## fixed pins the columns to their old widths.
 
@@ -1552,7 +1552,7 @@ Use for the credibility slide — the 'trusted by' / 'our funders' / 'participat
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=logo-wall} -->
+<!-- @meta{logo-wall} -->
 
 `Trusted by`
 
@@ -1592,7 +1592,7 @@ Use for the credibility slide — the 'trusted by' / 'our funders' / 'participat
 Marks keep their brand hues.
 
 ```markdown
-<!-- @meta{layout=logo-wall, class=color} -->
+<!-- @meta{logo-wall, class=color} -->
 
 `logo-wall color`
 
@@ -1613,7 +1613,7 @@ Marks keep their brand hues.
 Six columns for the long roster.
 
 ```markdown
-<!-- @meta{layout=logo-wall, class=dense} -->
+<!-- @meta{logo-wall, class=dense} -->
 
 `logo-wall dense`
 
@@ -1707,7 +1707,7 @@ Use to pre-empt the room: line up the three or four hardest questions the audien
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=q-and-a} -->
+<!-- @meta{q-and-a} -->
 
 ## What we expect to be asked.
 
@@ -1743,7 +1743,7 @@ Use to pre-empt the room: line up the three or four hardest questions the audien
 Pairs threaded down an accent spine.
 
 ```markdown
-<!-- @meta{layout=q-and-a, class=spine} -->
+<!-- @meta{q-and-a, class=spine} -->
 
 ## spine threads the pairs down an accent spine.
 
@@ -1760,7 +1760,7 @@ Pairs threaded down an accent spine.
 Numbered exhibit rows in columns.
 
 ```markdown
-<!-- @meta{layout=q-and-a, class=rail} -->
+<!-- @meta{q-and-a, class=rail} -->
 
 ## rail hangs the questions on a left rail.
 
@@ -1777,7 +1777,7 @@ Numbered exhibit rows in columns.
 Underlined prompts; answers hang below.
 
 ```markdown
-<!-- @meta{layout=q-and-a, class=tab} -->
+<!-- @meta{q-and-a, class=tab} -->
 
 ## tab folds each answer under a question tab.
 
@@ -1794,7 +1794,7 @@ Underlined prompts; answers hang below.
 Four pairs in a two-by-two.
 
 ```markdown
-<!-- @meta{layout=q-and-a, class=grid} -->
+<!-- @meta{q-and-a, class=grid} -->
 
 ## grid deals the pairs into two columns.
 
@@ -1813,7 +1813,7 @@ Four pairs in a two-by-two.
 One pair, the whole slide.
 
 ```markdown
-<!-- @meta{layout=q-and-a, class=solo} -->
+<!-- @meta{q-and-a, class=solo} -->
 
 ## solo gives one question the whole slide.
 
@@ -1889,7 +1889,7 @@ Use for the people slide — 'meet the leaders', 'your account team', the QBR ro
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=team-profile} -->
+<!-- @meta{team-profile} -->
 
 `Your account team`
 
@@ -1933,7 +1933,7 @@ Use for the people slide — 'meet the leaders', 'your account team', the QBR ro
 The first person takes a hero cell; the rest rank beneath.
 
 ```markdown
-<!-- @meta{layout=team-profile, class=lead} -->
+<!-- @meta{team-profile, class=lead} -->
 
 `team-profile lead`
 
@@ -1962,7 +1962,7 @@ The first person takes a hero cell; the rest rank beneath.
 The long roster, packed to a face, a name and a role.
 
 ```markdown
-<!-- @meta{layout=team-profile, class=bench} -->
+<!-- @meta{team-profile, class=bench} -->
 
 `team-profile bench`
 
@@ -2007,7 +2007,7 @@ The long roster, packed to a face, a name and a role.
 Two labeled rosters facing each other across the slide.
 
 ```markdown
-<!-- @meta{layout=team-profile, class=sides} -->
+<!-- @meta{team-profile, class=sides} -->
 
 `team-profile sides`
 
@@ -2037,7 +2037,7 @@ Two labeled rosters facing each other across the slide.
 One person per row, with room for a real sentence.
 
 ```markdown
-<!-- @meta{layout=team-profile, class=bio} -->
+<!-- @meta{team-profile, class=bio} -->
 
 `team-profile bio`
 

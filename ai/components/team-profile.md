@@ -1,6 +1,6 @@
 # team-profile
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > A roster of named people, each under a portrait, with the role they own.
 
@@ -50,7 +50,7 @@ Use for the people slide — 'meet the leaders', 'your account team', the QBR ro
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=team-profile} -->
+<!-- @meta{team-profile} -->
 
 `Your account team`
 
@@ -94,7 +94,7 @@ Use for the people slide — 'meet the leaders', 'your account team', the QBR ro
 The first person takes a hero cell; the rest rank beneath.
 
 ```markdown
-<!-- @meta{layout=team-profile, class=lead} -->
+<!-- @meta{team-profile, class=lead} -->
 
 `team-profile lead`
 
@@ -123,7 +123,7 @@ The first person takes a hero cell; the rest rank beneath.
 The long roster, packed to a face, a name and a role.
 
 ```markdown
-<!-- @meta{layout=team-profile, class=bench} -->
+<!-- @meta{team-profile, class=bench} -->
 
 `team-profile bench`
 
@@ -168,7 +168,7 @@ The long roster, packed to a face, a name and a role.
 Two labeled rosters facing each other across the slide.
 
 ```markdown
-<!-- @meta{layout=team-profile, class=sides} -->
+<!-- @meta{team-profile, class=sides} -->
 
 `team-profile sides`
 
@@ -198,7 +198,7 @@ Two labeled rosters facing each other across the slide.
 One person per row, with room for a real sentence.
 
 ```markdown
-<!-- @meta{layout=team-profile, class=bio} -->
+<!-- @meta{team-profile, class=bio} -->
 
 `team-profile bio`
 

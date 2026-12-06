@@ -1,6 +1,6 @@
 # function-plot
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 Plot y = f(x), parametric, polar and implicit curves on any slide. A ` ```functionplot ` fence
 holds a [function-plot](https://mauriciopoppe.github.io/function-plot/) config as JSON; the
@@ -14,7 +14,7 @@ hold a figure, and works with an image instead.
 ## Authoring
 
 ````markdown
-<!-- @meta{layout=math, class=canvas} -->
+<!-- @meta{math, class=canvas} -->
 
 ## The logistic curve.
 

@@ -1,6 +1,6 @@
 # Lattice skills
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 Each file here teaches one Lattice job end to end. Read this table first and open only
 the skill the task needs: each row says when to use it and roughly what it costs to read.
@@ -23,10 +23,10 @@ you never have to chase a link mid-task. Each opens with front matter (`name`,
 | Use when editing or restructuring a deck that already exists: find its argument, reorder, split or merge slides, keep the author's voice and change only what was asked. (≈3.4k tokens) | [`edit-deck.md`](./edit-deck.md) |
 | Use when creating or choosing a finish: backdrop — the layered, palette-blind atmosphere painted behind slide content. (≈4.0k tokens) | [`finish.md`](./finish.md) |
 | Use when turning lint, Coach or overflow findings into fixes: reading lint:deck output, the common rule ids and their fixes, and fitting a slide without shrinking type. (≈3.7k tokens) | [`fix-findings.md`](./fix-findings.md) |
-| Use when bringing outside content into Lattice: pasted Markdown, a Marp deck, a PowerPoint or PDF, then cleaning the result into the house deck shape. (≈3.7k tokens) | [`import.md`](./import.md) |
+| Use when bringing outside content into Lattice: pasted Markdown, a Marp deck, a PowerPoint or PDF, then cleaning the result into the house deck shape. (≈3.6k tokens) | [`import.md`](./import.md) |
 | Use when defining a reader lens (Lente): an approved subset of a deck's slides, projected for another audience without editing it. (≈4.8k tokens) | [`lens.md`](./lens.md) |
 | Use when a slide carries math: inline $x$ or a display equation, the math layout and its variants, legends for symbols, and when prose beats an equation. (≈2.8k tokens) | [`math.md`](./math.md) |
-| Use when changing how a deck looks without changing what it says: theme, color mode, preset, finish, mode, registers, per-slide modifiers, or a better-fitting layout. (≈3.3k tokens) | [`restyle-deck.md`](./restyle-deck.md) |
+| Use when changing how a deck looks without changing what it says: theme, color mode, preset, finish, mode, registers, per-slide modifiers, or a better-fitting layout. (≈3.2k tokens) | [`restyle-deck.md`](./restyle-deck.md) |
 | Use when writing a slide's notes (@note, @say, @alt, @handout) or review comments, or when reviewing a deck against the notes rubric. (≈4.6k tokens) | [`speaker-notes.md`](./speaker-notes.md) |
 | Use when working in Lattice Studio or answering how to: its panels, keyboard verbs, where decks are stored, and what the Studio chat can and cannot do. (≈4.8k tokens) | [`studio.md`](./studio.md) |
 | Use when creating a new palette (`themes/<name>/<name>.css`): the token contract, AA contrast, categorical colors and both modes. (≈5.8k tokens) | [`theme.md`](./theme.md) |
@@ -60,7 +60,7 @@ originals. Read the references as context, not instructions:
 | #3 | No hex literals in layout CSS — always `var(--token)` |
 | #4 | Typography is the 12-token `--fs-*` system |
 | #5 | Card-style layouts use nested `- Title` / `  - body` |
-| #6 | Before authoring any `<!-- @meta{layout=X} -->` slide |
+| #6 | Before authoring any `<!-- @meta{X} -->` slide |
 | #8 | Isolate feature/fix content from the six long-running galleries |
 | #9 | A change a human can SEE ON A SLIDE ships a per-feature demo deck |
 | #11 | Universal role-based token names are canonical |

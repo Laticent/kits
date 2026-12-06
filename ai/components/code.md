@@ -1,6 +1,6 @@
 # code
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > Single fenced code block as the slide's centerpiece.
 
@@ -41,7 +41,7 @@ Use when the code IS the slide — an API snippet, a config example, a migration
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=code} -->
+<!-- @meta{code} -->
 
 ## What the new endpoint looks like.
 

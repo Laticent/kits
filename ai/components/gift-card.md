@@ -1,6 +1,6 @@
 # gift-card
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > A business card whose QR opens a Lattice gift link: a warm line, the code, and a PIN when the link is locked.
 
@@ -41,7 +41,7 @@ Printed QR gift card. `tools/gift-cards.mjs` writes one card per slide at the `c
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=gift-card} -->
+<!-- @meta{gift-card} -->
 
 `A deck on us`
 

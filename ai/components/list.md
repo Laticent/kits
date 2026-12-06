@@ -1,6 +1,6 @@
 # list
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > A list under a heading — plain pills, hairline takeaways (a `1.` list numbers them; a nested gloss line makes criteria), or display-weight principles.
 
@@ -61,7 +61,7 @@ Under a variant, a slot changes shape:
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=list} -->
+<!-- @meta{list} -->
 
 ## Slide heading.
 
@@ -95,7 +95,7 @@ Under a variant, a slot changes shape:
 Ruled single lines for conclusions.
 
 ```markdown
-<!-- @meta{layout=list, class=takeaway} -->
+<!-- @meta{list, class=takeaway} -->
 
 ## takeaway boxes the list as findings.
 
@@ -110,7 +110,7 @@ Ruled single lines for conclusions.
 Numbered declarations at display weight.
 
 ```markdown
-<!-- @meta{layout=list, class=principles} -->
+<!-- @meta{list, class=principles} -->
 
 ## principles numbers the house rules.
 
@@ -125,7 +125,7 @@ Numbered declarations at display weight.
 Letters replace the counters.
 
 ```markdown
-<!-- @meta{layout=list, class=principles lettered} -->
+<!-- @meta{list, class=principles lettered} -->
 
 ## lettered counts the rules with letters.
 
@@ -139,7 +139,7 @@ Letters replace the counters.
 Roman numerals replace counters.
 
 ```markdown
-<!-- @meta{layout=list, class=principles roman} -->
+<!-- @meta{list, class=principles roman} -->
 
 ## roman sets the rules in numerals.
 
@@ -153,7 +153,7 @@ Roman numerals replace counters.
 Dots replace the counters.
 
 ```markdown
-<!-- @meta{layout=list, class=principles bullet} -->
+<!-- @meta{list, class=principles bullet} -->
 
 ## bullet strips the markers back to dots.
 

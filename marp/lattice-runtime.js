@@ -6462,6 +6462,105 @@
     }
   });
 
+  // lib/forms/cell/masthead/stage-catalog.generated.js
+  var require_stage_catalog_generated = __commonJS({
+    "lib/forms/cell/masthead/stage-catalog.generated.js"(exports, module) {
+      module.exports = {
+        "actors": "flow",
+        "agenda": "flow",
+        "authority-chain": "flow",
+        "bar": "canvas",
+        "big-number": "flow",
+        "bullet": "canvas",
+        "cards-grid": "flow",
+        "cards-stack": "flow",
+        "checklist": "flow",
+        "citation-card": "flow",
+        "closing": "sovereign",
+        "code": "flow",
+        "collage": "canvas",
+        "columns": "flow",
+        "compare-code": "sovereign",
+        "compare-prose": "flow",
+        "contact": "canvas",
+        "content": "flow",
+        "cycle": "flow",
+        "decision": "flow",
+        "diagram": "canvas",
+        "divider": "sovereign",
+        "ep-curve": "canvas",
+        "flowchart": "canvas",
+        "funnel": "canvas",
+        "gantt": "canvas",
+        "gift-card": "canvas",
+        "glossary": "flow",
+        "heatmap": "canvas",
+        "histogram": "canvas",
+        "hub-spoke": "canvas",
+        "image": "sovereign",
+        "inventory": "flow",
+        "journey": "canvas",
+        "kanban": "canvas",
+        "kpi": "flow",
+        "line": "canvas",
+        "list": "flow",
+        "list-steps": "flow",
+        "list-tabular": "flow",
+        "logo-wall": "flow",
+        "map": "canvas",
+        "math": "canvas",
+        "matrix-2x2": "flow",
+        "matrix-grid": "canvas",
+        "obligation-matrix": "flow",
+        "piechart": "canvas",
+        "policy-recommendation": "flow",
+        "premise": "sovereign",
+        "pricing": "flow",
+        "progress": "canvas",
+        "q-and-a": "flow",
+        "quadrant": "canvas",
+        "quote": "flow",
+        "radar": "canvas",
+        "redline": "flow",
+        "regulatory-update": "flow",
+        "risk-matrix": "canvas",
+        "roadmap": "canvas",
+        "rows": "flow",
+        "scatter": "canvas",
+        "scene": "sovereign",
+        "slope": "canvas",
+        "split-compare": "sovereign",
+        "split-panel": "sovereign",
+        "stacked-bar": "canvas",
+        "state-chart": "canvas",
+        "stats": "flow",
+        "statute-stack": "flow",
+        "table": "flow",
+        "team-profile": "flow",
+        "timeline-list": "canvas",
+        "title": "sovereign",
+        "topic": "sovereign",
+        "tower": "canvas",
+        "verdict-grid": "flow",
+        "video": "canvas",
+        "waterfall": "canvas",
+        "wifi": "canvas",
+        "word-cloud": "canvas"
+      };
+    }
+  });
+
+  // lib/core/layout-names.mjs
+  var import_stage_catalog_generated, LAYOUT_NAMES, GRANDFATHERED_FIELD_CLASHES, isLayoutWord;
+  var init_layout_names = __esm({
+    "lib/core/layout-names.mjs"() {
+      import_stage_catalog_generated = __toESM(require_stage_catalog_generated(), 1);
+      LAYOUT_NAMES = /* @__PURE__ */ new Set(Object.keys(import_stage_catalog_generated.default));
+      GRANDFATHERED_FIELD_CLASHES = Object.freeze(["agenda", "closing", "code", "glossary", "image", "math", "title", "video"]);
+      isLayoutWord = (word) => LAYOUT_NAMES.has(String(word));
+    }
+  });
+
   // lib/plugins/meta.generated.mjs
   var META_FIELDS, META_MARKERS, META_COMMENTS, META_NOTES, META_REGISTERS, META_HOST_REGISTERS;
   var init_meta_generated = __esm({
@@ -6761,7 +6860,7 @@
         diagnostics.push({ code: "meta-field-type", message: `\`${item.name ?? "?"}\` holds a ${v.kind}; a field holds one value` });
         continue;
       }
-      entries.push({ name: item.name, value: v.text.replace(UNSAFE_CHARS, "") });
+      entries.push({ name: item.name, value: v.text.replace(UNSAFE_CHARS, ""), quoted: Boolean(v.quoted) });
     }
     for (let i3 = entries.length - 1; i3 >= 0; i3--) {
       const e = entries[i3];
@@ -6781,11 +6880,24 @@
     const holdClassSlot = () => {
       if (!Object.hasOwn(d, "class")) d.class = "";
     };
-    for (const { name, value: value2 } of entries) {
-      if (name !== null && (CLASS_FIELDS.includes(name) || name === "class" || PLUGIN_REGISTERS.has(name) || HOST_RECORD_REGISTERS.has(name))) holdClassSlot();
+    let layoutSetter = null;
+    const setLayout = (spelling, value2) => {
+      if (layoutSetter) {
+        diagnostics.push({
+          code: "meta-layout-twice",
+          message: `the record names its layout twice (${layoutSetter} and ${spelling}); a slide has one layout, so keep one`
+        });
+      }
+      layoutSetter = spelling;
+      typed.layout = value2;
+    };
+    const layoutWord = (name, quoted, word) => name === null && !quoted && isLayoutWord(word);
+    for (const { name, value: value2, quoted } of entries) {
+      const word = name === null ? value2.trim() : "";
+      if (name === null ? layoutWord(name, quoted, word) : CLASS_FIELDS.includes(name) || name === "class" || PLUGIN_REGISTERS.has(name) || HOST_RECORD_REGISTERS.has(name)) holdClassSlot();
       if (name === null) {
-        const word = value2.trim();
-        if (word === "carry") carry = true;
+        if (layoutWord(name, quoted, word)) setLayout(`\`${word}\``, word);
+        else if (word === "carry") carry = true;
         else if (FLAG_KEYS.has(camel(word)) && SLIDE_KEYS.has(camel(word))) d[camel(word)] = "";
         else if (MARKER_NAMES.has(word)) markers.push(word);
         else diagnostics.push({ code: "meta-unknown-key", message: `\`${word}\` is not a record field or flag` });
@@ -6794,6 +6906,10 @@
       if (Object.hasOwn(RETIRED_NOTE_FIELDS, name)) {
         const note = RETIRED_NOTE_FIELDS[name];
         diagnostics.push({ code: "meta-note-field", message: `a record no longer holds \`${name}\`: write it as its own comment, \`<!-- @${note}{\u2026} -->\`` });
+        continue;
+      }
+      if (name === "layout") {
+        setLayout(`\`layout=${value2.trim()}\``, value2);
         continue;
       }
       if (CLASS_FIELDS.includes(name)) {
@@ -6808,9 +6924,9 @@
       if (host) {
         if (hostSeen.has(name)) diagnostics.push({ code: "meta-repeated-key", message: `\`${name}\` is set twice; keep one` });
         hostSeen.add(name);
-        const word = value2.trim().toLowerCase();
-        if (Object.hasOwn(host, word)) classWords.registers.push(...host[word].split(" "));
-        else diagnostics.push({ code: "meta-field-value", message: `\`${word}\` is not a \`${name}\` value; use one of ${Object.keys(host).join(", ")}` });
+        const word2 = value2.trim().toLowerCase();
+        if (Object.hasOwn(host, word2)) classWords.registers.push(...host[word2].split(" "));
+        else diagnostics.push({ code: "meta-field-value", message: `\`${word2}\` is not a \`${name}\` value; use one of ${Object.keys(host).join(", ")}` });
         continue;
       }
       const reg = PLUGIN_REGISTERS.get(name);
@@ -6864,6 +6980,7 @@
     "lib/core/meta-door.mjs"() {
       init_read();
       init_fence_ranges();
+      init_layout_names();
       init_meta_internal();
       init_meta_keys();
       init_meta_memo();
@@ -17993,94 +18110,6 @@ ${cr}` : "";
     }
   });
 
-  // lib/forms/cell/masthead/stage-catalog.generated.js
-  var require_stage_catalog_generated = __commonJS({
-    "lib/forms/cell/masthead/stage-catalog.generated.js"(exports, module) {
-      module.exports = {
-        "actors": "flow",
-        "agenda": "flow",
-        "authority-chain": "flow",
-        "bar": "canvas",
-        "big-number": "flow",
-        "bullet": "canvas",
-        "cards-grid": "flow",
-        "cards-stack": "flow",
-        "checklist": "flow",
-        "citation-card": "flow",
-        "closing": "sovereign",
-        "code": "flow",
-        "collage": "canvas",
-        "columns": "flow",
-        "compare-code": "sovereign",
-        "compare-prose": "flow",
-        "contact": "canvas",
-        "content": "flow",
-        "cycle": "flow",
-        "decision": "flow",
-        "diagram": "canvas",
-        "divider": "sovereign",
-        "ep-curve": "canvas",
-        "flowchart": "canvas",
-        "funnel": "canvas",
-        "gantt": "canvas",
-        "gift-card": "canvas",
-        "glossary": "flow",
-        "heatmap": "canvas",
-        "histogram": "canvas",
-        "hub-spoke": "canvas",
-        "image": "sovereign",
-        "inventory": "flow",
-        "journey": "canvas",
-        "kanban": "canvas",
-        "kpi": "flow",
-        "line": "canvas",
-        "list": "flow",
-        "list-steps": "flow",
-        "list-tabular": "flow",
-        "logo-wall": "flow",
-        "map": "canvas",
-        "math": "canvas",
-        "matrix-2x2": "flow",
-        "matrix-grid": "canvas",
-        "obligation-matrix": "flow",
-        "piechart": "canvas",
-        "policy-recommendation": "flow",
-        "premise": "sovereign",
-        "pricing": "flow",
-        "progress": "canvas",
-        "q-and-a": "flow",
-        "quadrant": "canvas",
-        "quote": "flow",
-        "radar": "canvas",
-        "redline": "flow",
-        "regulatory-update": "flow",
-        "risk-matrix": "canvas",
-        "roadmap": "canvas",
-        "rows": "flow",
-        "scatter": "canvas",
-        "scene": "sovereign",
-        "slope": "canvas",
-        "split-compare": "sovereign",
-        "split-panel": "sovereign",
-        "stacked-bar": "canvas",
-        "state-chart": "canvas",
-        "stats": "flow",
-        "statute-stack": "flow",
-        "table": "flow",
-        "team-profile": "flow",
-        "timeline-list": "canvas",
-        "title": "sovereign",
-        "topic": "sovereign",
-        "tower": "canvas",
-        "verdict-grid": "flow",
-        "video": "canvas",
-        "waterfall": "canvas",
-        "wifi": "canvas",
-        "word-cloud": "canvas"
-      };
-    }
-  });
-
   // lib/core/meta-comment.mjs
   function noCommentEnd(value2) {
     const out = [];
@@ -18104,7 +18133,7 @@ ${cr}` : "";
     if (!words.length) return [];
     if (LAYOUT_NAMES.has(words[0]) && new Set(words).size === words.length) {
       const rest = words.slice(1).join(" ");
-      return [`layout=${words[0]}`, ...rest ? [`class=${recordValue(rest)}`] : []];
+      return [words[0], ...rest ? [`class=${recordValue(rest)}`] : []];
     }
     return [`class=${recordValue(words.join(" "))}`];
   }
@@ -18125,12 +18154,11 @@ ${cr}` : "";
     const rec = metaRecord(fields, opts);
     return rec === "{}" ? "" : `<!-- @meta${rec} -->`;
   }
-  var import_stage_catalog_generated, LAYOUT_NAMES, kebab2, oneLine, metaClass;
+  var kebab2, oneLine, metaClass;
   var init_meta_comment = __esm({
     "lib/core/meta-comment.mjs"() {
-      import_stage_catalog_generated = __toESM(require_stage_catalog_generated(), 1);
+      init_layout_names();
       init_meta_internal();
-      LAYOUT_NAMES = /* @__PURE__ */ new Set(Object.keys(import_stage_catalog_generated.default));
       kebab2 = (s3) => String(s3).replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`);
       oneLine = (v) => noCommentEnd(String(v)).split("\n").map((s3) => s3.trim()).filter(Boolean).join(" ");
       metaClass = (value2) => metaComment({ class: value2 });

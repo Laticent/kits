@@ -1,7 +1,5 @@
 # Every Lattice layout, part and skeleton (engine 1.0.0-rc.1)
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
-
 Read [`start.md`](./start.md) first: it is the short contract. This file is the full
 reference behind it: the rules in detail, the parts any slide can carry, every layout
 in one line, the modifiers, the inline notation and the skeletons of the common layouts.
@@ -9,14 +7,14 @@ For one layout in depth, open its own file (each name below links to it).
 
 ## 1. Rules for every slide
 
-- Author every slide as plain Markdown. Choose a layout with `<!-- @meta{layout=NAME} -->` at the top of the slide (modifiers go in `class=`, e.g. `<!-- @meta{layout=cards-grid, class=compact} -->`); separate slides with a line containing only `---`.
+- Author every slide as plain Markdown. Choose a layout with `<!-- @meta{NAME} -->` at the top of the slide (modifiers go in `class=`, e.g. `<!-- @meta{cards-grid, class=compact} -->`); separate slides with a line containing only `---`.
 - Use each layout’s skeleton VERBATIM as the structure — match its heading levels and bullet nesting exactly. Do not invent a structure.
 - A variant can change a layout’s authoring STRUCTURE, not just its look. When a variant shows its OWN skeleton, match THAT skeleton for that variant — not the base one (e.g. `list-tabular` rows are `1. Name` + a nested description, but with `class=metric` they are `1. Name \`value\`` with no description row).
 - Card-style layouts (cards-grid, cards-stack, compare-prose, matrix-2x2, verdict-grid, decision, citation-card, pricing, q-and-a, cycle, policy-recommendation, team-profile) and the panel-split layouts (split-panel, split-compare) take NESTED bullets — a top-level bullet is the card title, a nested bullet is its body. Bold is only emphasis: NEVER write inline `- **Title.** body`; a theorem label is `> ### Theorem.`. Indent a nested bullet to match its parent’s marker width: 2 spaces under a `-` parent, 3 under a `1.` parent. Any layout whose skeleton shows `1.` rows (premise, timeline-list, kpi, list-tabular, …) needs 3.
-- Two components on one slide is a HOST component, `columns` or `rows`, whose body is two other components: `<!-- @meta{layout=columns, class=ratio-60-40} -->` (side by side; ratio optional, 25–75) or `<!-- @meta{layout=rows} -->` (stacked), the slide’s `## title` first, then each pane as a slide one heading level down — `<!-- @meta{pane=bar} -->` (optional; default content) above a `### Pane title`, a short label of five words or fewer (it renders as small capitals; no eyebrow pill above it). Every top-level `###` on such a slide is a pane’s title. A trailing `>` Key Insight is the slide’s, set below both panes. Two panes per slide.
-- Title slides: `<!-- @meta{layout=title, class=silent} -->`, then an `# H1`, then a backtick-wrapped `eyebrow` paragraph, then a single plain subtitle paragraph — that order exactly, nothing more. The eyebrow is matched as the paragraph IMMEDIATELY after the h1, so authoring the subtitle first silently renders the eyebrow as a second subtitle line instead.
-- Put modifiers in `class=`, space-separated: a layout’s own VARIANTS (e.g. `<!-- @meta{layout=list-steps, class=timeline} -->`) plus the cross-cutting BASE MODIFIERS — `dark`, `numbered`, `mirror`, `silent`, the `tint-*` / `mark-*` / `with-*` families, and the `tone-pass` / `tone-fail` / `tone-warn` / `tone-skip` state markers. Colors come from theme tokens — never author raw hex.
-- Rich blocks are supported: ```mermaid or ~~~mermaid (25 diagram types), ```functionplot (plotted functions), ```anima (motion scenes), and $$…$$ or ```math (KaTeX display math; $…$ inline). There is NO ```chart fence — the chart layouts (funnel, progress, quadrant, radar, piechart, …) are authored as nested Markdown lists like every other layout, chosen with `layout=` in its `@meta{…}` record.
+- Two components on one slide is a HOST component, `columns` or `rows`, whose body is two other components: `<!-- @meta{columns, class=ratio-60-40} -->` (side by side; ratio optional, 25–75) or `<!-- @meta{rows} -->` (stacked), the slide’s `## title` first, then each pane as a slide one heading level down — `<!-- @meta{pane=bar} -->` (optional; default content) above a `### Pane title`, a short label of five words or fewer (it renders as small capitals; no eyebrow pill above it). Every top-level `###` on such a slide is a pane’s title. A trailing `>` Key Insight is the slide’s, set below both panes. Two panes per slide.
+- Title slides: `<!-- @meta{title, class=silent} -->`, then an `# H1`, then a backtick-wrapped `eyebrow` paragraph, then a single plain subtitle paragraph — that order exactly, nothing more. The eyebrow is matched as the paragraph IMMEDIATELY after the h1, so authoring the subtitle first silently renders the eyebrow as a second subtitle line instead.
+- Put modifiers in `class=`, space-separated: a layout’s own VARIANTS (e.g. `<!-- @meta{list-steps, class=timeline} -->`) plus the cross-cutting BASE MODIFIERS — `dark`, `numbered`, `mirror`, `silent`, the `tint-*` / `mark-*` / `with-*` families, and the `tone-pass` / `tone-fail` / `tone-warn` / `tone-skip` state markers. Colors come from theme tokens — never author raw hex.
+- Rich blocks are supported: ```mermaid or ~~~mermaid (25 diagram types), ```functionplot (plotted functions), ```anima (motion scenes), and $$…$$ or ```math (KaTeX display math; $…$ inline). There is NO ```chart fence — the chart layouts (funnel, progress, quadrant, radar, piechart, …) are authored as nested Markdown lists like every other layout, chosen by name in its `@meta{…}` record (`<!-- @meta{funnel} -->`).
 - A photo is Markdown’s picture alone on its own line, with a name: `![The team at the offsite](photo.jpg)`. The slide’s layout places it: `image` beside the text (`class=mirror` puts it on the left, `class=full-bleed` behind the whole slide); anywhere else it is a picture in the text. NEVER write Marp’s `![bg …](…)` keywords (`![bg right](photo.jpg)`): Lattice draws them as an ordinary picture and keeps the slide’s photo out of its panel.
 - Keep it tight — slides are glance media, not documents. Respect each layout’s `Budget:` line (max elements + words per element). Universal limits on ANY slide regardless of layout: eyebrow ≤ 5 words, slide title ≤ 10, subtitle ≤ 12, a `> ` key-insight ≤ 18 (one memorable sentence), a status pill 1–2 words. When an element needs more, cut it or move the detail to speaker notes — never let a card become a paragraph.
 - Notes: `<!-- @note{Pause here for questions.} -->` is the speaker note, `<!-- @say{…} -->` the exact
@@ -216,7 +214,7 @@ layouts `contact`, `wifi`, `gift-card` and `video` do not render several). Compo
 the record's `class` field, space-separated:
 
 ```
-<!-- @meta{layout=cards-grid, class=dark tone-warn insight-the-ask} -->
+<!-- @meta{cards-grid, class=dark tone-warn insight-the-ask} -->
 ```
 
 This page lists the 62 core tokens, in 11 groups; a layout never has to declare them.
@@ -312,7 +310,7 @@ matter. Every other layout's skeleton is in its own file.
 ### title
 
 ```
-<!-- @meta{layout=title} -->
+<!-- @meta{title} -->
 
 # Deck title goes here
 
@@ -324,7 +322,7 @@ One-line subtitle that frames the deck.
 ### closing
 
 ```
-<!-- @meta{layout=closing} -->
+<!-- @meta{closing} -->
 
 ## Closing takeaway or call to action
 
@@ -334,7 +332,7 @@ One-line subtitle that frames the deck.
 ### divider
 
 ```
-<!-- @meta{layout=divider} -->
+<!-- @meta{divider} -->
 
 `Section 01`
 
@@ -344,7 +342,7 @@ One-line subtitle that frames the deck.
 ### content
 
 ```
-<!-- @meta{layout=content} -->
+<!-- @meta{content} -->
 
 ## Slide heading.
 
@@ -357,7 +355,7 @@ The explanatory paragraph that develops the heading goes here. Keep the slide un
 ### list
 
 ```
-<!-- @meta{layout=list} -->
+<!-- @meta{list} -->
 
 ## Slide heading.
 
@@ -371,7 +369,7 @@ The explanatory paragraph that develops the heading goes here. Keep the slide un
 ### cards-grid
 
 ```
-<!-- @meta{layout=cards-grid} -->
+<!-- @meta{cards-grid} -->
 
 ## Slide heading.
 
@@ -388,7 +386,7 @@ The explanatory paragraph that develops the heading goes here. Keep the slide un
 ### stats
 
 ```
-<!-- @meta{layout=stats} -->
+<!-- @meta{stats} -->
 
 `Impact · Pilot Results`
 
@@ -409,7 +407,7 @@ The explanatory paragraph that develops the heading goes here. Keep the slide un
 ### kpi
 
 ```
-<!-- @meta{layout=kpi} -->
+<!-- @meta{kpi} -->
 
 ## Revenue ahead of plan; margin and cash both expanded.
 
@@ -427,7 +425,7 @@ The explanatory paragraph that develops the heading goes here. Keep the slide un
 ### big-number
 
 ```
-<!-- @meta{layout=big-number} -->
+<!-- @meta{big-number} -->
 
 `Optional eyebrow`
 
@@ -438,7 +436,7 @@ The explanatory paragraph that develops the heading goes here. Keep the slide un
 ### quote
 
 ```
-<!-- @meta{layout=quote} -->
+<!-- @meta{quote} -->
 
 > The quoted sentence sits here, kept short enough to read in one breath.
 
@@ -448,7 +446,7 @@ The explanatory paragraph that develops the heading goes here. Keep the slide un
 ### list-steps
 
 ```
-<!-- @meta{layout=list-steps} -->
+<!-- @meta{list-steps} -->
 
 ## How to roll this out.
 
@@ -465,7 +463,7 @@ The explanatory paragraph that develops the heading goes here. Keep the slide un
 ### list-tabular
 
 ```
-<!-- @meta{layout=list-tabular} -->
+<!-- @meta{list-tabular} -->
 
 ## Slide heading.
 
@@ -482,7 +480,7 @@ The explanatory paragraph that develops the heading goes here. Keep the slide un
 ### timeline-list
 
 ```
-<!-- @meta{layout=timeline-list} -->
+<!-- @meta{timeline-list} -->
 
 `Eyebrow · context`
 
@@ -499,7 +497,7 @@ The explanatory paragraph that develops the heading goes here. Keep the slide un
 ### checklist
 
 ```
-<!-- @meta{layout=checklist} -->
+<!-- @meta{checklist} -->
 
 ## Pre-launch readiness.
 
@@ -514,7 +512,7 @@ The explanatory paragraph that develops the heading goes here. Keep the slide un
 ### table
 
 ```
-<!-- @meta{layout=table} -->
+<!-- @meta{table} -->
 
 ## Heading framing the comparison.
 
@@ -528,7 +526,7 @@ The explanatory paragraph that develops the heading goes here. Keep the slide un
 ### decision
 
 ```
-<!-- @meta{layout=decision} -->
+<!-- @meta{decision} -->
 
 ## What we are doing.
 
@@ -541,7 +539,7 @@ The explanatory paragraph that develops the heading goes here. Keep the slide un
 ### matrix-2x2
 
 ```
-<!-- @meta{layout=matrix-2x2} -->
+<!-- @meta{matrix-2x2} -->
 
 ## Where each option lives.
 
@@ -559,7 +557,7 @@ The explanatory paragraph that develops the heading goes here. Keep the slide un
 ### split-panel
 
 ```
-<!-- @meta{layout=split-panel} -->
+<!-- @meta{split-panel} -->
 
 `Eyebrow context`
 
@@ -578,7 +576,7 @@ One-sentence framing paragraph explaining what the points cover.
 ### agenda
 
 ```
-<!-- @meta{layout=agenda} -->
+<!-- @meta{agenda} -->
 
 ## What this deck covers.
 
@@ -591,7 +589,7 @@ One-sentence framing paragraph explaining what the points cover.
 ### bar
 
 ```
-<!-- @meta{layout=bar} -->
+<!-- @meta{bar} -->
 
 ## Which category is biggest.
 
@@ -604,7 +602,7 @@ One-sentence framing paragraph explaining what the points cover.
 ### piechart
 
 ```
-<!-- @meta{layout=piechart, class=donut} -->
+<!-- @meta{piechart, class=donut} -->
 
 `Eyebrow · context`
 

@@ -1,6 +1,6 @@
 # matrix-grid
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > Two ordered axes as an N×M chart-family grid — each cell marks a position (filled / reachable / not applicable), colored by its row's category from the theme's chart palette.
 
@@ -56,7 +56,7 @@ Use for a rubric where BOTH axes are ordered categories (a depth ladder × a rea
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=matrix-grid} -->
+<!-- @meta{matrix-grid} -->
 
 ## Where each level sits on two axes.
 

@@ -1,6 +1,6 @@
 # bar
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > Bars from a zero baseline that compare magnitude across categories — as columns, rows, side-by-side groups, or signed off a centered zero.
 
@@ -65,7 +65,7 @@ Use when the claim is that these categories differ in size: revenue by region, h
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=bar} -->
+<!-- @meta{bar} -->
 
 ## Which category is biggest.
 
@@ -100,7 +100,7 @@ Use when the claim is that these categories differ in size: revenue by region, h
 Horizontal bars with the category name in a wide left gutter — the correct form whenever the names are long or numerous.
 
 ```markdown
-<!-- @meta{layout=bar, class=row} -->
+<!-- @meta{bar, class=row} -->
 
 ## Support load sits with two teams.
 
@@ -116,7 +116,7 @@ Horizontal bars with the category name in a wide left gutter — the correct for
 Two to four series side by side in each category, selected by nesting numeric children under each category.
 
 ```markdown
-<!-- @meta{layout=bar, class=grouped} -->
+<!-- @meta{bar, class=grouped} -->
 
 ## We beat plan everywhere but APAC.
 
@@ -136,7 +136,7 @@ Two to four series side by side in each category, selected by nesting numeric ch
 Signed values off a centered zero rule, both sides on one scale — the variance and tornado form.
 
 ```markdown
-<!-- @meta{layout=bar, class=diverging row} -->
+<!-- @meta{bar, class=diverging row} -->
 
 ## What moves the forecast, and which way.
 

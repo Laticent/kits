@@ -3,7 +3,7 @@
   "spec": "LFM 1.0",
   "version": "1.0",
   "specHref": "https://github.com/Laticent/lattice/blob/main/spec/LFM-1.0.md",
-  "classDirective": "<!-- @meta{layout=<name>, class=\"<modifier …>\"} -->",
+  "classDirective": "<!-- @meta{<name>, class=\"<modifier …>\"} -->",
   "stateMarkers": {
     "[x]": {
       "semantic": "pass",
@@ -99,7 +99,7 @@
       "classToken": "actors",
       "bucket": "inventory",
       "substance": "structure",
-      "skeleton": "<!-- @meta{layout=actors} -->\n\n## Who owns each part of the process.\n\n- Owns the first part `{First actor}`\n  - One-line note on what that ownership covers.\n- Owns the second part `{Second actor}`\n  - One-line note.\n- Owns the third part `{Third actor}`\n  - One-line note.\n",
+      "skeleton": "<!-- @meta{actors} -->\n\n## Who owns each part of the process.\n\n- Owns the first part `{First actor}`\n  - One-line note on what that ownership covers.\n- Owns the second part `{Second actor}`\n  - One-line note.\n- Owns the third part `{Third actor}`\n  - One-line note.\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -221,7 +221,7 @@
       "classToken": "agenda",
       "bucket": "inventory",
       "substance": "structure",
-      "skeleton": "<!-- @meta{layout=agenda} -->\n\n## What this deck covers.\n\n1. First section title\n2. Second section title\n3. Third section title\n4. Fourth section title\n",
+      "skeleton": "<!-- @meta{agenda} -->\n\n## What this deck covers.\n\n1. First section title\n2. Second section title\n3. Third section title\n4. Fourth section title\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -340,7 +340,7 @@
       "classToken": "authority-chain",
       "bucket": "legal",
       "substance": "structure",
-      "skeleton": "<!-- @meta{layout=authority-chain} -->\n\n## Rule name — the chain, tier by tier.\n\n1. Statute\n   - `Citation reference`\n   - One-line gloss naming the body that issued it and what it does.\n2. Regulation\n   - `Citation reference`\n   - One-line gloss naming the agency rule.\n3. Guidance\n   - `Citation reference`\n   - One-line gloss naming the staff guidance.\n4. Case\n   - `Citation reference`\n   - One-line gloss naming the precedent.\n",
+      "skeleton": "<!-- @meta{authority-chain} -->\n\n## Rule name — the chain, tier by tier.\n\n1. Statute\n   - `Citation reference`\n   - One-line gloss naming the body that issued it and what it does.\n2. Regulation\n   - `Citation reference`\n   - One-line gloss naming the agency rule.\n3. Guidance\n   - `Citation reference`\n   - One-line gloss naming the staff guidance.\n4. Case\n   - `Citation reference`\n   - One-line gloss naming the precedent.\n",
       "slots": {
         "heading": {
           "selector": "h2",
@@ -466,7 +466,7 @@
       "classToken": "bar",
       "bucket": "chart",
       "substance": "series",
-      "skeleton": "<!-- @meta{layout=bar} -->\n\n## Which category is biggest.\n\n- First `120`\n- Second `86`\n- Third `54`\n- Fourth `31`\n",
+      "skeleton": "<!-- @meta{bar} -->\n\n## Which category is biggest.\n\n- First `120`\n- Second `86`\n- Third `54`\n- Fourth `31`\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -601,7 +601,7 @@
       "classToken": "big-number",
       "bucket": "statement",
       "substance": "prose",
-      "skeleton": "<!-- @meta{layout=big-number} -->\n\n`Optional eyebrow`\n\n- 92%\n  - of the audience remembers a single number from a deck.\n",
+      "skeleton": "<!-- @meta{big-number} -->\n\n`Optional eyebrow`\n\n- 92%\n  - of the audience remembers a single number from a deck.\n",
       "slots": {
         "eyebrow": {
           "selector": "p > code",
@@ -719,7 +719,7 @@
       "classToken": "bullet",
       "bucket": "chart",
       "substance": "series",
-      "skeleton": "<!-- @meta{layout=bullet} -->\n\n## Are we on plan.\n\n- First KPI `4.2M` `5.0M`\n- Second KPI `3.6M` `3.0M`\n- Third KPI `1.1M` `2.4M`\n",
+      "skeleton": "<!-- @meta{bullet} -->\n\n## Are we on plan.\n\n- First KPI `4.2M` `5.0M`\n- Second KPI `3.6M` `3.0M`\n- Third KPI `1.1M` `2.4M`\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -859,7 +859,7 @@
       "classToken": "cards-grid",
       "bucket": "inventory",
       "substance": "structure",
-      "skeleton": "<!-- @meta{layout=cards-grid} -->\n\n## Slide heading.\n\n- First card title\n  - Body text for the first card, one sentence.\n- Second card title\n  - Body text for the second card, one sentence.\n- Third card title\n  - Body text for the third card, one sentence.\n- Fourth card title\n  - Body text for the fourth card, one sentence.\n",
+      "skeleton": "<!-- @meta{cards-grid} -->\n\n## Slide heading.\n\n- First card title\n  - Body text for the first card, one sentence.\n- Second card title\n  - Body text for the second card, one sentence.\n- Third card title\n  - Body text for the third card, one sentence.\n- Fourth card title\n  - Body text for the fourth card, one sentence.\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -992,7 +992,7 @@
       "classToken": "cards-stack",
       "bucket": "inventory",
       "substance": "structure",
-      "skeleton": "<!-- @meta{layout=cards-stack} -->\n\n## Slide heading.\n\n- First card title\n  - Body text for the first stacked card, two short sentences max.\n- Second card title\n  - Body text for the second stacked card.\n- Third card title\n  - Body text for the third stacked card.\n",
+      "skeleton": "<!-- @meta{cards-stack} -->\n\n## Slide heading.\n\n- First card title\n  - Body text for the first stacked card, two short sentences max.\n- Second card title\n  - Body text for the second stacked card.\n- Third card title\n  - Body text for the third stacked card.\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -1116,7 +1116,7 @@
       "classToken": "checklist",
       "bucket": "inventory",
       "substance": "structure",
-      "skeleton": "<!-- @meta{layout=checklist} -->\n\n## Pre-launch readiness.\n\n- [x] First item that is fully done.\n- [x] Second item that is fully done.\n- [-] Third item that is partially complete with a caveat.\n- [!] Fourth item that was checked and failed.\n- [?] Fifth item nobody can settle yet.\n- [ ] Sixth item that is not yet started.\n",
+      "skeleton": "<!-- @meta{checklist} -->\n\n## Pre-launch readiness.\n\n- [x] First item that is fully done.\n- [x] Second item that is fully done.\n- [-] Third item that is partially complete with a caveat.\n- [!] Fourth item that was checked and failed.\n- [?] Fifth item nobody can settle yet.\n- [ ] Sixth item that is not yet started.\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -1233,7 +1233,7 @@
       "classToken": "citation-card",
       "bucket": "legal",
       "substance": "prose",
-      "skeleton": "<!-- @meta{layout=citation-card} -->\n\n## Headline framing what this citation establishes.\n\n`Citation reference · short name`\n\n> Verbatim quotation of the cited language.\n\n- Plain-English interpretation of what the language covers.\n- What we must do\n  - The concrete action this citation argues for.\n",
+      "skeleton": "<!-- @meta{citation-card} -->\n\n## Headline framing what this citation establishes.\n\n`Citation reference · short name`\n\n> Verbatim quotation of the cited language.\n\n- Plain-English interpretation of what the language covers.\n- What we must do\n  - The concrete action this citation argues for.\n",
       "slots": {
         "heading": {
           "selector": "h2",
@@ -1377,7 +1377,7 @@
       "classToken": "closing",
       "bucket": "anchor",
       "substance": "prose",
-      "skeleton": "<!-- @meta{layout=closing} -->\n\n## Closing takeaway or call to action\n\n`Optional eyebrow`\n",
+      "skeleton": "<!-- @meta{closing} -->\n\n## Closing takeaway or call to action\n\n`Optional eyebrow`\n",
       "slots": {
         "heading": {
           "selector": "h2",
@@ -1500,7 +1500,7 @@
       "classToken": "code",
       "bucket": "code",
       "substance": "prose",
-      "skeleton": "<!-- @meta{layout=code} -->\n\n## What the new endpoint looks like.\n\n```js\napp.post('/api/v2/auth', async (req, res) => {\n  const session = await issueSession(req.body);\n  res.json({ session });\n});\n```\n",
+      "skeleton": "<!-- @meta{code} -->\n\n## What the new endpoint looks like.\n\n```js\napp.post('/api/v2/auth', async (req, res) => {\n  const session = await issueSession(req.body);\n  res.json({ session });\n});\n```\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -1608,7 +1608,7 @@
       "classToken": "collage",
       "bucket": "imagery",
       "substance": "structure",
-      "skeleton": "<!-- @meta{layout=collage} -->\n\n`The atelier`\n\n## Hand-lasted, one pair at a time.\n\n`Five photographs from the autumn bench`\n\nEach pair starts as a last carved to one foot. Leather is cut by hand and finished over fourteen weeks.\n\n- ![Tall portrait](sample:photo-tall.svg) `hero`\n- ![Wide landscape](sample:photo-wide.svg)\n- ![Square](sample:photo-square.svg)\n- ![Panorama](sample:photo-pano.svg)\n- ![Narrow column](sample:photo-column.svg)\n",
+      "skeleton": "<!-- @meta{collage} -->\n\n`The atelier`\n\n## Hand-lasted, one pair at a time.\n\n`Five photographs from the autumn bench`\n\nEach pair starts as a last carved to one foot. Leather is cut by hand and finished over fourteen weeks.\n\n- ![Tall portrait](sample:photo-tall.svg) `hero`\n- ![Wide landscape](sample:photo-wide.svg)\n- ![Square](sample:photo-square.svg)\n- ![Panorama](sample:photo-pano.svg)\n- ![Narrow column](sample:photo-column.svg)\n",
       "slots": {
         "eyebrow": {
           "selector": "p > code:only-child",
@@ -1744,7 +1744,7 @@
       "classToken": "columns",
       "bucket": "layout",
       "substance": "mixed",
-      "skeleton": "<!-- @meta{layout=columns} -->\n\n## The slide's point, in one line.\n\n### First pane\n\n- A point\n- Another point\n\n### Second pane\n\n- A point\n- Another point\n",
+      "skeleton": "<!-- @meta{columns} -->\n\n## The slide's point, in one line.\n\n### First pane\n\n- A point\n- Another point\n\n### Second pane\n\n- A point\n- Another point\n",
       "slots": {
         "heading": {
           "selector": "h2",
@@ -1853,7 +1853,7 @@
       "classToken": "compare-code",
       "bucket": "code",
       "substance": "structure",
-      "skeleton": "<!-- @meta{layout=compare-code} -->\n\n## Heading framing the comparison.\n\n`Before`\n\n```js\nfunction before() {\n  return 'old';\n}\n```\n\n`After`\n\n```js\nfunction after() {\n  return 'new';\n}\n```\n",
+      "skeleton": "<!-- @meta{compare-code} -->\n\n## Heading framing the comparison.\n\n`Before`\n\n```js\nfunction before() {\n  return 'old';\n}\n```\n\n`After`\n\n```js\nfunction after() {\n  return 'new';\n}\n```\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -1972,7 +1972,7 @@
       "classToken": "compare-prose",
       "bucket": "comparison",
       "substance": "structure",
-      "skeleton": "<!-- @meta{layout=compare-prose} -->\n\n## Heading framing the comparison.\n\n- First option\n  - Two-sentence description of the first option, including the strongest argument for it.\n- Second option\n  - Two-sentence description of the second option, including the strongest argument for it.\n",
+      "skeleton": "<!-- @meta{compare-prose} -->\n\n## Heading framing the comparison.\n\n- First option\n  - Two-sentence description of the first option, including the strongest argument for it.\n- Second option\n  - Two-sentence description of the second option, including the strongest argument for it.\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -2118,7 +2118,7 @@
       "classToken": "contact",
       "bucket": "connect",
       "substance": "structure",
-      "skeleton": "<!-- @meta{layout=contact} -->\n\n## Add me.\n\n- Full Name `name`\n- Title `title`\n- Organization `org`\n- name@example.com `email`\n- Scan to add me `caption`\n",
+      "skeleton": "<!-- @meta{contact} -->\n\n## Add me.\n\n- Full Name `name`\n- Title `title`\n- Organization `org`\n- name@example.com `email`\n- Scan to add me `caption`\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -2233,7 +2233,7 @@
       "classToken": "content",
       "bucket": "statement",
       "substance": "prose",
-      "skeleton": "<!-- @meta{layout=content} -->\n\n## Slide heading.\n\nThe explanatory paragraph that develops the heading goes here. Keep the slide under forty words.\n\n- Optional supporting point one.\n- Optional supporting point two.\n",
+      "skeleton": "<!-- @meta{content} -->\n\n## Slide heading.\n\nThe explanatory paragraph that develops the heading goes here. Keep the slide under forty words.\n\n- Optional supporting point one.\n- Optional supporting point two.\n",
       "slots": {
         "heading": {
           "selector": "h2",
@@ -2347,7 +2347,7 @@
       "classToken": "cycle",
       "bucket": "progression",
       "substance": "structure",
-      "skeleton": "<!-- @meta{layout=cycle} -->\n\n## The heading names the loop.\n\n- First stage\n  - One clause saying what happens here.\n- Second stage\n  - One clause saying what happens here.\n- Third stage\n  - One clause saying what happens here.\n- Fourth stage\n  - One clause saying what happens here.\n",
+      "skeleton": "<!-- @meta{cycle} -->\n\n## The heading names the loop.\n\n- First stage\n  - One clause saying what happens here.\n- Second stage\n  - One clause saying what happens here.\n- Third stage\n  - One clause saying what happens here.\n- Fourth stage\n  - One clause saying what happens here.\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -2477,7 +2477,7 @@
       "classToken": "decision",
       "bucket": "comparison",
       "substance": "structure",
-      "skeleton": "<!-- @meta{layout=decision} -->\n\n## What we are doing.\n\n- Chosen path\n  - One-line rationale for the decision.\n- Rejected option\n  - One-line rationale for why this didn't fit.\n",
+      "skeleton": "<!-- @meta{decision} -->\n\n## What we are doing.\n\n- Chosen path\n  - One-line rationale for the decision.\n- Rejected option\n  - One-line rationale for why this didn't fit.\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -2600,7 +2600,7 @@
       "classToken": "diagram",
       "bucket": "diagram",
       "substance": "graph",
-      "skeleton": "<!-- @meta{layout=diagram} -->\n\n## How signals move from input to decision.\n\n```mermaid\nflowchart LR\n  A[Input] --> B[Process]\n  B --> C{Decision}\n  C -->|yes| D[Path A]\n  C -->|no| E[Path B]\n```\n",
+      "skeleton": "<!-- @meta{diagram} -->\n\n## How signals move from input to decision.\n\n```mermaid\nflowchart LR\n  A[Input] --> B[Process]\n  B --> C{Decision}\n  C -->|yes| D[Path A]\n  C -->|no| E[Path B]\n```\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -2717,7 +2717,7 @@
       "classToken": "divider",
       "bucket": "anchor",
       "substance": "prose",
-      "skeleton": "<!-- @meta{layout=divider} -->\n\n`Section 01`\n\n## Section name\n",
+      "skeleton": "<!-- @meta{divider} -->\n\n`Section 01`\n\n## Section name\n",
       "slots": {
         "heading": {
           "selector": "h2",
@@ -2825,7 +2825,7 @@
       "classToken": "ep-curve",
       "bucket": "chart",
       "substance": "series",
-      "skeleton": "<!-- @meta{layout=ep-curve} -->\n\n## A 1-in-100 year costs $410M.\n\n- `{10, $120M}`\n- `{50, $300M}`\n- `{100, $410M}`\n- `{250, $560M}`\n",
+      "skeleton": "<!-- @meta{ep-curve} -->\n\n## A 1-in-100 year costs $410M.\n\n- `{10, $120M}`\n- `{50, $300M}`\n- `{100, $410M}`\n- `{250, $560M}`\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -2955,7 +2955,7 @@
       "classToken": "flowchart",
       "bucket": "chart",
       "substance": "graph",
-      "skeleton": "<!-- @meta{layout=flowchart} -->\n\n## The flow in one line.\n\n- Start `pill` => Check => Decide?\n- Decide? `diamond`\n  - -yes-> Ship\n  - -no-> Fix -> Check\n",
+      "skeleton": "<!-- @meta{flowchart} -->\n\n## The flow in one line.\n\n- Start `pill` => Check => Decide?\n- Decide? `diamond`\n  - -yes-> Ship\n  - -no-> Fix -> Check\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -3139,7 +3139,7 @@
       "classToken": "funnel",
       "bucket": "chart",
       "substance": "series",
-      "skeleton": "<!-- @meta{layout=funnel} -->\n\n## Where the flow drops off.\n\n- First stage `1000`\n- Second stage `600`\n- Third stage `320`\n- Fourth stage `140`\n",
+      "skeleton": "<!-- @meta{funnel} -->\n\n## Where the flow drops off.\n\n- First stage `1000`\n- Second stage `600`\n- Third stage `320`\n- Fourth stage `140`\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -3261,7 +3261,7 @@
       "classToken": "gantt",
       "bucket": "chart",
       "substance": "series",
-      "skeleton": "<!-- @meta{layout=gantt} -->\n\n`[{Timeline, 2026 Q1 .. 2026 Q4, today=Q3}]`\n\n## What ships in each phase, by workstream.\n\n- First workstream\n  - First task `Q1..Q2` `done`\n  - Second task `Q2..Q3` `live` `after=First task`\n  - Milestone `Q4` `milestone` `after=Second task`\n- Second workstream\n  - First task `Q1..Q2` `done`\n  - Second task `Q2..Q3`\n",
+      "skeleton": "<!-- @meta{gantt} -->\n\n`[{Timeline, 2026 Q1 .. 2026 Q4, today=Q3}]`\n\n## What ships in each phase, by workstream.\n\n- First workstream\n  - First task `Q1..Q2` `done`\n  - Second task `Q2..Q3` `live` `after=First task`\n  - Milestone `Q4` `milestone` `after=Second task`\n- Second workstream\n  - First task `Q1..Q2` `done`\n  - Second task `Q2..Q3`\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -3393,7 +3393,7 @@
       "classToken": "gift-card",
       "bucket": "connect",
       "substance": "structure",
-      "skeleton": "<!-- @meta{layout=gift-card} -->\n\n`A deck on us`\n\n## Make your next deck with Lattice.\n\n- `https://lattice.style/gift#v1.…` `link`\n- Scan to start. `caption`\n",
+      "skeleton": "<!-- @meta{gift-card} -->\n\n`A deck on us`\n\n## Make your next deck with Lattice.\n\n- `https://lattice.style/gift#v1.…` `link`\n- Scan to start. `caption`\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -3516,7 +3516,7 @@
       "classToken": "glossary",
       "bucket": "inventory",
       "substance": "structure",
-      "skeleton": "<!-- @meta{layout=glossary} -->\n\n## Glossary\n\n- Adjacency\n  - The relationship between two slides that share an audience or context.\n- Anchor\n  - A title, divider, or closing slide that orients the audience.\n- Cadence\n  - The deck's pacing — how much new information per slide.\n",
+      "skeleton": "<!-- @meta{glossary} -->\n\n## Glossary\n\n- Adjacency\n  - The relationship between two slides that share an audience or context.\n- Anchor\n  - A title, divider, or closing slide that orients the audience.\n- Cadence\n  - The deck's pacing — how much new information per slide.\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -3640,7 +3640,7 @@
       "classToken": "heatmap",
       "bucket": "chart",
       "substance": "series",
-      "skeleton": "<!-- @meta{layout=heatmap} -->\n\n## Where it concentrates.\n\n|  | Col A | Col B |\n| --- | --: | --: |\n| First row | 12 | 34 |\n| Second row | 21 | 43 |\n",
+      "skeleton": "<!-- @meta{heatmap} -->\n\n## Where it concentrates.\n\n|  | Col A | Col B |\n| --- | --: | --: |\n| First row | 12 | 34 |\n| Second row | 21 | 43 |\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -3760,7 +3760,7 @@
       "classToken": "histogram",
       "bucket": "chart",
       "substance": "series",
-      "skeleton": "<!-- @meta{layout=histogram} -->\n\n## Most values sit in the first band.\n\n- `0..10` `45%`\n- `10..20` `30%`\n- `20..30` `15%`\n- `30..40` `10%`\n",
+      "skeleton": "<!-- @meta{histogram} -->\n\n## Most values sit in the first band.\n\n- `0..10` `45%`\n- `10..20` `30%`\n- `20..30` `15%`\n- `30..40` `10%`\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -3890,7 +3890,7 @@
       "classToken": "hub-spoke",
       "bucket": "chart",
       "substance": "series",
-      "skeleton": "<!-- @meta{layout=hub-spoke} -->\n\n`Eyebrow · context`\n\n## What the structure shows.\n\n- Hub\n  - First satellite\n  - Second satellite `at-risk`\n  - Third satellite\n  - Fourth satellite\n",
+      "skeleton": "<!-- @meta{hub-spoke} -->\n\n`Eyebrow · context`\n\n## What the structure shows.\n\n- Hub\n  - First satellite\n  - Second satellite `at-risk`\n  - Third satellite\n  - Fourth satellite\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -4037,7 +4037,7 @@
       "classToken": "image",
       "bucket": "imagery",
       "substance": "prose",
-      "skeleton": "<!-- @meta{layout=image} -->\n\n## Text leads; the image earns its place.\n\nSwap the picture below for your own photo, and name it — any aspect. The layout reads its shape and resolves the composition for you (a floated card, a full-height column, a full-bleed cover). Name a composition (`image full-bleed`, `image gallery`, …) only to override.\n\n![A figure by a lake under a low sun](sample:photo-wide.svg)\n",
+      "skeleton": "<!-- @meta{image} -->\n\n## Text leads; the image earns its place.\n\nSwap the picture below for your own photo, and name it — any aspect. The layout reads its shape and resolves the composition for you (a floated card, a full-height column, a full-bleed cover). Name a composition (`image full-bleed`, `image gallery`, …) only to override.\n\n![A figure by a lake under a low sun](sample:photo-wide.svg)\n",
       "slots": {
         "image": {
           "selector": ".lattice-bg",
@@ -4183,7 +4183,7 @@
       "classToken": "inventory",
       "bucket": "inventory",
       "substance": "structure",
-      "skeleton": "<!-- @meta{layout=inventory} -->\n\n`Eyebrow`\n\n## Slide heading.\n\n- First entry\n  - One-sentence description.\n- Second entry\n  - One-sentence description.\n- Third entry\n  - One-sentence description.\n- Fourth entry\n  - One-sentence description.\n\n> Optional trailing insight.\n",
+      "skeleton": "<!-- @meta{inventory} -->\n\n`Eyebrow`\n\n## Slide heading.\n\n- First entry\n  - One-sentence description.\n- Second entry\n  - One-sentence description.\n- Third entry\n  - One-sentence description.\n- Fourth entry\n  - One-sentence description.\n\n> Optional trailing insight.\n",
       "slots": {
         "eyebrow": {
           "selector": "p:first-child > code",
@@ -4323,7 +4323,7 @@
       "classToken": "journey",
       "bucket": "chart",
       "substance": "structure",
-      "skeleton": "<!-- @meta{layout=journey} -->\n\n## Walking through my Tuesday morning.\n\n- Wake up\n  - Hit snooze `{who=me, mood=2}`\n  - Make coffee `{who=me, mood=4}`\n- Commute\n  - Subway `{who=me, mood=1}`\n  - Walk `{who=me, mood=5}`\n- Work\n  - Standup `{who=team, mood=3}`\n  - Deep work `{who=me, mood=5}`\n",
+      "skeleton": "<!-- @meta{journey} -->\n\n## Walking through my Tuesday morning.\n\n- Wake up\n  - Hit snooze `{who=me, mood=2}`\n  - Make coffee `{who=me, mood=4}`\n- Commute\n  - Subway `{who=me, mood=1}`\n  - Walk `{who=me, mood=5}`\n- Work\n  - Standup `{who=team, mood=3}`\n  - Deep work `{who=me, mood=5}`\n",
       "slots": {
         "key": {
           "selector": "p > code:only-child",
@@ -4459,7 +4459,7 @@
       "classToken": "kanban",
       "bucket": "chart",
       "substance": "series",
-      "skeleton": "<!-- @meta{layout=kanban} -->\n\n`Eyebrow · context`\n\n## Board status today.\n\n- Backlog\n  - First card `S`\n    - team-a\n  - Second card `M`\n    - team-b `at-risk`\n- In progress\n  - Third card `M`\n    - team-a\n- Done\n  - Fourth card `S`\n    - team-b\n",
+      "skeleton": "<!-- @meta{kanban} -->\n\n`Eyebrow · context`\n\n## Board status today.\n\n- Backlog\n  - First card `S`\n    - team-a\n  - Second card `M`\n    - team-b `at-risk`\n- In progress\n  - Third card `M`\n    - team-a\n- Done\n  - Fourth card `S`\n    - team-b\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -4592,7 +4592,7 @@
       "classToken": "kpi",
       "bucket": "evidence",
       "substance": "structure",
-      "skeleton": "<!-- @meta{layout=kpi} -->\n\n## Revenue ahead of plan; margin and cash both expanded.\n\n1. $2.4B\n   - Total revenue\n   - target $2.2B · +9% `{On plan}`\n2. 42%\n   - Gross margin\n   - +2pp QoQ `{On plan}`\n3. $1.1B\n   - Cash & equivalents\n   - +$180M QoQ `{On plan}`\n",
+      "skeleton": "<!-- @meta{kpi} -->\n\n## Revenue ahead of plan; margin and cash both expanded.\n\n1. $2.4B\n   - Total revenue\n   - target $2.2B · +9% `{On plan}`\n2. 42%\n   - Gross margin\n   - +2pp QoQ `{On plan}`\n3. $1.1B\n   - Cash & equivalents\n   - +$180M QoQ `{On plan}`\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -4727,7 +4727,7 @@
       "classToken": "line",
       "bucket": "chart",
       "substance": "series",
-      "skeleton": "<!-- @meta{layout=line} -->\n\n## The number moved, and here is the shape of it.\n\n- Q1 `12`\n- Q2 `18`\n- Q3 `17`\n- Q4 `26`\n",
+      "skeleton": "<!-- @meta{line} -->\n\n## The number moved, and here is the shape of it.\n\n- Q1 `12`\n- Q2 `18`\n- Q3 `17`\n- Q4 `26`\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -4852,7 +4852,7 @@
       "classToken": "list",
       "bucket": "inventory",
       "substance": "prose",
-      "skeleton": "<!-- @meta{layout=list} -->\n\n## Slide heading.\n\n- First short bullet point.\n- Second short bullet point.\n- Third short bullet point.\n- Fourth short bullet point.\n- Fifth short bullet point.\n",
+      "skeleton": "<!-- @meta{list} -->\n\n## Slide heading.\n\n- First short bullet point.\n- Second short bullet point.\n- Third short bullet point.\n- Fourth short bullet point.\n- Fifth short bullet point.\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -4967,7 +4967,7 @@
       "classToken": "list-steps",
       "bucket": "progression",
       "substance": "structure",
-      "skeleton": "<!-- @meta{layout=list-steps} -->\n\n## How to roll this out.\n\n1. First step\n   - One sentence on what happens in this step.\n2. Second step\n   - One sentence on what happens in this step.\n3. Third step\n   - One sentence on what happens in this step.\n4. Fourth step\n   - One sentence on what happens in this step.\n",
+      "skeleton": "<!-- @meta{list-steps} -->\n\n## How to roll this out.\n\n1. First step\n   - One sentence on what happens in this step.\n2. Second step\n   - One sentence on what happens in this step.\n3. Third step\n   - One sentence on what happens in this step.\n4. Fourth step\n   - One sentence on what happens in this step.\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -5114,7 +5114,7 @@
       "classToken": "list-tabular",
       "bucket": "inventory",
       "substance": "structure",
-      "skeleton": "<!-- @meta{layout=list-tabular} -->\n\n## Slide heading.\n\n1. First entry\n   - Description or value for the first entry.\n2. Second entry\n   - Description or value for the second entry.\n3. Third entry\n   - Description or value for the third entry.\n4. Fourth entry\n   - Description or value for the fourth entry.\n",
+      "skeleton": "<!-- @meta{list-tabular} -->\n\n## Slide heading.\n\n1. First entry\n   - Description or value for the first entry.\n2. Second entry\n   - Description or value for the second entry.\n3. Third entry\n   - Description or value for the third entry.\n4. Fourth entry\n   - Description or value for the fourth entry.\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -5255,7 +5255,7 @@
       "classToken": "logo-wall",
       "bucket": "inventory",
       "substance": "prose",
-      "skeleton": "<!-- @meta{layout=logo-wall} -->\n\n`Trusted by`\n\n## The headline claim the logos back up.\n\n- ![First brand](sample:logo-acme.svg)\n  - First brand\n  - `{Series B}`\n- ![Second brand](sample:logo-globex.svg)\n  - Second brand\n- ![Third brand](sample:logo-vantage.svg)\n- ![Fourth brand](sample:logo-umbra.svg)\n- ![Fifth brand](sample:logo-meridian.svg)\n- ![Sixth brand](sample:logo-helios.svg)\n",
+      "skeleton": "<!-- @meta{logo-wall} -->\n\n`Trusted by`\n\n## The headline claim the logos back up.\n\n- ![First brand](sample:logo-acme.svg)\n  - First brand\n  - `{Series B}`\n- ![Second brand](sample:logo-globex.svg)\n  - Second brand\n- ![Third brand](sample:logo-vantage.svg)\n- ![Fourth brand](sample:logo-umbra.svg)\n- ![Fifth brand](sample:logo-meridian.svg)\n- ![Sixth brand](sample:logo-helios.svg)\n",
       "slots": {
         "eyebrow": {
           "selector": "p > code:only-child",
@@ -5383,7 +5383,7 @@
       "classToken": "map",
       "bucket": "chart",
       "substance": "series",
-      "skeleton": "<!-- @meta{layout=map} -->\n\n## Where the program runs.\n\n- Kenya `4.2`\n- Nigeria `3.1`\n- India `2.8`\n- Brazil `2.2`\n",
+      "skeleton": "<!-- @meta{map} -->\n\n## Where the program runs.\n\n- Kenya `4.2`\n- Nigeria `3.1`\n- India `2.8`\n- Brazil `2.2`\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -5511,7 +5511,7 @@
       "classToken": "math",
       "bucket": "math",
       "substance": "prose",
-      "skeleton": "<!-- @meta{layout=math} -->\n\n`Eyebrow · context`\n\n## One-sentence framing of what the equation establishes.\n\n$$ y = f(x) $$\n\n- $y$ — what we predict\n- $x$ — input variable\n- $f$ — the relation under study\n",
+      "skeleton": "<!-- @meta{math} -->\n\n`Eyebrow · context`\n\n## One-sentence framing of what the equation establishes.\n\n$$ y = f(x) $$\n\n- $y$ — what we predict\n- $x$ — input variable\n- $f$ — the relation under study\n",
       "slots": {
         "eyebrow": {
           "selector": "p:first-child > code",
@@ -5664,7 +5664,7 @@
       "classToken": "matrix-2x2",
       "bucket": "comparison",
       "substance": "structure",
-      "skeleton": "<!-- @meta{layout=matrix-2x2} -->\n\n## Where each option lives.\n\n- High value · Low cost\n  - First item in this quadrant\n  - Second item\n- High value · High cost\n  - First item in this quadrant\n- Low value · Low cost\n  - First item in this quadrant\n- Low value · High cost\n  - First item in this quadrant\n",
+      "skeleton": "<!-- @meta{matrix-2x2} -->\n\n## Where each option lives.\n\n- High value · Low cost\n  - First item in this quadrant\n  - Second item\n- High value · High cost\n  - First item in this quadrant\n- Low value · Low cost\n  - First item in this quadrant\n- Low value · High cost\n  - First item in this quadrant\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -5786,7 +5786,7 @@
       "classToken": "matrix-grid",
       "bucket": "chart",
       "substance": "structure",
-      "skeleton": "<!-- @meta{layout=matrix-grid} -->\n\n## Where each level sits on two axes.\n\nYour position is the diagonal — depth and reach meet at one cell.\n\n`[Wider reach, Deeper cognition]`\n\n| Depth | Self | Team | Org |\n| ---------- | :--: | :--: | :-: |\n| Advanced   | [ ]  | [-]  | [x] Lead |\n| Proficient | [-]  | [x] Senior | [-] |\n| Beginner   | [x] Junior | [-]  | [ ]  |\n",
+      "skeleton": "<!-- @meta{matrix-grid} -->\n\n## Where each level sits on two axes.\n\nYour position is the diagonal — depth and reach meet at one cell.\n\n`[Wider reach, Deeper cognition]`\n\n| Depth | Self | Team | Org |\n| ---------- | :--: | :--: | :-: |\n| Advanced   | [ ]  | [-]  | [x] Lead |\n| Proficient | [-]  | [x] Senior | [-] |\n| Beginner   | [x] Junior | [-]  | [ ]  |\n",
       "slots": {
         "heading": {
           "selector": "h2",
@@ -5938,7 +5938,7 @@
       "classToken": "obligation-matrix",
       "bucket": "legal",
       "substance": "structure",
-      "skeleton": "<!-- @meta{layout=obligation-matrix} -->\n\n## Headline framing what the matrix compares.\n\n| Regulation | Obligation A | Obligation B | Obligation C |\n| ---------- | :----------: | :----------: | :----------: |\n| Regime 1   | [x]          | [x]          | [-]          |\n| Regime 2   | [x]          | [-]          | [x]          |\n| Regime 3   | [x]          | [/]          | [x]          |\n\n",
+      "skeleton": "<!-- @meta{obligation-matrix} -->\n\n## Headline framing what the matrix compares.\n\n| Regulation | Obligation A | Obligation B | Obligation C |\n| ---------- | :----------: | :----------: | :----------: |\n| Regime 1   | [x]          | [x]          | [-]          |\n| Regime 2   | [x]          | [-]          | [x]          |\n| Regime 3   | [x]          | [/]          | [x]          |\n\n",
       "slots": {
         "heading": {
           "selector": "h2",
@@ -6072,7 +6072,7 @@
       "classToken": "piechart",
       "bucket": "chart",
       "substance": "series",
-      "skeleton": "<!-- @meta{layout=piechart, class=donut} -->\n\n`Eyebrow · context`\n\n## What the breakdown shows.\n\n- First slice `40%`\n- Second slice `30%`\n- Third slice `20%`\n- Fourth slice `10%`\n",
+      "skeleton": "<!-- @meta{piechart, class=donut} -->\n\n`Eyebrow · context`\n\n## What the breakdown shows.\n\n- First slice `40%`\n- Second slice `30%`\n- Third slice `20%`\n- Fourth slice `10%`\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -6195,7 +6195,7 @@
       "classToken": "policy-recommendation",
       "bucket": "legal",
       "substance": "structure",
-      "skeleton": "<!-- @meta{layout=policy-recommendation, class=adopt} -->\n\n## The recommendation as a complete sentence.\n\nOne line naming the problem or the stakes.\n\n- First reason\n  - The evidence for it, with a `{Citation}` chip.\n- Second reason\n  - The evidence for it, with a `{Citation}` chip.\n- Third reason\n  - The evidence for it, with a `{Citation}` chip.\n\n> The specific legislative ask — sponsor, vote, or amend, with the section.\n",
+      "skeleton": "<!-- @meta{policy-recommendation, class=adopt} -->\n\n## The recommendation as a complete sentence.\n\nOne line naming the problem or the stakes.\n\n- First reason\n  - The evidence for it, with a `{Citation}` chip.\n- Second reason\n  - The evidence for it, with a `{Citation}` chip.\n- Third reason\n  - The evidence for it, with a `{Citation}` chip.\n\n> The specific legislative ask — sponsor, vote, or amend, with the section.\n",
       "slots": {
         "eyebrow": {
           "selector": "p:first-of-type > code",
@@ -6344,7 +6344,7 @@
       "classToken": "premise",
       "bucket": "statement",
       "substance": "series",
-      "skeleton": "<!-- @meta{layout=premise} -->\n\n## The claim the ledger exists to support.\n\nOne or two sentences naming the axes the rows below walk.\n\n1. First term\n   - A short clause describing it.\n   - A question it answers?\n2. Second term\n   - A short clause describing it.\n   - A question it answers?\n3. Third term\n   - A short clause describing it.\n   - A question it answers?\n",
+      "skeleton": "<!-- @meta{premise} -->\n\n## The claim the ledger exists to support.\n\nOne or two sentences naming the axes the rows below walk.\n\n1. First term\n   - A short clause describing it.\n   - A question it answers?\n2. Second term\n   - A short clause describing it.\n   - A question it answers?\n3. Third term\n   - A short clause describing it.\n   - A question it answers?\n",
       "slots": {
         "heading": {
           "selector": "h2",
@@ -6475,7 +6475,7 @@
       "classToken": "pricing",
       "bucket": "comparison",
       "substance": "structure",
-      "skeleton": "<!-- @meta{layout=pricing} -->\n\n## Pick the plan that fits the team.\n\n- Starter `$0`\n  - [x] First feature\n  - [/] Second feature\n  - For evaluating, one team.\n- Growth `$49 / mo` *Most popular*\n  - [x] First feature\n  - [x] Second feature\n  - For scaling teams.\n- Enterprise `Custom`\n  - [x] First feature\n  - [x] Second feature\n  - For procurement and compliance.\n",
+      "skeleton": "<!-- @meta{pricing} -->\n\n## Pick the plan that fits the team.\n\n- Starter `$0`\n  - [x] First feature\n  - [/] Second feature\n  - For evaluating, one team.\n- Growth `$49 / mo` *Most popular*\n  - [x] First feature\n  - [x] Second feature\n  - For scaling teams.\n- Enterprise `Custom`\n  - [x] First feature\n  - [x] Second feature\n  - For procurement and compliance.\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -6605,7 +6605,7 @@
       "classToken": "progress",
       "bucket": "chart",
       "substance": "series",
-      "skeleton": "<!-- @meta{layout=progress} -->\n\n`Eyebrow · context`\n\n## Progress by item.\n\n- First item `80%` `on-track`\n- Second item `55%` `at-risk`\n- Third item `30%` `blocked`\n",
+      "skeleton": "<!-- @meta{progress} -->\n\n`Eyebrow · context`\n\n## Progress by item.\n\n- First item `80%` `on-track`\n- Second item `55%` `at-risk`\n- Third item `30%` `blocked`\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -6732,7 +6732,7 @@
       "classToken": "q-and-a",
       "bucket": "inventory",
       "substance": "structure",
-      "skeleton": "<!-- @meta{layout=q-and-a} -->\n\n## What we expect to be asked.\n\n- First question the audience will raise?\n  - The prepared answer — two or three sentences that close it down.\n- Second question?\n  - The prepared answer.\n- Third question?\n  - The prepared answer.\n",
+      "skeleton": "<!-- @meta{q-and-a} -->\n\n## What we expect to be asked.\n\n- First question the audience will raise?\n  - The prepared answer — two or three sentences that close it down.\n- Second question?\n  - The prepared answer.\n- Third question?\n  - The prepared answer.\n",
       "slots": {
         "eyebrow": {
           "selector": "p > code:only-child",
@@ -6866,7 +6866,7 @@
       "classToken": "quadrant",
       "bucket": "chart",
       "substance": "series",
-      "skeleton": "<!-- @meta{layout=quadrant} -->\n\n`[{Effort, 0..10}, {Reach, 0..100}]`\n\n## Where to put the next dollar, having spent the last one on a workshop.\n\nEffort estimated in story-points; reach as percent of addressable teams.\n\n- Strategic Bets\n  - Scoring model v2 `{3, 70}`\n  - Per-team calibration `{5, 85}`\n- Quick Wins\n  - Weekly signal brief `{8, 80}`\n  - Snapshot exports `{9, 55}`\n- Defer\n  - Vendor scoping `{2, 30}`\n  - Manual recalibration `{1, 22}`\n- Time Sinks\n  - Custom audit log UI `{7, 18}`\n  - Bespoke board export `{9, 28}`\n",
+      "skeleton": "<!-- @meta{quadrant} -->\n\n`[{Effort, 0..10}, {Reach, 0..100}]`\n\n## Where to put the next dollar, having spent the last one on a workshop.\n\nEffort estimated in story-points; reach as percent of addressable teams.\n\n- Strategic Bets\n  - Scoring model v2 `{3, 70}`\n  - Per-team calibration `{5, 85}`\n- Quick Wins\n  - Weekly signal brief `{8, 80}`\n  - Snapshot exports `{9, 55}`\n- Defer\n  - Vendor scoping `{2, 30}`\n  - Manual recalibration `{1, 22}`\n- Time Sinks\n  - Custom audit log UI `{7, 18}`\n  - Bespoke board export `{9, 28}`\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -7002,7 +7002,7 @@
       "classToken": "quote",
       "bucket": "statement",
       "substance": "prose",
-      "skeleton": "<!-- @meta{layout=quote} -->\n\n> The quoted sentence sits here, kept short enough to read in one breath.\n\n— Person, Role\n",
+      "skeleton": "<!-- @meta{quote} -->\n\n> The quoted sentence sits here, kept short enough to read in one breath.\n\n— Person, Role\n",
       "slots": {
         "quotation": {
           "selector": "blockquote > p",
@@ -7115,7 +7115,7 @@
       "classToken": "radar",
       "bucket": "chart",
       "substance": "series",
-      "skeleton": "<!-- @meta{layout=radar} -->\n\n`[{Scale, 0..10}]`\n\n## How we stack up across the buying criteria.\n\n- Lattice\n  - Performance `9`\n  - Pricing `7`\n  - Support `8`\n  - Ecosystem `6`\n  - Security `9`\n- Rival North\n  - Performance `7`\n  - Pricing `8`\n  - Support `6`\n  - Ecosystem `9`\n  - Security `7`\n- Rival West\n  - Performance `6`\n  - Pricing `9`\n  - Support `7`\n  - Ecosystem `8`\n  - Security `8`\n",
+      "skeleton": "<!-- @meta{radar} -->\n\n`[{Scale, 0..10}]`\n\n## How we stack up across the buying criteria.\n\n- Lattice\n  - Performance `9`\n  - Pricing `7`\n  - Support `8`\n  - Ecosystem `6`\n  - Security `9`\n- Rival North\n  - Performance `7`\n  - Pricing `8`\n  - Support `6`\n  - Ecosystem `9`\n  - Security `7`\n- Rival West\n  - Performance `6`\n  - Pricing `9`\n  - Support `7`\n  - Ecosystem `8`\n  - Security `8`\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -7261,7 +7261,7 @@
       "classToken": "redline",
       "bucket": "comparison",
       "substance": "prose",
-      "skeleton": "<!-- @meta{layout=redline} -->\n\n## Headline naming the amendment.\n\n`Citation reference · amendment name (year)`\n\n> Verbatim language with <del>old wording</del> <ins>new wording</ins> inline so the diff reads cleanly.\n\n- Why this matters\n  - What the amendment changes in operational terms, in one sentence.\n",
+      "skeleton": "<!-- @meta{redline} -->\n\n## Headline naming the amendment.\n\n`Citation reference · amendment name (year)`\n\n> Verbatim language with <del>old wording</del> <ins>new wording</ins> inline so the diff reads cleanly.\n\n- Why this matters\n  - What the amendment changes in operational terms, in one sentence.\n",
       "slots": {
         "heading": {
           "selector": "h2",
@@ -7403,7 +7403,7 @@
       "classToken": "regulatory-update",
       "bucket": "legal",
       "substance": "structure",
-      "skeleton": "<!-- @meta{layout=regulatory-update} -->\n\n## Headline naming the period or theme.\n\n`Scope label · jurisdiction tier`\n\n1. Change name\n   - `Citation reference`\n   - Summary in one sentence.\n   - `{Effective Mon YYYY}`\n2. Change name\n   - `Citation reference`\n   - Summary in one sentence.\n   - `{Effective Mon YYYY}`\n3. Change name\n   - `Citation reference`\n   - Summary in one sentence.\n   - `{Effective Mon YYYY}`\n",
+      "skeleton": "<!-- @meta{regulatory-update} -->\n\n## Headline naming the period or theme.\n\n`Scope label · jurisdiction tier`\n\n1. Change name\n   - `Citation reference`\n   - Summary in one sentence.\n   - `{Effective Mon YYYY}`\n2. Change name\n   - `Citation reference`\n   - Summary in one sentence.\n   - `{Effective Mon YYYY}`\n3. Change name\n   - `Citation reference`\n   - Summary in one sentence.\n   - `{Effective Mon YYYY}`\n",
       "slots": {
         "heading": {
           "selector": "h2",
@@ -7536,7 +7536,7 @@
       "classToken": "risk-matrix",
       "bucket": "chart",
       "substance": "series",
-      "skeleton": "<!-- @meta{layout=risk-matrix} -->\n\n## Where our top risks sit.\n\n- Risk one `{4, 5}`\n- Risk two `{3, 3}`\n- Risk three `{2, 4}`\n",
+      "skeleton": "<!-- @meta{risk-matrix} -->\n\n## Where our top risks sit.\n\n- Risk one `{4, 5}`\n- Risk two `{3, 3}`\n- Risk three `{2, 4}`\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -7658,7 +7658,7 @@
       "classToken": "roadmap",
       "bucket": "chart",
       "substance": "structure",
-      "skeleton": "<!-- @meta{layout=roadmap} -->\n\n## What ships in each phase, by workstream.\n\n| Workstream | Foundation `{Q2 2026}` | Hardening `{Q3 2026}` | Scale `{Q4 2026}` |\n| --- | --- | --- | --- |\n| First workstream | [x] Shipped item | [-] In-flight item | [ ] Planned item |\n| Second workstream | [x] Shipped item | [/] Out-of-scope item | [ ] Planned item |\n\nThe key under the grid names each marker the cells carry.\n",
+      "skeleton": "<!-- @meta{roadmap} -->\n\n## What ships in each phase, by workstream.\n\n| Workstream | Foundation `{Q2 2026}` | Hardening `{Q3 2026}` | Scale `{Q4 2026}` |\n| --- | --- | --- | --- |\n| First workstream | [x] Shipped item | [-] In-flight item | [ ] Planned item |\n| Second workstream | [x] Shipped item | [/] Out-of-scope item | [ ] Planned item |\n\nThe key under the grid names each marker the cells carry.\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -7785,7 +7785,7 @@
       "classToken": "rows",
       "bucket": "layout",
       "substance": "mixed",
-      "skeleton": "<!-- @meta{layout=rows} -->\n\n## The slide's point, in one line.\n\n### Top pane\n\n- A point\n- Another point\n\n### Bottom pane\n\n- A point\n- Another point\n",
+      "skeleton": "<!-- @meta{rows} -->\n\n## The slide's point, in one line.\n\n### Top pane\n\n- A point\n- Another point\n\n### Bottom pane\n\n- A point\n- Another point\n",
       "slots": {
         "heading": {
           "selector": "h2",
@@ -7894,7 +7894,7 @@
       "classToken": "scatter",
       "bucket": "chart",
       "substance": "series",
-      "skeleton": "<!-- @meta{layout=scatter} -->\n\n`[Annual cost, Teams adopting]`\n\n## Two measures, one relationship.\n\n- First entity `{4.2, 62}`\n- Second entity `{2.1, 38}`\n- Third entity `{6.8, 81}`\n- Fourth entity `{3.4, 55}`\n",
+      "skeleton": "<!-- @meta{scatter} -->\n\n`[Annual cost, Teams adopting]`\n\n## Two measures, one relationship.\n\n- First entity `{4.2, 62}`\n- Second entity `{2.1, 38}`\n- Third entity `{6.8, 81}`\n- Fourth entity `{3.4, 55}`\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -8027,7 +8027,7 @@
       "classToken": "scene",
       "bucket": "imagery",
       "substance": "prose",
-      "skeleton": "<!-- @meta{layout=scene, class=gallery} -->\n\n## What the mechanism does.\n\n<svg viewBox=\"0 0 240 150\" xmlns=\"http://www.w3.org/2000/svg\"><ellipse cx=\"120\" cy=\"80\" rx=\"82\" ry=\"30\" fill=\"none\" stroke=\"var(--cat-2-edge)\" stroke-width=\"9\"/><polygon points=\"120,42 152,96 88,96\" fill=\"var(--accent)\"/><circle cx=\"202\" cy=\"80\" r=\"11\" fill=\"var(--cat-4-edge)\"/><rect x=\"76\" y=\"112\" width=\"88\" height=\"11\" rx=\"3\" fill=\"var(--text-muted)\"/></svg>\n\nThe rotor spins inside its housing — a relationship a single still can only imply.\n\n<!-- Live motion (HTML/present only) — author this `anima` block by hand; edit or delete it. -->\n\n```anima\n{\n  \"source\": \"built\",\n  \"duration\": 3000,\n  \"hero\": 0.5,\n  \"camera\": { \"rotate\": [-0.5, -0.6, 0] },\n  \"elements\": [\n    { \"id\": \"rig\", \"shape\": \"group\", \"motion\": [{ \"verb\": \"spin\", \"axis\": \"y\", \"period\": 3000 }], \"children\": [\n      { \"id\": \"ring\", \"shape\": \"ellipse\", \"color\": \"var(--cat-2-edge)\", \"props\": { \"diameter\": 150, \"stroke\": 10 }, \"transform\": { \"rotate\": [1.5708, 0, 0] } },\n      { \"id\": \"rotor\", \"shape\": \"cone\", \"color\": \"var(--accent)\", \"props\": { \"diameter\": 74, \"length\": 96 } }\n    ] }\n  ]\n}\n```\n",
+      "skeleton": "<!-- @meta{scene, class=gallery} -->\n\n## What the mechanism does.\n\n<svg viewBox=\"0 0 240 150\" xmlns=\"http://www.w3.org/2000/svg\"><ellipse cx=\"120\" cy=\"80\" rx=\"82\" ry=\"30\" fill=\"none\" stroke=\"var(--cat-2-edge)\" stroke-width=\"9\"/><polygon points=\"120,42 152,96 88,96\" fill=\"var(--accent)\"/><circle cx=\"202\" cy=\"80\" r=\"11\" fill=\"var(--cat-4-edge)\"/><rect x=\"76\" y=\"112\" width=\"88\" height=\"11\" rx=\"3\" fill=\"var(--text-muted)\"/></svg>\n\nThe rotor spins inside its housing — a relationship a single still can only imply.\n\n<!-- Live motion (HTML/present only) — author this `anima` block by hand; edit or delete it. -->\n\n```anima\n{\n  \"source\": \"built\",\n  \"duration\": 3000,\n  \"hero\": 0.5,\n  \"camera\": { \"rotate\": [-0.5, -0.6, 0] },\n  \"elements\": [\n    { \"id\": \"rig\", \"shape\": \"group\", \"motion\": [{ \"verb\": \"spin\", \"axis\": \"y\", \"period\": 3000 }], \"children\": [\n      { \"id\": \"ring\", \"shape\": \"ellipse\", \"color\": \"var(--cat-2-edge)\", \"props\": { \"diameter\": 150, \"stroke\": 10 }, \"transform\": { \"rotate\": [1.5708, 0, 0] } },\n      { \"id\": \"rotor\", \"shape\": \"cone\", \"color\": \"var(--accent)\", \"props\": { \"diameter\": 74, \"length\": 96 } }\n    ] }\n  ]\n}\n```\n",
       "slots": {
         "heading": {
           "selector": "h2",
@@ -8154,7 +8154,7 @@
       "classToken": "slope",
       "bucket": "chart",
       "substance": "series",
-      "skeleton": "<!-- @meta{layout=slope} -->\n\n## Two of them swapped places.\n\n- First entity\n  - Before `12`\n  - After `19`\n- Second entity\n  - Before `18`\n  - After `14`\n",
+      "skeleton": "<!-- @meta{slope} -->\n\n## Two of them swapped places.\n\n- First entity\n  - Before `12`\n  - After `19`\n- Second entity\n  - Before `18`\n  - After `14`\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -8299,7 +8299,7 @@
       "classToken": "split-compare",
       "bucket": "comparison",
       "substance": "structure",
-      "skeleton": "<!-- @meta{layout=split-compare} -->\n\n`Decision Required`\n\n## Headline that frames the choice.\n\nOne-sentence context paragraph explaining the stakes.\n\n- Alternative option\n  - First fact about the alternative\n  - Second fact about the alternative\n- Preferred option\n  - First fact about the preferred path\n  - Second fact about the preferred path\n\n> The recommendation in one decisive sentence.\n",
+      "skeleton": "<!-- @meta{split-compare} -->\n\n`Decision Required`\n\n## Headline that frames the choice.\n\nOne-sentence context paragraph explaining the stakes.\n\n- Alternative option\n  - First fact about the alternative\n  - Second fact about the alternative\n- Preferred option\n  - First fact about the preferred path\n  - Second fact about the preferred path\n\n> The recommendation in one decisive sentence.\n",
       "slots": {
         "frame": {
           "selector": "p:first-of-type > code",
@@ -8446,7 +8446,7 @@
       "classToken": "split-panel",
       "bucket": "statement",
       "substance": "structure",
-      "skeleton": "<!-- @meta{layout=split-panel} -->\n\n`Eyebrow context`\n\n## Headline that anchors the panel.\n\nOne-sentence framing paragraph explaining what the points cover.\n\n- First point\n  - Supporting detail explaining the first point.\n- Second point\n  - Supporting detail explaining the second point.\n- Third point\n  - Supporting detail explaining the third point.\n",
+      "skeleton": "<!-- @meta{split-panel} -->\n\n`Eyebrow context`\n\n## Headline that anchors the panel.\n\nOne-sentence framing paragraph explaining what the points cover.\n\n- First point\n  - Supporting detail explaining the first point.\n- Second point\n  - Supporting detail explaining the second point.\n- Third point\n  - Supporting detail explaining the third point.\n",
       "slots": {
         "eyebrow": {
           "selector": "p:first-of-type > code",
@@ -8619,7 +8619,7 @@
       "classToken": "stacked-bar",
       "bucket": "chart",
       "substance": "series",
-      "skeleton": "<!-- @meta{layout=stacked-bar} -->\n\n## What the total is made of.\n\n- First category\n  - Part one `40`\n  - Part two `25`\n  - Part three `15`\n- Second category\n  - Part one `46`\n  - Part two `31`\n  - Part three `12`\n",
+      "skeleton": "<!-- @meta{stacked-bar} -->\n\n## What the total is made of.\n\n- First category\n  - Part one `40`\n  - Part two `25`\n  - Part three `15`\n- Second category\n  - Part one `46`\n  - Part two `31`\n  - Part three `12`\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -8754,7 +8754,7 @@
       "classToken": "state-chart",
       "bucket": "chart",
       "substance": "graph",
-      "skeleton": "<!-- @meta{layout=state-chart} -->\n\n`Submission lifecycle`\n\n## Document approval flow.\n\nHow a draft moves from author to archive.\n\n- Draft `start`\n  - -submit-> Submitted\n  - -discard-> Archived\n- Submitted `on-track`\n  - -review-> In Review\n- In Review\n  - -approve-> Approved\n  - -reject-> Draft\n  - -revise-> In Review\n- Approved `done`\n  - -publish-> Published\n- Published `live`\n  - -archive-> Archived\n- Archived `end`\n\n*Rejected drafts return to the author; revisions stay in review.*\n",
+      "skeleton": "<!-- @meta{state-chart} -->\n\n`Submission lifecycle`\n\n## Document approval flow.\n\nHow a draft moves from author to archive.\n\n- Draft `start`\n  - -submit-> Submitted\n  - -discard-> Archived\n- Submitted `on-track`\n  - -review-> In Review\n- In Review\n  - -approve-> Approved\n  - -reject-> Draft\n  - -revise-> In Review\n- Approved `done`\n  - -publish-> Published\n- Published `live`\n  - -archive-> Archived\n- Archived `end`\n\n*Rejected drafts return to the author; revisions stay in review.*\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -8932,7 +8932,7 @@
       "classToken": "stats",
       "bucket": "evidence",
       "substance": "structure",
-      "skeleton": "<!-- @meta{layout=stats} -->\n\n`Impact · Pilot Results`\n\n## Six months of results across four product teams.\n\n`Measured against pre-framework baseline, same teams, same market conditions.`\n\n1. 73%\n   - faster close\n2. 4.2×\n   - signal recall\n3. $1.2M\n   - prevented losses\n4. −18d\n   - avg cycle time\n",
+      "skeleton": "<!-- @meta{stats} -->\n\n`Impact · Pilot Results`\n\n## Six months of results across four product teams.\n\n`Measured against pre-framework baseline, same teams, same market conditions.`\n\n1. 73%\n   - faster close\n2. 4.2×\n   - signal recall\n3. $1.2M\n   - prevented losses\n4. −18d\n   - avg cycle time\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -9062,7 +9062,7 @@
       "classToken": "statute-stack",
       "bucket": "legal",
       "substance": "structure",
-      "skeleton": "<!-- @meta{layout=statute-stack} -->\n\n## Jurisdiction comparison framing the three obligations.\n\n- Federal `{Citation}`\n  - Headline obligation in one sentence.\n  - `{Status or effective date}`\n- State `{Citation}`\n  - Headline obligation in one sentence.\n  - `{Status or effective date}`\n- Local `{Citation}`\n  - Headline obligation in one sentence.\n  - `{Status or effective date}`\n",
+      "skeleton": "<!-- @meta{statute-stack} -->\n\n## Jurisdiction comparison framing the three obligations.\n\n- Federal `{Citation}`\n  - Headline obligation in one sentence.\n  - `{Status or effective date}`\n- State `{Citation}`\n  - Headline obligation in one sentence.\n  - `{Status or effective date}`\n- Local `{Citation}`\n  - Headline obligation in one sentence.\n  - `{Status or effective date}`\n",
       "slots": {
         "heading": {
           "selector": "h2",
@@ -9187,7 +9187,7 @@
       "classToken": "table",
       "bucket": "comparison",
       "substance": "prose",
-      "skeleton": "<!-- @meta{layout=table} -->\n\n## Heading framing the comparison.\n\n| Criterion | Option A | Option B | Option C |\n| --- | --- | --- | --- |\n| First criterion | Value | Value | Value |\n| Second criterion | Value | Value | Value |\n| Third criterion | Value | Value | Value |\n",
+      "skeleton": "<!-- @meta{table} -->\n\n## Heading framing the comparison.\n\n| Criterion | Option A | Option B | Option C |\n| --- | --- | --- | --- |\n| First criterion | Value | Value | Value |\n| Second criterion | Value | Value | Value |\n| Third criterion | Value | Value | Value |\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -9300,7 +9300,7 @@
       "classToken": "team-profile",
       "bucket": "inventory",
       "substance": "structure",
-      "skeleton": "<!-- @meta{layout=team-profile} -->\n\n`Your account team`\n\n## The claim the roster backs up.\n\n- First person\n  - ![](sample:portrait-ada.svg)\n  - `Their role`\n  - One line on what they own.\n- Second person\n  - ![](sample:portrait-marcus.svg)\n  - `Their role`\n  - One line on what they own.\n- Third person\n  - `Their role`\n  - One line on what they own.\n",
+      "skeleton": "<!-- @meta{team-profile} -->\n\n`Your account team`\n\n## The claim the roster backs up.\n\n- First person\n  - ![](sample:portrait-ada.svg)\n  - `Their role`\n  - One line on what they own.\n- Second person\n  - ![](sample:portrait-marcus.svg)\n  - `Their role`\n  - One line on what they own.\n- Third person\n  - `Their role`\n  - One line on what they own.\n",
       "slots": {
         "eyebrow": {
           "selector": "p > code:only-child",
@@ -9460,7 +9460,7 @@
       "classToken": "timeline-list",
       "bucket": "chart",
       "substance": "series",
-      "skeleton": "<!-- @meta{layout=timeline-list} -->\n\n`Eyebrow · context`\n\n## How it unfolded.\n\n1. `2024 Q3` First milestone\n   - One-sentence description of what shipped.\n2. `2025 Q1` Second milestone `decision`\n   - One-sentence description.\n3. `2025 Q3` Third milestone `live`\n   - One-sentence description.\n",
+      "skeleton": "<!-- @meta{timeline-list} -->\n\n`Eyebrow · context`\n\n## How it unfolded.\n\n1. `2024 Q3` First milestone\n   - One-sentence description of what shipped.\n2. `2025 Q1` Second milestone `decision`\n   - One-sentence description.\n3. `2025 Q3` Third milestone `live`\n   - One-sentence description.\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -9583,7 +9583,7 @@
       "classToken": "title",
       "bucket": "anchor",
       "substance": "prose",
-      "skeleton": "<!-- @meta{layout=title} -->\n\n# Deck title goes here\n\n`Category · Date or audience`\n\nOne-line subtitle that frames the deck.\n",
+      "skeleton": "<!-- @meta{title} -->\n\n# Deck title goes here\n\n`Category · Date or audience`\n\nOne-line subtitle that frames the deck.\n",
       "slots": {
         "heading": {
           "selector": "h1",
@@ -9701,7 +9701,7 @@
       "classToken": "topic",
       "bucket": "anchor",
       "substance": "prose",
-      "skeleton": "<!-- @meta{layout=topic} -->\n\n`Section 02 · Unit economics`\n\n## Payback\n\nFourteen months blended, against a nine-month plan.\n",
+      "skeleton": "<!-- @meta{topic} -->\n\n`Section 02 · Unit economics`\n\n## Payback\n\nFourteen months blended, against a nine-month plan.\n",
       "slots": {
         "eyebrow": {
           "selector": "p:first-of-type > code",
@@ -9830,7 +9830,7 @@
       "classToken": "tower",
       "bucket": "chart",
       "substance": "series",
-      "skeleton": "<!-- @meta{layout=tower} -->\n\n## Who carries each layer of the program.\n\n- Layer 2 `$100M xs $50M`\n  - Reinsurer A `60%`\n  - Reinsurer B `40%`\n- Layer 1 `$40M xs $10M`\n  - Reinsurer A `50%`\n  - Reinsurer C `50%`\n- Retention `$10M`\n",
+      "skeleton": "<!-- @meta{tower} -->\n\n## Who carries each layer of the program.\n\n- Layer 2 `$100M xs $50M`\n  - Reinsurer A `60%`\n  - Reinsurer B `40%`\n- Layer 1 `$40M xs $10M`\n  - Reinsurer A `50%`\n  - Reinsurer C `50%`\n- Retention `$10M`\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -9952,7 +9952,7 @@
       "classToken": "verdict-grid",
       "bucket": "comparison",
       "substance": "structure",
-      "skeleton": "<!-- @meta{layout=verdict-grid} -->\n\n## Which option meets the criteria.\n\n- First option\n  - [x] First criterion\n  - [-] Second criterion\n  - [!] Third criterion\n  - One-line rationale giving the verdict for this option.\n- Second option\n  - [x] First criterion\n  - [x] Second criterion\n  - [?] Third criterion\n  - One-line rationale giving the verdict for this option.\n- Third option\n  - [x] First criterion\n  - [x] Second criterion\n  - [x] Third criterion\n  - One-line rationale; the last option is the focal verdict. Recommended.\n",
+      "skeleton": "<!-- @meta{verdict-grid} -->\n\n## Which option meets the criteria.\n\n- First option\n  - [x] First criterion\n  - [-] Second criterion\n  - [!] Third criterion\n  - One-line rationale giving the verdict for this option.\n- Second option\n  - [x] First criterion\n  - [x] Second criterion\n  - [?] Third criterion\n  - One-line rationale giving the verdict for this option.\n- Third option\n  - [x] First criterion\n  - [x] Second criterion\n  - [x] Third criterion\n  - One-line rationale; the last option is the focal verdict. Recommended.\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -10082,7 +10082,7 @@
       "classToken": "video",
       "bucket": "imagery",
       "substance": "prose",
-      "skeleton": "<!-- @meta{layout=video, class=companion} -->\n\n## Watch the 90-second product tour.\n\nOne screen, one story — the fastest way to see the product work.\n\n`@video{\"https://www.youtube.com/watch?v=aqz-KE-bpKQ\", title=\"A guided walkthrough\"}`\n",
+      "skeleton": "<!-- @meta{video, class=companion} -->\n\n## Watch the 90-second product tour.\n\nOne screen, one story — the fastest way to see the product work.\n\n`@video{\"https://www.youtube.com/watch?v=aqz-KE-bpKQ\", title=\"A guided walkthrough\"}`\n",
       "slots": {
         "heading": {
           "selector": "h2",
@@ -10201,7 +10201,7 @@
       "classToken": "waterfall",
       "bucket": "chart",
       "substance": "series",
-      "skeleton": "<!-- @meta{layout=waterfall} -->\n\n## How the number moved.\n\n- Opening `100`\n- First driver `+18`\n- Second driver `-7`\n- Third driver `-11`\n- Closing `100`\n",
+      "skeleton": "<!-- @meta{waterfall} -->\n\n## How the number moved.\n\n- Opening `100`\n- First driver `+18`\n- Second driver `-7`\n- Third driver `-11`\n- Closing `100`\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -10335,7 +10335,7 @@
       "classToken": "wifi",
       "bucket": "connect",
       "substance": "structure",
-      "skeleton": "<!-- @meta{layout=wifi} -->\n\n`Room Wi-Fi`\n\n## Join the room.\n\n- Network-Name `ssid`\n- network-password `password`\n- WPA2 `security`\n- Scan to connect `caption`\n",
+      "skeleton": "<!-- @meta{wifi} -->\n\n`Room Wi-Fi`\n\n## Join the room.\n\n- Network-Name `ssid`\n- network-password `password`\n- WPA2 `security`\n- Scan to connect `caption`\n",
       "slots": {
         "title": {
           "selector": "h2",
@@ -10459,7 +10459,7 @@
       "classToken": "word-cloud",
       "bucket": "chart",
       "substance": "series",
-      "skeleton": "<!-- @meta{layout=word-cloud} -->\n\n## What the team called out this quarter.\n\n- velocity `12`\n- ownership `9`\n- handoffs `7`\n- review `5`\n",
+      "skeleton": "<!-- @meta{word-cloud} -->\n\n## What the team called out this quarter.\n\n- velocity `12`\n- ownership `9`\n- handoffs `7`\n- review `5`\n",
       "slots": {
         "title": {
           "selector": "h2",

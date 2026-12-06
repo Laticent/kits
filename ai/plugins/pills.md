@@ -1,6 +1,6 @@
 # pills
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 Shaped, colored labels written in inline code:
 

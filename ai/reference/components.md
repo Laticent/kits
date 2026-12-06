@@ -163,7 +163,7 @@ Last slide of every deck. Restates the takeaway or call-to-action. Drops the pag
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=closing} -->
+<!-- @meta{closing} -->
 
 ## Closing takeaway or call to action
 
@@ -192,7 +192,7 @@ Last slide of every deck. Restates the takeaway or call-to-action. Drops the pag
 Scan to take the deck with you.
 
 ```markdown
-<!-- @meta{layout=closing, class=qr} -->
+<!-- @meta{closing, class=qr} -->
 
 `closing qr`
 
@@ -209,7 +209,7 @@ The payload bullet renders as a QR code sized for the back row.
 Ends on a reference list — see also, next steps.
 
 ```markdown
-<!-- @meta{layout=closing, class=silent index} -->
+<!-- @meta{closing, class=silent index} -->
 
 ## Where to go next.
 
@@ -225,7 +225,7 @@ Ends on a reference list — see also, next steps.
 Mirrors title's generated gradient bar — the deck's color story, one last time.
 
 ```markdown
-<!-- @meta{layout=closing, class=silent spectrum} -->
+<!-- @meta{closing, class=silent spectrum} -->
 
 ## The closing echoes the same six-step spectrum.
 
@@ -237,7 +237,7 @@ Mirrors title's generated gradient bar — the deck's color story, one last time
 A heavy rule over the title, set left.
 
 ```markdown
-<!-- @meta{layout=closing, class=silent cover-masthead} -->
+<!-- @meta{closing, class=silent cover-masthead} -->
 
 ## The back cover composes as a masthead.
 
@@ -249,7 +249,7 @@ A heavy rule over the title, set left.
 A small-caps title over a double rule.
 
 ```markdown
-<!-- @meta{layout=closing, class=silent cover-ledger} -->
+<!-- @meta{closing, class=silent cover-ledger} -->
 
 ## The back cover composes as a ledger.
 
@@ -261,7 +261,7 @@ A small-caps title over a double rule.
 An accent column at the right edge, the title set left.
 
 ```markdown
-<!-- @meta{layout=closing, class=silent cover-column} -->
+<!-- @meta{closing, class=silent cover-column} -->
 
 ## The back cover composes as a column.
 
@@ -273,7 +273,7 @@ An accent column at the right edge, the title set left.
 A gallery wall label: a smaller title low on the left under a hairline.
 
 ```markdown
-<!-- @meta{layout=closing, class=silent cover-label} -->
+<!-- @meta{closing, class=silent cover-label} -->
 
 ## The back cover composes as a label.
 
@@ -285,7 +285,7 @@ A gallery wall label: a smaller title low on the left under a hairline.
 A stage-size centered title.
 
 ```markdown
-<!-- @meta{layout=closing, class=silent cover-stage} -->
+<!-- @meta{closing, class=silent cover-stage} -->
 
 ## Thank you.
 
@@ -297,7 +297,7 @@ A stage-size centered title.
 The title boxed in a keyline.
 
 ```markdown
-<!-- @meta{layout=closing, class=silent cover-frame} -->
+<!-- @meta{closing, class=silent cover-frame} -->
 
 ## The back cover composes as a frame.
 
@@ -309,7 +309,7 @@ The title boxed in a keyline.
 A giant title set left.
 
 ```markdown
-<!-- @meta{layout=closing, class=silent cover-poster} -->
+<!-- @meta{closing, class=silent cover-poster} -->
 
 ## Make it yours.
 
@@ -380,7 +380,7 @@ Marks the start of a major section. Use sparingly — every divider is a context
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=divider} -->
+<!-- @meta{divider} -->
 
 `Section 01`
 
@@ -409,7 +409,7 @@ Marks the start of a major section. Use sparingly — every divider is a context
 Masthead — the running section number over a hairline, top-left.
 
 ```markdown
-<!-- @meta{layout=divider, class=silent numbered} -->
+<!-- @meta{divider, class=silent numbered} -->
 
 `divider numbered`
 
@@ -421,7 +421,7 @@ Masthead — the running section number over a hairline, top-left.
 Bright canvas, sentence-length waypoint.
 
 ```markdown
-<!-- @meta{layout=divider, class=light} -->
+<!-- @meta{divider, class=light} -->
 
 `divider light`
 
@@ -433,7 +433,7 @@ Bright canvas, sentence-length waypoint.
 The payload bullet becomes a code.
 
 ```markdown
-<!-- @meta{layout=divider, class=qr} -->
+<!-- @meta{divider, class=qr} -->
 
 `divider qr`
 
@@ -500,7 +500,7 @@ First slide of every deck. Sets the topic and the visual tone. Drops the running
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=title} -->
+<!-- @meta{title} -->
 
 # Deck title goes here
 
@@ -530,7 +530,7 @@ One-line subtitle that frames the deck.
 A generated gradient bar below the subtitle, in the theme's own six-step palette.
 
 ```markdown
-<!-- @meta{layout=title, class=silent spectrum} -->
+<!-- @meta{title, class=silent spectrum} -->
 
 # A deck built on a color-coded spectrum.
 
@@ -544,7 +544,7 @@ The title echoes the same six-step story the deck's own components carry.
 A heavy rule over the title, set left.
 
 ```markdown
-<!-- @meta{layout=title, class=silent cover-masthead} -->
+<!-- @meta{title, class=silent cover-masthead} -->
 
 # The cover composes as a masthead.
 
@@ -558,7 +558,7 @@ The heading sits under a heavy rule as wide as its measure.
 A small-caps title over a double rule.
 
 ```markdown
-<!-- @meta{layout=title, class=silent cover-ledger} -->
+<!-- @meta{title, class=silent cover-ledger} -->
 
 # The cover composes as a ledger.
 
@@ -572,7 +572,7 @@ Small capitals over a double rule, centered.
 An accent column at the right edge, the title set left.
 
 ```markdown
-<!-- @meta{layout=title, class=silent cover-column} -->
+<!-- @meta{title, class=silent cover-column} -->
 
 # The cover composes as a column.
 
@@ -586,7 +586,7 @@ The accent column runs between the header and footer bands.
 A gallery wall label: a smaller title low on the left under a hairline.
 
 ```markdown
-<!-- @meta{layout=title, class=silent cover-label} -->
+<!-- @meta{title, class=silent cover-label} -->
 
 # The cover composes as a label.
 
@@ -600,7 +600,7 @@ A quiet caption sits under the hairline, the way a museum labels a work.
 A stage-size centered title.
 
 ```markdown
-<!-- @meta{layout=title, class=silent cover-stage} -->
+<!-- @meta{title, class=silent cover-stage} -->
 
 # Built for the back row.
 
@@ -614,7 +614,7 @@ One short line, sized for the back of the hall.
 The title boxed in a keyline.
 
 ```markdown
-<!-- @meta{layout=title, class=silent cover-frame} -->
+<!-- @meta{title, class=silent cover-frame} -->
 
 # The cover composes as a frame.
 
@@ -628,7 +628,7 @@ The keyline follows the deck's rule weight.
 A giant title set left.
 
 ```markdown
-<!-- @meta{layout=title, class=silent cover-poster} -->
+<!-- @meta{title, class=silent cover-poster} -->
 
 # Say it loud.
 
@@ -705,7 +705,7 @@ Marks a topic WITHIN a section, where `divider` marks the boundary BETWEEN secti
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=topic} -->
+<!-- @meta{topic} -->
 
 `Section 02 · Unit economics`
 
@@ -737,7 +737,7 @@ Fourteen months blended, against a nine-month plan.
 One flat canvas. The claim becomes the display line, the name a label on a rule, and a mono basis line states what the claim rests on.
 
 ```markdown
-<!-- @meta{layout=topic, class=fact} -->
+<!-- @meta{topic, class=fact} -->
 
 `Section 02 · Unit economics`
 
@@ -809,7 +809,7 @@ Use to make one metric land. The number should be the headline — supporting te
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=big-number} -->
+<!-- @meta{big-number} -->
 
 `Optional eyebrow`
 
@@ -855,7 +855,7 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 
 **Tags** `walkthrough` · `overview` · `summary`
 
-The catch-all for explanatory content that doesn't fit a more structured layout. Resist using it when a more specific component (cards-grid, stats, compare-prose) would shape the content better. **`content` is also the DEFAULT**: a slide that names no component at all resolves to it (#1292), so writing nothing and writing `@meta{layout=content}` are the same thing. That is why its prose reads at the body tier rather than the slide-statement tier — it has to sit correctly beside a Key Insight, a below-note and a table, all of which are body-tier.
+The catch-all for explanatory content that doesn't fit a more structured layout. Resist using it when a more specific component (cards-grid, stats, compare-prose) would shape the content better. **`content` is also the DEFAULT**: a slide that names no component at all resolves to it (#1292), so writing nothing and writing `@meta{content}` are the same thing. That is why its prose reads at the body tier rather than the slide-statement tier — it has to sit correctly beside a Key Insight, a below-note and a table, all of which are body-tier.
 
 #### Agent contract
 
@@ -873,7 +873,7 @@ The catch-all for explanatory content that doesn't fit a more structured layout.
 ##### Common mistakes
 
 - **Nesting a second level of bullets to add sub-points, expecting them to read with the same weight as the top level.** A nested list steps DOWN one type tier (top level is --fs-body, nested is --fs-body-compact) — nested items read as supporting asides, not equal peers. If the items should carry equal weight, keep them all at the top level.
-- **Expecting a trailing paragraph to stay body copy after a list or a table.** It is promoted to a below-note — hairline rule, muted ink. A paragraph after a PARAGRAPH is never promoted, so ordinary prose is unaffected. When the trailing sentence really is the conclusion of the list rather than a footnote to it, add `no-note` to the slide's class (`@meta{layout=content, class=no-note}`) and it stays body copy. A deck-wide `class: no-note` in front matter works too, and reaches every slide — including the ones that set their own class (on the Lattice engine; in a deck Marp renders, put it in the settings block).
+- **Expecting a trailing paragraph to stay body copy after a list or a table.** It is promoted to a below-note — hairline rule, muted ink. A paragraph after a PARAGRAPH is never promoted, so ordinary prose is unaffected. When the trailing sentence really is the conclusion of the list rather than a footnote to it, add `no-note` to the slide's class (`@meta{content, class=no-note}`) and it stays body copy. A deck-wide `class: no-note` in front matter works too, and reaches every slide — including the ones that set their own class (on the Lattice engine; in a deck Marp renders, put it in the settings block).
 
 #### When to use
 
@@ -890,7 +890,7 @@ The catch-all for explanatory content that doesn't fit a more structured layout.
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=content} -->
+<!-- @meta{content} -->
 
 ## Slide heading.
 
@@ -984,7 +984,7 @@ Use when a deck needs to introduce an ORDERED vocabulary — a maturity ladder, 
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=premise} -->
+<!-- @meta{premise} -->
 
 ## The claim the ledger exists to support.
 
@@ -1072,7 +1072,7 @@ Use to land a phrase verbatim — customer voice, expert claim, mission statemen
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=quote} -->
+<!-- @meta{quote} -->
 
 > The quoted sentence sits here, kept short enough to read in one breath.
 
@@ -1101,7 +1101,7 @@ Use to land a phrase verbatim — customer voice, expert claim, mission statemen
 No card, no quotation marks — a plain display-scale line.
 
 ```markdown
-<!-- @meta{layout=quote, class=bare} -->
+<!-- @meta{quote, class=bare} -->
 
 > The difference between a senior engineer and a staff engineer isn't what they ship — it's how they think about what to ship.
 
@@ -1192,7 +1192,7 @@ Under a variant, a slot changes shape:
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=split-panel} -->
+<!-- @meta{split-panel} -->
 
 `Eyebrow context`
 
@@ -1230,7 +1230,7 @@ One-sentence framing paragraph explaining what the points cover.
 Light panel behind one hero number.
 
 ```markdown
-<!-- @meta{layout=split-panel, class=metric} -->
+<!-- @meta{split-panel, class=metric} -->
 
 `split-panel metric`
 
@@ -1249,7 +1249,7 @@ Words per item — the budget this layout holds its supporting column to.
 Half the slide to one quotation.
 
 ```markdown
-<!-- @meta{layout=split-panel, class=pullquote} -->
+<!-- @meta{split-panel, class=pullquote} -->
 
 > pullquote gives half the slide to one voice, and the other half to what it means.
 
@@ -1266,7 +1266,7 @@ Half the slide to one quotation.
 The panel anchors a numbered phase.
 
 ```markdown
-<!-- @meta{layout=split-panel, class=steps} -->
+<!-- @meta{split-panel, class=steps} -->
 
 `02`
 
@@ -1287,7 +1287,7 @@ The left panel anchors a phase; the column numbers its moves.
 Accent panel, letterform, h3 rubric.
 
 ```markdown
-<!-- @meta{layout=split-panel, class=watermark} -->
+<!-- @meta{split-panel, class=watermark} -->
 
 ## Watermark
 
@@ -1306,7 +1306,7 @@ Accent panel, letterform, h3 rubric.
 Scenario signal + two paired proof cards, filling the column top to bottom. Narrows the claim panel to 31% and steps the claim heading to the h2 tier — the evidence side carries three stacked regions where the base carries one list.
 
 ```markdown
-<!-- @meta{layout=split-panel, class=proof} -->
+<!-- @meta{split-panel, class=proof} -->
 
 `Level 1 · Remembering`
 
@@ -1327,7 +1327,7 @@ Scenario signal + two paired proof cards, filling the column top to bottom. Narr
 Composes with `proof`: the signal reads as a quoted card, the two proof points read as plain top-rule pillars — the sequence's climactic, most-earned entry.
 
 ```markdown
-<!-- @meta{layout=split-panel, class=capstone} -->
+<!-- @meta{split-panel, class=capstone} -->
 
 `Level 6 · Creating`
 
@@ -1348,7 +1348,7 @@ Composes with `proof`: the signal reads as a quoted card, the two proof points r
 Featured panel moves right.
 
 ```markdown
-<!-- @meta{layout=split-panel, class=mirror} -->
+<!-- @meta{split-panel, class=mirror} -->
 
 `split-panel mirror`
 
@@ -1367,7 +1367,7 @@ Same anatomy, flipped — for when the deck's rhythm wants the claim to land lat
 Payload bullet becomes a code.
 
 ```markdown
-<!-- @meta{layout=split-panel, class=qr} -->
+<!-- @meta{split-panel, class=qr} -->
 
 `split-panel qr`
 
@@ -1384,7 +1384,7 @@ A bare URL auto-resolves; the caption line labels the scan.
 Override: pins this slide to the theme's categorical slot #1 — the claim panel's fill, and under `proof` the checkpoint labels' ink. Normally unnecessary — `proof` slides are tinted automatically by deck order.
 
 ```markdown
-<!-- @meta{layout=split-panel, class=cat-1} -->
+<!-- @meta{split-panel, class=cat-1} -->
 
 `Stage 1 of 8`
 
@@ -1401,7 +1401,7 @@ Override: pins this slide to the theme's categorical slot #1 — the claim panel
 Override: pins this slide to the theme's categorical slot #2 — the claim panel's fill, and under `proof` the checkpoint labels' ink. Normally unnecessary — `proof` slides are tinted automatically by deck order.
 
 ```markdown
-<!-- @meta{layout=split-panel, class=cat-2} -->
+<!-- @meta{split-panel, class=cat-2} -->
 
 `Stage 2 of 8`
 
@@ -1418,7 +1418,7 @@ Override: pins this slide to the theme's categorical slot #2 — the claim panel
 Override: pins this slide to the theme's categorical slot #3 — the claim panel's fill, and under `proof` the checkpoint labels' ink. Normally unnecessary — `proof` slides are tinted automatically by deck order.
 
 ```markdown
-<!-- @meta{layout=split-panel, class=cat-3} -->
+<!-- @meta{split-panel, class=cat-3} -->
 
 `Stage 3 of 8`
 
@@ -1435,7 +1435,7 @@ Override: pins this slide to the theme's categorical slot #3 — the claim panel
 Override: pins this slide to the theme's categorical slot #4 — the claim panel's fill, and under `proof` the checkpoint labels' ink. Normally unnecessary — `proof` slides are tinted automatically by deck order.
 
 ```markdown
-<!-- @meta{layout=split-panel, class=cat-4} -->
+<!-- @meta{split-panel, class=cat-4} -->
 
 `Stage 4 of 8`
 
@@ -1452,7 +1452,7 @@ Override: pins this slide to the theme's categorical slot #4 — the claim panel
 Override: pins this slide to the theme's categorical slot #5 — the claim panel's fill, and under `proof` the checkpoint labels' ink. Normally unnecessary — `proof` slides are tinted automatically by deck order.
 
 ```markdown
-<!-- @meta{layout=split-panel, class=cat-5} -->
+<!-- @meta{split-panel, class=cat-5} -->
 
 `Stage 5 of 8`
 
@@ -1469,7 +1469,7 @@ Override: pins this slide to the theme's categorical slot #5 — the claim panel
 Override: pins this slide to the theme's categorical slot #6 — the claim panel's fill, and under `proof` the checkpoint labels' ink. Normally unnecessary — `proof` slides are tinted automatically by deck order.
 
 ```markdown
-<!-- @meta{layout=split-panel, class=cat-6} -->
+<!-- @meta{split-panel, class=cat-6} -->
 
 `Stage 6 of 8`
 
@@ -1486,7 +1486,7 @@ Override: pins this slide to the theme's categorical slot #6 — the claim panel
 Override: pins this slide to the theme's categorical slot #7 — the claim panel's fill, and under `proof` the checkpoint labels' ink. Normally unnecessary — `proof` slides are tinted automatically by deck order.
 
 ```markdown
-<!-- @meta{layout=split-panel, class=cat-7} -->
+<!-- @meta{split-panel, class=cat-7} -->
 
 `Stage 7 of 8`
 
@@ -1503,7 +1503,7 @@ Override: pins this slide to the theme's categorical slot #7 — the claim panel
 Override: pins this slide to the theme's categorical slot #8 — the claim panel's fill, and under `proof` the checkpoint labels' ink. Normally unnecessary — `proof` slides are tinted automatically by deck order.
 
 ```markdown
-<!-- @meta{layout=split-panel, class=cat-8} -->
+<!-- @meta{split-panel, class=cat-8} -->
 
 `Stage 8 of 8`
 
@@ -1520,7 +1520,7 @@ Override: pins this slide to the theme's categorical slot #8 — the claim panel
 Narrows the panel to 0.8 of the variant's width; the supporting column takes the room.
 
 ```markdown
-<!-- @meta{layout=split-panel, class=panel-narrow} -->
+<!-- @meta{split-panel, class=panel-narrow} -->
 
 `split-panel panel-narrow`
 
@@ -1539,7 +1539,7 @@ The panel still carries the claim; the column carries the detail.
 Widens the panel to 1.3 of the variant's width (at most 62%); for a claim that is the argument.
 
 ```markdown
-<!-- @meta{layout=split-panel, class=panel-wide} -->
+<!-- @meta{split-panel, class=panel-wide} -->
 
 `split-panel panel-wide`
 
@@ -1616,7 +1616,7 @@ Use to show 'who owns what' across a process, scoring policy, or org chart. Two-
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=actors} -->
+<!-- @meta{actors} -->
 
 ## Who owns each part of the process.
 
@@ -1713,7 +1713,7 @@ Use as the second slide of any multi-section deck. Numbers are generated; author
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=agenda} -->
+<!-- @meta{agenda} -->
 
 ## What this deck covers.
 
@@ -1746,7 +1746,7 @@ Use as the second slide of any multi-section deck. Numbers are generated; author
 Stop 1 is current; the rest dim or wait.
 
 ```markdown
-<!-- @meta{layout=agenda, class=progress-1} -->
+<!-- @meta{agenda, class=progress-1} -->
 
 ## progress-1 marks stop 1 as the current one.
 
@@ -1763,7 +1763,7 @@ Stop 1 is current; the rest dim or wait.
 Stop 2 is current; the rest dim or wait.
 
 ```markdown
-<!-- @meta{layout=agenda, class=progress-2} -->
+<!-- @meta{agenda, class=progress-2} -->
 
 ## progress-2 marks stop 2 as the current one.
 
@@ -1780,7 +1780,7 @@ Stop 2 is current; the rest dim or wait.
 Stop 3 is current; the rest dim or wait.
 
 ```markdown
-<!-- @meta{layout=agenda, class=progress-3} -->
+<!-- @meta{agenda, class=progress-3} -->
 
 ## progress-3 marks stop 3 as the current one.
 
@@ -1797,7 +1797,7 @@ Stop 3 is current; the rest dim or wait.
 Stop 4 is current; the rest dim or wait.
 
 ```markdown
-<!-- @meta{layout=agenda, class=progress-4} -->
+<!-- @meta{agenda, class=progress-4} -->
 
 ## progress-4 marks stop 4 as the current one.
 
@@ -1814,7 +1814,7 @@ Stop 4 is current; the rest dim or wait.
 Stop 5 is current; the rest dim or wait.
 
 ```markdown
-<!-- @meta{layout=agenda, class=progress-5} -->
+<!-- @meta{agenda, class=progress-5} -->
 
 ## progress-5 marks stop 5 as the current one.
 
@@ -1831,7 +1831,7 @@ Stop 5 is current; the rest dim or wait.
 Stop 6 is current; the rest dim or wait.
 
 ```markdown
-<!-- @meta{layout=agenda, class=progress-6} -->
+<!-- @meta{agenda, class=progress-6} -->
 
 ## progress-6 marks stop 6 as the current one.
 
@@ -1848,7 +1848,7 @@ Stop 6 is current; the rest dim or wait.
 Numbers become rings; current fills.
 
 ```markdown
-<!-- @meta{layout=agenda, class=circles progress-3} -->
+<!-- @meta{agenda, class=circles progress-3} -->
 
 ## circles sets each number in a drawn ring.
 
@@ -1864,7 +1864,7 @@ Numbers become rings; current fills.
 Done gets a tick, current an arrow.
 
 ```markdown
-<!-- @meta{layout=agenda, class=checks progress-3} -->
+<!-- @meta{agenda, class=checks progress-3} -->
 
 ## checks ticks the stops already behind you.
 
@@ -1946,7 +1946,7 @@ Use when the audience needs to compare or scan a small set of options at a glanc
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=cards-grid} -->
+<!-- @meta{cards-grid} -->
 
 ## Slide heading.
 
@@ -1987,7 +1987,7 @@ Use when the audience needs to compare or scan a small set of options at a glanc
 Four columns; pair with compact.
 
 ```markdown
-<!-- @meta{layout=cards-grid, class=four compact} -->
+<!-- @meta{cards-grid, class=four compact} -->
 
 ## four locks a two-by-two, compact tightens it.
 
@@ -2006,7 +2006,7 @@ Four columns; pair with compact.
 Three equal columns.
 
 ```markdown
-<!-- @meta{layout=cards-grid, class=three} -->
+<!-- @meta{cards-grid, class=three} -->
 
 ## three widens the grid to three columns.
 
@@ -2023,7 +2023,7 @@ Three equal columns.
 Ordered source stamps corner tags.
 
 ```markdown
-<!-- @meta{layout=cards-grid} -->
+<!-- @meta{cards-grid} -->
 
 ## An ordered list numbers the cards.
 
@@ -2102,7 +2102,7 @@ Use when the items want vertical reading order — sequential exploration rather
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=cards-stack} -->
+<!-- @meta{cards-stack} -->
 
 ## Slide heading.
 
@@ -2139,7 +2139,7 @@ Use when the items want vertical reading order — sequential exploration rather
 The stack pivots sideways.
 
 ```markdown
-<!-- @meta{layout=cards-stack, class=horizontal} -->
+<!-- @meta{cards-stack, class=horizontal} -->
 
 ## horizontal lays the stack on its side.
 
@@ -2156,7 +2156,7 @@ The stack pivots sideways.
 Corner numbers make rank explicit.
 
 ```markdown
-<!-- @meta{layout=cards-stack} -->
+<!-- @meta{cards-stack} -->
 
 ## An ordered list makes the ranking explicit.
 
@@ -2226,7 +2226,7 @@ Use for completion reports, readiness audits, or pre-flight checks. State marker
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=checklist} -->
+<!-- @meta{checklist} -->
 
 ## Pre-launch readiness.
 
@@ -2311,7 +2311,7 @@ Use for jargon-heavy decks where the audience needs a reference page. The runtim
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=glossary} -->
+<!-- @meta{glossary} -->
 
 ## Glossary
 
@@ -2411,7 +2411,7 @@ Use for a small register of related items where each carries similar weight. Aut
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=inventory} -->
+<!-- @meta{inventory} -->
 
 `Eyebrow`
 
@@ -2456,7 +2456,7 @@ Use for a small register of related items where each carries similar weight. Aut
 The register as tiles with a pull-quote.
 
 ```markdown
-<!-- @meta{layout=inventory, class=cards} -->
+<!-- @meta{inventory, class=cards} -->
 
 `inventory cards`
 
@@ -2477,7 +2477,7 @@ The register as tiles with a pull-quote.
 A numbered run along a line.
 
 ```markdown
-<!-- @meta{layout=inventory, class=timeline} -->
+<!-- @meta{inventory, class=timeline} -->
 
 `inventory timeline`
 
@@ -2498,7 +2498,7 @@ A numbered run along a line.
 A magazine split with a sidebar takeaway.
 
 ```markdown
-<!-- @meta{layout=inventory, class=magazine} -->
+<!-- @meta{inventory, class=magazine} -->
 
 `inventory magazine`
 
@@ -2591,7 +2591,7 @@ Under a variant, a slot changes shape:
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=list} -->
+<!-- @meta{list} -->
 
 ## Slide heading.
 
@@ -2625,7 +2625,7 @@ Under a variant, a slot changes shape:
 Ruled single lines for conclusions.
 
 ```markdown
-<!-- @meta{layout=list, class=takeaway} -->
+<!-- @meta{list, class=takeaway} -->
 
 ## takeaway boxes the list as findings.
 
@@ -2640,7 +2640,7 @@ Ruled single lines for conclusions.
 Numbered declarations at display weight.
 
 ```markdown
-<!-- @meta{layout=list, class=principles} -->
+<!-- @meta{list, class=principles} -->
 
 ## principles numbers the house rules.
 
@@ -2655,7 +2655,7 @@ Numbered declarations at display weight.
 Letters replace the counters.
 
 ```markdown
-<!-- @meta{layout=list, class=principles lettered} -->
+<!-- @meta{list, class=principles lettered} -->
 
 ## lettered counts the rules with letters.
 
@@ -2669,7 +2669,7 @@ Letters replace the counters.
 Roman numerals replace counters.
 
 ```markdown
-<!-- @meta{layout=list, class=principles roman} -->
+<!-- @meta{list, class=principles roman} -->
 
 ## roman sets the rules in numerals.
 
@@ -2683,7 +2683,7 @@ Roman numerals replace counters.
 Dots replace the counters.
 
 ```markdown
-<!-- @meta{layout=list, class=principles bullet} -->
+<!-- @meta{list, class=principles bullet} -->
 
 ## bullet strips the markers back to dots.
 
@@ -2768,7 +2768,7 @@ Use for compact reference tables: glossary-style entries, key/value pairs, specs
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=list-tabular} -->
+<!-- @meta{list-tabular} -->
 
 ## Slide heading.
 
@@ -2805,7 +2805,7 @@ Use for compact reference tables: glossary-style entries, key/value pairs, specs
 Counter spans rows; eyebrow above.
 
 ```markdown
-<!-- @meta{layout=list-tabular, class=def} -->
+<!-- @meta{list-tabular, class=def} -->
 
 ## def pairs each term with its role.
 
@@ -2822,7 +2822,7 @@ Counter spans rows; eyebrow above.
 Values in bordered tiles.
 
 ```markdown
-<!-- @meta{layout=list-tabular, class=metric} -->
+<!-- @meta{list-tabular, class=metric} -->
 
 ## metric turns the chips into figures.
 
@@ -2836,7 +2836,7 @@ Values in bordered tiles.
 Mono keys for flags and params.
 
 ```markdown
-<!-- @meta{layout=list-tabular, class=spec} -->
+<!-- @meta{list-tabular, class=spec} -->
 
 ## spec documents flags and their types.
 
@@ -2851,7 +2851,7 @@ Mono keys for flags and params.
 Status pills on each row.
 
 ```markdown
-<!-- @meta{layout=list-tabular, class=register} -->
+<!-- @meta{list-tabular, class=register} -->
 
 ## register pairs names with status chips.
 
@@ -2866,7 +2866,7 @@ Status pills on each row.
 Accent rail down the left edge.
 
 ```markdown
-<!-- @meta{layout=list-tabular, class=def rule} -->
+<!-- @meta{list-tabular, class=def rule} -->
 
 ## rule draws a hairline under every row.
 
@@ -2881,7 +2881,7 @@ Accent rail down the left edge.
 Filled value tiles for headlines.
 
 ```markdown
-<!-- @meta{layout=list-tabular, class=metric solid} -->
+<!-- @meta{list-tabular, class=metric solid} -->
 
 ## solid fills the register with panel color.
 
@@ -2895,7 +2895,7 @@ Filled value tiles for headlines.
 Clause drops below the name.
 
 ```markdown
-<!-- @meta{layout=list-tabular, class=spec stacked} -->
+<!-- @meta{list-tabular, class=spec stacked} -->
 
 ## stacked drops the clause under its label.
 
@@ -2910,7 +2910,7 @@ Clause drops below the name.
 Outline pills — a lighter register.
 
 ```markdown
-<!-- @meta{layout=list-tabular, class=register outline} -->
+<!-- @meta{list-tabular, class=register outline} -->
 
 ## outline boxes each row in a keyline.
 
@@ -2924,7 +2924,7 @@ Outline pills — a lighter register.
 The label column hugs its content, uncapped.
 
 ```markdown
-<!-- @meta{layout=list-tabular, class=fit-name} -->
+<!-- @meta{list-tabular, class=fit-name} -->
 
 ## fit-name lets short labels keep their own width.
 
@@ -2941,7 +2941,7 @@ The label column hugs its content, uncapped.
 The clause column hugs; the trailing column takes the slack.
 
 ```markdown
-<!-- @meta{layout=list-tabular, class=fit-body} -->
+<!-- @meta{list-tabular, class=fit-body} -->
 
 ## fit-body hugs the clause and holds the right edge.
 
@@ -2958,7 +2958,7 @@ The clause column hugs; the trailing column takes the slack.
 The trailing column hugs its content, uncapped.
 
 ```markdown
-<!-- @meta{layout=list-tabular, class=fit-meta} -->
+<!-- @meta{list-tabular, class=fit-meta} -->
 
 ## fit-meta keeps a long trailing value on one line.
 
@@ -2972,7 +2972,7 @@ The trailing column hugs its content, uncapped.
 The label column takes the leftover.
 
 ```markdown
-<!-- @meta{layout=list-tabular, class=flex-name} -->
+<!-- @meta{list-tabular, class=flex-name} -->
 
 ## flex-name hands the slack to the label.
 
@@ -2989,7 +2989,7 @@ The label column takes the leftover.
 The trailing column takes the leftover.
 
 ```markdown
-<!-- @meta{layout=list-tabular, class=flex-meta} -->
+<!-- @meta{list-tabular, class=flex-meta} -->
 
 ## flex-meta gives the trailing column the room.
 
@@ -3006,7 +3006,7 @@ The trailing column takes the leftover.
 The pre-responsive fixed-width tracks.
 
 ```markdown
-<!-- @meta{layout=list-tabular, class=fixed} -->
+<!-- @meta{list-tabular, class=fixed} -->
 
 ## fixed pins the columns to their old widths.
 
@@ -3084,7 +3084,7 @@ Use for the credibility slide — the 'trusted by' / 'our funders' / 'participat
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=logo-wall} -->
+<!-- @meta{logo-wall} -->
 
 `Trusted by`
 
@@ -3124,7 +3124,7 @@ Use for the credibility slide — the 'trusted by' / 'our funders' / 'participat
 Marks keep their brand hues.
 
 ```markdown
-<!-- @meta{layout=logo-wall, class=color} -->
+<!-- @meta{logo-wall, class=color} -->
 
 `logo-wall color`
 
@@ -3145,7 +3145,7 @@ Marks keep their brand hues.
 Six columns for the long roster.
 
 ```markdown
-<!-- @meta{layout=logo-wall, class=dense} -->
+<!-- @meta{logo-wall, class=dense} -->
 
 `logo-wall dense`
 
@@ -3236,7 +3236,7 @@ Use to pre-empt the room: line up the three or four hardest questions the audien
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=q-and-a} -->
+<!-- @meta{q-and-a} -->
 
 ## What we expect to be asked.
 
@@ -3272,7 +3272,7 @@ Use to pre-empt the room: line up the three or four hardest questions the audien
 Pairs threaded down an accent spine.
 
 ```markdown
-<!-- @meta{layout=q-and-a, class=spine} -->
+<!-- @meta{q-and-a, class=spine} -->
 
 ## spine threads the pairs down an accent spine.
 
@@ -3289,7 +3289,7 @@ Pairs threaded down an accent spine.
 Numbered exhibit rows in columns.
 
 ```markdown
-<!-- @meta{layout=q-and-a, class=rail} -->
+<!-- @meta{q-and-a, class=rail} -->
 
 ## rail hangs the questions on a left rail.
 
@@ -3306,7 +3306,7 @@ Numbered exhibit rows in columns.
 Underlined prompts; answers hang below.
 
 ```markdown
-<!-- @meta{layout=q-and-a, class=tab} -->
+<!-- @meta{q-and-a, class=tab} -->
 
 ## tab folds each answer under a question tab.
 
@@ -3323,7 +3323,7 @@ Underlined prompts; answers hang below.
 Four pairs in a two-by-two.
 
 ```markdown
-<!-- @meta{layout=q-and-a, class=grid} -->
+<!-- @meta{q-and-a, class=grid} -->
 
 ## grid deals the pairs into two columns.
 
@@ -3342,7 +3342,7 @@ Four pairs in a two-by-two.
 One pair, the whole slide.
 
 ```markdown
-<!-- @meta{layout=q-and-a, class=solo} -->
+<!-- @meta{q-and-a, class=solo} -->
 
 ## solo gives one question the whole slide.
 
@@ -3415,7 +3415,7 @@ Use for the people slide — 'meet the leaders', 'your account team', the QBR ro
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=team-profile} -->
+<!-- @meta{team-profile} -->
 
 `Your account team`
 
@@ -3459,7 +3459,7 @@ Use for the people slide — 'meet the leaders', 'your account team', the QBR ro
 The first person takes a hero cell; the rest rank beneath.
 
 ```markdown
-<!-- @meta{layout=team-profile, class=lead} -->
+<!-- @meta{team-profile, class=lead} -->
 
 `team-profile lead`
 
@@ -3488,7 +3488,7 @@ The first person takes a hero cell; the rest rank beneath.
 The long roster, packed to a face, a name and a role.
 
 ```markdown
-<!-- @meta{layout=team-profile, class=bench} -->
+<!-- @meta{team-profile, class=bench} -->
 
 `team-profile bench`
 
@@ -3533,7 +3533,7 @@ The long roster, packed to a face, a name and a role.
 Two labeled rosters facing each other across the slide.
 
 ```markdown
-<!-- @meta{layout=team-profile, class=sides} -->
+<!-- @meta{team-profile, class=sides} -->
 
 `team-profile sides`
 
@@ -3563,7 +3563,7 @@ Two labeled rosters facing each other across the slide.
 One person per row, with room for a real sentence.
 
 ```markdown
-<!-- @meta{layout=team-profile, class=bio} -->
+<!-- @meta{team-profile, class=bio} -->
 
 `team-profile bio`
 
@@ -3660,7 +3660,7 @@ Under a variant, a slot changes shape:
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=compare-prose} -->
+<!-- @meta{compare-prose} -->
 
 ## Heading framing the comparison.
 
@@ -3695,7 +3695,7 @@ Under a variant, a slot changes shape:
 Left reads as before, right as after.
 
 ```markdown
-<!-- @meta{layout=compare-prose, class=transition} -->
+<!-- @meta{compare-prose, class=transition} -->
 
 ## transition reads left as before, right as after.
 
@@ -3710,7 +3710,7 @@ Left reads as before, right as after.
 Swaps the reading order.
 
 ```markdown
-<!-- @meta{layout=compare-prose, class=mirror} -->
+<!-- @meta{compare-prose, class=mirror} -->
 
 ## mirror swaps the reading order.
 
@@ -3725,7 +3725,7 @@ Swaps the reading order.
 Crowns the right pane the winner.
 
 ```markdown
-<!-- @meta{layout=compare-prose, class=chosen} -->
+<!-- @meta{compare-prose, class=chosen} -->
 
 ## chosen crowns the right pane the winner.
 
@@ -3740,7 +3740,7 @@ Crowns the right pane the winner.
 Stamps the verdict banner across the pair.
 
 ```markdown
-<!-- @meta{layout=compare-prose, class=decision} -->
+<!-- @meta{compare-prose, class=decision} -->
 
 ## decision stamps the verdict banner across the pair.
 
@@ -3755,7 +3755,7 @@ Stamps the verdict banner across the pair.
 Stacks the panes for longer cases.
 
 ```markdown
-<!-- @meta{layout=compare-prose, class=vertical} -->
+<!-- @meta{compare-prose, class=vertical} -->
 
 ## vertical stacks the panes for longer cases.
 
@@ -3770,7 +3770,7 @@ Stacks the panes for longer cases.
 Corner tags become banners.
 
 ```markdown
-<!-- @meta{layout=compare-prose, class=card-tag-band} -->
+<!-- @meta{compare-prose, class=card-tag-band} -->
 
 ## card-tag-band fills the corner tags at banner weight.
 
@@ -3785,7 +3785,7 @@ Corner tags become banners.
 Strikes the losing pane.
 
 ```markdown
-<!-- @meta{layout=compare-prose, class=rejected} -->
+<!-- @meta{compare-prose, class=rejected} -->
 
 ## rejected strikes the losing pane.
 
@@ -3800,7 +3800,7 @@ Strikes the losing pane.
 A lede above, numeral-led facet cards, a closing note below.
 
 ```markdown
-<!-- @meta{layout=compare-prose, class=axis} -->
+<!-- @meta{compare-prose, class=axis} -->
 
 ## The second axis: how far it reaches.
 
@@ -3877,7 +3877,7 @@ Use after a comparison slide to land the decision. The justifications render as 
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=decision} -->
+<!-- @meta{decision} -->
 
 ## What we are doing.
 
@@ -3910,7 +3910,7 @@ Use after a comparison slide to land the decision. The justifications render as 
 Headlines each card with its camp.
 
 ```markdown
-<!-- @meta{layout=decision, class=card-tag-band} -->
+<!-- @meta{decision, class=card-tag-band} -->
 
 ## card-tag-band headlines each card with its camp.
 
@@ -3985,7 +3985,7 @@ Use for categorical 2×2 reasoning when the items are fixed and you control whic
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=matrix-2x2} -->
+<!-- @meta{matrix-2x2} -->
 
 ## Where each option lives.
 
@@ -4085,7 +4085,7 @@ Use for the plans / packages slide — two to four tiers compared on price and f
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=pricing} -->
+<!-- @meta{pricing} -->
 
 ## Pick the plan that fits the team.
 
@@ -4126,7 +4126,7 @@ Use for the plans / packages slide — two to four tiers compared on price and f
 A pair of plans, head to head.
 
 ```markdown
-<!-- @meta{layout=pricing, class=two} -->
+<!-- @meta{pricing, class=two} -->
 
 ## two sets a pair of plans head to head.
 
@@ -4145,7 +4145,7 @@ A pair of plans, head to head.
 The whole ladder, compact.
 
 ```markdown
-<!-- @meta{layout=pricing, class=four compact} -->
+<!-- @meta{pricing, class=four compact} -->
 
 ## four compact fits the whole ladder.
 
@@ -4238,7 +4238,7 @@ Use when an amendment's diff is the slide. The blockquote carries the redlined t
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=redline} -->
+<!-- @meta{redline} -->
 
 ## Headline naming the amendment.
 
@@ -4273,7 +4273,7 @@ Use when an amendment's diff is the slide. The blockquote carries the redlined t
 Adds the why beside each edit.
 
 ```markdown
-<!-- @meta{layout=redline, class=annotated} -->
+<!-- @meta{redline, class=annotated} -->
 
 ## annotated adds the why beside each edit.
 
@@ -4294,7 +4294,7 @@ Adds the why beside each edit.
 Old, new, and why side by side.
 
 ```markdown
-<!-- @meta{layout=redline, class=three-col} -->
+<!-- @meta{redline, class=three-col} -->
 
 ## three-col sets old, new, and why side by side.
 
@@ -4317,7 +4317,7 @@ Old, new, and why side by side.
 Before and after in parallel.
 
 ```markdown
-<!-- @meta{layout=redline, class=split} -->
+<!-- @meta{redline, class=split} -->
 
 ## split shows before and after in parallel.
 
@@ -4336,7 +4336,7 @@ Before and after in parallel.
 Prior text struck above the current.
 
 ```markdown
-<!-- @meta{layout=redline, class=stacked} -->
+<!-- @meta{redline, class=stacked} -->
 
 ## stacked strikes the prior text above the current.
 
@@ -4416,7 +4416,7 @@ Use when a decision frames a binary choice and the recommendation must be unambi
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=split-compare} -->
+<!-- @meta{split-compare} -->
 
 `Decision Required`
 
@@ -4456,7 +4456,7 @@ One-sentence context paragraph explaining the stakes.
 Narrows the dark frame to 0.8 of its width; the option grid takes the room.
 
 ```markdown
-<!-- @meta{layout=split-compare, class=panel-narrow} -->
+<!-- @meta{split-compare, class=panel-narrow} -->
 
 `Decision Required`
 
@@ -4479,7 +4479,7 @@ Use it when each option carries three rows.
 Widens the dark frame to 1.3 of its width; for a question that carries the argument.
 
 ```markdown
-<!-- @meta{layout=split-compare, class=panel-wide} -->
+<!-- @meta{split-compare, class=panel-wide} -->
 
 `Decision Required`
 
@@ -4560,7 +4560,7 @@ Use when the table IS the slide. A plain markdown table on any slide already get
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=table} -->
+<!-- @meta{table} -->
 
 ## Heading framing the comparison.
 
@@ -4654,7 +4654,7 @@ Use to evaluate 2–4 options against the same set of criteria, with a check per
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=verdict-grid} -->
+<!-- @meta{verdict-grid} -->
 
 ## Which option meets the criteria.
 
@@ -4759,7 +4759,7 @@ Use when the sequence is CIRCULAR: a natural cycle, a feedback loop, a recurring
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=cycle} -->
+<!-- @meta{cycle} -->
 
 ## The heading names the loop.
 
@@ -4849,7 +4849,7 @@ Use for richer sequential processes where each step needs a paragraph rather tha
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=list-steps} -->
+<!-- @meta{list-steps} -->
 
 ## How to roll this out.
 
@@ -4886,7 +4886,7 @@ Use for richer sequential processes where each step needs a paragraph rather tha
 Steps stack down the page.
 
 ```markdown
-<!-- @meta{layout=list-steps, class=vertical compact} -->
+<!-- @meta{list-steps, class=vertical compact} -->
 
 ## vertical stacks the steps down the page.
 
@@ -4903,7 +4903,7 @@ Steps stack down the page.
 Down-chevron tabs cascade into keyed description cards.
 
 ```markdown
-<!-- @meta{layout=list-steps, class=chevron} -->
+<!-- @meta{list-steps, class=chevron} -->
 
 ## Make the case, one stage at a time.
 
@@ -4922,7 +4922,7 @@ Down-chevron tabs cascade into keyed description cards.
 Tapering bands narrow onto the final stage (a qualitative funnel).
 
 ```markdown
-<!-- @meta{layout=list-steps, class=converge} -->
+<!-- @meta{list-steps, class=converge} -->
 
 ## Many concerns narrow onto one plan.
 
@@ -4939,7 +4939,7 @@ Tapering bands narrow onto the final stage (a qualitative funnel).
 Faint chevron watermark, eyebrow label, hero description — editorial.
 
 ```markdown
-<!-- @meta{layout=list-steps, class=ghost} -->
+<!-- @meta{list-steps, class=ghost} -->
 
 ## The argument, stated plainly.
 
@@ -4956,7 +4956,7 @@ Faint chevron watermark, eyebrow label, hero description — editorial.
 Steps string along a line.
 
 ```markdown
-<!-- @meta{layout=list-steps, class=timeline} -->
+<!-- @meta{list-steps, class=timeline} -->
 
 ## timeline strings the steps along a line.
 
@@ -4973,7 +4973,7 @@ Steps string along a line.
 Each step blocks as an era.
 
 ```markdown
-<!-- @meta{layout=list-steps, class=phase} -->
+<!-- @meta{list-steps, class=phase} -->
 
 ## phase blocks each step as an era.
 
@@ -4990,7 +4990,7 @@ Each step blocks as an era.
 Steps mark as checkpoints.
 
 ```markdown
-<!-- @meta{layout=list-steps, class=milestone lettered} -->
+<!-- @meta{list-steps, class=milestone lettered} -->
 
 ## milestone marks the steps as checkpoints.
 
@@ -5007,7 +5007,7 @@ Steps mark as checkpoints.
 Letters count the steps.
 
 ```markdown
-<!-- @meta{layout=list-steps, class=lettered} -->
+<!-- @meta{list-steps, class=lettered} -->
 
 ## lettered counts the steps with letters.
 
@@ -5024,7 +5024,7 @@ Letters count the steps.
 Stage tags prefix each step.
 
 ```markdown
-<!-- @meta{layout=list-steps, class=stage} -->
+<!-- @meta{list-steps, class=stage} -->
 
 ## stage prefixes each step with its stage tag.
 
@@ -5041,7 +5041,7 @@ Stage tags prefix each step.
 Numbers read as standings.
 
 ```markdown
-<!-- @meta{layout=list-steps, class=rank} -->
+<!-- @meta{list-steps, class=rank} -->
 
 ## rank reads the numbers as standings.
 
@@ -5058,7 +5058,7 @@ Numbers read as standings.
 Steps render as service tiers.
 
 ```markdown
-<!-- @meta{layout=list-steps, class=tier roman} -->
+<!-- @meta{list-steps, class=tier roman} -->
 
 ## tier renders the steps as service tiers.
 
@@ -5075,7 +5075,7 @@ Steps render as service tiers.
 Numerals count the phases.
 
 ```markdown
-<!-- @meta{layout=list-steps, class=phase roman} -->
+<!-- @meta{list-steps, class=phase roman} -->
 
 ## roman counts the phases in numerals.
 
@@ -5092,7 +5092,7 @@ Numerals count the phases.
 Centered, editorial: pill badges, serif titles, no connectors.
 
 ```markdown
-<!-- @meta{layout=list-steps, class=capsule} -->
+<!-- @meta{list-steps, class=capsule} -->
 
 ## Turn the framework into a habit.
 
@@ -5179,7 +5179,7 @@ Use for KPI dashboards with status framing — current value, target, trend, att
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=kpi} -->
+<!-- @meta{kpi} -->
 
 ## Revenue ahead of plan; margin and cash both expanded.
 
@@ -5215,7 +5215,7 @@ Use for KPI dashboards with status framing — current value, target, trend, att
 Flags the tile that misses.
 
 ```markdown
-<!-- @meta{layout=kpi, class=attention} -->
+<!-- @meta{kpi, class=attention} -->
 
 ## attention flags the tile that misses.
 
@@ -5238,7 +5238,7 @@ Flags the tile that misses.
 Reads the tiles against SLOs.
 
 ```markdown
-<!-- @meta{layout=kpi, class=ops} -->
+<!-- @meta{kpi, class=ops} -->
 
 `kpi ops`
 
@@ -5263,7 +5263,7 @@ Reads the tiles against SLOs.
 Tallies findings per framework.
 
 ```markdown
-<!-- @meta{layout=kpi, class=compliance} -->
+<!-- @meta{kpi, class=compliance} -->
 
 `kpi compliance`
 
@@ -5285,7 +5285,7 @@ Tallies findings per framework.
 Pairs each tile with its delta.
 
 ```markdown
-<!-- @meta{layout=kpi, class=trajectory} -->
+<!-- @meta{kpi, class=trajectory} -->
 
 `kpi trajectory`
 
@@ -5307,7 +5307,7 @@ Pairs each tile with its delta.
 One tile earns double width.
 
 ```markdown
-<!-- @meta{layout=kpi, class=lead} -->
+<!-- @meta{kpi, class=lead} -->
 
 ## lead gives one tile double width.
 
@@ -5385,7 +5385,7 @@ Use for at-a-glance metric rows — quarterly results, headline KPIs. Each tile 
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=stats} -->
+<!-- @meta{stats} -->
 
 `Impact · Pilot Results`
 
@@ -5482,7 +5482,7 @@ Use when several photographs make the argument together: a product line, a site,
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=collage} -->
+<!-- @meta{collage} -->
 
 `The atelier`
 
@@ -5506,7 +5506,7 @@ Each pair starts as a last carved to one foot. Leather is cut by hand and finish
 Keep the photos in the order written.
 
 ```markdown
-<!-- @meta{layout=collage, class=ordered} -->
+<!-- @meta{collage, class=ordered} -->
 
 `The atelier`
 
@@ -5528,7 +5528,7 @@ Each pair starts as a last carved to one foot. Leather is cut by hand and finish
 Allow a small crop to close empty space.
 
 ```markdown
-<!-- @meta{layout=collage, class=fill} -->
+<!-- @meta{collage, class=fill} -->
 
 `The atelier`
 
@@ -5550,7 +5550,7 @@ Each pair starts as a last carved to one foot. Leather is cut by hand and finish
 Text above the photos instead of beside them.
 
 ```markdown
-<!-- @meta{layout=collage, class=above} -->
+<!-- @meta{collage, class=above} -->
 
 `The atelier`
 
@@ -5572,7 +5572,7 @@ Each pair starts as a last carved to one foot. Leather is cut by hand and finish
 The collage runs edge to edge. Each photo loses a share of its edges to fill the slide: about 4% on average, up to a sixth for an awkward mix.
 
 ```markdown
-<!-- @meta{layout=collage, class=bleed} -->
+<!-- @meta{collage, class=bleed} -->
 
 `The atelier`
 
@@ -5594,7 +5594,7 @@ Each pair starts as a last carved to one foot. Leather is cut by hand and finish
 Text on the other side.
 
 ```markdown
-<!-- @meta{layout=collage, class=mirror} -->
+<!-- @meta{collage, class=mirror} -->
 
 `The atelier`
 
@@ -5695,7 +5695,7 @@ Use when a visual carries meaning on its own. You hand it any rectangle; the lay
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=image} -->
+<!-- @meta{image} -->
 
 ## Text leads; the image earns its place.
 
@@ -5727,7 +5727,7 @@ Swap the picture below for your own photo, and name it — any aspect. The layou
 Drops the caption chrome.
 
 ```markdown
-<!-- @meta{layout=image, class=clean} -->
+<!-- @meta{image, class=clean} -->
 
 ## clean drops the caption chrome.
 
@@ -5741,7 +5741,7 @@ Two-thirds of trials that reach the first generated report convert; the ones tha
 A portrait gets its full column.
 
 ```markdown
-<!-- @meta{layout=image, class=split} -->
+<!-- @meta{image, class=split} -->
 
 ## split gives a portrait its full column.
 
@@ -5755,7 +5755,7 @@ A portrait photo wants its full height. We give it a column and let the argument
 A panorama owns the frame.
 
 ```markdown
-<!-- @meta{layout=image, class=full-bleed} -->
+<!-- @meta{image, class=full-bleed} -->
 
 ## full-bleed lets a panorama own the frame.
 
@@ -5769,7 +5769,7 @@ When the photo already matches the canvas, let it carry the slide — the messag
 The exhibit on a matte with a placard.
 
 ```markdown
-<!-- @meta{layout=image, class=gallery} -->
+<!-- @meta{image, class=gallery} -->
 
 ## gallery mats the exhibit with a placard.
 
@@ -5783,7 +5783,7 @@ The whole asset on a matte with a placard. For diagrams and screenshots where th
 The title rides the photo on a scrim.
 
 ```markdown
-<!-- @meta{layout=image, class=statement} -->
+<!-- @meta{image, class=statement} -->
 
 ## statement rides the title on a scrim.
 
@@ -5797,7 +5797,7 @@ The title rides the photo on a scrim — a deliberate, editorial choice.
 The image lands on the left.
 
 ```markdown
-<!-- @meta{layout=image, class=mirror} -->
+<!-- @meta{image, class=mirror} -->
 
 ## mirror lands the image on the left.
 
@@ -5811,7 +5811,7 @@ Text leads from the right; image anchors from the left.
 The text card sits in the top-left corner.
 
 ```markdown
-<!-- @meta{layout=image, class=full-bleed image-card-top-left} -->
+<!-- @meta{image, class=full-bleed image-card-top-left} -->
 
 ## image-card-top-left lifts the card to the top left.
 
@@ -5825,7 +5825,7 @@ Move the card to wherever the photo is quiet, so the subject keeps the frame.
 The text card sits centered along the top.
 
 ```markdown
-<!-- @meta{layout=image, class=statement image-card-top} -->
+<!-- @meta{image, class=statement image-card-top} -->
 
 ## Top center lifts the title up high.
 
@@ -5839,7 +5839,7 @@ The scrim follows the words to the top edge.
 The text card sits in the top-right corner.
 
 ```markdown
-<!-- @meta{layout=image, class=full-bleed image-card-top-right} -->
+<!-- @meta{image, class=full-bleed image-card-top-right} -->
 
 ## image-card-top-right parks the card top right.
 
@@ -5853,7 +5853,7 @@ The subject sits low and left, so the words take the open sky.
 The text card sits in the middle of the slide.
 
 ```markdown
-<!-- @meta{layout=image, class=statement image-card-center} -->
+<!-- @meta{image, class=statement image-card-center} -->
 
 ## The center placement puts the title dead center.
 
@@ -5867,7 +5867,7 @@ A radial scrim darkens only the middle.
 The text card sits in the bottom-left corner — the default.
 
 ```markdown
-<!-- @meta{layout=image, class=full-bleed image-card-bottom-left} -->
+<!-- @meta{image, class=full-bleed image-card-bottom-left} -->
 
 ## Bottom left is the default corner.
 
@@ -5881,7 +5881,7 @@ Name it to return a slide to bottom left inside a deck that moved it.
 The text card sits centered along the bottom.
 
 ```markdown
-<!-- @meta{layout=image, class=full-bleed image-card-bottom} -->
+<!-- @meta{image, class=full-bleed image-card-bottom} -->
 
 ## image-card-bottom centers the card low.
 
@@ -5895,7 +5895,7 @@ A caption band under the subject, centered on the slide.
 The text card sits in the bottom-right corner.
 
 ```markdown
-<!-- @meta{layout=image, class=statement image-card-bottom-right} -->
+<!-- @meta{image, class=statement image-card-bottom-right} -->
 
 ## Bottom right anchors the title in the corner.
 
@@ -5909,7 +5909,7 @@ The scrim flips to darken the right side.
 The card or scrim at full strength — the default.
 
 ```markdown
-<!-- @meta{layout=image, class=full-bleed image-card-solid} -->
+<!-- @meta{image, class=full-bleed image-card-solid} -->
 
 ## image-card-solid keeps the card opaque.
 
@@ -5923,7 +5923,7 @@ Full legibility over any photo. This is the default.
 The card or scrim at 80%, so the photo glows through.
 
 ```markdown
-<!-- @meta{layout=image, class=full-bleed image-card-soft} -->
+<!-- @meta{image, class=full-bleed image-card-soft} -->
 
 ## image-card-soft lets the photo glow through.
 
@@ -5937,7 +5937,7 @@ The panel drops to 80% and loses its lift shadow.
 The card or scrim at 55%, a tint more than a panel.
 
 ```markdown
-<!-- @meta{layout=image, class=full-bleed image-card-sheer image-card-light} -->
+<!-- @meta{image, class=full-bleed image-card-sheer image-card-light} -->
 
 ## image-card-sheer turns the card into a tint.
 
@@ -5951,7 +5951,7 @@ At 55% the photo reads through; pair it with an ink that suits the photo.
 No card and no scrim: the words ride the photo.
 
 ```markdown
-<!-- @meta{layout=image, class=statement image-card-clear} -->
+<!-- @meta{image, class=statement image-card-clear} -->
 
 ## image-card-clear drops the scrim.
 
@@ -5965,7 +5965,7 @@ Only for a photo with a calm, dark patch where the words land.
 White words on a dark backing.
 
 ```markdown
-<!-- @meta{layout=image, class=full-bleed image-card-light} -->
+<!-- @meta{image, class=full-bleed image-card-light} -->
 
 ## image-card-light sets white words on a dark card.
 
@@ -5979,7 +5979,7 @@ The card turns dark to match, whatever the deck palette.
 Near-black words on a light backing.
 
 ```markdown
-<!-- @meta{layout=image, class=statement image-card-dark} -->
+<!-- @meta{image, class=statement image-card-dark} -->
 
 ## image-card-dark sets dark words on a light scrim.
 
@@ -5993,7 +5993,7 @@ For a bright photo: the scrim turns light and the title goes dark.
 A narrower card with smaller type, so the photo breathes.
 
 ```markdown
-<!-- @meta{layout=image, class=full-bleed image-card-sm image-card-top-right} -->
+<!-- @meta{image, class=full-bleed image-card-sm image-card-top-right} -->
 
 ## image-card-sm keeps the card discreet.
 
@@ -6007,7 +6007,7 @@ Smaller type and a narrower card leave the photo the slide.
 The default card width and type.
 
 ```markdown
-<!-- @meta{layout=image, class=full-bleed image-card-md} -->
+<!-- @meta{image, class=full-bleed image-card-md} -->
 
 ## image-card-md is the default size.
 
@@ -6021,7 +6021,7 @@ Name it to return a slide to the default inside a deck that resized it.
 A wider card with larger type, for a message that leads.
 
 ```markdown
-<!-- @meta{layout=image, class=full-bleed image-card-lg} -->
+<!-- @meta{image, class=full-bleed image-card-lg} -->
 
 ## image-card-lg lets the message lead.
 
@@ -6035,7 +6035,7 @@ Wider card, bigger heading, room for a longer line.
 The default card spacing, so one slide can step out of a deck-wide compact.
 
 ```markdown
-<!-- @meta{layout=image, class=full-bleed image-card-regular} -->
+<!-- @meta{image, class=full-bleed image-card-regular} -->
 
 ## image-card-regular keeps the default spacing.
 
@@ -6049,7 +6049,7 @@ In a deck that sets `image-card: compact`, this slide keeps the roomier card.
 Tightens the card's padding and pulls it closer to the slide edge, at any size.
 
 ```markdown
-<!-- @meta{layout=image, class=full-bleed image-card-compact} -->
+<!-- @meta{image, class=full-bleed image-card-compact} -->
 
 ## image-card-compact tightens the card.
 
@@ -6063,7 +6063,7 @@ Less padding and a smaller inset from the edge, so the photo keeps more of the f
 Stretches the card across the slide along the top or bottom edge, so the middle of the photo stays clear.
 
 ```markdown
-<!-- @meta{layout=image, class=full-bleed image-card-bottom image-card-band} -->
+<!-- @meta{image, class=full-bleed image-card-bottom image-card-band} -->
 
 ## image-card-band keeps the middle of the photo clear.
 
@@ -6077,7 +6077,7 @@ The heading takes the left column and the text the right, in one short strip alo
 The default floating card, so one slide can step out of a deck-wide band.
 
 ```markdown
-<!-- @meta{layout=image, class=full-bleed image-card-bottom image-card-float} -->
+<!-- @meta{image, class=full-bleed image-card-bottom image-card-float} -->
 
 ## image-card-float keeps the card a card.
 
@@ -6167,7 +6167,7 @@ Use to put an Anima scene (a 3D mechanism, a self-drawing process flow) on a sli
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=scene, class=gallery} -->
+<!-- @meta{scene, class=gallery} -->
 
 ## What the mechanism does.
 
@@ -6216,7 +6216,7 @@ The rotor spins inside its housing — a relationship a single still can only im
 A card shaped to the still, beside its point.
 
 ```markdown
-<!-- @meta{layout=scene, class=clean} -->
+<!-- @meta{scene, class=clean} -->
 
 ## clean seats the scene beside its claim.
 
@@ -6230,7 +6230,7 @@ The still floats in a card; the argument runs alongside.
 A tall scene gets its own column.
 
 ```markdown
-<!-- @meta{layout=scene, class=split} -->
+<!-- @meta{scene, class=split} -->
 
 ## split gives a tall scene its full column.
 
@@ -6244,7 +6244,7 @@ A portrait scene wants its height; the claim leads beside it.
 A wide scene owns the frame.
 
 ```markdown
-<!-- @meta{layout=scene, class=full-bleed} -->
+<!-- @meta{scene, class=full-bleed} -->
 
 ## full-bleed lets a wide scene carry the slide.
 
@@ -6258,7 +6258,7 @@ When the scene already matches the canvas, let it own the frame.
 The whole still contained on a matte.
 
 ```markdown
-<!-- @meta{layout=scene, class=gallery} -->
+<!-- @meta{scene, class=gallery} -->
 
 ## gallery mats the scene like an exhibit.
 
@@ -6272,7 +6272,7 @@ The whole scene on a matte — the default when the shape is the point.
 The title rides an editorial band below the scene.
 
 ```markdown
-<!-- @meta{layout=scene, class=statement} -->
+<!-- @meta{scene, class=statement} -->
 
 ## statement rides the title below the scene.
 
@@ -6286,7 +6286,7 @@ The still sits on a matte stage; the title rides an editorial band beneath it.
 The scene lands on the left.
 
 ```markdown
-<!-- @meta{layout=scene, class=mirror} -->
+<!-- @meta{scene, class=mirror} -->
 
 ## mirror lands the scene on the left.
 
@@ -6360,7 +6360,7 @@ Use to put a YouTube / Vimeo / TikTok / Instagram video on a slide. Because the 
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=video, class=companion} -->
+<!-- @meta{video, class=companion} -->
 
 ## Watch the 90-second product tour.
 
@@ -6376,7 +6376,7 @@ One screen, one story — the fastest way to see the product work.
 The player beside the claim it proves.
 
 ```markdown
-<!-- @meta{layout=video, class=companion} -->
+<!-- @meta{video, class=companion} -->
 
 ## companion seats the player beside its pitch.
 
@@ -6390,7 +6390,7 @@ Ninety seconds, unscripted: signup to a published deck without touching support.
 A contained, matted exhibit.
 
 ```markdown
-<!-- @meta{layout=video, class=gallery} -->
+<!-- @meta{video, class=gallery} -->
 
 ## gallery mats the player like an exhibit.
 
@@ -6402,7 +6402,7 @@ A contained, matted exhibit.
 Adds a scannable code; combines with any look.
 
 ```markdown
-<!-- @meta{layout=video, class=companion qr} -->
+<!-- @meta{video, class=companion qr} -->
 
 ## qr hands the video to the room’s phones.
 
@@ -6509,7 +6509,7 @@ Use when the claim is that these categories differ in size: revenue by region, h
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=bar} -->
+<!-- @meta{bar} -->
 
 ## Which category is biggest.
 
@@ -6544,7 +6544,7 @@ Use when the claim is that these categories differ in size: revenue by region, h
 Horizontal bars with the category name in a wide left gutter — the correct form whenever the names are long or numerous.
 
 ```markdown
-<!-- @meta{layout=bar, class=row} -->
+<!-- @meta{bar, class=row} -->
 
 ## Support load sits with two teams.
 
@@ -6560,7 +6560,7 @@ Horizontal bars with the category name in a wide left gutter — the correct for
 Two to four series side by side in each category, selected by nesting numeric children under each category.
 
 ```markdown
-<!-- @meta{layout=bar, class=grouped} -->
+<!-- @meta{bar, class=grouped} -->
 
 ## We beat plan everywhere but APAC.
 
@@ -6580,7 +6580,7 @@ Two to four series side by side in each category, selected by nesting numeric ch
 Signed values off a centered zero rule, both sides on one scale — the variance and tornado form.
 
 ```markdown
-<!-- @meta{layout=bar, class=diverging row} -->
+<!-- @meta{bar, class=diverging row} -->
 
 ## What moves the forecast, and which way.
 
@@ -6672,7 +6672,7 @@ Use when the question is 'are we on plan'. Each row carries a measure bar, a per
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=bullet} -->
+<!-- @meta{bullet} -->
 
 ## Are we on plan.
 
@@ -6688,7 +6688,7 @@ Use when the question is 'are we on plan'. Each row carries a measure bar, a per
 Forces one value axis across every row, even where the kernel would have chosen per-row scales. Use only when the rows really are the same ruler and you want the bars comparable by length.
 
 ```markdown
-<!-- @meta{layout=bullet, class=shared-axis} -->
+<!-- @meta{bullet, class=shared-axis} -->
 
 ## shared-axis puts every row on one ruler.
 
@@ -6702,7 +6702,7 @@ Forces one value axis across every row, even where the kernel would have chosen 
 Forces per-row scales, so every target tick lands on one x and the bars are read against the plan line rather than against each other. Use when the rows are different measures that happen to share a unit.
 
 ```markdown
-<!-- @meta{layout=bullet, class=own-axis} -->
+<!-- @meta{bullet, class=own-axis} -->
 
 ## own-axis lines the plan up and lets each row keep its scale.
 
@@ -6774,7 +6774,7 @@ Use when the question is how big a loss to plan for: a reinsurance program's 1-i
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=ep-curve} -->
+<!-- @meta{ep-curve} -->
 
 ## A 1-in-100 year costs $410M.
 
@@ -6873,7 +6873,7 @@ Use for a process or decision flow, an org chart, a data flow or a system map: a
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=flowchart} -->
+<!-- @meta{flowchart} -->
 
 ## The flow in one line.
 
@@ -6906,7 +6906,7 @@ Use for a process or decision flow, an org chart, a data flow or a system map: a
 Pins the flow left to right.
 
 ```markdown
-<!-- @meta{layout=flowchart, class=lr} -->
+<!-- @meta{flowchart, class=lr} -->
 
 ## Events land in the warehouse within a minute.
 
@@ -6922,7 +6922,7 @@ Pins the flow left to right.
 Pins the flow top to bottom.
 
 ```markdown
-<!-- @meta{layout=flowchart, class=tb} -->
+<!-- @meta{flowchart, class=tb} -->
 
 ## The operating model has three lines of reporting.
 
@@ -6939,7 +6939,7 @@ Pins the flow top to bottom.
 Generously rounded corners on the router's lines.
 
 ```markdown
-<!-- @meta{layout=flowchart, class=curved} -->
+<!-- @meta{flowchart, class=curved} -->
 
 ## Every page reaches a human within 15 minutes.
 
@@ -6957,7 +6957,7 @@ Generously rounded corners on the router's lines.
 Shapes may leave their written order when that draws a cleaner chart.
 
 ```markdown
-<!-- @meta{layout=flowchart, class=rearrange} -->
+<!-- @meta{flowchart, class=rearrange} -->
 
 ## rearrange lets a detour sit beside the step it leaves.
 
@@ -7031,7 +7031,7 @@ Use for a pipeline that narrows — a sales / conversion funnel, a hiring or gra
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=funnel} -->
+<!-- @meta{funnel} -->
 
 ## Where the flow drops off.
 
@@ -7134,7 +7134,7 @@ Use for project plans with overlapping or staggered tasks. Each task is a bar on
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=gantt} -->
+<!-- @meta{gantt} -->
 
 `[{Timeline, 2026 Q1 .. 2026 Q4, today=Q3}]`
 
@@ -7238,7 +7238,7 @@ Use when the question is 'where does this concentrate', not 'how do these compar
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=heatmap} -->
+<!-- @meta{heatmap} -->
 
 ## Where it concentrates.
 
@@ -7255,7 +7255,7 @@ Use when the question is 'where does this concentrate', not 'how do these compar
 Renders the band key beside the grid, naming each ramp step by the range of values it covers — reach for it when a reader has to know why two cells share a tone.
 
 ```markdown
-<!-- @meta{layout=heatmap, class=scale} -->
+<!-- @meta{heatmap, class=scale} -->
 
 `Retention · 2026 cohorts`
 
@@ -7274,7 +7274,7 @@ Renders the band key beside the grid, naming each ramp step by the range of valu
 Colors a SIGNED matrix by sign around zero on the theme's diverging ramp — below zero one hue, above it the other, near zero the neutral middle; reach for it when the cells are a change or a variance and the question is which way each one moved.
 
 ```markdown
-<!-- @meta{layout=heatmap, class=diverging scale} -->
+<!-- @meta{heatmap, class=diverging scale} -->
 
 `Net revenue retention · change vs last year, points`
 
@@ -7350,7 +7350,7 @@ Use when the question is how a quantity is spread: annual losses, claim sizes, d
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=histogram} -->
+<!-- @meta{histogram} -->
 
 ## Most values sit in the first band.
 
@@ -7459,7 +7459,7 @@ Use bar or stacked-bar instead when the claim is a ranking or a share: a length 
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=hub-spoke} -->
+<!-- @meta{hub-spoke} -->
 
 `Eyebrow · context`
 
@@ -7495,7 +7495,7 @@ Use bar or stacked-bar instead when the claim is a ranking or a share: a length 
 Disc area carries each value.
 
 ```markdown
-<!-- @meta{layout=hub-spoke, class=sized} -->
+<!-- @meta{hub-spoke, class=sized} -->
 
 `FY2026 · Partner channel revenue · share of $120M`
 
@@ -7515,7 +7515,7 @@ Disc area carries each value.
 Arrowheads and stepped connector weight.
 
 ```markdown
-<!-- @meta{layout=hub-spoke, class=flow-out} -->
+<!-- @meta{hub-spoke, class=flow-out} -->
 
 `Memphis distribution center · Pallets per week`
 
@@ -7535,7 +7535,7 @@ Arrowheads and stepped connector weight.
 Heads point at the hub.
 
 ```markdown
-<!-- @meta{layout=hub-spoke, class=flow-in} -->
+<!-- @meta{hub-spoke, class=flow-in} -->
 
 `Data platform · Records ingested per day`
 
@@ -7554,7 +7554,7 @@ Heads point at the hub.
 Two-way flow on every spoke.
 
 ```markdown
-<!-- @meta{layout=hub-spoke, class=flow-both} -->
+<!-- @meta{hub-spoke, class=flow-both} -->
 
 `Shared services · Tickets per month`
 
@@ -7573,7 +7573,7 @@ Two-way flow on every spoke.
 Branches, with leaves off each one.
 
 ```markdown
-<!-- @meta{layout=hub-spoke, class=tiered} -->
+<!-- @meta{hub-spoke, class=tiered} -->
 
 `Platform organization · Service ownership · 2026`
 
@@ -7667,7 +7667,7 @@ Use when a process or experience needs charting as a horizontal sequence of mome
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=journey} -->
+<!-- @meta{journey} -->
 
 ## Walking through my Tuesday morning.
 
@@ -7704,7 +7704,7 @@ Use when a process or experience needs charting as a horizontal sequence of mome
 Stages shade by score.
 
 ```markdown
-<!-- @meta{layout=journey, class=heatmap} -->
+<!-- @meta{journey, class=heatmap} -->
 
 ## heatmap shades the stages by score.
 
@@ -7724,7 +7724,7 @@ Stages shade by score.
 A sentiment line rides the stages.
 
 ```markdown
-<!-- @meta{layout=journey, class=curve} -->
+<!-- @meta{journey, class=curve} -->
 
 ## curve draws the sentiment line.
 
@@ -7744,7 +7744,7 @@ A sentiment line rides the stages.
 One lane per actor.
 
 ```markdown
-<!-- @meta{layout=journey, class=swimlane} -->
+<!-- @meta{journey, class=swimlane} -->
 
 ## swimlane splits the journey by actor.
 
@@ -7764,7 +7764,7 @@ One lane per actor.
 Stage size carries weight.
 
 ```markdown
-<!-- @meta{layout=journey, class=weighted} -->
+<!-- @meta{journey, class=weighted} -->
 
 ## weighted sizes the stages by importance.
 
@@ -7831,7 +7831,7 @@ Use for status snapshots: what's in each lane (todo/doing/done or similar). Each
 
 - **Naming a column something other than Done/Completed/Shipped/Closed, expecting the finished-work dimming treatment anyway.** The dimmed treatment for completed work triggers off the COLUMN TITLE TEXT matching Done/Completed/Shipped/Closed exactly — a column named e.g. 'Finished' or 'Live' won't dim even if it functionally means the same thing.
 - **Placing the status pill on the card's title line instead of its nested lane-label bullet.** Size badges (S/M/L/XL) trail the card TITLE; the status pill trails the nested lane-label bullet one level deeper (`- platform \`at-risk\``) — a status pill on the title line instead just becomes an unrecognized trailing code left in the title.
-- **Reaching for `card-lift-off` to remove the card shadows.** A kanban card's shadow is INTRINSIC — the component is cards on a board, so the separation is part of its identity and is drawn directly rather than through the `--elevation-card` register that `card-lift-on`/`card-lift-off` switch. `<!-- @meta{layout=kanban, class=card-lift-off} -->` still shows card shadows. To flatten a board, use `keyline`, which rules the lanes apart with hairlines instead.
+- **Reaching for `card-lift-off` to remove the card shadows.** A kanban card's shadow is INTRINSIC — the component is cards on a board, so the separation is part of its identity and is drawn directly rather than through the `--elevation-card` register that `card-lift-on`/`card-lift-off` switch. `<!-- @meta{kanban, class=card-lift-off} -->` still shows card shadows. To flatten a board, use `keyline`, which rules the lanes apart with hairlines instead.
 
 ##### Data shape
 
@@ -7852,7 +7852,7 @@ Use for status snapshots: what's in each lane (todo/doing/done or similar). Each
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=kanban} -->
+<!-- @meta{kanban} -->
 
 `Eyebrow · context`
 
@@ -7894,7 +7894,7 @@ Use for status snapshots: what's in each lane (todo/doing/done or similar). Each
 Hairlines rule the lanes apart.
 
 ```markdown
-<!-- @meta{layout=kanban, class=keyline} -->
+<!-- @meta{kanban, class=keyline} -->
 
 `kanban keyline`
 
@@ -7913,7 +7913,7 @@ Hairlines rule the lanes apart.
 Each lane takes a colored wash.
 
 ```markdown
-<!-- @meta{layout=kanban, class=tinted} -->
+<!-- @meta{kanban, class=tinted} -->
 
 `kanban tinted`
 
@@ -8012,7 +8012,7 @@ Use when the claim is that something MOVED: revenue by quarter, headcount throug
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=line} -->
+<!-- @meta{line} -->
 
 ## The number moved, and here is the shape of it.
 
@@ -8047,7 +8047,7 @@ Use when the claim is that something MOVED: revenue by quarter, headcount throug
 One series with the region under it filled — the fill reads as quantity, so it is honest for a single series only and the axis always reaches zero.
 
 ```markdown
-<!-- @meta{layout=line, class=area} -->
+<!-- @meta{line, class=area} -->
 
 ## Cash on hand never dipped below one quarter of runway.
 
@@ -8064,7 +8064,7 @@ One series with the region under it filled — the fill reads as quantity, so it
 Composition over time: the series stack to a total, in the order they were authored, largest and steadiest at the bottom.
 
 ```markdown
-<!-- @meta{layout=line, class=stacked-area} -->
+<!-- @meta{line, class=stacked-area} -->
 
 ## The mix shifted; the total barely moved.
 
@@ -8091,7 +8091,7 @@ Composition over time: the series stack to a total, in the order they were autho
 A value that HOLDS and then JUMPS — a headcount, a price tier, a rate — drawn as a plateau per period rather than a slope between periods.
 
 ```markdown
-<!-- @meta{layout=line, class=step} -->
+<!-- @meta{line, class=step} -->
 
 ## The list price held for three quarters, then moved twice.
 
@@ -8178,7 +8178,7 @@ Use when the story is geographic — program reach, service territories, where t
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=map} -->
+<!-- @meta{map} -->
 
 ## Where the program runs.
 
@@ -8195,7 +8195,7 @@ Use when the story is geographic — program reach, service territories, where t
 The US-states basemap, with insets.
 
 ```markdown
-<!-- @meta{layout=map, class=us} -->
+<!-- @meta{map, class=us} -->
 
 ## us swaps in the US-states basemap.
 
@@ -8214,7 +8214,7 @@ The US-states basemap, with insets.
 The Basemap axis default, spelled out.
 
 ```markdown
-<!-- @meta{layout=map, class=world} -->
+<!-- @meta{map, class=world} -->
 
 ## The same engine, pinned to the world basemap.
 
@@ -8233,7 +8233,7 @@ The Basemap axis default, spelled out.
 Category fills instead of values.
 
 ```markdown
-<!-- @meta{layout=map, class=highlight} -->
+<!-- @meta{map, class=highlight} -->
 
 ## highlight fills by category, not value.
 
@@ -8248,7 +8248,7 @@ Category fills instead of values.
 Signed values around zero on the theme's diverging ramp: below zero one hue, above it the other, near zero the neutral middle.
 
 ```markdown
-<!-- @meta{layout=map, class=us diverging} -->
+<!-- @meta{map, class=us diverging} -->
 
 ## diverging colors each state by which way it moved.
 
@@ -8266,7 +8266,7 @@ Signed values around zero on the theme's diverging ramp: below zero one hue, abo
 The Robinson projection swap.
 
 ```markdown
-<!-- @meta{layout=map, class=robinson} -->
+<!-- @meta{map, class=robinson} -->
 
 ## robinson swaps the projection.
 
@@ -8285,7 +8285,7 @@ The Robinson projection swap.
 Whole blocs fill as one.
 
 ```markdown
-<!-- @meta{layout=map, class=highlight grouped} -->
+<!-- @meta{map, class=highlight grouped} -->
 
 ## grouped fills whole blocs at once.
 
@@ -8365,7 +8365,7 @@ Use for a rubric where BOTH axes are ordered categories (a depth ladder × a rea
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=matrix-grid} -->
+<!-- @meta{matrix-grid} -->
 
 ## Where each level sits on two axes.
 
@@ -8467,7 +8467,7 @@ Use for part-to-whole breakdowns with three to six slices. Add the `donut` modif
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=piechart, class=donut} -->
+<!-- @meta{piechart, class=donut} -->
 
 `Eyebrow · context`
 
@@ -8502,7 +8502,7 @@ Use for part-to-whole breakdowns with three to six slices. Add the `donut` modif
 The center carries the total.
 
 ```markdown
-<!-- @meta{layout=piechart, class=donut} -->
+<!-- @meta{piechart, class=donut} -->
 
 `H1 2026 · 1,840 person-hours`
 
@@ -8578,7 +8578,7 @@ Use for status-tracking across multiple parallel items (project readiness, OKR p
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=progress} -->
+<!-- @meta{progress} -->
 
 `Eyebrow · context`
 
@@ -8679,7 +8679,7 @@ Use to position items by two numeric attributes (cost × value, effort × impact
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=quadrant} -->
+<!-- @meta{quadrant} -->
 
 `[{Effort, 0..10}, {Reach, 0..100}]`
 
@@ -8725,7 +8725,7 @@ Effort estimated in story-points; reach as percent of addressable teams.
 A third value sizes each point.
 
 ```markdown
-<!-- @meta{layout=quadrant, class=bubble} -->
+<!-- @meta{quadrant, class=bubble} -->
 
 `[{Effort, 0..10}, {Reach, 0..100}]`
 
@@ -8748,7 +8748,7 @@ A third value sizes each point.
 Arrows show where points moved from.
 
 ```markdown
-<!-- @meta{layout=quadrant, class=trail} -->
+<!-- @meta{quadrant, class=trail} -->
 
 `[{Effort, 0..10}, {Reach, 0..100}]`
 
@@ -8768,7 +8768,7 @@ Arrows show where points moved from.
 Points color by group.
 
 ```markdown
-<!-- @meta{layout=quadrant, class=cohort} -->
+<!-- @meta{quadrant, class=cohort} -->
 
 `[{Effort, 0..10}, {Reach, 0..100}]`
 
@@ -8793,7 +8793,7 @@ Points color by group.
 The lines that matter, drawn.
 
 ```markdown
-<!-- @meta{layout=quadrant, class=threshold} -->
+<!-- @meta{quadrant, class=threshold} -->
 
 `[{Effort, 0..10, 5}, {Reach, 0..100, 50}]`
 
@@ -8815,7 +8815,7 @@ The lines that matter, drawn.
 All four quadrants named.
 
 ```markdown
-<!-- @meta{layout=quadrant, class=magic} -->
+<!-- @meta{quadrant, class=magic} -->
 
 `[{Completeness of vision, 0..100}, {Ability to execute, 0..100}]`
 
@@ -8837,7 +8837,7 @@ All four quadrants named.
 Just the points.
 
 ```markdown
-<!-- @meta{layout=quadrant, class=minimal} -->
+<!-- @meta{quadrant, class=minimal} -->
 
 `[{Effort, 0..10}, {Reach, 0..100}]`
 
@@ -8926,7 +8926,7 @@ Use to compare 2–4 options across the same 4–8 criteria. Each option becomes
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=radar} -->
+<!-- @meta{radar} -->
 
 `[{Scale, 0..10}]`
 
@@ -8975,7 +8975,7 @@ Use to compare 2–4 options across the same 4–8 criteria. Each option becomes
 The bar the shape must clear.
 
 ```markdown
-<!-- @meta{layout=radar, class=target} -->
+<!-- @meta{radar, class=target} -->
 
 `[{Scale, 0..100}]`
 
@@ -9002,7 +9002,7 @@ The bar the shape must clear.
 The gap between two shapes, shaded.
 
 ```markdown
-<!-- @meta{layout=radar, class=delta} -->
+<!-- @meta{radar, class=delta} -->
 
 `[{Scale, 0..10}]`
 
@@ -9027,7 +9027,7 @@ The gap between two shapes, shaded.
 A reference shape overlaid.
 
 ```markdown
-<!-- @meta{layout=radar, class=benchmark} -->
+<!-- @meta{radar, class=benchmark} -->
 
 `[{Scale, 0..10}]`
 
@@ -9068,7 +9068,7 @@ A reference shape overlaid.
 The compass quarters, shaded.
 
 ```markdown
-<!-- @meta{layout=radar, class=quadrant} -->
+<!-- @meta{radar, class=quadrant} -->
 
 `[{Scale, 0..5}]`
 
@@ -9096,7 +9096,7 @@ The compass quarters, shaded.
 One radar per option.
 
 ```markdown
-<!-- @meta{layout=radar, class=small-multiples} -->
+<!-- @meta{radar, class=small-multiples} -->
 
 `[{Scale, 0..10}]`
 
@@ -9133,7 +9133,7 @@ One radar per option.
 Rings stripped to the shape.
 
 ```markdown
-<!-- @meta{layout=radar, class=minimal} -->
+<!-- @meta{radar, class=minimal} -->
 
 `[{Scale, 0..10}]`
 
@@ -9214,7 +9214,7 @@ Use for a risk register a board or risk committee reviews: enterprise risk, a pr
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=risk-matrix} -->
+<!-- @meta{risk-matrix} -->
 
 ## Where our top risks sit.
 
@@ -9313,7 +9313,7 @@ Use to show what ships in each phase across multiple parallel workstreams. Cells
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=roadmap} -->
+<!-- @meta{roadmap} -->
 
 ## What ships in each phase, by workstream.
 
@@ -9349,7 +9349,7 @@ The key under the grid names each marker the cells carry.
 Bets spread across three horizons.
 
 ```markdown
-<!-- @meta{layout=roadmap, class=horizons} -->
+<!-- @meta{roadmap, class=horizons} -->
 
 `Three-horizon planning`
 
@@ -9366,7 +9366,7 @@ Bets spread across three horizons.
 Delivery state at a glance.
 
 ```markdown
-<!-- @meta{layout=roadmap, class=status} -->
+<!-- @meta{roadmap, class=status} -->
 
 `Layout · roadmap status`
 
@@ -9384,7 +9384,7 @@ Delivery state at a glance.
 One track per team.
 
 ```markdown
-<!-- @meta{layout=roadmap, class=swimlane} -->
+<!-- @meta{roadmap, class=swimlane} -->
 
 `Layout · roadmap swimlane`
 
@@ -9402,7 +9402,7 @@ One track per team.
 The dated path, pinned.
 
 ```markdown
-<!-- @meta{layout=roadmap, class=milestones} -->
+<!-- @meta{roadmap, class=milestones} -->
 
 `Layout · roadmap milestones`
 
@@ -9492,7 +9492,7 @@ Use when the argument is that two measures move together (or against each other)
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=scatter} -->
+<!-- @meta{scatter} -->
 
 `[Annual cost, Teams adopting]`
 
@@ -9530,7 +9530,7 @@ Use when the argument is that two measures move together (or against each other)
 A third measure sizes each dot by area.
 
 ```markdown
-<!-- @meta{layout=scatter, class=bubble} -->
+<!-- @meta{scatter, class=bubble} -->
 
 `[Annual cost, Teams adopting, Seats]`
 
@@ -9549,7 +9549,7 @@ A third measure sizes each dot by area.
 A least-squares line through the cloud.
 
 ```markdown
-<!-- @meta{layout=scatter, class=trend} -->
+<!-- @meta{scatter, class=trend} -->
 
 `[Annual cost, Teams adopting]`
 
@@ -9646,7 +9646,7 @@ Use when the claim is that the ORDER changed between two points — market share
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=slope} -->
+<!-- @meta{slope} -->
 
 ## Two of them swapped places.
 
@@ -9665,7 +9665,7 @@ Use when the claim is that the ORDER changed between two points — market share
 The same before/after model as one row per entity: two dots joined by a bar on a shared value axis, with the first point hollow and the last solid.
 
 ```markdown
-<!-- @meta{layout=slope, class=dumbbell} -->
+<!-- @meta{slope, class=dumbbell} -->
 
 ## Every team came in over plan except two.
 
@@ -9691,7 +9691,7 @@ The same before/after model as one row per entity: two dots joined by a bar on a
 Colors each line by direction — rising reads pass, falling reads fail. Opt-in, because the chart cannot know whether up is good news.
 
 ```markdown
-<!-- @meta{layout=slope, class=signal} -->
+<!-- @meta{slope, class=signal} -->
 
 ## Adoption rose everywhere but the two legacy regions.
 
@@ -9793,7 +9793,7 @@ Use when the claim is that a total DECOMPOSES — revenue by product line across
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=stacked-bar} -->
+<!-- @meta{stacked-bar} -->
 
 ## What the total is made of.
 
@@ -9831,7 +9831,7 @@ Use when the claim is that a total DECOMPOSES — revenue by product line across
 Every bar normalized to 100 %, so only the mix is comparable — the absolute total moves to a caption above the bar.
 
 ```markdown
-<!-- @meta{layout=stacked-bar, class=share} -->
+<!-- @meta{stacked-bar, class=share} -->
 
 ## share normalizes every bar, so only the mix is compared.
 
@@ -9854,7 +9854,7 @@ Every bar normalized to 100 %, so only the mix is comparable — the absolute to
 The stack runs horizontally, so long category names sit in a left column instead of wrapping under a bar.
 
 ```markdown
-<!-- @meta{layout=stacked-bar, class=row} -->
+<!-- @meta{stacked-bar, class=row} -->
 
 ## row turns the stack on its side for long category names.
 
@@ -9945,7 +9945,7 @@ Use to show a finite-state machine — the discrete states a system can be in an
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=state-chart} -->
+<!-- @meta{state-chart} -->
 
 `Submission lifecycle`
 
@@ -9993,7 +9993,7 @@ How a draft moves from author to archive.
 States flow left to right.
 
 ```markdown
-<!-- @meta{layout=state-chart, class=lr} -->
+<!-- @meta{state-chart, class=lr} -->
 
 ## lr flows the states left to right.
 
@@ -10012,7 +10012,7 @@ States flow left to right.
 States flow top to bottom, whatever the stage.
 
 ```markdown
-<!-- @meta{layout=state-chart, class=tb} -->
+<!-- @meta{state-chart, class=tb} -->
 
 ## tb stacks the states top to bottom.
 
@@ -10029,7 +10029,7 @@ States flow top to bottom, whatever the stage.
 The machine as rows with transition chips, beside its prose.
 
 ```markdown
-<!-- @meta{layout=state-chart, class=inline} -->
+<!-- @meta{state-chart, class=inline} -->
 
 ## inline sets the chart beside its prose.
 
@@ -10047,7 +10047,7 @@ The machine as rows with transition chips, beside its prose.
 Generously rounded corners on the router's lines.
 
 ```markdown
-<!-- @meta{layout=state-chart, class=curved} -->
+<!-- @meta{state-chart, class=curved} -->
 
 ## curved rounds the lines between states.
 
@@ -10070,7 +10070,7 @@ Generously rounded corners on the router's lines.
 No badges: the states show no place in the list.
 
 ```markdown
-<!-- @meta{layout=state-chart, class=unnumbered} -->
+<!-- @meta{state-chart, class=unnumbered} -->
 
 ## unnumbered drops the badges.
 
@@ -10086,7 +10086,7 @@ No badges: the states show no place in the list.
 States may leave their written order when that draws a cleaner chart.
 
 ```markdown
-<!-- @meta{layout=state-chart, class=rearrange} -->
+<!-- @meta{state-chart, class=rearrange} -->
 
 ## rearrange lets a side state sit beside the state it leaves.
 
@@ -10171,7 +10171,7 @@ Use for milestone history or annotated timelines. Each event sits on a left-to-r
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=timeline-list} -->
+<!-- @meta{timeline-list} -->
 
 `Eyebrow · context`
 
@@ -10263,7 +10263,7 @@ Use for a reinsurance or insurance tower — a catastrophe program, a casualty e
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=tower} -->
+<!-- @meta{tower} -->
 
 ## Who carries each layer of the program.
 
@@ -10362,7 +10362,7 @@ Use for a variance walk — budget to actual, an EBITDA bridge, price/volume/mix
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=waterfall} -->
+<!-- @meta{waterfall} -->
 
 ## How the number moved.
 
@@ -10399,7 +10399,7 @@ Use for a variance walk — budget to actual, an EBITDA bridge, price/volume/mix
 Re-bases the axis on the walk; the tear marks the clipped anchors.
 
 ```markdown
-<!-- @meta{layout=waterfall, class=zoom} -->
+<!-- @meta{waterfall, class=zoom} -->
 
 `FY26 · cash`
 
@@ -10418,7 +10418,7 @@ Re-bases the axis on the walk; the tear marks the clipped anchors.
 For walks where a rise is bad news: a rise wears the fail hue.
 
 ```markdown
-<!-- @meta{layout=waterfall, class=lower-is-better} -->
+<!-- @meta{waterfall, class=lower-is-better} -->
 
 `Combined ratio · %`
 
@@ -10498,7 +10498,7 @@ Use for qualitative summaries — retrospective themes, survey verbatims. Word s
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=word-cloud} -->
+<!-- @meta{word-cloud} -->
 
 ## What the team called out this quarter.
 
@@ -10530,7 +10530,7 @@ Use for qualitative summaries — retrospective themes, survey verbatims. Word s
 Words scattered like stars.
 
 ```markdown
-<!-- @meta{layout=word-cloud, class=constellation} -->
+<!-- @meta{word-cloud, class=constellation} -->
 
 ## constellation scatters the words like stars.
 
@@ -10547,7 +10547,7 @@ Words scattered like stars.
 The cloud packed tight.
 
 ```markdown
-<!-- @meta{layout=word-cloud, class=dense} -->
+<!-- @meta{word-cloud, class=dense} -->
 
 ## dense packs the cloud tight.
 
@@ -10573,7 +10573,7 @@ The cloud packed tight.
 Words colored along a scale.
 
 ```markdown
-<!-- @meta{layout=word-cloud, class=gradient} -->
+<!-- @meta{word-cloud, class=gradient} -->
 
 ## gradient colors the words along a scale.
 
@@ -10592,7 +10592,7 @@ Words colored along a scale.
 One word crowned the center.
 
 ```markdown
-<!-- @meta{layout=word-cloud, class=focal} -->
+<!-- @meta{word-cloud, class=focal} -->
 
 ## focal crowns one word the center.
 
@@ -10666,7 +10666,7 @@ Use for relational or topological visuals — flowcharts, sequence diagrams, sta
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=diagram} -->
+<!-- @meta{diagram} -->
 
 ## How signals move from input to decision.
 
@@ -10776,7 +10776,7 @@ Under a variant, a slot changes shape:
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=math} -->
+<!-- @meta{math} -->
 
 `Eyebrow · context`
 
@@ -10811,7 +10811,7 @@ $$ y = f(x) $$
 Alias for the base layout: a hero equation with a named legend.
 
 ```markdown
-<!-- @meta{layout=math, class=feature} -->
+<!-- @meta{math, class=feature} -->
 
 `Logistic regression · MLE`
 
@@ -10830,7 +10830,7 @@ $$ \ell(\beta) = \sum_{i=1}^{n} \left[ y_i \log \sigma(x_i^\top \beta) + (1 - y_
 A proof chain in two columns — the step left, its warrant right.
 
 ```markdown
-<!-- @meta{layout=math, class=derivation} -->
+<!-- @meta{math, class=derivation} -->
 
 ## derivation walks the steps line by line.
 
@@ -10847,7 +10847,7 @@ A proof chain in two columns — the step left, its warrant right.
 Definition, Theorem and Proof as stacked color-coded cards.
 
 ```markdown
-<!-- @meta{layout=math, class=theorem} -->
+<!-- @meta{math, class=theorem} -->
 
 ## theorem boxes the statement and its proof.
 
@@ -10869,7 +10869,7 @@ Definition, Theorem and Proof as stacked color-coded cards.
 Two or three equations side by side, each under its own label.
 
 ```markdown
-<!-- @meta{layout=math, class=compare} -->
+<!-- @meta{math, class=compare} -->
 
 ## compare sets two formulations side by side.
 
@@ -10891,7 +10891,7 @@ Maximizes the posterior — conditions on the prior $p(\theta)$. Uncertainty is 
 A hero equation beside a `functionplot` graph of its shape.
 
 ```markdown
-<!-- @meta{layout=math, class=canvas} -->
+<!-- @meta{math, class=canvas} -->
 
 ## canvas gives a long derivation the room.
 
@@ -10917,7 +10917,7 @@ Maps $\mathbb{R} \to (0,1)$. $S$-shaped, $\sigma(0) = 0.5$, steepest slope at th
 A matrix beside a legend of its shape, rank and what rows mean.
 
 ```markdown
-<!-- @meta{layout=math, class=matrix} -->
+<!-- @meta{math, class=matrix} -->
 
 ## matrix typesets the block structures.
 
@@ -10947,7 +10947,7 @@ $$
 An estimate with its uncertainty, then a plain-language reading.
 
 ```markdown
-<!-- @meta{layout=math, class=stats} -->
+<!-- @meta{math, class=stats} -->
 
 ## stats pairs the estimator with its variance.
 
@@ -10964,7 +10964,7 @@ For every additional unit of exposure, the outcome rises by 0.42 SD — roughly 
 A factorization as a sequence of matrices, each term named.
 
 ```markdown
-<!-- @meta{layout=math, class=matrix decompose} -->
+<!-- @meta{math, class=matrix decompose} -->
 
 ## decompose colors the terms it names.
 
@@ -11044,7 +11044,7 @@ Use when the code IS the slide — an API snippet, a config example, a migration
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=code} -->
+<!-- @meta{code} -->
 
 ## What the new endpoint looks like.
 
@@ -11131,7 +11131,7 @@ Use to contrast a before/after refactor, two API styles, or two configurations. 
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=compare-code} -->
+<!-- @meta{compare-code} -->
 
 ## Heading framing the comparison.
 
@@ -11242,7 +11242,7 @@ Use when the audience needs to see how a rule descends: what the statute says, h
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=authority-chain} -->
+<!-- @meta{authority-chain} -->
 
 ## Rule name — the chain, tier by tier.
 
@@ -11283,7 +11283,7 @@ Use when the audience needs to see how a rule descends: what the statute says, h
 The chain forks.
 
 ```markdown
-<!-- @meta{layout=authority-chain, class=branching} -->
+<!-- @meta{authority-chain, class=branching} -->
 
 ## branching forks the chain where authority splits.
 
@@ -11300,7 +11300,7 @@ The chain forks.
 A breadcrumb walk.
 
 ```markdown
-<!-- @meta{layout=authority-chain, class=trail} -->
+<!-- @meta{authority-chain, class=trail} -->
 
 ## trail walks the chain as a breadcrumb.
 
@@ -11323,7 +11323,7 @@ A breadcrumb walk.
 Tiers weighted by force.
 
 ```markdown
-<!-- @meta{layout=authority-chain, class=pyramid} -->
+<!-- @meta{authority-chain, class=pyramid} -->
 
 ## pyramid weights the tiers by force.
 
@@ -11346,7 +11346,7 @@ Tiers weighted by force.
 Tiers grouped by actor.
 
 ```markdown
-<!-- @meta{layout=authority-chain, class=bracket} -->
+<!-- @meta{authority-chain, class=bracket} -->
 
 ## bracket groups the tiers by actor.
 
@@ -11429,7 +11429,7 @@ Use when one citation IS the slide. The blockquote carries the verbatim language
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=citation-card} -->
+<!-- @meta{citation-card} -->
 
 ## Headline framing what this citation establishes.
 
@@ -11465,7 +11465,7 @@ Use when one citation IS the slide. The blockquote carries the verbatim language
 The operative phrase, lifted.
 
 ```markdown
-<!-- @meta{layout=citation-card, class=pull-quote} -->
+<!-- @meta{citation-card, class=pull-quote} -->
 
 ## pull-quote lifts the operative phrase.
 
@@ -11482,7 +11482,7 @@ The operative phrase, lifted.
 Quote beside plain reading.
 
 ```markdown
-<!-- @meta{layout=citation-card, class=split} -->
+<!-- @meta{citation-card, class=split} -->
 
 ## split pairs the quote with its plain reading.
 
@@ -11499,7 +11499,7 @@ Quote beside plain reading.
 The cite in the gutter.
 
 ```markdown
-<!-- @meta{layout=citation-card, class=margin} -->
+<!-- @meta{citation-card, class=margin} -->
 
 ## margin hangs the cite in the gutter.
 
@@ -11516,7 +11516,7 @@ The cite in the gutter.
 Three authorities abreast.
 
 ```markdown
-<!-- @meta{layout=citation-card, class=triptych} -->
+<!-- @meta{citation-card, class=triptych} -->
 
 ## triptych sets three authorities abreast.
 
@@ -11596,7 +11596,7 @@ Use when many regimes need comparing across the same obligations. Cells carry th
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=obligation-matrix} -->
+<!-- @meta{obligation-matrix} -->
 
 ## Headline framing what the matrix compares.
 
@@ -11633,7 +11633,7 @@ Use when many regimes need comparing across the same obligations. Cells carry th
 Cells shaded by burden.
 
 ```markdown
-<!-- @meta{layout=obligation-matrix, class=heat} -->
+<!-- @meta{obligation-matrix, class=heat} -->
 
 ## heat shades the cells by burden.
 
@@ -11654,7 +11654,7 @@ Heat marks burden, not relief — exempt cells stay neutral.
 Regimes differ in kind.
 
 ```markdown
-<!-- @meta{layout=obligation-matrix, class=asymmetric} -->
+<!-- @meta{obligation-matrix, class=asymmetric} -->
 
 ## asymmetric admits the regimes differ in kind.
 
@@ -11672,7 +11672,7 @@ Each row promotes to a card with body-level breathing room.
 Cells as status words.
 
 ```markdown
-<!-- @meta{layout=obligation-matrix, class=pills} -->
+<!-- @meta{obligation-matrix, class=pills} -->
 
 ## pills spell each cell as a status word.
 
@@ -11693,7 +11693,7 @@ Same data, neutral chrome — the state pills carry the meaning without the heat
 One regime per band.
 
 ```markdown
-<!-- @meta{layout=obligation-matrix, class=lanes} -->
+<!-- @meta{obligation-matrix, class=lanes} -->
 
 ## lanes walks one regime per band.
 
@@ -11781,7 +11781,7 @@ Use to put ONE policy recommendation before lawmakers. The stance variant (`adop
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=policy-recommendation, class=adopt} -->
+<!-- @meta{policy-recommendation, class=adopt} -->
 
 ## The recommendation as a complete sentence.
 
@@ -11804,7 +11804,7 @@ One line naming the problem or the stakes.
 Support — green verdict badge and rail.
 
 ```markdown
-<!-- @meta{layout=policy-recommendation, class=adopt} -->
+<!-- @meta{policy-recommendation, class=adopt} -->
 
 `HB 214 · Consumer Data Protection`
 
@@ -11825,7 +11825,7 @@ Consumers now learn of a breach 78 days late on average.
 Conditional support — amber badge and rail.
 
 ```markdown
-<!-- @meta{layout=policy-recommendation, class=amend} -->
+<!-- @meta{policy-recommendation, class=amend} -->
 
 `SB 88 · Algorithmic Hiring`
 
@@ -11846,7 +11846,7 @@ Post-hoc audits catch bias only after applicants are screened out.
 Against — red verdict badge and rail.
 
 ```markdown
-<!-- @meta{layout=policy-recommendation, class=oppose} -->
+<!-- @meta{policy-recommendation, class=oppose} -->
 
 `AB 402 · Encryption Backdoors`
 
@@ -11867,7 +11867,7 @@ A state-held decryption key is a single point of failure for every resident's da
 Study first — neutral badge and rail.
 
 ```markdown
-<!-- @meta{layout=policy-recommendation, class=defer} -->
+<!-- @meta{policy-recommendation, class=defer} -->
 
 `HR 19 · Municipal Facial Recognition`
 
@@ -11952,7 +11952,7 @@ Use when a quarter's regulatory motion needs a single-slide digest. Each row car
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=regulatory-update} -->
+<!-- @meta{regulatory-update} -->
 
 ## Headline naming the period or theme.
 
@@ -11994,7 +11994,7 @@ Use when a quarter's regulatory motion needs a single-slide digest. Each row car
 Ordered by effective date.
 
 ```markdown
-<!-- @meta{layout=regulatory-update, class=timeline} -->
+<!-- @meta{regulatory-update, class=timeline} -->
 
 ## timeline orders the changes by effective date.
 
@@ -12023,7 +12023,7 @@ Ordered by effective date.
 Ranked by exposure.
 
 ```markdown
-<!-- @meta{layout=regulatory-update, class=priority} -->
+<!-- @meta{regulatory-update, class=priority} -->
 
 ## priority ranks the changes by exposure.
 
@@ -12048,7 +12048,7 @@ Ranked by exposure.
 One tile per change.
 
 ```markdown
-<!-- @meta{layout=regulatory-update, class=cards} -->
+<!-- @meta{regulatory-update, class=cards} -->
 
 ## cards deals each change its own tile.
 
@@ -12077,7 +12077,7 @@ One tile per change.
 Changed versus stayed.
 
 ```markdown
-<!-- @meta{layout=regulatory-update, class=diff-bands} -->
+<!-- @meta{regulatory-update, class=diff-bands} -->
 
 ## diff-bands shades what changed versus stayed.
 
@@ -12178,7 +12178,7 @@ Under a variant, a slot changes shape:
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=statute-stack} -->
+<!-- @meta{statute-stack} -->
 
 ## Jurisdiction comparison framing the three obligations.
 
@@ -12218,7 +12218,7 @@ Under a variant, a slot changes shape:
 Ordered by supremacy.
 
 ```markdown
-<!-- @meta{layout=statute-stack, class=hierarchy} -->
+<!-- @meta{statute-stack, class=hierarchy} -->
 
 ## hierarchy orders the stack by supremacy.
 
@@ -12235,7 +12235,7 @@ Ordered by supremacy.
 Full-width strips.
 
 ```markdown
-<!-- @meta{layout=statute-stack, class=bands} -->
+<!-- @meta{statute-stack, class=bands} -->
 
 ## bands strips each jurisdiction full-width.
 
@@ -12252,7 +12252,7 @@ Full-width strips.
 Which law yields.
 
 ```markdown
-<!-- @meta{layout=statute-stack, class=preemption} -->
+<!-- @meta{statute-stack, class=preemption} -->
 
 ## preemption marks which law yields.
 
@@ -12269,7 +12269,7 @@ Which law yields.
 One column stack.
 
 ```markdown
-<!-- @meta{layout=statute-stack, class=lane} -->
+<!-- @meta{statute-stack, class=lane} -->
 
 ## lane runs the stack in one column.
 
@@ -12341,7 +12341,7 @@ Use as the "scan to add me" close or a speaker-intro slide. The QR encodes a vCa
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=contact} -->
+<!-- @meta{contact} -->
 
 ## Add me.
 
@@ -12406,7 +12406,7 @@ Printed QR gift card. `tools/gift-cards.mjs` writes one card per slide at the `c
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=gift-card} -->
+<!-- @meta{gift-card} -->
 
 `A deck on us`
 
@@ -12470,7 +12470,7 @@ Use to get a room onto the Wi-Fi without reading a password aloud. The QR encode
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=wifi} -->
+<!-- @meta{wifi} -->
 
 `Room Wi-Fi`
 
@@ -12523,7 +12523,7 @@ Use when two components make one point together: a chart and what it means, befo
 ##### Common mistakes
 
 - **A `##` inside a pane.** A `##` starts a new slide. Use `###` for a pane's title and `####` for a heading inside a pane.
-- **Naming a component in the layout's class (`@meta{layout=columns, class=bar}`).** Each pane names its own component: `<!-- @meta{pane=bar} -->` above the pane's `###`.
+- **Naming a component in the layout's class (`@meta{columns, class=bar}`).** Each pane names its own component: `<!-- @meta{pane=bar} -->` above the pane's `###`.
 
 #### When to use
 
@@ -12541,7 +12541,7 @@ Use when two components make one point together: a chart and what it means, befo
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=columns} -->
+<!-- @meta{columns} -->
 
 ## The slide's point, in one line.
 
@@ -12563,7 +12563,7 @@ Use when two components make one point together: a chart and what it means, befo
 Drops the spine between the panes.
 
 ```markdown
-<!-- @meta{layout=columns, class=ratio-45-55 no-spine} -->
+<!-- @meta{columns, class=ratio-45-55 no-spine} -->
 
 `Support · after the migration`
 
@@ -12618,7 +12618,7 @@ Use when two wide components make one point together: progress over the table be
 ##### Common mistakes
 
 - **A `##` inside a pane.** A `##` starts a new slide. Use `###` for a pane's title and `####` for a heading inside a pane.
-- **Naming a component in the layout's class (`@meta{layout=columns, class=bar}`).** Each pane names its own component: `<!-- @meta{pane=bar} -->` above the pane's `###`.
+- **Naming a component in the layout's class (`@meta{columns, class=bar}`).** Each pane names its own component: `<!-- @meta{pane=bar} -->` above the pane's `###`.
 
 #### When to use
 
@@ -12634,7 +12634,7 @@ Use when two wide components make one point together: progress over the table be
 #### Authoring
 
 ```markdown
-<!-- @meta{layout=rows} -->
+<!-- @meta{rows} -->
 
 ## The slide's point, in one line.
 
@@ -12656,7 +12656,7 @@ Use when two wide components make one point together: progress over the table be
 Drops the rule between the panes.
 
 ```markdown
-<!-- @meta{layout=rows, class=ratio-35-65 no-spine} -->
+<!-- @meta{rows, class=ratio-35-65 no-spine} -->
 
 ## Three regions carried the quarter.
 

@@ -1,6 +1,6 @@
 # math
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > Boardroom-quality math layouts for mathematicians, quants, ML researchers, physicists, statisticians, and economists. Rendered equations with persona-appropriate surround.
 
@@ -62,7 +62,7 @@ Under a variant, a slot changes shape:
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=math} -->
+<!-- @meta{math} -->
 
 `Eyebrow · context`
 
@@ -97,7 +97,7 @@ $$ y = f(x) $$
 Alias for the base layout: a hero equation with a named legend.
 
 ```markdown
-<!-- @meta{layout=math, class=feature} -->
+<!-- @meta{math, class=feature} -->
 
 `Logistic regression · MLE`
 
@@ -116,7 +116,7 @@ $$ \ell(\beta) = \sum_{i=1}^{n} \left[ y_i \log \sigma(x_i^\top \beta) + (1 - y_
 A proof chain in two columns — the step left, its warrant right.
 
 ```markdown
-<!-- @meta{layout=math, class=derivation} -->
+<!-- @meta{math, class=derivation} -->
 
 ## derivation walks the steps line by line.
 
@@ -133,7 +133,7 @@ A proof chain in two columns — the step left, its warrant right.
 Definition, Theorem and Proof as stacked color-coded cards.
 
 ```markdown
-<!-- @meta{layout=math, class=theorem} -->
+<!-- @meta{math, class=theorem} -->
 
 ## theorem boxes the statement and its proof.
 
@@ -155,7 +155,7 @@ Definition, Theorem and Proof as stacked color-coded cards.
 Two or three equations side by side, each under its own label.
 
 ```markdown
-<!-- @meta{layout=math, class=compare} -->
+<!-- @meta{math, class=compare} -->
 
 ## compare sets two formulations side by side.
 
@@ -177,7 +177,7 @@ Maximizes the posterior — conditions on the prior $p(\theta)$. Uncertainty is 
 A hero equation beside a `functionplot` graph of its shape.
 
 ```markdown
-<!-- @meta{layout=math, class=canvas} -->
+<!-- @meta{math, class=canvas} -->
 
 ## canvas gives a long derivation the room.
 
@@ -203,7 +203,7 @@ Maps $\mathbb{R} \to (0,1)$. $S$-shaped, $\sigma(0) = 0.5$, steepest slope at th
 A matrix beside a legend of its shape, rank and what rows mean.
 
 ```markdown
-<!-- @meta{layout=math, class=matrix} -->
+<!-- @meta{math, class=matrix} -->
 
 ## matrix typesets the block structures.
 
@@ -233,7 +233,7 @@ $$
 An estimate with its uncertainty, then a plain-language reading.
 
 ```markdown
-<!-- @meta{layout=math, class=stats} -->
+<!-- @meta{math, class=stats} -->
 
 ## stats pairs the estimator with its variance.
 
@@ -250,7 +250,7 @@ For every additional unit of exposure, the outcome rises by 0.42 SD — roughly 
 A factorization as a sequence of matrices, each term named.
 
 ```markdown
-<!-- @meta{layout=math, class=matrix decompose} -->
+<!-- @meta{math, class=matrix decompose} -->
 
 ## decompose colors the terms it names.
 

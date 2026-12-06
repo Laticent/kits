@@ -1,6 +1,6 @@
 # matrix-2x2
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > Static 2×2 quadrant grid with author-placed items per cell.
 
@@ -51,7 +51,7 @@ Use for categorical 2×2 reasoning when the items are fixed and you control whic
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=matrix-2x2} -->
+<!-- @meta{matrix-2x2} -->
 
 ## Where each option lives.
 

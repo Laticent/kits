@@ -1,6 +1,6 @@
 # slope
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > Two labeled columns joined by one line per entity, so a change in ranking reads as a crossing.
 
@@ -66,7 +66,7 @@ Use when the claim is that the ORDER changed between two points — market share
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=slope} -->
+<!-- @meta{slope} -->
 
 ## Two of them swapped places.
 
@@ -85,7 +85,7 @@ Use when the claim is that the ORDER changed between two points — market share
 The same before/after model as one row per entity: two dots joined by a bar on a shared value axis, with the first point hollow and the last solid.
 
 ```markdown
-<!-- @meta{layout=slope, class=dumbbell} -->
+<!-- @meta{slope, class=dumbbell} -->
 
 ## Every team came in over plan except two.
 
@@ -111,7 +111,7 @@ The same before/after model as one row per entity: two dots joined by a bar on a
 Colors each line by direction — rising reads pass, falling reads fail. Opt-in, because the chart cannot know whether up is good news.
 
 ```markdown
-<!-- @meta{layout=slope, class=signal} -->
+<!-- @meta{slope, class=signal} -->
 
 ## Adoption rose everywhere but the two legacy regions.
 

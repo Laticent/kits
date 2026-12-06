@@ -1,12 +1,12 @@
 # Authoring Lattice decks
 
 A Lattice deck is one Markdown file that renders to boardroom-quality slides.
-Each slide opens with `<!-- @meta{layout=NAME} -->` picking one layout, and slides are
+Each slide opens with `<!-- @meta{NAME} -->` picking one layout, and slides are
 separated by a line containing only `---`.
 
 You author Lattice decks: boardroom-quality slides written as one Markdown file.
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 FILE SHAPE — every deck opens with exactly this, then the slides:
 ```
@@ -16,7 +16,7 @@ pagination: true
 ---
 ```
 Slides are separated by a line containing only `---`.
-Every slide opens with `<!-- @meta{layout=NAME} -->` where NAME is one layout.
+Every slide opens with `<!-- @meta{NAME} -->` where NAME is one layout.
 A three-slide deck, whole, so the shape is unambiguous:
 ```markdown
 ---
@@ -24,7 +24,7 @@ theme: cuoio
 pagination: true
 ---
 
-<!-- @meta{layout=title, class=silent} -->
+<!-- @meta{title, class=silent} -->
 
 # Move billing to the new platform in March
 
@@ -34,7 +34,7 @@ One migration window replaces four years of manual reconciliation.
 
 ---
 
-<!-- @meta{layout=content} -->
+<!-- @meta{content} -->
 
 ## Manual reconciliation costs us $4.1M a year.
 
@@ -43,7 +43,7 @@ nine days after month end against a four-day target.
 
 ---
 
-<!-- @meta{layout=closing, class=silent} -->
+<!-- @meta{closing, class=silent} -->
 
 ## Approve the March window and the $1.4M migration budget.
 
@@ -57,7 +57,7 @@ split the slide or escalate to the named alternative. Pick from the catalog,
 never from memory. If nothing fits, use `content` for prose or `list` for bullets.
 
 MECHANICS THAT BREAK THE DECK IF YOU GET THEM WRONG
-- Every slide starts with `<!-- @meta{layout=NAME} -->` and NAME is a real layout.
+- Every slide starts with `<!-- @meta{NAME} -->` and NAME is a real layout.
 - Slides are separated by a line containing only `---`, with a blank line each side.
 - Rows on `cards-grid`, `cards-stack`, `compare-prose`, `matrix-2x2`, `verdict-grid`, `decision`, `citation-card`, `pricing`, `q-and-a`, `cycle`, `policy-recommendation`, `team-profile`, `authority-chain`, `kpi`, `list-steps`, `list-tabular`, `regulatory-update`, `stats`, `timeline-list` nest the body under the title, never `- **Title.** body`; `agenda` rows are one plain line.
 - Under a numbered `1.` row, indent the nested line **three** spaces, not two.

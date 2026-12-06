@@ -1,6 +1,6 @@
 # table
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > The table component — a GFM pipe table with a row capacity, autosplit, and the portrait card reshape.
 
@@ -49,7 +49,7 @@ Use when the table IS the slide. A plain markdown table on any slide already get
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=table} -->
+<!-- @meta{table} -->
 
 ## Heading framing the comparison.
 

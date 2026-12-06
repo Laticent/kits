@@ -1,6 +1,6 @@
 # glossary
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > Two-column term/definition table with auto-derived alphabetic range pill.
 
@@ -44,7 +44,7 @@ Use for jargon-heavy decks where the audience needs a reference page. The runtim
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=glossary} -->
+<!-- @meta{glossary} -->
 
 ## Glossary
 

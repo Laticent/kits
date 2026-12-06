@@ -1,6 +1,6 @@
 # split-compare
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > Two options + verdict — dark frame on the left, 2-column option grid + a recommendation card on the right.
 
@@ -52,7 +52,7 @@ Use when a decision frames a binary choice and the recommendation must be unambi
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=split-compare} -->
+<!-- @meta{split-compare} -->
 
 `Decision Required`
 
@@ -92,7 +92,7 @@ One-sentence context paragraph explaining the stakes.
 Narrows the dark frame to 0.8 of its width; the option grid takes the room.
 
 ```markdown
-<!-- @meta{layout=split-compare, class=panel-narrow} -->
+<!-- @meta{split-compare, class=panel-narrow} -->
 
 `Decision Required`
 
@@ -115,7 +115,7 @@ Use it when each option carries three rows.
 Widens the dark frame to 1.3 of its width; for a question that carries the argument.
 
 ```markdown
-<!-- @meta{layout=split-compare, class=panel-wide} -->
+<!-- @meta{split-compare, class=panel-wide} -->
 
 `Decision Required`
 

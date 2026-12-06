@@ -1,6 +1,6 @@
 # Lattice layouts — comparison, progression
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 
 
@@ -74,7 +74,7 @@ Under a variant, a slot changes shape:
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=compare-prose} -->
+<!-- @meta{compare-prose} -->
 
 ## Heading framing the comparison.
 
@@ -109,7 +109,7 @@ Under a variant, a slot changes shape:
 Left reads as before, right as after.
 
 ```markdown
-<!-- @meta{layout=compare-prose, class=transition} -->
+<!-- @meta{compare-prose, class=transition} -->
 
 ## transition reads left as before, right as after.
 
@@ -124,7 +124,7 @@ Left reads as before, right as after.
 Swaps the reading order.
 
 ```markdown
-<!-- @meta{layout=compare-prose, class=mirror} -->
+<!-- @meta{compare-prose, class=mirror} -->
 
 ## mirror swaps the reading order.
 
@@ -139,7 +139,7 @@ Swaps the reading order.
 Crowns the right pane the winner.
 
 ```markdown
-<!-- @meta{layout=compare-prose, class=chosen} -->
+<!-- @meta{compare-prose, class=chosen} -->
 
 ## chosen crowns the right pane the winner.
 
@@ -154,7 +154,7 @@ Crowns the right pane the winner.
 Stamps the verdict banner across the pair.
 
 ```markdown
-<!-- @meta{layout=compare-prose, class=decision} -->
+<!-- @meta{compare-prose, class=decision} -->
 
 ## decision stamps the verdict banner across the pair.
 
@@ -169,7 +169,7 @@ Stamps the verdict banner across the pair.
 Stacks the panes for longer cases.
 
 ```markdown
-<!-- @meta{layout=compare-prose, class=vertical} -->
+<!-- @meta{compare-prose, class=vertical} -->
 
 ## vertical stacks the panes for longer cases.
 
@@ -184,7 +184,7 @@ Stacks the panes for longer cases.
 Corner tags become banners.
 
 ```markdown
-<!-- @meta{layout=compare-prose, class=card-tag-band} -->
+<!-- @meta{compare-prose, class=card-tag-band} -->
 
 ## card-tag-band fills the corner tags at banner weight.
 
@@ -199,7 +199,7 @@ Corner tags become banners.
 Strikes the losing pane.
 
 ```markdown
-<!-- @meta{layout=compare-prose, class=rejected} -->
+<!-- @meta{compare-prose, class=rejected} -->
 
 ## rejected strikes the losing pane.
 
@@ -214,7 +214,7 @@ Strikes the losing pane.
 A lede above, numeral-led facet cards, a closing note below.
 
 ```markdown
-<!-- @meta{layout=compare-prose, class=axis} -->
+<!-- @meta{compare-prose, class=axis} -->
 
 ## The second axis: how far it reaches.
 
@@ -294,7 +294,7 @@ Use after a comparison slide to land the decision. The justifications render as 
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=decision} -->
+<!-- @meta{decision} -->
 
 ## What we are doing.
 
@@ -327,7 +327,7 @@ Use after a comparison slide to land the decision. The justifications render as 
 Headlines each card with its camp.
 
 ```markdown
-<!-- @meta{layout=decision, class=card-tag-band} -->
+<!-- @meta{decision, class=card-tag-band} -->
 
 ## card-tag-band headlines each card with its camp.
 
@@ -405,7 +405,7 @@ Use for categorical 2×2 reasoning when the items are fixed and you control whic
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=matrix-2x2} -->
+<!-- @meta{matrix-2x2} -->
 
 ## Where each option lives.
 
@@ -508,7 +508,7 @@ Use for the plans / packages slide — two to four tiers compared on price and f
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=pricing} -->
+<!-- @meta{pricing} -->
 
 ## Pick the plan that fits the team.
 
@@ -549,7 +549,7 @@ Use for the plans / packages slide — two to four tiers compared on price and f
 A pair of plans, head to head.
 
 ```markdown
-<!-- @meta{layout=pricing, class=two} -->
+<!-- @meta{pricing, class=two} -->
 
 ## two sets a pair of plans head to head.
 
@@ -568,7 +568,7 @@ A pair of plans, head to head.
 The whole ladder, compact.
 
 ```markdown
-<!-- @meta{layout=pricing, class=four compact} -->
+<!-- @meta{pricing, class=four compact} -->
 
 ## four compact fits the whole ladder.
 
@@ -664,7 +664,7 @@ Use when an amendment's diff is the slide. The blockquote carries the redlined t
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=redline} -->
+<!-- @meta{redline} -->
 
 ## Headline naming the amendment.
 
@@ -699,7 +699,7 @@ Use when an amendment's diff is the slide. The blockquote carries the redlined t
 Adds the why beside each edit.
 
 ```markdown
-<!-- @meta{layout=redline, class=annotated} -->
+<!-- @meta{redline, class=annotated} -->
 
 ## annotated adds the why beside each edit.
 
@@ -720,7 +720,7 @@ Adds the why beside each edit.
 Old, new, and why side by side.
 
 ```markdown
-<!-- @meta{layout=redline, class=three-col} -->
+<!-- @meta{redline, class=three-col} -->
 
 ## three-col sets old, new, and why side by side.
 
@@ -743,7 +743,7 @@ Old, new, and why side by side.
 Before and after in parallel.
 
 ```markdown
-<!-- @meta{layout=redline, class=split} -->
+<!-- @meta{redline, class=split} -->
 
 ## split shows before and after in parallel.
 
@@ -762,7 +762,7 @@ Before and after in parallel.
 Prior text struck above the current.
 
 ```markdown
-<!-- @meta{layout=redline, class=stacked} -->
+<!-- @meta{redline, class=stacked} -->
 
 ## stacked strikes the prior text above the current.
 
@@ -845,7 +845,7 @@ Use when a decision frames a binary choice and the recommendation must be unambi
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=split-compare} -->
+<!-- @meta{split-compare} -->
 
 `Decision Required`
 
@@ -885,7 +885,7 @@ One-sentence context paragraph explaining the stakes.
 Narrows the dark frame to 0.8 of its width; the option grid takes the room.
 
 ```markdown
-<!-- @meta{layout=split-compare, class=panel-narrow} -->
+<!-- @meta{split-compare, class=panel-narrow} -->
 
 `Decision Required`
 
@@ -908,7 +908,7 @@ Use it when each option carries three rows.
 Widens the dark frame to 1.3 of its width; for a question that carries the argument.
 
 ```markdown
-<!-- @meta{layout=split-compare, class=panel-wide} -->
+<!-- @meta{split-compare, class=panel-wide} -->
 
 `Decision Required`
 
@@ -992,7 +992,7 @@ Use when the table IS the slide. A plain markdown table on any slide already get
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=table} -->
+<!-- @meta{table} -->
 
 ## Heading framing the comparison.
 
@@ -1089,7 +1089,7 @@ Use to evaluate 2–4 options against the same set of criteria, with a check per
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=verdict-grid} -->
+<!-- @meta{verdict-grid} -->
 
 ## Which option meets the criteria.
 
@@ -1193,7 +1193,7 @@ Use when the sequence is CIRCULAR: a natural cycle, a feedback loop, a recurring
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=cycle} -->
+<!-- @meta{cycle} -->
 
 ## The heading names the loop.
 
@@ -1286,7 +1286,7 @@ Use for richer sequential processes where each step needs a paragraph rather tha
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=list-steps} -->
+<!-- @meta{list-steps} -->
 
 ## How to roll this out.
 
@@ -1323,7 +1323,7 @@ Use for richer sequential processes where each step needs a paragraph rather tha
 Steps stack down the page.
 
 ```markdown
-<!-- @meta{layout=list-steps, class=vertical compact} -->
+<!-- @meta{list-steps, class=vertical compact} -->
 
 ## vertical stacks the steps down the page.
 
@@ -1340,7 +1340,7 @@ Steps stack down the page.
 Down-chevron tabs cascade into keyed description cards.
 
 ```markdown
-<!-- @meta{layout=list-steps, class=chevron} -->
+<!-- @meta{list-steps, class=chevron} -->
 
 ## Make the case, one stage at a time.
 
@@ -1359,7 +1359,7 @@ Down-chevron tabs cascade into keyed description cards.
 Tapering bands narrow onto the final stage (a qualitative funnel).
 
 ```markdown
-<!-- @meta{layout=list-steps, class=converge} -->
+<!-- @meta{list-steps, class=converge} -->
 
 ## Many concerns narrow onto one plan.
 
@@ -1376,7 +1376,7 @@ Tapering bands narrow onto the final stage (a qualitative funnel).
 Faint chevron watermark, eyebrow label, hero description — editorial.
 
 ```markdown
-<!-- @meta{layout=list-steps, class=ghost} -->
+<!-- @meta{list-steps, class=ghost} -->
 
 ## The argument, stated plainly.
 
@@ -1393,7 +1393,7 @@ Faint chevron watermark, eyebrow label, hero description — editorial.
 Steps string along a line.
 
 ```markdown
-<!-- @meta{layout=list-steps, class=timeline} -->
+<!-- @meta{list-steps, class=timeline} -->
 
 ## timeline strings the steps along a line.
 
@@ -1410,7 +1410,7 @@ Steps string along a line.
 Each step blocks as an era.
 
 ```markdown
-<!-- @meta{layout=list-steps, class=phase} -->
+<!-- @meta{list-steps, class=phase} -->
 
 ## phase blocks each step as an era.
 
@@ -1427,7 +1427,7 @@ Each step blocks as an era.
 Steps mark as checkpoints.
 
 ```markdown
-<!-- @meta{layout=list-steps, class=milestone lettered} -->
+<!-- @meta{list-steps, class=milestone lettered} -->
 
 ## milestone marks the steps as checkpoints.
 
@@ -1444,7 +1444,7 @@ Steps mark as checkpoints.
 Letters count the steps.
 
 ```markdown
-<!-- @meta{layout=list-steps, class=lettered} -->
+<!-- @meta{list-steps, class=lettered} -->
 
 ## lettered counts the steps with letters.
 
@@ -1461,7 +1461,7 @@ Letters count the steps.
 Stage tags prefix each step.
 
 ```markdown
-<!-- @meta{layout=list-steps, class=stage} -->
+<!-- @meta{list-steps, class=stage} -->
 
 ## stage prefixes each step with its stage tag.
 
@@ -1478,7 +1478,7 @@ Stage tags prefix each step.
 Numbers read as standings.
 
 ```markdown
-<!-- @meta{layout=list-steps, class=rank} -->
+<!-- @meta{list-steps, class=rank} -->
 
 ## rank reads the numbers as standings.
 
@@ -1495,7 +1495,7 @@ Numbers read as standings.
 Steps render as service tiers.
 
 ```markdown
-<!-- @meta{layout=list-steps, class=tier roman} -->
+<!-- @meta{list-steps, class=tier roman} -->
 
 ## tier renders the steps as service tiers.
 
@@ -1512,7 +1512,7 @@ Steps render as service tiers.
 Numerals count the phases.
 
 ```markdown
-<!-- @meta{layout=list-steps, class=phase roman} -->
+<!-- @meta{list-steps, class=phase roman} -->
 
 ## roman counts the phases in numerals.
 
@@ -1529,7 +1529,7 @@ Numerals count the phases.
 Centered, editorial: pill badges, serif titles, no connectors.
 
 ```markdown
-<!-- @meta{layout=list-steps, class=capsule} -->
+<!-- @meta{list-steps, class=capsule} -->
 
 ## Turn the framework into a habit.
 

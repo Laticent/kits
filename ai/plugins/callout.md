@@ -1,13 +1,13 @@
 # callout
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 A **callout** is a note pinned to one mark on a chart: a cell, a bar, a point. The chart draws a
 marker on the mark and the note under the figure (the heatmap and the pie may also put it beside), and one shape and one color tie the two. The key,
 what each color means, is the legend plugin's (`legend.docs.md`).
 
 ```markdown
-<!-- @meta{layout=heatmap} -->
+<!-- @meta{heatmap} -->
 
 ## Retention decays fastest in month two.
 

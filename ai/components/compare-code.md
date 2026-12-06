@@ -1,6 +1,6 @@
 # compare-code
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > Two fenced code blocks side-by-side, each with a label.
 
@@ -44,7 +44,7 @@ Use to contrast a before/after refactor, two API styles, or two configurations. 
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=compare-code} -->
+<!-- @meta{compare-code} -->
 
 ## Heading framing the comparison.
 

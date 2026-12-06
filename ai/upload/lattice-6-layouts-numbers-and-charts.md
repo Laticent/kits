@@ -1,6 +1,6 @@
 # Lattice layouts — evidence, chart
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 
 
@@ -69,7 +69,7 @@ Use for KPI dashboards with status framing — current value, target, trend, att
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=kpi} -->
+<!-- @meta{kpi} -->
 
 ## Revenue ahead of plan; margin and cash both expanded.
 
@@ -105,7 +105,7 @@ Use for KPI dashboards with status framing — current value, target, trend, att
 Flags the tile that misses.
 
 ```markdown
-<!-- @meta{layout=kpi, class=attention} -->
+<!-- @meta{kpi, class=attention} -->
 
 ## attention flags the tile that misses.
 
@@ -128,7 +128,7 @@ Flags the tile that misses.
 Reads the tiles against SLOs.
 
 ```markdown
-<!-- @meta{layout=kpi, class=ops} -->
+<!-- @meta{kpi, class=ops} -->
 
 `kpi ops`
 
@@ -153,7 +153,7 @@ Reads the tiles against SLOs.
 Tallies findings per framework.
 
 ```markdown
-<!-- @meta{layout=kpi, class=compliance} -->
+<!-- @meta{kpi, class=compliance} -->
 
 `kpi compliance`
 
@@ -175,7 +175,7 @@ Tallies findings per framework.
 Pairs each tile with its delta.
 
 ```markdown
-<!-- @meta{layout=kpi, class=trajectory} -->
+<!-- @meta{kpi, class=trajectory} -->
 
 `kpi trajectory`
 
@@ -197,7 +197,7 @@ Pairs each tile with its delta.
 One tile earns double width.
 
 ```markdown
-<!-- @meta{layout=kpi, class=lead} -->
+<!-- @meta{kpi, class=lead} -->
 
 ## lead gives one tile double width.
 
@@ -278,7 +278,7 @@ Use for at-a-glance metric rows — quarterly results, headline KPIs. Each tile 
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=stats} -->
+<!-- @meta{stats} -->
 
 `Impact · Pilot Results`
 
@@ -1370,7 +1370,7 @@ Use when the claim is that these categories differ in size: revenue by region, h
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=bar} -->
+<!-- @meta{bar} -->
 
 ## Which category is biggest.
 
@@ -1405,7 +1405,7 @@ Use when the claim is that these categories differ in size: revenue by region, h
 Horizontal bars with the category name in a wide left gutter — the correct form whenever the names are long or numerous.
 
 ```markdown
-<!-- @meta{layout=bar, class=row} -->
+<!-- @meta{bar, class=row} -->
 
 ## Support load sits with two teams.
 
@@ -1421,7 +1421,7 @@ Horizontal bars with the category name in a wide left gutter — the correct for
 Two to four series side by side in each category, selected by nesting numeric children under each category.
 
 ```markdown
-<!-- @meta{layout=bar, class=grouped} -->
+<!-- @meta{bar, class=grouped} -->
 
 ## We beat plan everywhere but APAC.
 
@@ -1441,7 +1441,7 @@ Two to four series side by side in each category, selected by nesting numeric ch
 Signed values off a centered zero rule, both sides on one scale — the variance and tornado form.
 
 ```markdown
-<!-- @meta{layout=bar, class=diverging row} -->
+<!-- @meta{bar, class=diverging row} -->
 
 ## What moves the forecast, and which way.
 
@@ -1536,7 +1536,7 @@ Use when the question is 'are we on plan'. Each row carries a measure bar, a per
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=bullet} -->
+<!-- @meta{bullet} -->
 
 ## Are we on plan.
 
@@ -1552,7 +1552,7 @@ Use when the question is 'are we on plan'. Each row carries a measure bar, a per
 Forces one value axis across every row, even where the kernel would have chosen per-row scales. Use only when the rows really are the same ruler and you want the bars comparable by length.
 
 ```markdown
-<!-- @meta{layout=bullet, class=shared-axis} -->
+<!-- @meta{bullet, class=shared-axis} -->
 
 ## shared-axis puts every row on one ruler.
 
@@ -1566,7 +1566,7 @@ Forces one value axis across every row, even where the kernel would have chosen 
 Forces per-row scales, so every target tick lands on one x and the bars are read against the plan line rather than against each other. Use when the rows are different measures that happen to share a unit.
 
 ```markdown
-<!-- @meta{layout=bullet, class=own-axis} -->
+<!-- @meta{bullet, class=own-axis} -->
 
 ## own-axis lines the plan up and lets each row keep its scale.
 
@@ -1641,7 +1641,7 @@ Use when the question is how big a loss to plan for: a reinsurance program's 1-i
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=ep-curve} -->
+<!-- @meta{ep-curve} -->
 
 ## A 1-in-100 year costs $410M.
 
@@ -1743,7 +1743,7 @@ Use for a process or decision flow, an org chart, a data flow or a system map: a
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=flowchart} -->
+<!-- @meta{flowchart} -->
 
 ## The flow in one line.
 
@@ -1776,7 +1776,7 @@ Use for a process or decision flow, an org chart, a data flow or a system map: a
 Pins the flow left to right.
 
 ```markdown
-<!-- @meta{layout=flowchart, class=lr} -->
+<!-- @meta{flowchart, class=lr} -->
 
 ## Events land in the warehouse within a minute.
 
@@ -1792,7 +1792,7 @@ Pins the flow left to right.
 Pins the flow top to bottom.
 
 ```markdown
-<!-- @meta{layout=flowchart, class=tb} -->
+<!-- @meta{flowchart, class=tb} -->
 
 ## The operating model has three lines of reporting.
 
@@ -1809,7 +1809,7 @@ Pins the flow top to bottom.
 Generously rounded corners on the router's lines.
 
 ```markdown
-<!-- @meta{layout=flowchart, class=curved} -->
+<!-- @meta{flowchart, class=curved} -->
 
 ## Every page reaches a human within 15 minutes.
 
@@ -1827,7 +1827,7 @@ Generously rounded corners on the router's lines.
 Shapes may leave their written order when that draws a cleaner chart.
 
 ```markdown
-<!-- @meta{layout=flowchart, class=rearrange} -->
+<!-- @meta{flowchart, class=rearrange} -->
 
 ## rearrange lets a detour sit beside the step it leaves.
 
@@ -1904,7 +1904,7 @@ Use for a pipeline that narrows — a sales / conversion funnel, a hiring or gra
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=funnel} -->
+<!-- @meta{funnel} -->
 
 ## Where the flow drops off.
 
@@ -2010,7 +2010,7 @@ Use for project plans with overlapping or staggered tasks. Each task is a bar on
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=gantt} -->
+<!-- @meta{gantt} -->
 
 `[{Timeline, 2026 Q1 .. 2026 Q4, today=Q3}]`
 
@@ -2117,7 +2117,7 @@ Use when the question is 'where does this concentrate', not 'how do these compar
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=heatmap} -->
+<!-- @meta{heatmap} -->
 
 ## Where it concentrates.
 
@@ -2134,7 +2134,7 @@ Use when the question is 'where does this concentrate', not 'how do these compar
 Renders the band key beside the grid, naming each ramp step by the range of values it covers — reach for it when a reader has to know why two cells share a tone.
 
 ```markdown
-<!-- @meta{layout=heatmap, class=scale} -->
+<!-- @meta{heatmap, class=scale} -->
 
 `Retention · 2026 cohorts`
 
@@ -2153,7 +2153,7 @@ Renders the band key beside the grid, naming each ramp step by the range of valu
 Colors a SIGNED matrix by sign around zero on the theme's diverging ramp — below zero one hue, above it the other, near zero the neutral middle; reach for it when the cells are a change or a variance and the question is which way each one moved.
 
 ```markdown
-<!-- @meta{layout=heatmap, class=diverging scale} -->
+<!-- @meta{heatmap, class=diverging scale} -->
 
 `Net revenue retention · change vs last year, points`
 
@@ -2232,7 +2232,7 @@ Use when the question is how a quantity is spread: annual losses, claim sizes, d
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=histogram} -->
+<!-- @meta{histogram} -->
 
 ## Most values sit in the first band.
 
@@ -2344,7 +2344,7 @@ Use bar or stacked-bar instead when the claim is a ranking or a share: a length 
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=hub-spoke} -->
+<!-- @meta{hub-spoke} -->
 
 `Eyebrow · context`
 
@@ -2380,7 +2380,7 @@ Use bar or stacked-bar instead when the claim is a ranking or a share: a length 
 Disc area carries each value.
 
 ```markdown
-<!-- @meta{layout=hub-spoke, class=sized} -->
+<!-- @meta{hub-spoke, class=sized} -->
 
 `FY2026 · Partner channel revenue · share of $120M`
 
@@ -2400,7 +2400,7 @@ Disc area carries each value.
 Arrowheads and stepped connector weight.
 
 ```markdown
-<!-- @meta{layout=hub-spoke, class=flow-out} -->
+<!-- @meta{hub-spoke, class=flow-out} -->
 
 `Memphis distribution center · Pallets per week`
 
@@ -2420,7 +2420,7 @@ Arrowheads and stepped connector weight.
 Heads point at the hub.
 
 ```markdown
-<!-- @meta{layout=hub-spoke, class=flow-in} -->
+<!-- @meta{hub-spoke, class=flow-in} -->
 
 `Data platform · Records ingested per day`
 
@@ -2439,7 +2439,7 @@ Heads point at the hub.
 Two-way flow on every spoke.
 
 ```markdown
-<!-- @meta{layout=hub-spoke, class=flow-both} -->
+<!-- @meta{hub-spoke, class=flow-both} -->
 
 `Shared services · Tickets per month`
 
@@ -2458,7 +2458,7 @@ Two-way flow on every spoke.
 Branches, with leaves off each one.
 
 ```markdown
-<!-- @meta{layout=hub-spoke, class=tiered} -->
+<!-- @meta{hub-spoke, class=tiered} -->
 
 `Platform organization · Service ownership · 2026`
 
@@ -2555,7 +2555,7 @@ Use when a process or experience needs charting as a horizontal sequence of mome
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=journey} -->
+<!-- @meta{journey} -->
 
 ## Walking through my Tuesday morning.
 
@@ -2592,7 +2592,7 @@ Use when a process or experience needs charting as a horizontal sequence of mome
 Stages shade by score.
 
 ```markdown
-<!-- @meta{layout=journey, class=heatmap} -->
+<!-- @meta{journey, class=heatmap} -->
 
 ## heatmap shades the stages by score.
 
@@ -2612,7 +2612,7 @@ Stages shade by score.
 A sentiment line rides the stages.
 
 ```markdown
-<!-- @meta{layout=journey, class=curve} -->
+<!-- @meta{journey, class=curve} -->
 
 ## curve draws the sentiment line.
 
@@ -2632,7 +2632,7 @@ A sentiment line rides the stages.
 One lane per actor.
 
 ```markdown
-<!-- @meta{layout=journey, class=swimlane} -->
+<!-- @meta{journey, class=swimlane} -->
 
 ## swimlane splits the journey by actor.
 
@@ -2652,7 +2652,7 @@ One lane per actor.
 Stage size carries weight.
 
 ```markdown
-<!-- @meta{layout=journey, class=weighted} -->
+<!-- @meta{journey, class=weighted} -->
 
 ## weighted sizes the stages by importance.
 
@@ -2722,7 +2722,7 @@ Use for status snapshots: what's in each lane (todo/doing/done or similar). Each
 
 - **Naming a column something other than Done/Completed/Shipped/Closed, expecting the finished-work dimming treatment anyway.** The dimmed treatment for completed work triggers off the COLUMN TITLE TEXT matching Done/Completed/Shipped/Closed exactly — a column named e.g. 'Finished' or 'Live' won't dim even if it functionally means the same thing.
 - **Placing the status pill on the card's title line instead of its nested lane-label bullet.** Size badges (S/M/L/XL) trail the card TITLE; the status pill trails the nested lane-label bullet one level deeper (`- platform \`at-risk\``) — a status pill on the title line instead just becomes an unrecognized trailing code left in the title.
-- **Reaching for `card-lift-off` to remove the card shadows.** A kanban card's shadow is INTRINSIC — the component is cards on a board, so the separation is part of its identity and is drawn directly rather than through the `--elevation-card` register that `card-lift-on`/`card-lift-off` switch. `<!-- @meta{layout=kanban, class=card-lift-off} -->` still shows card shadows. To flatten a board, use `keyline`, which rules the lanes apart with hairlines instead.
+- **Reaching for `card-lift-off` to remove the card shadows.** A kanban card's shadow is INTRINSIC — the component is cards on a board, so the separation is part of its identity and is drawn directly rather than through the `--elevation-card` register that `card-lift-on`/`card-lift-off` switch. `<!-- @meta{kanban, class=card-lift-off} -->` still shows card shadows. To flatten a board, use `keyline`, which rules the lanes apart with hairlines instead.
 
 #### Data shape
 
@@ -2743,7 +2743,7 @@ Use for status snapshots: what's in each lane (todo/doing/done or similar). Each
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=kanban} -->
+<!-- @meta{kanban} -->
 
 `Eyebrow · context`
 
@@ -2785,7 +2785,7 @@ Use for status snapshots: what's in each lane (todo/doing/done or similar). Each
 Hairlines rule the lanes apart.
 
 ```markdown
-<!-- @meta{layout=kanban, class=keyline} -->
+<!-- @meta{kanban, class=keyline} -->
 
 `kanban keyline`
 
@@ -2804,7 +2804,7 @@ Hairlines rule the lanes apart.
 Each lane takes a colored wash.
 
 ```markdown
-<!-- @meta{layout=kanban, class=tinted} -->
+<!-- @meta{kanban, class=tinted} -->
 
 `kanban tinted`
 
@@ -2906,7 +2906,7 @@ Use when the claim is that something MOVED: revenue by quarter, headcount throug
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=line} -->
+<!-- @meta{line} -->
 
 ## The number moved, and here is the shape of it.
 
@@ -2941,7 +2941,7 @@ Use when the claim is that something MOVED: revenue by quarter, headcount throug
 One series with the region under it filled — the fill reads as quantity, so it is honest for a single series only and the axis always reaches zero.
 
 ```markdown
-<!-- @meta{layout=line, class=area} -->
+<!-- @meta{line, class=area} -->
 
 ## Cash on hand never dipped below one quarter of runway.
 
@@ -2958,7 +2958,7 @@ One series with the region under it filled — the fill reads as quantity, so it
 Composition over time: the series stack to a total, in the order they were authored, largest and steadiest at the bottom.
 
 ```markdown
-<!-- @meta{layout=line, class=stacked-area} -->
+<!-- @meta{line, class=stacked-area} -->
 
 ## The mix shifted; the total barely moved.
 
@@ -2985,7 +2985,7 @@ Composition over time: the series stack to a total, in the order they were autho
 A value that HOLDS and then JUMPS — a headcount, a price tier, a rate — drawn as a plateau per period rather than a slope between periods.
 
 ```markdown
-<!-- @meta{layout=line, class=step} -->
+<!-- @meta{line, class=step} -->
 
 ## The list price held for three quarters, then moved twice.
 
@@ -3075,7 +3075,7 @@ Use when the story is geographic — program reach, service territories, where t
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=map} -->
+<!-- @meta{map} -->
 
 ## Where the program runs.
 
@@ -3092,7 +3092,7 @@ Use when the story is geographic — program reach, service territories, where t
 The US-states basemap, with insets.
 
 ```markdown
-<!-- @meta{layout=map, class=us} -->
+<!-- @meta{map, class=us} -->
 
 ## us swaps in the US-states basemap.
 
@@ -3111,7 +3111,7 @@ The US-states basemap, with insets.
 The Basemap axis default, spelled out.
 
 ```markdown
-<!-- @meta{layout=map, class=world} -->
+<!-- @meta{map, class=world} -->
 
 ## The same engine, pinned to the world basemap.
 
@@ -3130,7 +3130,7 @@ The Basemap axis default, spelled out.
 Category fills instead of values.
 
 ```markdown
-<!-- @meta{layout=map, class=highlight} -->
+<!-- @meta{map, class=highlight} -->
 
 ## highlight fills by category, not value.
 
@@ -3145,7 +3145,7 @@ Category fills instead of values.
 Signed values around zero on the theme's diverging ramp: below zero one hue, above it the other, near zero the neutral middle.
 
 ```markdown
-<!-- @meta{layout=map, class=us diverging} -->
+<!-- @meta{map, class=us diverging} -->
 
 ## diverging colors each state by which way it moved.
 
@@ -3163,7 +3163,7 @@ Signed values around zero on the theme's diverging ramp: below zero one hue, abo
 The Robinson projection swap.
 
 ```markdown
-<!-- @meta{layout=map, class=robinson} -->
+<!-- @meta{map, class=robinson} -->
 
 ## robinson swaps the projection.
 
@@ -3182,7 +3182,7 @@ The Robinson projection swap.
 Whole blocs fill as one.
 
 ```markdown
-<!-- @meta{layout=map, class=highlight grouped} -->
+<!-- @meta{map, class=highlight grouped} -->
 
 ## grouped fills whole blocs at once.
 
@@ -3265,7 +3265,7 @@ Use for a rubric where BOTH axes are ordered categories (a depth ladder × a rea
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=matrix-grid} -->
+<!-- @meta{matrix-grid} -->
 
 ## Where each level sits on two axes.
 
@@ -3370,7 +3370,7 @@ Use for part-to-whole breakdowns with three to six slices. Add the `donut` modif
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=piechart, class=donut} -->
+<!-- @meta{piechart, class=donut} -->
 
 `Eyebrow · context`
 
@@ -3405,7 +3405,7 @@ Use for part-to-whole breakdowns with three to six slices. Add the `donut` modif
 The center carries the total.
 
 ```markdown
-<!-- @meta{layout=piechart, class=donut} -->
+<!-- @meta{piechart, class=donut} -->
 
 `H1 2026 · 1,840 person-hours`
 
@@ -3484,7 +3484,7 @@ Use for status-tracking across multiple parallel items (project readiness, OKR p
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=progress} -->
+<!-- @meta{progress} -->
 
 `Eyebrow · context`
 
@@ -3588,7 +3588,7 @@ Use to position items by two numeric attributes (cost × value, effort × impact
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=quadrant} -->
+<!-- @meta{quadrant} -->
 
 `[{Effort, 0..10}, {Reach, 0..100}]`
 
@@ -3634,7 +3634,7 @@ Effort estimated in story-points; reach as percent of addressable teams.
 A third value sizes each point.
 
 ```markdown
-<!-- @meta{layout=quadrant, class=bubble} -->
+<!-- @meta{quadrant, class=bubble} -->
 
 `[{Effort, 0..10}, {Reach, 0..100}]`
 
@@ -3657,7 +3657,7 @@ A third value sizes each point.
 Arrows show where points moved from.
 
 ```markdown
-<!-- @meta{layout=quadrant, class=trail} -->
+<!-- @meta{quadrant, class=trail} -->
 
 `[{Effort, 0..10}, {Reach, 0..100}]`
 
@@ -3677,7 +3677,7 @@ Arrows show where points moved from.
 Points color by group.
 
 ```markdown
-<!-- @meta{layout=quadrant, class=cohort} -->
+<!-- @meta{quadrant, class=cohort} -->
 
 `[{Effort, 0..10}, {Reach, 0..100}]`
 
@@ -3702,7 +3702,7 @@ Points color by group.
 The lines that matter, drawn.
 
 ```markdown
-<!-- @meta{layout=quadrant, class=threshold} -->
+<!-- @meta{quadrant, class=threshold} -->
 
 `[{Effort, 0..10, 5}, {Reach, 0..100, 50}]`
 
@@ -3724,7 +3724,7 @@ The lines that matter, drawn.
 All four quadrants named.
 
 ```markdown
-<!-- @meta{layout=quadrant, class=magic} -->
+<!-- @meta{quadrant, class=magic} -->
 
 `[{Completeness of vision, 0..100}, {Ability to execute, 0..100}]`
 
@@ -3746,7 +3746,7 @@ All four quadrants named.
 Just the points.
 
 ```markdown
-<!-- @meta{layout=quadrant, class=minimal} -->
+<!-- @meta{quadrant, class=minimal} -->
 
 `[{Effort, 0..10}, {Reach, 0..100}]`
 
@@ -3838,7 +3838,7 @@ Use to compare 2–4 options across the same 4–8 criteria. Each option becomes
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=radar} -->
+<!-- @meta{radar} -->
 
 `[{Scale, 0..10}]`
 
@@ -3887,7 +3887,7 @@ Use to compare 2–4 options across the same 4–8 criteria. Each option becomes
 The bar the shape must clear.
 
 ```markdown
-<!-- @meta{layout=radar, class=target} -->
+<!-- @meta{radar, class=target} -->
 
 `[{Scale, 0..100}]`
 
@@ -3914,7 +3914,7 @@ The bar the shape must clear.
 The gap between two shapes, shaded.
 
 ```markdown
-<!-- @meta{layout=radar, class=delta} -->
+<!-- @meta{radar, class=delta} -->
 
 `[{Scale, 0..10}]`
 
@@ -3939,7 +3939,7 @@ The gap between two shapes, shaded.
 A reference shape overlaid.
 
 ```markdown
-<!-- @meta{layout=radar, class=benchmark} -->
+<!-- @meta{radar, class=benchmark} -->
 
 `[{Scale, 0..10}]`
 
@@ -3980,7 +3980,7 @@ A reference shape overlaid.
 The compass quarters, shaded.
 
 ```markdown
-<!-- @meta{layout=radar, class=quadrant} -->
+<!-- @meta{radar, class=quadrant} -->
 
 `[{Scale, 0..5}]`
 
@@ -4008,7 +4008,7 @@ The compass quarters, shaded.
 One radar per option.
 
 ```markdown
-<!-- @meta{layout=radar, class=small-multiples} -->
+<!-- @meta{radar, class=small-multiples} -->
 
 `[{Scale, 0..10}]`
 
@@ -4045,7 +4045,7 @@ One radar per option.
 Rings stripped to the shape.
 
 ```markdown
-<!-- @meta{layout=radar, class=minimal} -->
+<!-- @meta{radar, class=minimal} -->
 
 `[{Scale, 0..10}]`
 
@@ -4129,7 +4129,7 @@ Use for a risk register a board or risk committee reviews: enterprise risk, a pr
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=risk-matrix} -->
+<!-- @meta{risk-matrix} -->
 
 ## Where our top risks sit.
 
@@ -4231,7 +4231,7 @@ Use to show what ships in each phase across multiple parallel workstreams. Cells
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=roadmap} -->
+<!-- @meta{roadmap} -->
 
 ## What ships in each phase, by workstream.
 
@@ -4267,7 +4267,7 @@ The key under the grid names each marker the cells carry.
 Bets spread across three horizons.
 
 ```markdown
-<!-- @meta{layout=roadmap, class=horizons} -->
+<!-- @meta{roadmap, class=horizons} -->
 
 `Three-horizon planning`
 
@@ -4284,7 +4284,7 @@ Bets spread across three horizons.
 Delivery state at a glance.
 
 ```markdown
-<!-- @meta{layout=roadmap, class=status} -->
+<!-- @meta{roadmap, class=status} -->
 
 `Layout · roadmap status`
 
@@ -4302,7 +4302,7 @@ Delivery state at a glance.
 One track per team.
 
 ```markdown
-<!-- @meta{layout=roadmap, class=swimlane} -->
+<!-- @meta{roadmap, class=swimlane} -->
 
 `Layout · roadmap swimlane`
 
@@ -4320,7 +4320,7 @@ One track per team.
 The dated path, pinned.
 
 ```markdown
-<!-- @meta{layout=roadmap, class=milestones} -->
+<!-- @meta{roadmap, class=milestones} -->
 
 `Layout · roadmap milestones`
 
@@ -4413,7 +4413,7 @@ Use when the argument is that two measures move together (or against each other)
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=scatter} -->
+<!-- @meta{scatter} -->
 
 `[Annual cost, Teams adopting]`
 
@@ -4451,7 +4451,7 @@ Use when the argument is that two measures move together (or against each other)
 A third measure sizes each dot by area.
 
 ```markdown
-<!-- @meta{layout=scatter, class=bubble} -->
+<!-- @meta{scatter, class=bubble} -->
 
 `[Annual cost, Teams adopting, Seats]`
 
@@ -4470,7 +4470,7 @@ A third measure sizes each dot by area.
 A least-squares line through the cloud.
 
 ```markdown
-<!-- @meta{layout=scatter, class=trend} -->
+<!-- @meta{scatter, class=trend} -->
 
 `[Annual cost, Teams adopting]`
 
@@ -4570,7 +4570,7 @@ Use when the claim is that the ORDER changed between two points — market share
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=slope} -->
+<!-- @meta{slope} -->
 
 ## Two of them swapped places.
 
@@ -4589,7 +4589,7 @@ Use when the claim is that the ORDER changed between two points — market share
 The same before/after model as one row per entity: two dots joined by a bar on a shared value axis, with the first point hollow and the last solid.
 
 ```markdown
-<!-- @meta{layout=slope, class=dumbbell} -->
+<!-- @meta{slope, class=dumbbell} -->
 
 ## Every team came in over plan except two.
 
@@ -4615,7 +4615,7 @@ The same before/after model as one row per entity: two dots joined by a bar on a
 Colors each line by direction — rising reads pass, falling reads fail. Opt-in, because the chart cannot know whether up is good news.
 
 ```markdown
-<!-- @meta{layout=slope, class=signal} -->
+<!-- @meta{slope, class=signal} -->
 
 ## Adoption rose everywhere but the two legacy regions.
 
@@ -4720,7 +4720,7 @@ Use when the claim is that a total DECOMPOSES — revenue by product line across
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=stacked-bar} -->
+<!-- @meta{stacked-bar} -->
 
 ## What the total is made of.
 
@@ -4758,7 +4758,7 @@ Use when the claim is that a total DECOMPOSES — revenue by product line across
 Every bar normalized to 100 %, so only the mix is comparable — the absolute total moves to a caption above the bar.
 
 ```markdown
-<!-- @meta{layout=stacked-bar, class=share} -->
+<!-- @meta{stacked-bar, class=share} -->
 
 ## share normalizes every bar, so only the mix is compared.
 
@@ -4781,7 +4781,7 @@ Every bar normalized to 100 %, so only the mix is comparable — the absolute to
 The stack runs horizontally, so long category names sit in a left column instead of wrapping under a bar.
 
 ```markdown
-<!-- @meta{layout=stacked-bar, class=row} -->
+<!-- @meta{stacked-bar, class=row} -->
 
 ## row turns the stack on its side for long category names.
 
@@ -4875,7 +4875,7 @@ Use to show a finite-state machine — the discrete states a system can be in an
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=state-chart} -->
+<!-- @meta{state-chart} -->
 
 `Submission lifecycle`
 
@@ -4923,7 +4923,7 @@ How a draft moves from author to archive.
 States flow left to right.
 
 ```markdown
-<!-- @meta{layout=state-chart, class=lr} -->
+<!-- @meta{state-chart, class=lr} -->
 
 ## lr flows the states left to right.
 
@@ -4942,7 +4942,7 @@ States flow left to right.
 States flow top to bottom, whatever the stage.
 
 ```markdown
-<!-- @meta{layout=state-chart, class=tb} -->
+<!-- @meta{state-chart, class=tb} -->
 
 ## tb stacks the states top to bottom.
 
@@ -4959,7 +4959,7 @@ States flow top to bottom, whatever the stage.
 The machine as rows with transition chips, beside its prose.
 
 ```markdown
-<!-- @meta{layout=state-chart, class=inline} -->
+<!-- @meta{state-chart, class=inline} -->
 
 ## inline sets the chart beside its prose.
 
@@ -4977,7 +4977,7 @@ The machine as rows with transition chips, beside its prose.
 Generously rounded corners on the router's lines.
 
 ```markdown
-<!-- @meta{layout=state-chart, class=curved} -->
+<!-- @meta{state-chart, class=curved} -->
 
 ## curved rounds the lines between states.
 
@@ -5000,7 +5000,7 @@ Generously rounded corners on the router's lines.
 No badges: the states show no place in the list.
 
 ```markdown
-<!-- @meta{layout=state-chart, class=unnumbered} -->
+<!-- @meta{state-chart, class=unnumbered} -->
 
 ## unnumbered drops the badges.
 
@@ -5016,7 +5016,7 @@ No badges: the states show no place in the list.
 States may leave their written order when that draws a cleaner chart.
 
 ```markdown
-<!-- @meta{layout=state-chart, class=rearrange} -->
+<!-- @meta{state-chart, class=rearrange} -->
 
 ## rearrange lets a side state sit beside the state it leaves.
 
@@ -5104,7 +5104,7 @@ Use for milestone history or annotated timelines. Each event sits on a left-to-r
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=timeline-list} -->
+<!-- @meta{timeline-list} -->
 
 `Eyebrow · context`
 
@@ -5199,7 +5199,7 @@ Use for a reinsurance or insurance tower — a catastrophe program, a casualty e
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=tower} -->
+<!-- @meta{tower} -->
 
 ## Who carries each layer of the program.
 
@@ -5301,7 +5301,7 @@ Use for a variance walk — budget to actual, an EBITDA bridge, price/volume/mix
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=waterfall} -->
+<!-- @meta{waterfall} -->
 
 ## How the number moved.
 
@@ -5338,7 +5338,7 @@ Use for a variance walk — budget to actual, an EBITDA bridge, price/volume/mix
 Re-bases the axis on the walk; the tear marks the clipped anchors.
 
 ```markdown
-<!-- @meta{layout=waterfall, class=zoom} -->
+<!-- @meta{waterfall, class=zoom} -->
 
 `FY26 · cash`
 
@@ -5357,7 +5357,7 @@ Re-bases the axis on the walk; the tear marks the clipped anchors.
 For walks where a rise is bad news: a rise wears the fail hue.
 
 ```markdown
-<!-- @meta{layout=waterfall, class=lower-is-better} -->
+<!-- @meta{waterfall, class=lower-is-better} -->
 
 `Combined ratio · %`
 
@@ -5440,7 +5440,7 @@ Use for qualitative summaries — retrospective themes, survey verbatims. Word s
 ### Authoring
 
 ```markdown
-<!-- @meta{layout=word-cloud} -->
+<!-- @meta{word-cloud} -->
 
 ## What the team called out this quarter.
 
@@ -5472,7 +5472,7 @@ Use for qualitative summaries — retrospective themes, survey verbatims. Word s
 Words scattered like stars.
 
 ```markdown
-<!-- @meta{layout=word-cloud, class=constellation} -->
+<!-- @meta{word-cloud, class=constellation} -->
 
 ## constellation scatters the words like stars.
 
@@ -5489,7 +5489,7 @@ Words scattered like stars.
 The cloud packed tight.
 
 ```markdown
-<!-- @meta{layout=word-cloud, class=dense} -->
+<!-- @meta{word-cloud, class=dense} -->
 
 ## dense packs the cloud tight.
 
@@ -5515,7 +5515,7 @@ The cloud packed tight.
 Words colored along a scale.
 
 ```markdown
-<!-- @meta{layout=word-cloud, class=gradient} -->
+<!-- @meta{word-cloud, class=gradient} -->
 
 ## gradient colors the words along a scale.
 
@@ -5534,7 +5534,7 @@ Words colored along a scale.
 One word crowned the center.
 
 ```markdown
-<!-- @meta{layout=word-cloud, class=focal} -->
+<!-- @meta{word-cloud, class=focal} -->
 
 ## focal crowns one word the center.
 

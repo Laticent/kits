@@ -1,6 +1,6 @@
 # How to write a Lattice deck
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 You write slide decks as one Markdown file. Copy the shapes below exactly.
 
@@ -16,7 +16,7 @@ pagination: true
 ```
 
 Separate every slide with a line containing only `---`.
-Start every slide with one `<!-- @meta{layout=NAME} -->` line.
+Start every slide with one `<!-- @meta{NAME} -->` line.
 Pick every NAME from the 19 below. Use only those names.
 
 ## Shape of a deck
@@ -56,7 +56,7 @@ Never invent a layout name.
 ### title
 
 ```
-<!-- @meta{layout=title} -->
+<!-- @meta{title} -->
 
 # Deck title goes here
 
@@ -68,7 +68,7 @@ One-line subtitle that frames the deck.
 ### closing
 
 ```
-<!-- @meta{layout=closing} -->
+<!-- @meta{closing} -->
 
 ## Closing takeaway or call to action
 
@@ -78,7 +78,7 @@ One-line subtitle that frames the deck.
 ### divider
 
 ```
-<!-- @meta{layout=divider} -->
+<!-- @meta{divider} -->
 
 `Section 01`
 
@@ -88,7 +88,7 @@ One-line subtitle that frames the deck.
 ### content
 
 ```
-<!-- @meta{layout=content} -->
+<!-- @meta{content} -->
 
 ## Slide heading.
 
@@ -101,7 +101,7 @@ The explanatory paragraph that develops the heading goes here. Keep the slide un
 ### list
 
 ```
-<!-- @meta{layout=list} -->
+<!-- @meta{list} -->
 
 ## Slide heading.
 
@@ -115,7 +115,7 @@ The explanatory paragraph that develops the heading goes here. Keep the slide un
 ### cards-grid
 
 ```
-<!-- @meta{layout=cards-grid} -->
+<!-- @meta{cards-grid} -->
 
 ## Slide heading.
 
@@ -132,7 +132,7 @@ The explanatory paragraph that develops the heading goes here. Keep the slide un
 ### stats
 
 ```
-<!-- @meta{layout=stats} -->
+<!-- @meta{stats} -->
 
 `Impact · Pilot Results`
 
@@ -153,7 +153,7 @@ The explanatory paragraph that develops the heading goes here. Keep the slide un
 ### kpi
 
 ```
-<!-- @meta{layout=kpi} -->
+<!-- @meta{kpi} -->
 
 ## Revenue ahead of plan; margin and cash both expanded.
 
@@ -171,7 +171,7 @@ The explanatory paragraph that develops the heading goes here. Keep the slide un
 ### big-number
 
 ```
-<!-- @meta{layout=big-number} -->
+<!-- @meta{big-number} -->
 
 `Optional eyebrow`
 
@@ -182,7 +182,7 @@ The explanatory paragraph that develops the heading goes here. Keep the slide un
 ### quote
 
 ```
-<!-- @meta{layout=quote} -->
+<!-- @meta{quote} -->
 
 > The quoted sentence sits here, kept short enough to read in one breath.
 
@@ -192,7 +192,7 @@ The explanatory paragraph that develops the heading goes here. Keep the slide un
 ### list-steps
 
 ```
-<!-- @meta{layout=list-steps} -->
+<!-- @meta{list-steps} -->
 
 ## How to roll this out.
 
@@ -209,7 +209,7 @@ The explanatory paragraph that develops the heading goes here. Keep the slide un
 ### list-tabular
 
 ```
-<!-- @meta{layout=list-tabular} -->
+<!-- @meta{list-tabular} -->
 
 ## Slide heading.
 
@@ -226,7 +226,7 @@ The explanatory paragraph that develops the heading goes here. Keep the slide un
 ### timeline-list
 
 ```
-<!-- @meta{layout=timeline-list} -->
+<!-- @meta{timeline-list} -->
 
 `Eyebrow · context`
 
@@ -243,7 +243,7 @@ The explanatory paragraph that develops the heading goes here. Keep the slide un
 ### checklist
 
 ```
-<!-- @meta{layout=checklist} -->
+<!-- @meta{checklist} -->
 
 ## Pre-launch readiness.
 
@@ -258,7 +258,7 @@ The explanatory paragraph that develops the heading goes here. Keep the slide un
 ### table
 
 ```
-<!-- @meta{layout=table} -->
+<!-- @meta{table} -->
 
 ## Heading framing the comparison.
 
@@ -272,7 +272,7 @@ The explanatory paragraph that develops the heading goes here. Keep the slide un
 ### decision
 
 ```
-<!-- @meta{layout=decision} -->
+<!-- @meta{decision} -->
 
 ## What we are doing.
 
@@ -285,7 +285,7 @@ The explanatory paragraph that develops the heading goes here. Keep the slide un
 ### matrix-2x2
 
 ```
-<!-- @meta{layout=matrix-2x2} -->
+<!-- @meta{matrix-2x2} -->
 
 ## Where each option lives.
 
@@ -303,7 +303,7 @@ The explanatory paragraph that develops the heading goes here. Keep the slide un
 ### split-panel
 
 ```
-<!-- @meta{layout=split-panel} -->
+<!-- @meta{split-panel} -->
 
 `Eyebrow context`
 
@@ -322,7 +322,7 @@ One-sentence framing paragraph explaining what the points cover.
 ### agenda
 
 ```
-<!-- @meta{layout=agenda} -->
+<!-- @meta{agenda} -->
 
 ## What this deck covers.
 
@@ -342,7 +342,7 @@ theme: cuoio
 pagination: true
 ---
 
-<!-- @meta{layout=title, class=silent} -->
+<!-- @meta{title, class=silent} -->
 
 # Move billing to the new platform in March
 
@@ -352,7 +352,7 @@ One migration window replaces four years of manual reconciliation.
 
 ---
 
-<!-- @meta{layout=big-number} -->
+<!-- @meta{big-number} -->
 
 `Cost of the status quo`
 
@@ -361,7 +361,7 @@ One migration window replaces four years of manual reconciliation.
 
 ---
 
-<!-- @meta{layout=cards-grid} -->
+<!-- @meta{cards-grid} -->
 
 ## Three failures repeat every quarter.
 
@@ -374,7 +374,7 @@ One migration window replaces four years of manual reconciliation.
 
 ---
 
-<!-- @meta{layout=closing, class=silent} -->
+<!-- @meta{closing, class=silent} -->
 
 ## Approve the March window and the $1.4M migration budget.
 
@@ -389,7 +389,7 @@ write `header=""`, `footer=""` and `no-pagination`. Either form works; pick one 
 
 ## The rules
 
-1. Every slide starts with `<!-- @meta{layout=NAME} -->` and NAME is a real layout.
+1. Every slide starts with `<!-- @meta{NAME} -->` and NAME is a real layout.
 2. Slides are separated by a line containing only `---`, with a blank line each side.
 3. Rows on `cards-grid`, `matrix-2x2`, `decision`, `kpi`, `list-steps`, `list-tabular`, `stats`, `timeline-list` nest the body under the title, never `- **Title.** body`; `agenda` rows are one plain line.
 4. Under a numbered `1.` row, indent the nested line **three** spaces, not two.
@@ -403,6 +403,6 @@ write `header=""`, `footer=""` and `no-pagination`. Either form works; pick one 
 ## Check before you finish
 
 - Slide 1 uses `title`; the last slide uses `closing`.
-- Every slide starts with `<!-- @meta{layout=NAME} -->` and NAME is one of the list.
+- Every slide starts with `<!-- @meta{NAME} -->` and NAME is one of the list.
 - Every card title has its body on the next line, indented.
 - Every `##` heading is a sentence that states a point.

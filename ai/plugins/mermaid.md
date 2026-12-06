@@ -1,6 +1,6 @@
 # mermaid
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 Draw a flowchart, sequence, state, class, entity-relationship, Gantt, pie, mind-map or any other
 Mermaid diagram from a ` ```mermaid ` fence. The engine emits the fence as highlighted source; a
@@ -15,7 +15,7 @@ node shapes, theme matching, `%%{init}%%`, bands, motion — is `engineering/mer
 ## Authoring
 
 ````markdown
-<!-- @meta{layout=diagram} -->
+<!-- @meta{diagram} -->
 
 ## How signals move from input to decision.
 

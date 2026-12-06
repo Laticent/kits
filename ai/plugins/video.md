@@ -1,6 +1,6 @@
 # video
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 A video as a static, PDF-safe poster that links to the clip, written in inline code on a line of its own:
 

@@ -1,6 +1,6 @@
 # ep-curve
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > An exceedance-probability curve: the loss to expect once every N years, with return periods across on a log scale and up to four curves (OEP and AEP, gross and net).
 
@@ -48,7 +48,7 @@ Use when the question is how big a loss to plan for: a reinsurance program's 1-i
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=ep-curve} -->
+<!-- @meta{ep-curve} -->
 
 ## A 1-in-100 year costs $410M.
 

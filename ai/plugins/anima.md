@@ -1,6 +1,6 @@
 # anima
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 Carry an [Anima](https://github.com/Laticent/lattice/tree/main/docs/src/lib/anima) scene from a ` ```anima ` fence to the `scene`
 slide. The fence body is a scene spec (JSON); the plugin packs it onto the slide, and the docs
@@ -14,7 +14,7 @@ around it and declares `"plugins": { "requires": ["anima"] }`; author scenes thr
 ## Authoring
 
 ````markdown
-<!-- @meta{layout=scene} -->
+<!-- @meta{scene} -->
 
 ## The request path.
 

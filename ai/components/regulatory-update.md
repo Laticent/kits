@@ -1,6 +1,6 @@
 # regulatory-update
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > Change log against a baseline — numbered list of statutes/cases/rules with citation, summary, and effective date.
 
@@ -55,7 +55,7 @@ Use when a quarter's regulatory motion needs a single-slide digest. Each row car
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=regulatory-update} -->
+<!-- @meta{regulatory-update} -->
 
 ## Headline naming the period or theme.
 
@@ -97,7 +97,7 @@ Use when a quarter's regulatory motion needs a single-slide digest. Each row car
 Ordered by effective date.
 
 ```markdown
-<!-- @meta{layout=regulatory-update, class=timeline} -->
+<!-- @meta{regulatory-update, class=timeline} -->
 
 ## timeline orders the changes by effective date.
 
@@ -126,7 +126,7 @@ Ordered by effective date.
 Ranked by exposure.
 
 ```markdown
-<!-- @meta{layout=regulatory-update, class=priority} -->
+<!-- @meta{regulatory-update, class=priority} -->
 
 ## priority ranks the changes by exposure.
 
@@ -151,7 +151,7 @@ Ranked by exposure.
 One tile per change.
 
 ```markdown
-<!-- @meta{layout=regulatory-update, class=cards} -->
+<!-- @meta{regulatory-update, class=cards} -->
 
 ## cards deals each change its own tile.
 
@@ -180,7 +180,7 @@ One tile per change.
 Changed versus stayed.
 
 ```markdown
-<!-- @meta{layout=regulatory-update, class=diff-bands} -->
+<!-- @meta{regulatory-update, class=diff-bands} -->
 
 ## diff-bands shades what changed versus stayed.
 

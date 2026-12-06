@@ -1,7 +1,5 @@
 # meta
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
-
 How a deck is read. `meta` is the plugin that owns the **slide-metadata vocabulary**: the fields an
 author sets on a slide, and the type of each. A slide sets them in one **record** comment:
 

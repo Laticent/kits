@@ -5,7 +5,7 @@ description: Authors Lattice slide decks in Markdown. Use when writing, editing,
 
 # Lattice decks
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 Write a slide deck as one Markdown file. One layout per slide.
 
@@ -21,7 +21,7 @@ Write a slide deck as one Markdown file. One layout per slide.
 
 ## Rules that break a deck if you get them wrong
 
-- Every slide starts with `<!-- @meta{layout=NAME} -->` and NAME is a real layout.
+- Every slide starts with `<!-- @meta{NAME} -->` and NAME is a real layout.
 - Slides are separated by a line containing only `---`, with a blank line each side.
 - Rows on `cards-grid`, `cards-stack`, `compare-prose`, `matrix-2x2`, `verdict-grid`, `decision`, `citation-card`, `pricing`, `q-and-a`, `cycle`, `policy-recommendation`, `team-profile`, `authority-chain`, `kpi`, `list-steps`, `list-tabular`, `regulatory-update`, `stats`, `timeline-list` nest the body under the title, never `- **Title.** body`; `agenda` rows are one plain line.
 - Under a numbered `1.` row, indent the nested line **three** spaces, not two.

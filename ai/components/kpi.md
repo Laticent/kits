@@ -1,6 +1,6 @@
 # kpi
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > Executive KPI system — one base, five layout modifiers.
 
@@ -57,7 +57,7 @@ Use for KPI dashboards with status framing — current value, target, trend, att
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=kpi} -->
+<!-- @meta{kpi} -->
 
 ## Revenue ahead of plan; margin and cash both expanded.
 
@@ -93,7 +93,7 @@ Use for KPI dashboards with status framing — current value, target, trend, att
 Flags the tile that misses.
 
 ```markdown
-<!-- @meta{layout=kpi, class=attention} -->
+<!-- @meta{kpi, class=attention} -->
 
 ## attention flags the tile that misses.
 
@@ -116,7 +116,7 @@ Flags the tile that misses.
 Reads the tiles against SLOs.
 
 ```markdown
-<!-- @meta{layout=kpi, class=ops} -->
+<!-- @meta{kpi, class=ops} -->
 
 `kpi ops`
 
@@ -141,7 +141,7 @@ Reads the tiles against SLOs.
 Tallies findings per framework.
 
 ```markdown
-<!-- @meta{layout=kpi, class=compliance} -->
+<!-- @meta{kpi, class=compliance} -->
 
 `kpi compliance`
 
@@ -163,7 +163,7 @@ Tallies findings per framework.
 Pairs each tile with its delta.
 
 ```markdown
-<!-- @meta{layout=kpi, class=trajectory} -->
+<!-- @meta{kpi, class=trajectory} -->
 
 `kpi trajectory`
 
@@ -185,7 +185,7 @@ Pairs each tile with its delta.
 One tile earns double width.
 
 ```markdown
-<!-- @meta{layout=kpi, class=lead} -->
+<!-- @meta{kpi, class=lead} -->
 
 ## lead gives one tile double width.
 

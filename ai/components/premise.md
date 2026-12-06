@@ -1,6 +1,6 @@
 # premise
 
-Each slide opens with its record, `@meta{layout=NAME}`, written inside an HTML comment.
+Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > A framing claim beside a vertically centered ledger of parallel rows — a number, a term, a description, and a right-aligned note, each row colored by its own categorical hue.
 
@@ -53,7 +53,7 @@ Use when a deck needs to introduce an ORDERED vocabulary — a maturity ladder, 
 ## Authoring
 
 ```markdown
-<!-- @meta{layout=premise} -->
+<!-- @meta{premise} -->
 
 ## The claim the ledger exists to support.
 
