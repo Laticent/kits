@@ -1516,11 +1516,11 @@
       "capsule": 2,
       "theorem": 4,
       "state-cells": 16,
-      "scale": 9,
-      "row": 7,
+      "scale": 11,
+      "row": 8,
       "dumbbell": 2,
       "donut": 12,
-      "us": 7,
+      "us": 8,
       "lr": 30,
       "grouped": 7,
       "card-tag-foot": 1,
@@ -1545,7 +1545,7 @@
       "bands": 3,
       "bubble": 2,
       "threshold": 1,
-      "diverging": 4,
+      "diverging": 9,
       "dense": 6,
       "small-multiples": 2,
       "index": 12,
@@ -2845,9 +2845,9 @@
       ],
       "excludedModifiers": [],
       "modifierUsage": {
-        "row": 5,
+        "row": 6,
         "grouped": 2,
-        "diverging": 2,
+        "diverging": 4,
         "chart-finish-etch": 4,
         "chart-finish-tone": 4,
         "chart-finish-ink": 1,
@@ -10978,13 +10978,13 @@
         "motion-together": 1,
         "motion-rise": 1,
         "no-motion": 1,
-        "scale": 9,
+        "scale": 11,
         "chart-finish-tone": 1,
         "chart-finish-etch": 2,
+        "diverging": 3,
         "no-finish": 1,
         "dark": 1,
-        "chart-finish-accent": 1,
-        "diverging": 1
+        "chart-finish-accent": 1
       },
       "focusAxes": [
         "mark"
@@ -16385,14 +16385,14 @@
       ],
       "excludedModifiers": [],
       "modifierUsage": {
-        "us": 7,
+        "us": 8,
         "chart-finish-etch": 1,
         "dark": 1,
         "world": 12,
         "highlight": 12,
         "grouped": 5,
-        "robinson": 1,
-        "diverging": 1
+        "diverging": 2,
+        "robinson": 1
       },
       "focusAxes": [
         "mark"

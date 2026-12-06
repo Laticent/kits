@@ -1074,18 +1074,37 @@ body{counter-reset:katexEqnNo mmlEqnNo}
   --print-seq-7: #676767; --print-on-seq-7: #FFFFFF;
   --print-seq-8: #575757; --print-on-seq-8: #FFFFFF;
   --print-seq-9: #484848; --print-on-seq-9: #FFFFFF;
-  --print-div-1: #CDCDCD; --print-on-div-1: #000000;
-  --print-div-2: #BBBBBB; --print-on-div-2: #000000;
-  --print-div-3: #AAAAAA; --print-on-div-3: #000000;
-  --print-div-4: #989898; --print-on-div-4: #000000;
-  --print-div-5: #878787; --print-on-div-5: #000000;
-  --print-div-6: #777777; --print-on-div-6: #000000;
-  --print-div-7: #676767; --print-on-div-7: #FFFFFF;
-  --print-div-8: #575757; --print-on-div-8: #FFFFFF;
+  --print-div-1: #484848; --print-on-div-1: #FFFFFF;
+  --print-div-2: #676767; --print-on-div-2: #FFFFFF;
+  --print-div-3: #878787; --print-on-div-3: #000000;
+  --print-div-4: #AAAAAA; --print-on-div-4: #000000;
+  --print-div-5: #CDCDCD; --print-on-div-5: #000000;
+  --print-div-6: #AAAAAA; --print-on-div-6: #000000;
+  --print-div-7: #878787; --print-on-div-7: #000000;
+  --print-div-8: #676767; --print-on-div-8: #FFFFFF;
   --print-div-9: #484848; --print-on-div-9: #FFFFFF;
   --print-seq-empty: #E6E6E6; --print-div-empty: #E6E6E6;
+  --print-div-1-mark: #777777;
+  --print-div-2-mark: #393939;
+  --print-div-3-mark: #565656;
+  --print-div-4-mark: #737373;
+  --print-div-6-mark: #737373;
+  --print-div-7-mark: #565656;
+  --print-div-8-mark: #393939;
+  --print-div-9-mark: #777777;
   --print-seq-text-1: #6F6F6F; --print-seq-text-2: #595959; --print-seq-text-3: #434343; --print-seq-text-4: #2E2E2E;
   /* ── end ramps · print band ── */
+  /* The diverging marks' ink (lib/plugins/chart-family/shared/diverging-marks.js): none unless a theme names one. A theme with two hues says
+   * the side of zero with its hues; a gray theme (or the print band) names an ink a few shades off each step. */
+  --div-1-mark: transparent;
+  --div-2-mark: transparent;
+  --div-3-mark: transparent;
+  --div-4-mark: transparent;
+  --div-6-mark: transparent;
+  --div-7-mark: transparent;
+  --div-8-mark: transparent;
+  --div-9-mark: transparent;
+
 
 
   /* ── Tag (--tag-bg / --tag-text) ───────────────────────────────────────
@@ -31131,7 +31150,7 @@ section.print {
   --div-1: var(--print-div-1); --on-div-1: var(--print-on-div-1); --div-2: var(--print-div-2); --on-div-2: var(--print-on-div-2); --div-3: var(--print-div-3); --on-div-3: var(--print-on-div-3);
   --div-4: var(--print-div-4); --on-div-4: var(--print-on-div-4); --div-5: var(--print-div-5); --on-div-5: var(--print-on-div-5); --div-6: var(--print-div-6); --on-div-6: var(--print-on-div-6);
   --div-7: var(--print-div-7); --on-div-7: var(--print-on-div-7); --div-8: var(--print-div-8); --on-div-8: var(--print-on-div-8); --div-9: var(--print-div-9); --on-div-9: var(--print-on-div-9);
-  --seq-empty: var(--print-seq-empty); --div-empty: var(--print-div-empty);
+  --seq-empty: var(--print-seq-empty); --div-empty: var(--print-div-empty); --div-1-mark: var(--print-div-1-mark); --div-2-mark: var(--print-div-2-mark); --div-3-mark: var(--print-div-3-mark); --div-4-mark: var(--print-div-4-mark); --div-6-mark: var(--print-div-6-mark); --div-7-mark: var(--print-div-7-mark); --div-8-mark: var(--print-div-8-mark); --div-9-mark: var(--print-div-9-mark);
   --seq-text-1: var(--print-seq-text-1); --seq-text-2: var(--print-seq-text-2); --seq-text-3: var(--print-seq-text-3); --seq-text-4: var(--print-seq-text-4);
   --info: var(--print-info);
   --mute: var(--print-mute);
@@ -44979,6 +44998,25 @@ section.flowchart .graph-callout-detail::before, section.state-chart .graph-call
   content: ' · ';
 }
 
+/* ── THE DIVERGING MARKS (spec/THEME-1.0.md §4.1) ────────────────────────────
+ * A minus on a shape below zero, a plus above it, drawn whole by the kernel (lib/plugins/chart-family/shared/diverging-marks.js) where nothing
+ * else says the sign: a heatmap cell with no number, a map region. The ink is the theme's `--div-N-mark`, transparent
+ * unless the theme names one: a theme with two hues draws nothing, a gray one (a11y-achromatopsia, the print band)
+ * names an ink a few shades off each step. */
+section.chart-frame .div-marks, figure.chart-frame .div-marks{
+  fill: none;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+section.chart-frame .div-marks[data-div-marks="1"], figure.chart-frame .div-marks[data-div-marks="1"]{ stroke: var(--div-1-mark); }
+section.chart-frame .div-marks[data-div-marks="2"], figure.chart-frame .div-marks[data-div-marks="2"]{ stroke: var(--div-2-mark); }
+section.chart-frame .div-marks[data-div-marks="3"], figure.chart-frame .div-marks[data-div-marks="3"]{ stroke: var(--div-3-mark); }
+section.chart-frame .div-marks[data-div-marks="4"], figure.chart-frame .div-marks[data-div-marks="4"]{ stroke: var(--div-4-mark); }
+section.chart-frame .div-marks[data-div-marks="6"], figure.chart-frame .div-marks[data-div-marks="6"]{ stroke: var(--div-6-mark); }
+section.chart-frame .div-marks[data-div-marks="7"], figure.chart-frame .div-marks[data-div-marks="7"]{ stroke: var(--div-7-mark); }
+section.chart-frame .div-marks[data-div-marks="8"], figure.chart-frame .div-marks[data-div-marks="8"]{ stroke: var(--div-8-mark); }
+section.chart-frame .div-marks[data-div-marks="9"], figure.chart-frame .div-marks[data-div-marks="9"]{ stroke: var(--div-9-mark); }
+
 /* === lib/plugins/code/code.styles.css === */
 /* lib/plugins/code/code.styles.css — the code plugin's stylesheet: the panel every code block sits
  * on, and the ONE place highlight.js's class names meet a theme.
@@ -49263,6 +49301,40 @@ figure.chart-finish-etch :where(:is(.map-region--on, .map-region--div, .map-figu
   stroke: color-mix(in oklab, var(--chart-ramp-ink) 75%, transparent) !important;
   stroke-width: var(--chart-edge) !important;
   vector-effect: non-scaling-stroke !important;
+}
+
+/* DIVERGING MARKS — the ink of the step the finish paints. */
+section.chart-finish-etch :where(.div-marks[data-div-marks="1"]),
+figure.chart-finish-etch :where(.div-marks[data-div-marks="1"]) {
+  stroke: var(--div-3-mark) !important;
+}
+section.chart-finish-etch :where(.div-marks[data-div-marks="2"]),
+figure.chart-finish-etch :where(.div-marks[data-div-marks="2"]) {
+  stroke: var(--div-3-mark) !important;
+}
+section.chart-finish-etch :where(.div-marks[data-div-marks="3"]),
+figure.chart-finish-etch :where(.div-marks[data-div-marks="3"]) {
+  stroke: var(--div-4-mark) !important;
+}
+section.chart-finish-etch :where(.div-marks[data-div-marks="7"]),
+figure.chart-finish-etch :where(.div-marks[data-div-marks="7"]) {
+  stroke: var(--div-6-mark) !important;
+}
+section.chart-finish-etch :where(.div-marks[data-div-marks="8"]),
+figure.chart-finish-etch :where(.div-marks[data-div-marks="8"]) {
+  stroke: var(--div-7-mark) !important;
+}
+section.chart-finish-etch :where(.div-marks[data-div-marks="9"]),
+figure.chart-finish-etch :where(.div-marks[data-div-marks="9"]) {
+  stroke: var(--div-7-mark) !important;
+}
+section.chart-finish-tone :where(.div-marks[data-div-marks="1"]),
+figure.chart-finish-tone :where(.div-marks[data-div-marks="1"]) {
+  stroke: var(--div-2-mark) !important;
+}
+section.chart-finish-tone :where(.div-marks[data-div-marks="9"]),
+figure.chart-finish-tone :where(.div-marks[data-div-marks="9"]) {
+  stroke: var(--div-8-mark) !important;
 }
 
 /* TOWER SHARE FIGURE — the ink curated for a text-bearing body. */

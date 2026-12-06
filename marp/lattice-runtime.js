@@ -8539,7 +8539,12 @@ ${decodeNumericRefs(text2)}` : text2;
         }
         return out;
       }
+      function trueMinus(text2) {
+        if (typeof text2 !== "string" || text2.length < 2 || text2[0] !== "-") return text2;
+        return "0123456789.$\u20AC\xA3\xA5".includes(text2[1]) ? `\u2212${text2.slice(1)}` : text2;
+      }
       module.exports = {
+        trueMinus,
         wrapSvgLabel,
         measureLabel,
         charBudget,
@@ -10445,7 +10450,7 @@ ${decodeNumericRefs(text2)}` : text2;
     "lib/plugins/chart-family/shared/cartesian.js"(exports, module) {
       var markDetail = require_mark_detail();
       var escapeText = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-      var { wrapSvgLabel, measureLabel, upperAdvance, ADVANCE, LINE_HEIGHT } = require_svg_label();
+      var { wrapSvgLabel, measureLabel, upperAdvance, ADVANCE, LINE_HEIGHT, trueMinus } = require_svg_label();
       var { plainText: plainText2, escAttr } = require_transform_utils();
       var { noteLabelDrop } = require_label_drops();
       var { parseTopLevelLis: parseTopLevelLis2 } = (init_dist(), __toCommonJS(dist_exports));
@@ -11035,13 +11040,15 @@ ${decodeNumericRefs(text2)}` : text2;
         width = 44,
         fontSize = FS.value,
         className = "cart-value",
-        extra = ""
+        extra = "",
+        baseline = null
       }) {
-        const out = wrapSvgLabel(text2, {
+        const out = wrapSvgLabel(trueMinus(text2), {
           x: round2(x),
           y: round2(y),
           width,
           fontSize,
+          baseline,
           anchor,
           vAlign,
           maxLines: 1,
@@ -11171,6 +11178,133 @@ ${decodeNumericRefs(text2)}` : text2;
     }
   });
 
+  // lib/plugins/chart-family/shared/diverging-marks.js
+  var require_diverging_marks = __commonJS({
+    "lib/plugins/chart-family/shared/diverging-marks.js"(exports, module) {
+      var SLOT = 4.5;
+      var STROKE = 1.125;
+      var ARM = { minus: SLOT / 2 - STROKE / 2 - 0.25, plus: 0.85 };
+      var MIDDLE = 5;
+      var MARGIN = 0.75;
+      var ENOUGH = 3;
+      function markKind(step) {
+        const n3 = Number(step);
+        if (!Number.isFinite(n3) || n3 === MIDDLE) return null;
+        return n3 < MIDDLE ? "minus" : "plus";
+      }
+      function extent(kind, s3) {
+        const reach = (ARM[kind] + STROKE / 2) * s3;
+        return { x: reach, y: kind === "plus" ? reach : STROKE / 2 * s3 };
+      }
+      var r2 = (v) => Math.round(v * 100) / 100;
+      function markPath(kind, points, s3) {
+        const a = ARM[kind] * s3;
+        return points.map(([x, y]) => {
+          const h = `M${r2(x - a)} ${r2(y)}H${r2(x + a)}`;
+          return kind === "plus" ? `${h}M${r2(x)} ${r2(y - a)}V${r2(y + a)}` : h;
+        }).join("");
+      }
+      function marksSvg(step, points, s3, markFor = null) {
+        const kind = markKind(step);
+        if (!kind || !points.length) return "";
+        const forAttr = Number.isInteger(markFor) ? ` data-mark-for="${markFor}"` : "";
+        return `<path class="div-marks" aria-hidden="true" data-div-marks="${Number(step)}"${forAttr} stroke-width="${r2(STROKE * s3)}" d="${markPath(kind, points, s3)}"/>`;
+      }
+      function slotsFor(w, h, s3) {
+        const n3 = (len) => Math.max(2, 2 * Math.floor(len / (2 * SLOT * s3)));
+        return { nx: n3(w), ny: n3(h) };
+      }
+      function rectPoints(x, y, w, h, nx, ny) {
+        const pts = [];
+        for (let j = 0; j < ny; j += 1) {
+          for (let i3 = 0; i3 < nx; i3 += 1) {
+            if ((i3 + j) % 2) continue;
+            pts.push([x + w * (i3 + 0.5) / nx, y + h * (j + 0.5) / ny]);
+          }
+        }
+        return pts;
+      }
+      function rectMarks(step, { x, y, w, h }, s3, slots, markFor = null) {
+        const kind = markKind(step);
+        if (!kind) return { svg: "", slots: null };
+        let fit = s3;
+        let { nx, ny } = slots || {};
+        if (!slots) ({ nx, ny } = slotsFor(Math.max(0, w - 2 * MARGIN * s3), Math.max(0, h - 2 * MARGIN * s3), s3));
+        fit = Math.min(fit, w / (nx * SLOT + 2 * MARGIN), h / (ny * SLOT + 2 * MARGIN));
+        const m = MARGIN * fit;
+        const pts = rectPoints(x + m, y + m, w - 2 * m, h - 2 * m, nx, ny);
+        return { svg: marksSvg(step, pts, fit, markFor), slots: { nx, ny } };
+      }
+      function ringsOf(d) {
+        const rings = [];
+        let ring = null;
+        const tokens2 = String(d).match(/[MLZ]|-?\d+(?:\.\d+)?/g) || [];
+        for (let i3 = 0; i3 < tokens2.length; i3 += 1) {
+          const t = tokens2[i3];
+          if (t === "M") {
+            ring = [];
+            rings.push(ring);
+            continue;
+          }
+          if (t === "L" || t === "Z") continue;
+          if (ring) {
+            ring.push([Number(t), Number(tokens2[i3 + 1])]);
+            i3 += 1;
+          }
+        }
+        return rings.filter((r) => r.length > 2);
+      }
+      function inside(rings, px, py) {
+        let hit = false;
+        for (const ring of rings) {
+          for (let i3 = 0, j = ring.length - 1; i3 < ring.length; j = i3, i3 += 1) {
+            const [xi, yi] = ring[i3];
+            const [xj, yj] = ring[j];
+            if (yi > py !== yj > py && px < (xj - xi) * (py - yi) / (yj - yi) + xi) hit = !hit;
+          }
+        }
+        return hit;
+      }
+      function fits(rings, kind, s3, x, y) {
+        const e = extent(kind, s3);
+        const ex = e.x + MARGIN * s3;
+        const ey = Math.max(e.y, e.x * 0.6) + MARGIN * s3;
+        return [[0, 0], [-ex, 0], [ex, 0], [0, -ey], [0, ey], [-ex, -ey], [ex, -ey], [-ex, ey], [ex, ey]].every(([dx, dy]) => inside(rings, x + dx, y + dy));
+      }
+      function regionMarks(step, d, s3, markFor = null) {
+        const kind = markKind(step);
+        if (!kind) return "";
+        const rings = ringsOf(d);
+        if (!rings.length) return "";
+        const xs = rings.flat().map((p) => p[0]);
+        const ys = rings.flat().map((p) => p[1]);
+        const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+        const tries = [];
+        for (const size of [1, 0.8, 0.65, 0.5, 0.4]) {
+          for (const spacing of [1, 0.75, 0.6]) {
+            const ms = s3 * size;
+            const slot = SLOT * ms * spacing;
+            let best = [];
+            for (const [ox, oy] of [[0, 0], [0.5, 0], [0, 0.5], [0.5, 0.5]]) {
+              const pts = [];
+              for (let j = 0, y = y0 + slot * (0.5 + oy); y < y1; j += 1, y += slot) {
+                for (let i3 = 0, x = x0 + slot * (0.5 + ox); x < x1; i3 += 1, x += slot) {
+                  if (!((i3 + j) % 2) && fits(rings, kind, ms, x, y)) pts.push([x, y]);
+                }
+              }
+              if (pts.length > best.length) best = pts;
+            }
+            if (best.length >= ENOUGH) return marksSvg(step, best, ms, markFor);
+            tries.push({ pts: best, ms });
+          }
+        }
+        const fallback = tries.find((t) => t.pts.length >= 2) || tries.find((t) => t.pts.length) || { pts: [], ms: s3 };
+        return marksSvg(step, fallback.pts, fallback.ms, markFor);
+      }
+      module.exports = { SLOT, STROKE, ARM, MIDDLE, markKind, rectMarks, regionMarks, ringsOf, inside };
+    }
+  });
+
   // lib/plugins/chart-family/shared/legend-svg-key.js
   var require_legend_svg_key = __commonJS({
     "lib/plugins/chart-family/shared/legend-svg-key.js"(exports, module) {
@@ -11186,8 +11320,9 @@ ${decodeNumericRefs(text2)}` : text2;
         SPINE_H_R,
         SPINE_W_R
       } = require_svg_legend();
-      var { GLYPH_UPPER } = require_svg_label();
+      var { GLYPH_UPPER, trueMinus } = require_svg_label();
       var { roleU, rolesBoxU } = require_chart_roles();
+      var { rectMarks } = require_diverging_marks();
       var LH_R = 1.16;
       var ROW_GAP_R = 0.72;
       var SW_R = MARK_OF_LABEL;
@@ -11200,6 +11335,11 @@ ${decodeNumericRefs(text2)}` : text2;
       var RIGHT_PAD_R = 0.9;
       var AVG_ADVANCE_R = 0.6;
       var STROKE_W_R = 0.09;
+      function swatchRect(open, m, x, y, SW, tail) {
+        const rect = `${open} x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${SW.toFixed(2)}" height="${SW.toFixed(2)}" rx="${(SW * 0.22).toFixed(2)}"${tail}/>`;
+        if (!m.marks) return rect;
+        return rect + rectMarks(m.marks.step, { x, y, w: SW, h: SW }, Infinity, m.marks.slots).svg;
+      }
       function valueColumn(values) {
         const widest = values.reduce((w, v) => Math.max(w, v.length), 0);
         if (widest <= Math.round(VALUE_COL_R / AVG_ADVANCE_R)) return { colR: VALUE_COL_R, wrap: null };
@@ -11229,7 +11369,7 @@ ${decodeNumericRefs(text2)}` : text2;
           const painted = m.swatchClass ? `<rect class="chart-key-swatch ${m.swatchClass}"${m.swatchAttrs || ""}` : `<rect class="chart-key-swatch"${catAttr}`;
           const fillAttr = m.swatchClass ? "" : ` fill="${m.swatchFill}"`;
           out.push(
-            `${painted} x="${swatchX.toFixed(2)}" y="${swatchY.toFixed(2)}" width="${SW.toFixed(2)}" height="${SW.toFixed(2)}" rx="${(SW * 0.22).toFixed(2)}"${fillAttr}${stroke}/><text class="chart-key-label"${markForAttr(m)} font-size="${FS.toFixed(2)}">${tspans}</text>` + (m.value == null ? "" : m.valueLines ? `<text class="chart-key-value"${markForAttr(m)} font-size="${FS.toFixed(2)}" text-anchor="end">` + m.valueLines.map((ln, li) => `<tspan x="${valueX.toFixed(2)}" y="${(baseFirst + li * LH).toFixed(2)}">${xmlEsc(ln)}</tspan>`).join("") + "</text>" : `<text class="chart-key-value"${markForAttr(m)} font-size="${FS.toFixed(2)}" x="${valueX.toFixed(2)}" y="${baseFirst.toFixed(2)}" text-anchor="end">${xmlEsc(m.value)}</text>`)
+            swatchRect(painted, m, swatchX, swatchY, SW, `${fillAttr}${stroke}`) + `<text class="chart-key-label"${markForAttr(m)} font-size="${FS.toFixed(2)}">${tspans}</text>` + (m.value == null ? "" : m.valueLines ? `<text class="chart-key-value"${markForAttr(m)} font-size="${FS.toFixed(2)}" text-anchor="end">` + m.valueLines.map((ln, li) => `<tspan x="${valueX.toFixed(2)}" y="${(baseFirst + li * LH).toFixed(2)}">${xmlEsc(ln)}</tspan>`).join("") + "</text>" : `<text class="chart-key-value"${markForAttr(m)} font-size="${FS.toFixed(2)}" x="${valueX.toFixed(2)}" y="${baseFirst.toFixed(2)}" text-anchor="end">${xmlEsc(m.value)}</text>`)
           );
         });
         return out;
@@ -11270,6 +11410,7 @@ ${decodeNumericRefs(text2)}` : text2;
             swatchFill: row.swatchFill,
             swatchStroke: row.swatchStroke || null,
             swatchClass: row.swatchClass || null,
+            marks: row.marks || null,
             swatchAttrs: row.swatchAttrs || "",
             // Optional 0-based categorical slot. Emitted as `data-hue`, PLUS ONE: the
             // mark contract's slot is 1-based so it reads as the token it resolves.
@@ -11286,9 +11427,9 @@ ${decodeNumericRefs(text2)}` : text2;
             // a series row names no single mark. Not `data-mark`, so chart motion and
             // the Present Guide never see the legend as a mark.
             markFor: Number.isInteger(row.markFor) ? row.markFor : null,
-            value: row.value != null ? stripTags2(row.value) : null,
+            value: row.value != null ? trueMinus(stripTags2(row.value)) : null,
             full: row.label,
-            valueLines: row.value != null && hasValues && valueCol.wrap ? wrapLabelToLines(stripTags2(row.value), valueCol.wrap) : null,
+            valueLines: row.value != null && hasValues && valueCol.wrap ? wrapLabelToLines(trueMinus(stripTags2(row.value)), valueCol.wrap) : null,
             lines
           };
         });
@@ -11483,7 +11624,7 @@ ${decodeNumericRefs(text2)}` : text2;
             const fillAttr = m.swatchClass ? "" : ` fill="${m.swatchFill}"`;
             const stroke = m.swatchStroke ? ` stroke="${m.swatchStroke}" stroke-width="${(SW * STROKE_W_R).toFixed(2)}"` : "";
             body.push(
-              `${painted} x="${x.toFixed(2)}" y="${swatchY.toFixed(2)}" width="${SW.toFixed(2)}" height="${SW.toFixed(2)}" rx="${(SW * 0.22).toFixed(2)}"${fillAttr}${stroke}/><text class="chart-key-label"${markForAttr(m)} font-size="${FS.toFixed(2)}"><tspan x="${(x + SW + swatchGap).toFixed(2)}" y="${(top3 + FS).toFixed(2)}">${xmlEsc(m.lines[0])}</tspan></text>`
+              swatchRect(painted, m, x, swatchY, SW, `${fillAttr}${stroke}`) + `<text class="chart-key-label"${markForAttr(m)} font-size="${FS.toFixed(2)}"><tspan x="${(x + SW + swatchGap).toFixed(2)}" y="${(top3 + FS).toFixed(2)}">${xmlEsc(m.lines[0])}</tspan></text>`
             );
             x += widths[i3] + gapX;
           }
@@ -15073,8 +15214,11 @@ ${decodeNumericRefs(text2)}` : text2;
             values.push(cart.buildValueLabel(m.raw, {
               x: pos ? right2 + 3 : left - 3,
               y: y0 + h / 2,
+              // Centered on the bar's middle, as its collision box (below) already is: without `central` the middle was the
+              // baseline, and the number sat above its bar.
               anchor: pos ? "start" : "end",
               vAlign: "middle",
+              baseline: "central",
               width: plot.gutter.right - 4,
               extra: ` data-mark-for="${m.gi}"`
             }));
@@ -15179,7 +15323,11 @@ ${decodeNumericRefs(text2)}` : text2;
         const row = (label, step) => ({
           label,
           swatchClass: "bar-mark--div",
-          swatchAttrs: ` data-encodes="ramp" data-paint="fill" data-div="${step}"`
+          swatchAttrs: ` data-encodes="ramp" data-paint="fill" data-div="${step}"`,
+          // A bar says its side by the zero line, its key swatch cannot: on a gray theme the two sides are one gray
+          // (`--div-2` and `--div-8`), so the swatch carries its side's marks (shared/diverging-marks.js), five in a
+          // quincunx. A theme with two hues names no mark ink, and they draw nothing.
+          marks: { step, slots: { nx: 3, ny: 3 } }
         });
         const steps = model.series.map((_, si) => new Set(marks.filter((m) => m.si === si).map((m) => signStep(m.num))));
         if (steps.every((set2) => set2.size === 1)) return model.series.map((name, si) => row(name, [...steps[si]][0]));
@@ -27413,6 +27561,8 @@ ${cr}` : "";
       var { liftLabelSet, liftLegends } = require_lift_label_set();
       var { gridTarget, targetText, calloutsOff, MAX_ANCHORED } = require_legend();
       var { keySvg } = require_legend_svg_key();
+      var { rectMarks } = require_diverging_marks();
+      var KEY_SLOTS = 4;
       var { formActive, formBox } = require_chart_form_state();
       var chartForm = require_chart_form();
       var { widestWord } = require_text_measure();
@@ -27701,6 +27851,8 @@ ${cr}` : "";
           axis: "y",
           pitch: cellH + CELL_GAP
         }));
+        let cellSlots = null;
+        const printValues = rows.every((r) => r.cells.every((cell) => !cell || cellFitsValue(fmt(cell.num), cellW, advance)));
         rows.forEach((row, ri) => {
           const y = plot.y0 + ri * (cellH + CELL_GAP);
           row.cells.forEach((cell, ci) => {
@@ -27711,16 +27863,22 @@ ${cr}` : "";
               return;
             }
             const paint = paintOf(model, cell.num);
-            parts.push(
-              `<rect class="heatmap-cell" data-encodes="ramp" data-paint="fill" data-anima-role="region" ${paint.attr}="${paint.step}" data-mark="${ri * cols.length + ci}" data-label="${escAttr(`${row.label} \xB7 ${cols[ci]}`)}" data-value="${escAttr(cell.raw)}" ${geom}/>`
-            );
+            parts.push(`<rect class="heatmap-cell" data-encodes="ramp" data-paint="fill" data-anima-role="region" ${paint.attr}="${paint.step}" data-mark="${ri * cols.length + ci}" data-label="${escAttr(`${row.label} \xB7 ${cols[ci]}`)}" data-value="${escAttr(cell.raw)}" ${geom}/>`);
+            if (model.diverging && !printValues) {
+              const marked = rectMarks(paint.step, { x, y, w: cellW, h: cellH }, (ctx.markGrowth || 1) / (ctx.textScale || 1), null, ri * cols.length + ci);
+              if (marked.svg) {
+                parts.push(marked.svg);
+                cellSlots = marked.slots;
+              }
+            }
             const shown = fmt(cell.num);
-            if (cellFitsValue(shown, cellW, advance)) {
+            if (printValues) {
               parts.push(cart.buildValueLabel(shown, {
                 x: x + cellW / 2,
                 y: y + cellH / 2,
                 anchor: "middle",
                 vAlign: "middle",
+                baseline: "central",
                 className: "heatmap-value",
                 fontSize: FS.value,
                 width: cellW,
@@ -27744,7 +27902,7 @@ ${cr}` : "";
           rows.forEach((row, ri) => {
             row.cells.forEach((cell, ci) => {
               const shown = cell ? fmt(cell.num) : "";
-              if (!cell || !cellFitsValue(shown, cellW, advance)) return;
+              if (!cell || !printValues) return;
               const cx = plot.x0 + ci * (cellW + CELL_GAP) + cellW / 2;
               const cy = plot.y0 + ri * (cellH + CELL_GAP) + cellH / 2;
               const half = shown.length * FS.value * advance / 2 + pad;
@@ -27782,6 +27940,10 @@ ${cr}` : "";
           model.callouts = model.callouts.filter((_, i3) => drawn.placed[i3]);
         }
         const unitH = Number.isFinite(belowBottom) ? Math.ceil(belowBottom + GUT.bottom) : view.h;
+        const keySlots = cellSlots && { nx: Math.min(cellSlots.nx, KEY_SLOTS), ny: Math.min(cellSlots.ny, KEY_SLOTS) };
+        if (keySlots && bands) bands.forEach((b) => {
+          b.marks = { step: Number(b.key), slots: keySlots };
+        });
         const key = bands && !fitted ? buildBandKey(bands, plot.x1 + (lane && lane.side === "right" ? lane.reserve : 0), unitH, place2.key === "below" ? "portrait" : "landscape", view.h / unitH * (ctx.textScale || 1), layer.keyAspects(ctx)) : null;
         const table = cart.buildSrDataTable({
           caption: "Heatmap values",
@@ -27898,6 +28060,8 @@ ${cr}` : "";
       function bandKeyRows(bands) {
         return bands.map((b) => ({
           swatchClass: "heatmap-cell",
+          // A marked grid's key shows each band's marks, in its cells' checkerboard capped at four slots each way.
+          marks: b.marks || null,
           // The mark contract, so a chart finish repaints the band key with the cells it keys.
           swatchAttrs: `${b.swatch || ` data-ramp="${STOP_STEP[Number(b.key) - 1]}"`} data-encodes="ramp" data-paint="fill"`,
           label: b.label
@@ -28847,6 +29011,7 @@ ${cr}` : "";
       var { parseTopLevelLis: topLevelLis } = (init_dist(), __toCommonJS(dist_exports));
       var { spliceFirstList } = require_transform_utils();
       var { removeTags: removeTags2 } = (init_dist(), __toCommonJS(dist_exports));
+      var { regionMarks } = require_diverging_marks();
       function stripTags2(s3) {
         return removeTags2(s3).replace(/&amp;/g, "&").trim();
       }
@@ -28961,7 +29126,7 @@ ${cr}` : "";
           if (!labelSlot.has(label)) labelSlot.set(label, labelSlot.size % CAT_SLOTS + 1);
         }
         const entries = matched.map((r, i3) => {
-          let cls, style, keyFill, keyStroke, contract, keyStamp;
+          let cls, style, keyFill, keyStroke, contract, keyStamp, divMarkStep = null;
           if (variant === "highlight") {
             const slot = labelSlot.get(String(r.valueRaw || "").trim().toLowerCase());
             style = `--region-hue:var(--chart-cat-${slot}-hue)`;
@@ -28975,6 +29140,7 @@ ${cr}` : "";
             style = null;
             cls = "map-region map-region--div";
             contract = ` data-encodes="ramp" data-paint="fill" data-div="${step}"`;
+            divMarkStep = step;
             keyFill = `var(--div-${step})`;
             keyStroke = null;
             keyStamp = { stamp: ` data-encodes="ramp" data-paint="fill" data-div="${step}"` };
@@ -28987,17 +29153,21 @@ ${cr}` : "";
             keyStroke = null;
             keyStamp = { stamp: ` data-encodes="ramp" data-paint="fill" data-ramp="${step}"` };
           }
-          for (const id2 of r.ids) fillById.set(id2, { cls, style, contract, mark: i3, label: r.name, value: r.valueRaw });
-          return { ...r, style, keyFill, keyStroke, keyStamp, mark: i3 };
+          for (const id2 of r.ids) fillById.set(id2, { cls, style, contract, mark: i3, label: r.name, value: r.valueRaw, divMarkStep });
+          return { ...r, style, keyFill, keyStroke, keyStamp, mark: i3, divMarkStep };
         });
-        const paths = Object.entries(basemap.regions).map(([id2, r]) => {
+        const markSize = Number(basemap.viewBox.split(/\s+/)[2]) / 350 * (ctx && ctx.markGrowth || 1);
+        const marks = [];
+        const regionPaths = Object.entries(basemap.regions).map(([id2, r]) => {
           const fill2 = fillById.get(id2);
           const cls = fill2 ? fill2.cls : variant === "highlight" ? "map-region" : "map-region map-region--empty";
           const empty = fill2 || variant === "highlight" ? "" : ` data-empty="${variant === "diverging" ? "div" : "seq"}"`;
           const style = fill2 ? `${fill2.style ? ` style="${fill2.style}"` : ""}${fill2.contract}` : empty;
           const mark = fill2 ? ` data-mark="${fill2.mark}" data-label="${esc(fill2.label)}"${fill2.value ? ` data-value="${esc(fill2.value)}"` : ""}` : "";
+          if (fill2 && fill2.divMarkStep != null) marks.push(regionMarks(fill2.divMarkStep, r.d, markSize, fill2.mark));
           return `<path class="${cls}" data-anima-role="region"${style}${mark} d="${r.d}"><title>${esc(r.name)}</title></path>`;
         }).join("");
+        const paths = regionPaths + marks.join("");
         const co = ctx.callouts ? { res: layer.resolve(ctx.callouts.legends, { off: ctx.callouts.off, find: regionTarget(matched, basemap) }) } : null;
         const detailWrap = markDetail.detailPayload(co ? layer.mergeDetail(matched.map((r) => ({ detail: r.detail })), co.res, esc) : matched.map((r) => ({ detail: r.detail })));
         const note = markDetail.detailNote(
@@ -29008,6 +29178,8 @@ ${cr}` : "";
           swatchFill: e.keyFill,
           swatchStroke: e.keyStroke,
           ...e.keyStamp,
+          // A marked region's swatch shows its marks: a patch of the regions' lattice, five marks in a quincunx.
+          marks: e.divMarkStep != null ? { step: e.divMarkStep, slots: { nx: 3, ny: 3 } } : null,
           label: e.name,
           value: e.valueRaw || null,
           // The legend is sorted by value, so row order is NOT mark order; carry the entry's own
@@ -37305,7 +37477,7 @@ ${css.slice(end)}`;
       var { bridgeRecordsHtml, unstamp, RECORD_ATTR: RECORD_ATTR2 } = require_chart_rows();
       var { findMatchingClose: findMatchingClose2, mapSections: mapSections2 } = (init_dist(), __toCommonJS(dist_exports));
       var { chartTextScale, chartTextCanvas, keepsEveryLabel } = require_chart_text_venue();
-      var { venueOfTokens, VENUE_SCALE } = require_resolve_venue();
+      var { venueOfTokens, VENUE_SCALE, VENUE_BACK_ROW } = require_resolve_venue();
       var { bodyFamilyOf } = require_voice();
       var { trailingCodeParagraph } = require_code_paragraph();
       var { commentCloser } = require_closed_comments();
@@ -37550,6 +37722,9 @@ ${css.slice(end)}`;
           // The venue's type scale (`--fs-scale`): the title and blocks around a phone chart grow by it, so the chart form
           // kernel's box does too (chart-family.dispatch.js `formBoxPx`).
           venueScale: VENUE_SCALE[venueOfTokens(classTokens)] || 1,
+          // How much a small mark that is no label (a diverging step's pattern) must grow to keep its size at the venue's
+          // back row: the back row's distance over the laptop's. A handheld venue has no back row, so 1.
+          markGrowth: (VENUE_BACK_ROW[venueOfTokens(classTokens)] || VENUE_BACK_ROW.laptop) / VENUE_BACK_ROW.laptop,
           // The box an exported phone chart was drawn in (its `data-form-box`), when a redraw must reproduce it.
           formBoxPx: opts.formBoxPx,
           textScale: k,
