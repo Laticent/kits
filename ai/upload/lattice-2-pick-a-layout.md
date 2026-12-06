@@ -10,7 +10,7 @@ variants, budgets, common mistakes, the data shape.
 
 1. Find your intent in the families below. Each entry says what it is **for**, what it
    is **not for**, and which component to use **instead** when yours is the wrong fit.
-2. Open `<name>.md` — median ~2.2k tokens.
+2. Open `<name>.md` — median ~2.3k tokens.
 3. Author the slide against that file, plus the rules in `../authoring/rules.md`.
 
 `_index.md` (~6.1k tokens) is the same catalog as a flat, greppable table —
@@ -426,7 +426,7 @@ the render reports it — and `optional x` is one it uses when present. Empty fo
 **`capacity`** is `axis:sweet/soft/hard` — the ideal count, the count past which it
 crowds, and the count past which it overflows. **Count your content before committing
 to a component**: if your count exceeds `hard`, pick something from *escalates to* or
-split across slides. `npm run lint:deck` flags it after the fact (`capacity-crowd`
+split across slides. `lattice lint` flags it after the fact (`capacity-crowd`
 suggests, `capacity-overflow` warns); this column is how you avoid the rework.
 
 **A `*` means the budget VARIES BY DECK SIZE**, and the number shown is the wide
@@ -442,7 +442,7 @@ a big number), the component's `.docs.md` is the record.
 `laptop/huddle/conference/hall`, at the words per element its `density` asks for, at a
 wide @size, never above the `capacity` max. **Pick for the room before you write**: a
 slide past its venue's number still renders at the venue's size and clips (a venue is a
-fixed size, never shrunk to fit), and `lint:deck`, the Studio and the export name it. A `+` means the rig tried that many and it
+fixed size, never shrunk to fit), and `lattice lint`, the Studio and the export name it. A `+` means the rig tried that many and it
 still fit. A `—` means no count
 budget exists — the component's `.docs.md` says why (a chart scales to its box; a
 title has nothing to count).

@@ -42,8 +42,8 @@ never any of the four.
 not balance is written `\{` or `\}`, a backslash right before a brace or another backslash is
 written `\\`, and `-->` is written `--\>`, because it would end the comment. Any other backslash
 is itself, so `C:\Users` reads as typed. Several notes of one name on a slide join in order. Anything else (`@Say{…}`,
-an unclosed brace, text after the `}`) is not a note and reaches nothing; `lint:deck`
-names it (`note-malformed`). The grammar is one module, `lib/core/note-grammar.mjs`.
+an unclosed brace, text after the `}`) is not a note and reaches nothing; `lattice lint`
+names it (`note-malformed`).
 
 ```markdown
 <!-- @note{
@@ -58,8 +58,8 @@ now, so a comment you did not name reaches no export surface. It still travels i
 export that carries the deck's source (the HTML player, `--embed-source`, `--reopenable`,
 the Studio's Markdown share) unless you pass `--strip-notes`. The old forms (`say:`,
 `describe:`, `reader:`, `note:`, the front-matter `say:` map, a record's `note=`) are
-removed; `lint:deck` names each with its replacement, and `lattice migrate notes deck.md`
-rewrites a deck. Record: `engineering/decisions/2026-11-20-four-notes.md`.
+removed; `lattice lint` names each with its replacement, and `lattice migrate notes deck.md`
+rewrites a deck.
 
 ---
 
@@ -125,8 +125,7 @@ a note is not a substitute.
 
 A `@say` line is plain words. Markdown typed into it is read as the words it marks:
 `**It costs more.**` shows and speaks as "It costs more." on every surface, through one
-kernel, `plainSay` in `lib/core/read-along-build.js`. Emphasis you want HEARD belongs on the
-slide, where the projection turns bold into a held beat.
+kernel. Emphasis you want HEARD belongs on the slide, where the projection turns bold into a held beat.
 
 **Display form vs spoken form.** A word carries both `$4.2M` (displayed) and "four
 point two million dollars" (spoken); the on-screen caption shows the glyphs while the timed
@@ -146,8 +145,8 @@ terms:
 
 One entry covers the forms a deck writes: `CROs`, `CRO's`, `CRO-led`, `CRO/CFO`, and
 `DERBY` in a title (a lower-case or Capitalized key matches its other cases; `CRO` stays
-case-exact). The old names `acronyms:` and `lexicon:` do nothing now: `lint:deck` reports
-each as an error, and `lint:deck --fix` moves it to `terms:`.
+case-exact). The old names `acronyms:` and `lexicon:` do nothing now: `lattice lint` reports
+each as an error, and `lattice lint --fix` moves it to `terms:`.
 
 **The timing model** (the Cadenza engine — pure, deterministic, offline, no AI):
 a prosody-grounded estimate (≈150 wpm, ~200 ms/syllable, pauses graded by boundary
@@ -169,7 +168,7 @@ closing: "Thank you. Questions are welcome."
 `{greeting}` follows the listener's own clock, so never write "good morning" into the
 text. A line your first or last slide already says ("Welcome…", "Thank you") is skipped rather than said twice. Each line plays at most once per delivery, and they appear in the caption band
 and the `.vtt` like any other line. The full rules are in
-`lib/base/base.registers.docs.md` § `greeting:` / `closing:`.
+`lattice layouts docs registers` § `greeting:` / `closing:`.
 
 **Great `@say` line:** written to be spoken and understood, with acronyms expanded and
 numbers allowed to read as words. Write one only when the spoken line should differ from
@@ -230,9 +229,8 @@ The four notes above are what you *author*. This is the flip side: how to
 comments in §4). Lattice ships the rubric as code, so you don't review from taste
 alone.
 
-**Where it runs.** The review heuristics are the **advisory pass of `npm run
-lint:deck`** (`reviewText` in `lib/authoring/review-core.js`) — on by default,
-`--no-review` to skip. They are the sibling of the lint footgun checks: **lint
+**Where it runs.** The review heuristics are the **advisory pass of
+`lattice lint`** — on by default, `--no-review` to skip. They are the sibling of the lint footgun checks: **lint
 catches what renders *wrong*; review catches what renders fine but *communicates
 poorly*.** Review findings are `suggestion` severity — they **never fail the
 build**; they are guidance. The Studio Coach panel and the **scorecard** (five
@@ -302,7 +300,7 @@ Render with narration sidecars: `npx @laticent/lattice deck.md deck.pdf
 
 ## Ship checklist
 
-- [ ] Each note is `@name{…}`; `lint:deck` reports no `note-key-retired` or `note-malformed`.
+- [ ] Each note is `@name{…}`; `lattice lint` reports no `note-key-retired` or `note-malformed`.
 - [ ] `@note` adds spoken subtext and never restates the slide.
 - [ ] Nothing private sits in `@say`, `@alt` or `@handout`; a reviewer's remark is a **review comment**.
 - [ ] `@say` lines read naturally aloud; acronyms expanded via `terms:`.
@@ -323,27 +321,3 @@ Render with narration sidecars: `npx @laticent/lattice deck.md deck.pdf
 6. **Anchoring a review to a slide number** in your head. The system anchors to a
    stable id precisely because order changes.
 
----
-
-## Canonical sources
-
-- `lib/core/note-grammar.mjs` — the one grammar for the four notes; `lib/authoring/notes-core.js` reads
-  them from a render and scrubs them from a source.
-- `engineering/decisions/2026-11-20-four-notes.md` — why four, why named for the destination, why a plain
-  comment goes nowhere.
-- `examples/speaker-notes.md` — the canonical speaker-notes deck.
-- `examples/read-along-captions.md` — `@say` lines and the generated narration they replace.
-- `examples/chart-narration.md`, `examples/pie-detail-notes.md` — notes/captions in
-  charts.
-- `engineering/decisions/2026-07-07-cadenza-caption-timeline.md` — the caption
-  engine + timing model.
-- `engineering/decisions/2026-07-12-narration-pace-model.md` — the prosody-grounded
-  pacing/sync model.
-- `engineering/decisions/2026-07-11-manifest-speech-contract.md` — narration
-  precedence, projection, the acronym registry.
-- `engineering/decisions/2026-07-04-comments-layer.md` — the review/comments layer
-  (what it is, where it lives, how it exports).
-- `lib/authoring/review-core.js` — the evaluative review heuristics (§5), run as the
-  advisory pass of `npm run lint:deck`.
-- `lib/authoring/scorecard.js` — the five-category deck scorecard the review findings
-  aggregate into.

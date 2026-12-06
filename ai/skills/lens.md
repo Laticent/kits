@@ -18,8 +18,7 @@ Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 > field of the slide's `@meta` record, and every name in `@laticent/lente`. The HUMAN register is **view**: every
 > string a person reads says "reader view" (the panel is titled *Reader views*, not
 > *Lenses*). Write prose in the human register; write keys and identifiers in the
-> machine one. Neither migrates into the other — see
-> `engineering/decisions/2026-08-25-lens-view-defaults-and-depth.md` §2. (Unrelated
+> machine one. Neither migrates into the other. (Unrelated
 > homonym, so a grep does not mislead you: the components-reference browser's
 > `lens` is a catalog *facet*, nothing to do with readers.)
 
@@ -58,9 +57,7 @@ instead of emitting nothing.
 
 ### What it is not
 
-**Two claims about this feature were withdrawn on 2026-07-18 and must not come back**
-(`engineering/decisions/2026-07-13-lente-reader-lenses.md` § Correction;
-`docs/src/lib/lente/README.md`):
+**Two claims about this feature were withdrawn on 2026-07-18 and must not come back**:
 
 - **The content hash detects DRIFT, not FORGERY.** `approvalHash` is an *unkeyed*
   SHA-256, so anything that can write the deck source can recompute a matching
@@ -197,8 +194,7 @@ affordance itself is not built yet** — `deeperLens` is the read-path primitive
 will be built on; nothing in Present offers a deeper step today.
 
 Still specified but unbuilt: **`includes:`**, the delta-authoring form where a rung
-declares its parent and tags only what it *adds*
-(`engineering/decisions/2026-08-25-lens-view-defaults-and-depth.md` §4.2). Until it
+declares its parent and tags only what it *adds*. Until it
 ships, a rung is tagged in full like any other view.
 
 **The cost of a ladder, stated plainly.** Each rung is its own approval unit with
@@ -211,17 +207,6 @@ never five.
 
 ## Where it lives
 
-- **The library** (pure, framework-free, zero-dependency, no DOM):
-  `docs/src/lib/lente/` — `types.ts` (the `LensDef`), `tags.ts` (tag tokens + `applyTag`, over an
-  injected carrier; Lattice installs the `@meta` record one in `docs/src/lib/lente-host.ts`, which every Studio
-  surface imports), `registry.ts` (parse/emit the `lenses:` block — Lente is
-  the *sole* writer), `project.ts` (the read path + `lensEligibility` +
-  `approvalHash` + the ladder: `lensKind` / `ladderRungs` / `lensEscapees` /
-  `deeperLens`), `suggest.ts` (the 4 archetype rules), `validate.ts` (including
-  `validateLadder`, the containment check), `hash.ts`.
-- **Studio integration**: `lens-archetypes.ts` (the archetype catalog),
-  `workspace-lenses.ts`, `LensesPanel.tsx` (the human-in-the-loop UI),
-  `lens-picker.tsx` / `PresentOverlay.tsx` (the reader switchers).
 - **Engine touch**: `lens` is a record field — tags are **stripped** from
   exported HTML/PDF, so membership never leaks into output bytes.
 
@@ -353,24 +338,3 @@ Programmatic read (host code): `parseLensRegistry(fm)` →
    never their look. (`tier:` short/standard/full is a separate, adjacent
    progressive-disclosure feature, not Lente.)
 
----
-
-## Canonical sources
-
-- `docs/src/lib/lente/README.md` — the mental model + a 60-second programmatic
-  example.
-- `docs/src/lib/lente/types.ts` — the `LensDef` anatomy.
-- `docs/src/lib/lente/project.ts` — the read path, eligibility, content hash (the
-  safety core).
-- `docs/src/lib/lente/tags.ts` — the tag tokens, the carrier and `applyTag`; `docs/src/lib/lente-host.ts` — Lattice's
-  record carrier.
-- `docs/src/lib/lente/suggest.ts` — the four archetype rules.
-- `docs/src/components/studio/lens-archetypes.ts` — the archetype catalog (and each
-  view's `kind`).
-- `docs/src/components/studio/lens-containment.test.ts` — proves the rungs/cuts
-  split against the real suggester and the real component catalog, and that the
-  declared kinds match it.
-- `engineering/decisions/2026-07-13-lente-reader-lenses.md` — the full design
-  rationale (note: its "not started" status line is stale — the feature ships).
-- `engineering/decisions/2026-08-25-lens-view-defaults-and-depth.md` — the register
-  split, the landing view vs. a pin, and §4 the depth model.

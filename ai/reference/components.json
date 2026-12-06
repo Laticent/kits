@@ -2379,7 +2379,7 @@
         },
         {
           "title": "Let the dividers write it",
-          "body": "Write the agenda as a heading with no list and it fills itself: one numbered item per `divider` slide, named by the divider's heading (its closing period dropped), each with the page its section starts on. Placed inside a section, the same empty agenda also gets that section's `progress-N`. Front-matter `agenda:` sets the deck's style and turns the page numbers off (`agenda: circles no-pages`). Any list you write wins, so a hand-written agenda is never touched. With fewer than two dividers there is nothing to fill from, and `lint:deck` warns (`agenda-empty`)."
+          "body": "Write the agenda as a heading with no list and it fills itself: one numbered item per `divider` slide, named by the divider's heading (its closing period dropped), each with the page its section starts on. Placed inside a section, the same empty agenda also gets that section's `progress-N`. Front-matter `agenda:` sets the deck's style and turns the page numbers off (`agenda: circles no-pages`). Any list you write wins, so a hand-written agenda is never touched. With fewer than two dividers there is nothing to fill from, and `lattice lint` warns (`agenda-empty`)."
         },
         {
           "title": "Reuse with progress variants",
@@ -10189,7 +10189,7 @@
             "marker": "any"
           },
           "required": true,
-          "description": "Outer `li` per workstream LANE; nested bullets per TASK. A task is its name followed by trailing inline-code tokens, in any order. **Span or point:** `Q1..Q3` draws a bar (inclusive — `Q1..Q2` covers both quarters); a single point like `Q4` draws a milestone diamond. `..` is the ONLY span delimiter — a hyphen or en-dash is not recognized. **Time vocabulary:** ISO dates (`2026-03-15`), quarters (`Q1`, or year-qualified `2026 Q1`), or months (`Jan`, `2026 Jan`). One chart uses dates OR ordinals, never both. **Status (optional):** one of on-track / done / live / at-risk / warn / blocked / fail / pilot / decision / deferred — and that is the order the key emits them in, not an alphabetical list. It tints the bar and adds a chip to the key that appears under the chart. A task with NO status is a neutral bar, and when the chart already draws a key it adds a `no status` chip so the reader can tell it from `deferred`, which takes the same neutral ramp and is drawn hollow with a DASHED edge. The key is one centered row that does not wrap, so the EXTRA chip is DROPPED rather than pushed past the frame once the row is full. Only that extra chip is guarded — a chart declaring enough statuses runs its own key past the frame at ten in landscape and seven in portrait, which is a separate limit. Where the row fills depends on the label lengths and the frame, so it is a width, not a count: taking the ten status words in the emitted order above, the neutral chip still fits alongside eight of them in landscape and five in portrait. The bars still differ; only the label goes. **`after=Task name` (optional):** a dependency, validated but never drawn — it must name another task's exact label (case-insensitive) AND that task must itself carry a parseable span. Quote a name that holds a comma or `=` (`after=\"Plan, phase 2\"`), and write two as a list (`after=[Design, Build]`). **`milestone` (optional):** forces the diamond when the point would otherwise read as a span. **The axis (optional)** — `[{Timeline, 2026 Q1..2026 Q4, today=Q3}]` above the H2, the bracketed list `quadrant`, `scatter` and `matrix-grid` use: the name, a `..` part that sets the window and overrides the derived axis, and `today=` for the now rule. It is lifted off the slide; a gantt draws no axis caption, so the name is not drawn. Without it the axis derives from the data. Every token is checked by `lint:deck`: retired delimiter, malformed span, unknown status, dangling or inverted `after=`."
+          "description": "Outer `li` per workstream LANE; nested bullets per TASK. A task is its name followed by trailing inline-code tokens, in any order. **Span or point:** `Q1..Q3` draws a bar (inclusive — `Q1..Q2` covers both quarters); a single point like `Q4` draws a milestone diamond. `..` is the ONLY span delimiter — a hyphen or en-dash is not recognized. **Time vocabulary:** ISO dates (`2026-03-15`), quarters (`Q1`, or year-qualified `2026 Q1`), or months (`Jan`, `2026 Jan`). One chart uses dates OR ordinals, never both. **Status (optional):** one of on-track / done / live / at-risk / warn / blocked / fail / pilot / decision / deferred — and that is the order the key emits them in, not an alphabetical list. It tints the bar and adds a chip to the key that appears under the chart. A task with NO status is a neutral bar, and when the chart already draws a key it adds a `no status` chip so the reader can tell it from `deferred`, which takes the same neutral ramp and is drawn hollow with a DASHED edge. The key is one centered row that does not wrap, so the EXTRA chip is DROPPED rather than pushed past the frame once the row is full. Only that extra chip is guarded — a chart declaring enough statuses runs its own key past the frame at ten in landscape and seven in portrait, which is a separate limit. Where the row fills depends on the label lengths and the frame, so it is a width, not a count: taking the ten status words in the emitted order above, the neutral chip still fits alongside eight of them in landscape and five in portrait. The bars still differ; only the label goes. **`after=Task name` (optional):** a dependency, validated but never drawn — it must name another task's exact label (case-insensitive) AND that task must itself carry a parseable span. Quote a name that holds a comma or `=` (`after=\"Plan, phase 2\"`), and write two as a list (`after=[Design, Build]`). **`milestone` (optional):** forces the diamond when the point would otherwise read as a span. **The axis (optional)** — `[{Timeline, 2026 Q1..2026 Q4, today=Q3}]` above the H2, the bracketed list `quadrant`, `scatter` and `matrix-grid` use: the name, a `..` part that sets the window and overrides the derived axis, and `today=` for the now rule. It is lifted off the slide; a gantt draws no axis caption, so the name is not drawn. Without it the axis derives from the data. Every token is checked by `lattice lint`: retired delimiter, malformed span, unknown status, dangling or inverted `after=`."
         },
         "bars": {
           "selector": "ul > li > ul > li",
@@ -11283,7 +11283,7 @@
             "marker": "any"
           },
           "required": true,
-          "description": "One li per band, in order along the axis: a range pill and a value pill, in either order — `` `$1M..$10M` `55%` ``. `..` is the only range delimiter. Optional lead text names the band (`Attritional `$0..$5M` `61%``); without it the band is named by its range. Bands should join end to end: a gap draws as empty space and an overlap draws two bars over the same stretch, and `lint:deck` names both."
+          "description": "One li per band, in order along the axis: a range pill and a value pill, in either order — `` `$1M..$10M` `55%` ``. `..` is the only range delimiter. Optional lead text names the band (`Attritional `$0..$5M` `61%``); without it the band is named by its range. Bands should join end to end: a gap draws as empty space and an overlap draws two bars over the same stretch, and `lattice lint` names both."
         },
         "detail": {
           "selector": "li > ul",
@@ -12429,7 +12429,7 @@
         },
         {
           "title": "An inline bold lead",
-          "body": "inventory reads the nested `- Lead` / `  - detail` shape that card-style components use. `- **Lead.** detail` on one line renders as one title run: bold is emphasis, never the entry name (`lint:deck --fix` rewrites it)."
+          "body": "inventory reads the nested `- Lead` / `  - detail` shape that card-style components use. `- **Lead.** detail` on one line renders as one title run: bold is emphasis, never the entry name (`lattice lint --fix` rewrites it)."
         },
         {
           "title": "Lopsided density",
@@ -17285,7 +17285,7 @@
             "kind": "code-line"
           },
           "required": false,
-          "description": "OPTIONAL axis labels: ONE bracketed list in its own paragraph ABOVE the table — `` `[Wider reach, Deeper cognition]` ``. The first member names the column (reach) axis and renders centered above the grid; the second names the row (depth) axis and renders rotated along its left edge — except on a portrait, 9:16 or phone box, where it lies flat above the column title (and wraps if it is long), so the columns get the edge's width. Double quotes are optional and protect a comma inside a name — `[\"Reach, net\", Depth]` is two axes, and a stray `]` right after a quoted name closes the list early (`lint:deck` warns, `bracket-list-closed-early`). Direction arrows are GENERATED — write only the names. Omit the paragraph entirely and the grid renders with no axis labels. A paragraph that is not a bracketed list is an ordinary eyebrow/subtitle and is left alone."
+          "description": "OPTIONAL axis labels: ONE bracketed list in its own paragraph ABOVE the table — `` `[Wider reach, Deeper cognition]` ``. The first member names the column (reach) axis and renders centered above the grid; the second names the row (depth) axis and renders rotated along its left edge — except on a portrait, 9:16 or phone box, where it lies flat above the column title (and wraps if it is long), so the columns get the edge's width. Double quotes are optional and protect a comma inside a name — `[\"Reach, net\", Depth]` is two axes, and a stray `]` right after a quoted name closes the list early (`lattice lint` warns, `bracket-list-closed-early`). Direction arrows are GENERATED — write only the names. Omit the paragraph entirely and the grid renders with no axis labels. A paragraph that is not a bracketed list is an ordinary eyebrow/subtitle and is left alone."
         },
         "subtitle": {
           "selector": "h2 + p",
@@ -17620,7 +17620,7 @@
         },
         {
           "title": "The key's words are a DEFAULT, not a fixed vocabulary",
-          "body": "'Applies' and 'Exempt' suit a compliance matrix; a licensing or diligence grid wants other words. Write a label set above the grid — `[{[x], In force}, {[/], Not subject}]` — and those markers are renamed; the ones you do not name keep theirs. The defaults are declared in this manifest's `labelSet`, which is also what `lint:deck` checks your keys against."
+          "body": "'Applies' and 'Exempt' suit a compliance matrix; a licensing or diligence grid wants other words. Write a label set above the grid — `[{[x], In force}, {[/], Not subject}]` — and those markers are renamed; the ones you do not name keep theirs. The defaults are declared in this manifest's `labelSet`, which is also what `lattice lint` checks your keys against."
         },
         {
           "title": "Risk axis with heat",
@@ -19581,7 +19581,7 @@
             "kind": "code-line"
           },
           "required": false,
-          "description": "Optional axes, as ONE bracketed list in its own paragraph ABOVE the chart list — x first, then y: `[{Effort, 0..10}, {Reach, 0..100}]`. Each member is `{name, min..max, threshold}`; the domain and threshold are optional and derive from the data when absent. The paragraph is consumed and painted on the axes, so it never prints twice. Double quotes are optional and protect a comma inside a name; a stray `]` right after a quoted name closes the list early, and `lint:deck` warns (`bracket-list-closed-early`). A paragraph that is not a bracketed list is the ordinary chart eyebrow and is left alone. Same idiom as `scatter` and `matrix-grid`."
+          "description": "Optional axes, as ONE bracketed list in its own paragraph ABOVE the chart list — x first, then y: `[{Effort, 0..10}, {Reach, 0..100}]`. Each member is `{name, min..max, threshold}`; the domain and threshold are optional and derive from the data when absent. The paragraph is consumed and painted on the axes, so it never prints twice. Double quotes are optional and protect a comma inside a name; a stray `]` right after a quoted name closes the list early, and `lattice lint` warns (`bracket-list-closed-early`). A paragraph that is not a bracketed list is the ordinary chart eyebrow and is left alone. Same idiom as `scatter` and `matrix-grid`."
         },
         "items": {
           "selector": "li > ul > li",
@@ -21332,7 +21332,7 @@
         },
         {
           "title": "The key's words are a DEFAULT, not a fixed vocabulary",
-          "body": "'Shipped' is right for a product plan and wrong for a legislative one. Write a label set above the grid — `` `[{[x], Enacted}, {[-], In committee}]` `` — and those states are renamed; the ones you do not name keep theirs. The key is the MARKER you already type in a cell, brackets included. The defaults are declared in this manifest's `labelSet`, which is also what `lint:deck` checks your keys against, so a key that would be dropped is reported before you render."
+          "body": "'Shipped' is right for a product plan and wrong for a legislative one. Write a label set above the grid — `` `[{[x], Enacted}, {[-], In committee}]` `` — and those states are renamed; the ones you do not name keep theirs. The key is the MARKER you already type in a cell, brackets included. The defaults are declared in this manifest's `labelSet`, which is also what `lattice lint` checks your keys against, so a key that would be dropped is reported before you render."
         },
         {
           "title": "Phase headers carry meta pills",
@@ -21552,7 +21552,7 @@
         },
         {
           "title": "A tall component",
-          "body": "A component that needs height (a `quote`, a `kpi` row, `radar`) does not read in a band; the engine re-orients or splits the slide, and `lint:deck` says so (`pane-arrange`)."
+          "body": "A component that needs height (a `quote`, a `kpi` row, `radar`) does not read in a band; the engine re-orients or splits the slide, and `lattice lint` says so (`pane-arrange`)."
         },
         {
           "title": "Three or more things",
@@ -21750,7 +21750,7 @@
             "kind": "code-line"
           },
           "required": true,
-          "description": "The axis captions, as ONE bracketed list in its own paragraph ABOVE the points — x first, then y; a THIRD member names the bubble size measure. The paragraph is consumed and painted on the axes, so it never prints twice. Double quotes are optional and protect a comma inside a name; a stray `]` right after a quoted name closes the list early, and `lint:deck` warns (`bracket-list-closed-early`). A paragraph that is not a bracketed list is the ordinary chart eyebrow and is left alone, so a slide can carry both. Same idiom as `matrix-grid`."
+          "description": "The axis captions, as ONE bracketed list in its own paragraph ABOVE the points — x first, then y; a THIRD member names the bubble size measure. The paragraph is consumed and painted on the axes, so it never prints twice. Double quotes are optional and protect a comma inside a name; a stray `]` right after a quoted name closes the list early, and `lattice lint` warns (`bracket-list-closed-early`). A paragraph that is not a bracketed list is the ordinary chart eyebrow and is left alone, so a slide can carry both. Same idiom as `matrix-grid`."
         },
         "points": {
           "selector": "ul > li",
@@ -26485,7 +26485,7 @@
             "marker": "any"
           },
           "required": false,
-          "description": "DERIVED, not authored — `lib/transformers/topic-track.js` builds it from the headings of every `topic` slide in this section and lights the current one. Override it with the `track` FIELD, never with a list: `<!-- @meta{track=\"Cost to win | Lifetime value | [Payback]\"} -->` names the labels outright, pipe-separated, with the topic THIS slide is on in square brackets. Reach for it only where derivation cannot — labels shorter than the headings, or a section whose later topics are not written yet; an overridden slide then contributes no name to its siblings' tracks. Mark nothing and the scale draws with no column lit; mark twice and the first wins. A markdown list on a `topic` slide is NOT a track — it renders as content and the slide still derives its own, which `npm run lint:deck` flags. In the GALLERY every sample names its own track, because a gallery slide has no section around it and derivation needs one — the composition is identical either way. At the nine-topic ceiling a column is about a tenth of the slide and its inset halves, so a word the length of `Postmortems` still fits whole; a single word longer than that BREAKS — the track keeps its equal columns rather than letting one word widen them, which is the lesser of the two failures. Keep ceiling-count sections to short labels, or split the section."
+          "description": "DERIVED, not authored — `lib/transformers/topic-track.js` builds it from the headings of every `topic` slide in this section and lights the current one. Override it with the `track` FIELD, never with a list: `<!-- @meta{track=\"Cost to win | Lifetime value | [Payback]\"} -->` names the labels outright, pipe-separated, with the topic THIS slide is on in square brackets. Reach for it only where derivation cannot — labels shorter than the headings, or a section whose later topics are not written yet; an overridden slide then contributes no name to its siblings' tracks. Mark nothing and the scale draws with no column lit; mark twice and the first wins. A markdown list on a `topic` slide is NOT a track — it renders as content and the slide still derives its own, which `lattice lint` flags. In the GALLERY every sample names its own track, because a gallery slide has no section around it and derivation needs one — the composition is identical either way. At the nine-topic ceiling a column is about a tenth of the slide and its inset halves, so a word the length of `Postmortems` still fits whole; a single word longer than that BREAKS — the track keeps its equal columns rather than letting one word widen them, which is the lesser of the two failures. Keep ceiling-count sections to short labels, or split the section."
         },
         "basis": {
           "selector": "p:last-of-type > code",

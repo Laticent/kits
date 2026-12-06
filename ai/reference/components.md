@@ -146,7 +146,7 @@ Last slide of every deck. Restates the takeaway or call-to-action. Drops the pag
 - **Eyebrow written as bold or plain text instead of inline code.** The eyebrow match is `h2 + p:has(> code:only-child)` — wrap it in backticks immediately after the heading; without the code span it falls through to the general italic subtitle rule instead of the eyebrow lifted above the heading.
 - **The subtitle paragraph is authored before the eyebrow paragraph instead of after it.** The eyebrow match is an immediate-next-ELEMENT-sibling selector (`h2 + p:has(> code:only-child)`) — keep the source order heading → eyebrow → subtitle.
 - **In the `index` variant, the leading reference key isn't wrapped in inline code, e.g. `docs — the component catalog` instead of leading with a backtick-wrapped key.** The `index` variant's mono reference-key styling (`section.closing.index :is(ul,ol) li code`) only applies to an actual `<code>` element — wrap the leading key in backticks so it renders as a mono chip, not plain text.
-- **A `> …` key insight or a below-note on this slide.** Anchors take no closing beat (2026-11-20): a `> …` here is not drawn as a Key Insight panel, and `lint:deck` flags it (`block-unsupported`). Put the takeaway on the content slide it sums up.
+- **A `> …` key insight or a below-note on this slide.** Anchors take no closing beat (2026-11-20): a `> …` here is not drawn as a Key Insight panel, and `lattice lint` flags it (`block-unsupported`). Put the takeaway on the content slide it sums up.
 
 #### When to use
 
@@ -362,7 +362,7 @@ Marks the start of a major section. Use sparingly — every divider is a context
 - **Eyebrow written as plain text instead of inline code, e.g. plain `Section 01` instead of a backtick-wrapped one.** Divider's eyebrow uses the shared before-heading rule `p:has(> code:only-child):has(+ h2)` (base.modifiers.css) — wrap it in backticks; without the code span it's just a plain paragraph with no eyebrow treatment at all.
 - **Eyebrow paragraph placed AFTER the heading, copying the title/closing pattern.** Divider's eyebrow is the mirror image of title/closing's — it uses the BEFORE-heading rule (`p:has(> code:only-child):has(+ h2)`), not the after-heading one those two use. Keep it directly before `## Section name`; placed after, it still renders (via the separate after-heading rule) but as an italic secondary-color treatment, not the intended eyebrow kicker.
 - **Reaching for `numbered` on a slide with no heading, or expecting it on a `title` / `closing`.** The mark rides the heading's `::after` — deliberately, because `section::after` is the engine's page number and `silent` / `no-pagination` null it. No heading, no numeral — and the counter still advances, so the next divider reads one higher and the series silently skips. The heading is a required slot here anyway. `numbered` is a divider modifier only: a bookend is not a section, so `title` and `closing` do not take it. Like every divider it keeps the deck's header and footer, so a `_footer:` caption reads there too. The mark's band is reserved, so a long heading can no longer climb into the numeral — it pins under the band with a constant 2.5cqi of clearance and grows downward instead, and far enough down the slide genuinely overflows and the export says so. `light` and `qr` need the band too: measured without it they collide at -15.2 and -85.3.
-- **A `> …` key insight or a below-note on this slide.** Anchors take no closing beat (2026-11-20): a `> …` here is not drawn as a Key Insight panel, and `lint:deck` flags it (`block-unsupported`). Put the takeaway on the content slide it sums up.
+- **A `> …` key insight or a below-note on this slide.** Anchors take no closing beat (2026-11-20): a `> …` here is not drawn as a Key Insight panel, and `lattice lint` flags it (`block-unsupported`). Put the takeaway on the content slide it sums up.
 
 #### When to use
 
@@ -483,7 +483,7 @@ First slide of every deck. Sets the topic and the visual tone. Drops the running
 - **The subtitle paragraph is authored before the eyebrow paragraph instead of after it.** The eyebrow match is an immediate-next-ELEMENT-sibling selector (`h1 + p:has(> code:only-child)`) — it only counts element siblings, so an HTML comment between the h1 and the eyebrow is harmless, but another paragraph is not. Keep the source order heading → eyebrow → subtitle.
 - **Inline emphasis (`**bold**`, `_italic_`) inside the h1 itself.** Keep the h1 to plain text. The centered, oversized type already carries full weight — nested emphasis at that scale reads as noise, not emphasis.
 - **Trying to author the spectrum bar as a markdown `---`/`***` rule instead of the `spectrum` class.** Every top-level `hr` token in a slide body is the slide separator (it splits the deck into a new slide) — there is no way to hand-author a literal rule element here. Add the `spectrum` class instead; the bar is CSS-generated.
-- **A `> …` key insight or a below-note on this slide.** Anchors take no closing beat (2026-11-20): a `> …` here is not drawn as a Key Insight panel, and `lint:deck` flags it (`block-unsupported`). Put the takeaway on the content slide it sums up.
+- **A `> …` key insight or a below-note on this slide.** Anchors take no closing beat (2026-11-20): a `> …` here is not drawn as a Key Insight panel, and `lattice lint` flags it (`block-unsupported`). Put the takeaway on the content slide it sums up.
 
 #### When to use
 
@@ -670,7 +670,7 @@ Marks a topic WITHIN a section, where `divider` marks the boundary BETWEEN secti
 | `eyebrow` | a line of `inline code` | no | The section this topic sits in, as inline code. Set in the eyebrow voice (the heading face's italic), top-left. Usually the divider's own label — `Section 02 · Unit economics`. Leave it out and `lib/transformers/topic-track.js` DERIVES it from the deck — `02 · Unit economics`, the number the section rail lights and the name of the divider above — whenever the deck has two or more sections and the rail is not switched off (`progress-track: off`, `no-progress`). Yours always wins; write one to use words, a different label, or a language the figures do not need. |
 | `heading` | a `## ` heading | yes | The topic's name. Write it as a short noun phrase (`Payback`, `Cost to win`) — two to four words. It is also the label this topic contributes to every sibling slide's derived track, so a full sentence reads as a headline on this slide and overflows its column on the others. |
 | `claim` | a paragraph | no | One sentence of context under the name. In the default it supports the heading; under `fact` it becomes the slide's display line. |
-| `track` | a list | no | DERIVED, not authored — `lib/transformers/topic-track.js` builds it from the headings of every `topic` slide in this section and lights the current one. Override it with the `track` FIELD, never with a list: `<!-- @meta{track="Cost to win \| Lifetime value \| [Payback]"} -->` names the labels outright, pipe-separated, with the topic THIS slide is on in square brackets. Reach for it only where derivation cannot — labels shorter than the headings, or a section whose later topics are not written yet; an overridden slide then contributes no name to its siblings' tracks. Mark nothing and the scale draws with no column lit; mark twice and the first wins. A markdown list on a `topic` slide is NOT a track — it renders as content and the slide still derives its own, which `npm run lint:deck` flags. In the GALLERY every sample names its own track, because a gallery slide has no section around it and derivation needs one — the composition is identical either way. At the nine-topic ceiling a column is about a tenth of the slide and its inset halves, so a word the length of `Postmortems` still fits whole; a single word longer than that BREAKS — the track keeps its equal columns rather than letting one word widen them, which is the lesser of the two failures. Keep ceiling-count sections to short labels, or split the section. |
+| `track` | a list | no | DERIVED, not authored — `lib/transformers/topic-track.js` builds it from the headings of every `topic` slide in this section and lights the current one. Override it with the `track` FIELD, never with a list: `<!-- @meta{track="Cost to win \| Lifetime value \| [Payback]"} -->` names the labels outright, pipe-separated, with the topic THIS slide is on in square brackets. Reach for it only where derivation cannot — labels shorter than the headings, or a section whose later topics are not written yet; an overridden slide then contributes no name to its siblings' tracks. Mark nothing and the scale draws with no column lit; mark twice and the first wins. A markdown list on a `topic` slide is NOT a track — it renders as content and the slide still derives its own, which `lattice lint` flags. In the GALLERY every sample names its own track, because a gallery slide has no section around it and derivation needs one — the composition is identical either way. At the nine-topic ceiling a column is about a tenth of the slide and its inset halves, so a word the length of `Postmortems` still fits whole; a single word longer than that BREAKS — the track keeps its equal columns rather than letting one word widen them, which is the lesser of the two failures. Keep ceiling-count sections to short labels, or split the section. |
 | `basis` | a line of `inline code` | no | What the claim rests on — source, period, method. A trailing inline-code paragraph on a foot rule. Belongs with `fact`, where the slide asserts something; on the default the claim is supporting text and rarely needs provenance. |
 
 ##### Variant decision rule
@@ -684,10 +684,10 @@ Marks a topic WITHIN a section, where `divider` marks the boundary BETWEEN secti
 - **Expecting a track on a topic slide that sits before the deck's first `divider`.** The track is scoped to a section, and a section starts at a `divider` — any divider, `light` included, matching how the section progress rail counts. A topic slide with no divider above it renders as a single dark canvas — the band, the seam and the shelf reserve are all dropped, so it composes rather than reserving room for a track that is not there. It keeps the DEFAULT type hierarchy; it does NOT become `fact`.
 - **Reaching for `fact` and leaving the claim as a fragment or a label.** `fact` puts the claim at display size, so it must be a whole sentence that states something — and one sentence, not three. Start it with the number (`Fourteen months blended, …`) rather than bolding the figure; two typographic registers inside one display line is one too many.
 - **A long single-word topic name in a section at or near the nine-topic ceiling.** The track's columns are equal by construction, so at nine a word longer than about eleven characters breaks rather than widening its column (the gallery's stress slide sets `Postmortems`, which is at the edge and fits). Either shorten the name — the heading register is two to four short words anyway — or split the section, which is what a nine-topic section usually wants.
-- **Writing the override as a markdown list, the way it used to work.** A list on a `topic` slide is content now, not the track: the slide renders your list AND derives its own track below it. Move the labels into `<!-- @meta{track="Cost to win | Lifetime value | [Payback]"} -->` and delete the list. The bracketed label is the topic this slide is on — bold does nothing, and an override that marks none draws with no column lit. `npm run lint:deck` flags both shapes.
-- **Putting `track` on a `topic fact` slide.** `fact` is one flat canvas and drops the track, so the directive draws NOTHING there — and it still opts the slide out of derivation, which quietly removes this topic's name from every sibling's scale. Measured: a three-topic section whose `fact` slide carries `_track` leaves its two siblings showing a two-topic track. Drop the directive and the slide goes back to contributing its heading; drop `fact` if what you wanted was the scale. `npm run lint:deck` flags it.
+- **Writing the override as a markdown list, the way it used to work.** A list on a `topic` slide is content now, not the track: the slide renders your list AND derives its own track below it. Move the labels into `<!-- @meta{track="Cost to win | Lifetime value | [Payback]"} -->` and delete the list. The bracketed label is the topic this slide is on — bold does nothing, and an override that marks none draws with no column lit. `lattice lint` flags both shapes.
+- **Putting `track` on a `topic fact` slide.** `fact` is one flat canvas and drops the track, so the directive draws NOTHING there — and it still opts the slide out of derivation, which quietly removes this topic's name from every sibling's scale. Measured: a three-topic section whose `fact` slide carries `_track` leaves its two siblings showing a two-topic track. Drop the directive and the slide goes back to contributing its heading; drop `fact` if what you wanted was the scale. `lattice lint` flags it.
 - **Expecting the two-band composition under `color-mode: dark` or in a dark-mode export.** It flattens, and that is the whole anchor family's behavior rather than this component's quirk: the deck-wide `dark` canvas replaces a sovereign anchor's own field, so `divider` loses its spectrum rail and `title` and `closing` lose `--bg-inverse` in exactly the same way (measured in Chromium; the committed `divider.gallery.dark.pdf` shows it). The track still draws and still lights the current topic, so the slide keeps saying where you are — it says it on one flat field instead of across a cut. If you need the cut, that is light mode.
-- **A `> …` key insight or a below-note on this slide.** Anchors take no closing beat (2026-11-20): a `> …` here is not drawn as a Key Insight panel, and `lint:deck` flags it (`block-unsupported`). Put the takeaway on the content slide it sums up.
+- **A `> …` key insight or a below-note on this slide.** Anchors take no closing beat (2026-11-20): a `> …` here is not drawn as a Key Insight panel, and `lattice lint` flags it (`block-unsupported`). Put the takeaway on the content slide it sums up.
 
 #### When to use
 
@@ -777,7 +777,7 @@ Use to make one metric land. The number should be the headline — supporting te
 
 #### Agent contract
 
-**By venue** (`venue:`) its caption holds laptop ~36 · huddle ~24 · conference ~16 · hall ~12 words on a wide canvas. On a square canvas: laptop ~29 · huddle ~25 · conference ~18 · hall ~25. On a tall canvas: laptop ~44 · huddle ~32 · conference ~26 · hall ~24. On a strip canvas: laptop ~92 · huddle ~74 · conference ~62 · hall ~56. A 0 means that register has no room for its prose at that venue. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lint:deck` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured on the real slide by growing that slot until the page clips (`tools/calibrate-venue-prose.js`); `lint:deck` reads the same numbers.
+**By venue** (`venue:`) its caption holds laptop ~36 · huddle ~24 · conference ~16 · hall ~12 words on a wide canvas. On a square canvas: laptop ~29 · huddle ~25 · conference ~18 · hall ~25. On a tall canvas: laptop ~44 · huddle ~32 · conference ~26 · hall ~24. On a strip canvas: laptop ~92 · huddle ~74 · conference ~62 · hall ~56. A 0 means that register has no room for its prose at that venue. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lattice lint` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured on the real slide by growing that slot until the page clips (`tools/calibrate-venue-prose.js`); `lattice lint` reads the same numbers.
 
 ##### Slots
 
@@ -947,7 +947,7 @@ Use when a deck needs to introduce an ORDERED vocabulary — a maturity ladder, 
 
 **Density** aim ~14 words per item; past ~18 it reads as a wall of text — the description clause plus the trailing question, combined — not a sentence each.
 
-**By venue** (`venue:`, ~14 words each) it holds laptop ~6 · huddle ~5 · conference ~4 · hall ~2 items. At ~6 words each: 8 · 8 · 4 · 3. No venue goes past the Capacity max of 8, which holds in every room. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lint:deck` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
+**By venue** (`venue:`, ~14 words each) it holds laptop ~6 · huddle ~5 · conference ~4 · hall ~2 items. At ~6 words each: 8 · 8 · 4 · 3. No venue goes past the Capacity max of 8, which holds in every room. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lattice lint` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
 
 ##### Slots
 
@@ -1055,7 +1055,7 @@ Use to land a phrase verbatim — customer voice, expert claim, mission statemen
 
 - **Writing the attribution as a second line inside the blockquote (`> quote text` then `> — Person`) instead of a separate paragraph after it.** The attribution slot is the paragraph AFTER the blockquote, not inside it — written inside, it inherits the blockquote's large italic quotation styling instead of the smaller attribution treatment.
 - **Splitting the quotation across two paragraphs inside the blockquote.** The blockquote's opening/closing smart-quote glyphs decorate the blockquote as a whole, once — two paragraphs inside it both render at full quotation size with no visual distinction, instead of the single continuous quotation the layout expects.
-- **The attribution written over two paragraphs: the name, then the role on its own line.** Since 2026-11-20 the first paragraph after the quotation is the attribution and the second is the slide's below-note, so a role line on its own renders as a note (`lint:deck` warns: `quote-note`). Put the role on the attribution line, `— Jane Doe, Head of Product`; write a second paragraph only when it is a note.
+- **The attribution written over two paragraphs: the name, then the role on its own line.** Since 2026-11-20 the first paragraph after the quotation is the attribution and the second is the slide's below-note, so a role line on its own renders as a note (`lattice lint` warns: `quote-note`). Put the role on the attribution line, `— Jane Doe, Head of Product`; write a second paragraph only when it is a note.
 
 #### When to use
 
@@ -1135,7 +1135,7 @@ Use when one prominent element (a heading, a hero number, a pull-quote, a phase)
 
 **Density** aim ~16 words per item; past ~24 it reads as a wall of text — one finding per row, a sentence.
 
-**By venue** (`venue:`, ~16 words each) it holds laptop ~5 · huddle ~5 · conference ~4 · hall ~3 items. At ~6 words each: 8 · 7 · 6 · 6. The claim panel is judged by LINES, not words: under a one-line eyebrow and a two-line heading its lede holds laptop ~9 lines of ~40 characters · huddle ~7 lines of ~35 characters · conference ~6 lines of ~30 characters · hall ~4 lines of ~26 characters. With `proof`: laptop ~14 lines of ~43 characters · huddle ~12 lines of ~37 characters · conference ~10 lines of ~33 characters · hall ~8 lines of ~28 characters, less the lines an opening `*question*` takes. With `capstone`: laptop ~14 lines of ~43 characters · huddle ~12 lines of ~37 characters · conference ~10 lines of ~33 characters · hall ~8 lines of ~28 characters, less the lines an opening `*question*` takes. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lint:deck` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
+**By venue** (`venue:`, ~16 words each) it holds laptop ~5 · huddle ~5 · conference ~4 · hall ~3 items. At ~6 words each: 8 · 7 · 6 · 6. The claim panel is judged by LINES, not words: under a one-line eyebrow and a two-line heading its lede holds laptop ~9 lines of ~40 characters · huddle ~7 lines of ~35 characters · conference ~6 lines of ~30 characters · hall ~4 lines of ~26 characters. With `proof`: laptop ~14 lines of ~43 characters · huddle ~12 lines of ~37 characters · conference ~10 lines of ~33 characters · hall ~8 lines of ~28 characters, less the lines an opening `*question*` takes. With `capstone`: laptop ~14 lines of ~43 characters · huddle ~12 lines of ~37 characters · conference ~10 lines of ~33 characters · hall ~8 lines of ~28 characters, less the lines an opening `*question*` takes. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lattice lint` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
 
 ##### Slots
 
@@ -1587,7 +1587,7 @@ Use to show 'who owns what' across a process, scoring policy, or org chart. Two-
 
 **Density** aim ~12 words per item; past ~18 it reads as a wall of text — one short responsibility per row, not a job description.
 
-**By venue** (`venue:`, ~12 words each) it holds laptop ~7 · huddle ~6 · conference ~3 · hall ~3 items. At ~6 words each: 7 · 6 · 5 · 4. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lint:deck` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
+**By venue** (`venue:`, ~12 words each) it holds laptop ~7 · huddle ~6 · conference ~3 · hall ~3 items. At ~6 words each: 7 · 6 · 5 · 4. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lattice lint` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
 
 ##### Slots
 
@@ -1674,7 +1674,7 @@ Use as the second slide of any multi-section deck. Numbers are generated; author
 
 **Density** aim ~10 words per item; past ~16 it reads as a wall of text — a short agenda line, not a description.
 
-**By venue** (`venue:`, ~10 words each) it holds laptop ~6 · huddle ~6 · conference ~6 · hall ~5 items. At ~6 words each: 6 · 6 · 6 · 5. No venue goes past the Capacity max of 6, which holds in every room. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lint:deck` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
+**By venue** (`venue:`, ~10 words each) it holds laptop ~6 · huddle ~6 · conference ~6 · hall ~5 items. At ~6 words each: 6 · 6 · 6 · 5. No venue goes past the Capacity max of 6, which holds in every room. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lattice lint` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
 
 ##### Slots
 
@@ -1699,7 +1699,7 @@ Use as the second slide of any multi-section deck. Numbers are generated; author
 
 - **Second slide of the deck.** Right after the title, before the first section. Orients the audience and sets the cadence of what's coming.
 - **Three to six sections.** Sweet spot is four. Past six sections the list crowds and the audience stops counting. Roll up or split the deck.
-- **Let the dividers write it.** Write the agenda as a heading with no list and it fills itself: one numbered item per `divider` slide, named by the divider's heading (its closing period dropped), each with the page its section starts on. Placed inside a section, the same empty agenda also gets that section's `progress-N`. Front-matter `agenda:` sets the deck's style and turns the page numbers off (`agenda: circles no-pages`). Any list you write wins, so a hand-written agenda is never touched. With fewer than two dividers there is nothing to fill from, and `lint:deck` warns (`agenda-empty`).
+- **Let the dividers write it.** Write the agenda as a heading with no list and it fills itself: one numbered item per `divider` slide, named by the divider's heading (its closing period dropped), each with the page its section starts on. Placed inside a section, the same empty agenda also gets that section's `progress-N`. Front-matter `agenda:` sets the deck's style and turns the page numbers off (`agenda: circles no-pages`). Any list you write wins, so a hand-written agenda is never touched. With fewer than two dividers there is nothing to fill from, and `lattice lint` warns (`agenda-empty`).
 - **Reuse with progress variants.** Drop the same agenda between sections with `progress-N` to show how far through the deck the room is. Lightweight wayfinding.
 - **Pick a style, optionally with page refs.** The default `contents` reads as a contents page; add `circles` or `checks` to change the marker. On `contents`, end an item with an inline-code page ref — e.g. `` `p.15` `` — to print a right-aligned page number with a leader; omit it for just number + title.
 
@@ -1904,7 +1904,7 @@ Use when the audience needs to compare or scan a small set of options at a glanc
 
 **Density** aim ~15 words per item; past ~24 it reads as a wall of text — a card body is one short clause, not a paragraph.
 
-**By venue** (`venue:`, ~15 words each) it holds laptop ~4 · huddle ~4 · conference ~3 · hall ~2 items. At ~6 words each: 4 · 4 · 4 · 4. Ending in a `> …` callout (~15 words): 4 · 3 · 2 · 2. No venue goes past the Capacity max of 4, which holds in every room. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lint:deck` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
+**By venue** (`venue:`, ~15 words each) it holds laptop ~4 · huddle ~4 · conference ~3 · hall ~2 items. At ~6 words each: 4 · 4 · 4 · 4. Ending in a `> …` callout (~15 words): 4 · 3 · 2 · 2. No venue goes past the Capacity max of 4, which holds in every room. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lattice lint` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
 
 ##### Slots
 
@@ -2065,7 +2065,7 @@ Use when the items want vertical reading order — sequential exploration rather
 
 **Density** aim ~16 words per item; past ~26 it reads as a wall of text — a stacked card is a short paragraph at most.
 
-**By venue** (`venue:`, ~16 words each) it holds laptop ~4 · huddle ~3 · conference ~2 · hall ~2 items. At ~6 words each: 4 · 3 · 3 · 3. With `compact` (~16 words): 4 · 4 · 2 · 2. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lint:deck` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
+**By venue** (`venue:`, ~16 words each) it holds laptop ~4 · huddle ~3 · conference ~2 · hall ~2 items. At ~6 words each: 4 · 3 · 3 · 3. With `compact` (~16 words): 4 · 4 · 2 · 2. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lattice lint` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
 
 ##### Slots
 
@@ -2197,7 +2197,7 @@ Use for completion reports, readiness audits, or pre-flight checks. State marker
 
 **Density** aim ~10 words per item; past ~16 it reads as a wall of text — a short readiness line.
 
-**By venue** (`venue:`, ~10 words each) it holds laptop ~9 · huddle ~9 · conference ~9 · hall ~9 items. At ~6 words each: 9 · 9 · 9 · 9. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lint:deck` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
+**By venue** (`venue:`, ~10 words each) it holds laptop ~9 · huddle ~9 · conference ~9 · hall ~9 items. At ~6 words each: 9 · 9 · 9 · 9. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lattice lint` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
 
 ##### Slots
 
@@ -2281,7 +2281,7 @@ Use for jargon-heavy decks where the audience needs a reference page. The runtim
 
 **Density** aim ~16 words per item; past ~24 it reads as a wall of text — a term and a one-sentence definition.
 
-**By venue** (`venue:`, ~16 words each) it holds laptop ~9 · huddle ~4 · conference ~3 · hall ~3 items. At ~6 words each: 9 · 8 · 6 · 5. Under an eyebrow (~16 words): 8 · 4 · 3 · 2. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lint:deck` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
+**By venue** (`venue:`, ~16 words each) it holds laptop ~9 · huddle ~4 · conference ~3 · hall ~3 items. At ~6 words each: 9 · 8 · 6 · 5. Under an eyebrow (~16 words): 8 · 4 · 3 · 2. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lattice lint` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
 
 ##### Slots
 
@@ -2370,7 +2370,7 @@ Use for a small register of related items where each carries similar weight. Aut
 
 **Density** aim ~14 words per item; past ~22 it reads as a wall of text — one clause of body per part.
 
-**By venue** (`venue:`, ~14 words each) it holds laptop ~5 · huddle ~4 · conference ~4 · hall ~2 items. At ~6 words each: 5 · 4 · 4 · 3. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lint:deck` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
+**By venue** (`venue:`, ~14 words each) it holds laptop ~5 · huddle ~4 · conference ~4 · hall ~2 items. At ~6 words each: 5 · 4 · 4 · 3. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lattice lint` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
 
 ##### Slots
 
@@ -2405,7 +2405,7 @@ Use for a small register of related items where each carries similar weight. Aut
 
 - **More than five items.** Past five rows at 16:9 the looks lose scannability (cards and timeline past four). Escalate to list-tabular or split across slides.
 - **Ordered steps.** If sequence carries meaning, use list-steps or `list takeaway` over a `1.` list. inventory entries are parallel, of similar weight.
-- **An inline bold lead.** inventory reads the nested `- Lead` / `  - detail` shape that card-style components use. `- **Lead.** detail` on one line renders as one title run: bold is emphasis, never the entry name (`lint:deck --fix` rewrites it).
+- **An inline bold lead.** inventory reads the nested `- Lead` / `  - detail` shape that card-style components use. `- **Lead.** detail` on one line renders as one title run: bold is emphasis, never the entry name (`lattice lint --fix` rewrites it).
 - **Lopsided density.** Equalize the prose when one entry has three sentences and the rest have one — uneven density unbalances every look.
 
 #### Authoring
@@ -2546,7 +2546,7 @@ Use when the items are genuinely a flat list of one-line points. The default ren
 
 **Density** aim ~14 words per item; past ~20 it reads as a wall of text — one statement per line, not a paragraph.
 
-**By venue** (`venue:`, ~14 words each) it holds laptop ~6 · huddle ~6 · conference ~3 · hall ~3 items. At ~6 words each: 6 · 6 · 5 · 5. With `takeaway` (~14 words): 6 · 6 · 5 · 4. Ending in a `> …` callout (~14 words): 5 · 4 · 2 · 2. No venue goes past the Capacity max of 6, which holds in every room. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lint:deck` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
+**By venue** (`venue:`, ~14 words each) it holds laptop ~6 · huddle ~6 · conference ~3 · hall ~3 items. At ~6 words each: 6 · 6 · 5 · 5. With `takeaway` (~14 words): 6 · 6 · 5 · 4. Ending in a `> …` callout (~14 words): 5 · 4 · 2 · 2. No venue goes past the Capacity max of 6, which holds in every room. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lattice lint` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
 
 ##### Slots
 
@@ -2570,7 +2570,7 @@ Under a variant, a slot changes shape:
 
 ##### Common mistakes
 
-- **Combining `lettered`/`roman`/`bullet` with `takeaway`, or adding `numbered` to number a `-` list, expecting the counter to change.** `lettered`/`roman`/`bullet` only compose with `principles` (they swap ITS counter format). `numbered` was retired from `list` in W2: the `1.` marker numbers the rows in every register, so write `1.` instead. `lint:deck` warns on each (`list-modifier-inert`).
+- **Combining `lettered`/`roman`/`bullet` with `takeaway`, or adding `numbered` to number a `-` list, expecting the counter to change.** `lettered`/`roman`/`bullet` only compose with `principles` (they swap ITS counter format). `numbered` was retired from `list` in W2: the `1.` marker numbers the rows in every register, so write `1.` instead. `lattice lint` warns on each (`list-modifier-inert`).
 - **Picking `ol` or `ul` arbitrarily under the default/`takeaway` look, without regard to whether order matters.** In every register the list type is a real authoring signal: `1.` renders a leading number column implying sequence, and `-` doesn't (a dot under `principles`). Use `1.` only when the sequence is load-bearing.
 
 #### When to use
@@ -2719,7 +2719,7 @@ Use for compact reference tables: glossary-style entries, key/value pairs, specs
 
 **Density** aim ~12 words per item; past ~16 it reads as a wall of text — a short row label plus a clause.
 
-**By venue** (`venue:`, ~12 words each) it holds laptop ~6 · huddle ~6 · conference ~5 · hall ~3 items. At ~6 words each: 6 · 6 · 5 · 5. With `compact` (~12 words): 9 · 9 · 7 · 4. With `fixed` (~12 words): 4 · 4 · 3 · 2. Ending in a `> …` callout (~6 words): 5 · 4 · 4 · 3. Under an eyebrow (~12 words): 6 · 5 · 5 · 2. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lint:deck` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
+**By venue** (`venue:`, ~12 words each) it holds laptop ~6 · huddle ~6 · conference ~5 · hall ~3 items. At ~6 words each: 6 · 6 · 5 · 5. With `compact` (~12 words): 9 · 9 · 7 · 4. With `fixed` (~12 words): 4 · 4 · 3 · 2. Ending in a `> …` callout (~6 words): 5 · 4 · 4 · 3. Under an eyebrow (~12 words): 6 · 5 · 5 · 2. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lattice lint` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
 
 ##### Slots
 
@@ -3044,7 +3044,7 @@ Use for the credibility slide — the 'trusted by' / 'our funders' / 'participat
 
 #### Agent contract
 
-**By venue** (`venue:`, ~6 words each) it holds laptop ~8 · huddle ~8 · conference ~4 · hall ~4 items. With `dense` (~6 words): 12 · 12 · 12 · 6. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lint:deck` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
+**By venue** (`venue:`, ~6 words each) it holds laptop ~8 · huddle ~8 · conference ~4 · hall ~4 items. With `dense` (~6 words): 12 · 12 · 12 · 6. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lattice lint` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
 
 ##### Slots
 
@@ -3196,7 +3196,7 @@ Use to pre-empt the room: line up the three or four hardest questions the audien
 
 **Density** aim ~12 words per item; past ~16 it reads as a wall of text — a one-line question and a short answer.
 
-**By venue** (`venue:`, ~12 words each) it holds laptop ~4 · huddle ~4 · conference ~3 · hall ~3 items. At ~6 words each: 4 · 4 · 3 · 3. With `compact` (~12 words): 5 · 5 · 4 · 3. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lint:deck` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
+**By venue** (`venue:`, ~12 words each) it holds laptop ~4 · huddle ~4 · conference ~3 · hall ~3 items. At ~6 words each: 4 · 4 · 3 · 3. With `compact` (~12 words): 5 · 5 · 4 · 3. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lattice lint` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
 
 ##### Slots
 
@@ -3381,7 +3381,7 @@ Use for the people slide — 'meet the leaders', 'your account team', the QBR ro
 
 **Density** aim ~12 words per item; past ~14 it reads as a wall of text — one clause on what this person owns, not a paragraph — and the count includes the name and the image reference beside it, so about four of the allowance is fixed cost before a word of prose.
 
-**By venue** (`venue:`, ~12 words each) it holds laptop ~6 · huddle ~3 · conference ~3 · hall ~3 items. At ~6 words each: 8 · 6 · 6 · 3. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lint:deck` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
+**By venue** (`venue:`, ~12 words each) it holds laptop ~6 · huddle ~3 · conference ~3 · hall ~3 items. At ~6 words each: 8 · 6 · 6 · 3. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lattice lint` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
 
 ##### Slots
 
@@ -3612,7 +3612,7 @@ Use to weigh two approaches against each other in body text. Add the `chosen` or
 
 **Density** aim ~20 words per item; past ~32 it reads as a wall of text — each side's case in a sentence or two.
 
-**By venue** (`venue:`, ~20 words each) it holds laptop ~5 · huddle ~4 · conference ~3 · hall ~2 items. At ~6 words each: 9 · 8 · 6 · 5. With `vertical` (~20 words): 2 · 2 · 1 · 1. Ending in a `> …` callout (~20 words): 4 · 3 · 2 · 1. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lint:deck` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
+**By venue** (`venue:`, ~20 words each) it holds laptop ~5 · huddle ~4 · conference ~3 · hall ~2 items. At ~6 words each: 9 · 8 · 6 · 5. With `vertical` (~20 words): 2 · 2 · 1 · 1. Ending in a `> …` callout (~20 words): 4 · 3 · 2 · 1. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lattice lint` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
 
 ##### Slots
 
@@ -3842,7 +3842,7 @@ Use after a comparison slide to land the decision. The justifications render as 
 
 **Density** aim ~20 words per item; past ~32 it reads as a wall of text — each option's tradeoff in a sentence or two.
 
-**By venue** (`venue:`, ~20 words each) it holds laptop ~5 · huddle ~4 · conference ~3 · hall ~2 items. At ~6 words each: 10 · 9 · 7 · 5. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lint:deck` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
+**By venue** (`venue:`, ~20 words each) it holds laptop ~5 · huddle ~4 · conference ~3 · hall ~2 items. At ~6 words each: 10 · 9 · 7 · 5. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lattice lint` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
 
 ##### Slots
 
@@ -3860,7 +3860,7 @@ Use after a comparison slide to land the decision. The justifications render as 
 ##### Common mistakes
 
 - **Reordering justification cards, expecting their categorical accent color to travel with the same justification.** The accent color is assigned purely by card POSITION (an `nth-child` cycle through the categorical palette), not by content — reordering cards in the markdown reassigns colors; they don't follow the justification.
-- **Manually bolding the option name with `**…**`.** The lead auto-lifts to the engine's label (the corner-tag CSS keys off it). A wholly bolded lead renders the same as a plain one, so the bold is noise. A bold FIRST WORD followed by more text no longer makes that word the tag: the tag reads the whole line (`- **Build** in region` tags “Build in region”), which `lint:deck` reports as an error and `--fix` splits into `- Build` with the rest nested. Write the tag plain and short.
+- **Manually bolding the option name with `**…**`.** The lead auto-lifts to the engine's label (the corner-tag CSS keys off it). A wholly bolded lead renders the same as a plain one, so the bold is noise. A bold FIRST WORD followed by more text no longer makes that word the tag: the tag reads the whole line (`- **Build** in region` tags “Build in region”), which `lattice lint` reports as an error and `--fix` splits into `- Build` with the rest nested. Write the tag plain and short.
 
 #### When to use
 
@@ -3950,7 +3950,7 @@ Use for categorical 2×2 reasoning when the items are fixed and you control whic
 
 **Density** aim ~10 words per item; past ~16 it reads as a wall of text — a short label per quadrant cell.
 
-**By venue** (`venue:`, ~10 words each) it holds laptop ~4 · huddle ~4 · conference ~4 · hall ~4 items. At ~6 words each: 4 · 4 · 4 · 4. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lint:deck` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
+**By venue** (`venue:`, ~10 words each) it holds laptop ~4 · huddle ~4 · conference ~4 · hall ~4 items. At ~6 words each: 4 · 4 · 4 · 4. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lattice lint` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
 
 ##### Slots
 
@@ -4047,7 +4047,7 @@ Use for the plans / packages slide — two to four tiers compared on price and f
 
 **Capacity** ~3 items (over 4 overflows) — past that, table / split across slides. Two tiers read as a binary and four is the widest row that holds; past four the tiers narrow until a feature label wraps to three lines. A split run paces ONE tier per page and carries a derived “Option N of M · comparing …” signal, so the pages still read as one comparison (§0b connected members).
 
-**By venue** (`venue:`, ~12 words each) it holds laptop ~3 · huddle ~3 · conference ~3 · hall ~3 items. At ~6 words each: 3 · 3 · 3 · 3. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lint:deck` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
+**By venue** (`venue:`, ~12 words each) it holds laptop ~3 · huddle ~3 · conference ~3 · hall ~3 items. At ~6 words each: 3 · 3 · 3 · 3. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lattice lint` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
 
 ##### Slots
 
@@ -4194,7 +4194,7 @@ Use when an amendment's diff is the slide. The blockquote carries the redlined t
 
 #### Agent contract
 
-**By venue** (`venue:`) its redline holds laptop ~84+ · huddle ~84+ · conference ~72 · hall ~20 words on a wide canvas. With `annotated`: laptop ~84 · huddle ~84 · conference ~52 · hall ~12. With `three-col`: laptop ~60 · huddle ~44 · conference ~0 · hall ~0. With `split`: laptop ~60 · huddle ~52 · conference ~30 · hall ~10. With `stacked`: laptop ~84 · huddle ~72 · conference ~52 · hall ~0. On a square canvas: laptop ~92 · huddle ~68 · conference ~40 · hall ~23 (each register has its own row in the manifest). On a tall canvas: laptop ~34 · huddle ~29 · conference ~23 · hall ~18 (each register has its own row in the manifest). On a strip canvas: laptop ~92 · huddle ~80 · conference ~64 · hall ~56 (each register has its own row in the manifest). A 0 means that register has no room for its prose at that venue. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lint:deck` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured on the real slide by growing that slot until the page clips (`tools/calibrate-venue-prose.js`); `lint:deck` reads the same numbers.
+**By venue** (`venue:`) its redline holds laptop ~84+ · huddle ~84+ · conference ~72 · hall ~20 words on a wide canvas. With `annotated`: laptop ~84 · huddle ~84 · conference ~52 · hall ~12. With `three-col`: laptop ~60 · huddle ~44 · conference ~0 · hall ~0. With `split`: laptop ~60 · huddle ~52 · conference ~30 · hall ~10. With `stacked`: laptop ~84 · huddle ~72 · conference ~52 · hall ~0. On a square canvas: laptop ~92 · huddle ~68 · conference ~40 · hall ~23 (each register has its own row in the manifest). On a tall canvas: laptop ~34 · huddle ~29 · conference ~23 · hall ~18 (each register has its own row in the manifest). On a strip canvas: laptop ~92 · huddle ~80 · conference ~64 · hall ~56 (each register has its own row in the manifest). A 0 means that register has no room for its prose at that venue. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lattice lint` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured on the real slide by growing that slot until the page clips (`tools/calibrate-venue-prose.js`); `lattice lint` reads the same numbers.
 
 ##### Slots
 
@@ -4380,7 +4380,7 @@ Use when a decision frames a binary choice and the recommendation must be unambi
 
 **Density** aim ~14 words per item; past ~22 it reads as a wall of text — a terse point per line.
 
-**By venue** (`venue:`, ~14 words each) it holds laptop ~2 · huddle ~2 · conference ~2 · hall ~2 items. At ~6 words each: 2 · 2 · 2 · 2. No venue goes past the Capacity max of 2, which holds in every room. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lint:deck` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
+**By venue** (`venue:`, ~14 words each) it holds laptop ~2 · huddle ~2 · conference ~2 · hall ~2 items. At ~6 words each: 2 · 2 · 2 · 2. No venue goes past the Capacity max of 2, which holds in every room. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lattice lint` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
 
 ##### Slots
 
@@ -4527,7 +4527,7 @@ Use when the table IS the slide. A plain markdown table on any slide already get
 
 **Density** aim ~12 words per row; past ~18 it reads as a wall of text — a few words per cell.
 
-**By venue** (`venue:`, ~12 words each) it holds laptop ~8 · huddle ~8 · conference ~7 · hall ~3 rows. At ~6 words each: 8 · 8 · 7 · 6. No venue goes past the Capacity max of 8, which holds in every room. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lint:deck` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
+**By venue** (`venue:`, ~12 words each) it holds laptop ~8 · huddle ~8 · conference ~7 · hall ~3 rows. At ~6 words each: 8 · 8 · 7 · 6. No venue goes past the Capacity max of 8, which holds in every room. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lattice lint` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
 
 ##### Slots
 
@@ -4622,7 +4622,7 @@ Use to evaluate 2–4 options against the same set of criteria, with a check per
 
 **Density** aim ~12 words per item; past ~18 it reads as a wall of text — a verdict card is a label plus its criteria, not prose.
 
-**By venue** (`venue:`, ~12 words each) it holds laptop ~5 · huddle ~4 · conference ~4 · hall ~3 items. At ~6 words each: 5 · 5 · 5 · 4. No venue goes past the Capacity max of 5, which holds in every room. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lint:deck` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
+**By venue** (`venue:`, ~12 words each) it holds laptop ~5 · huddle ~4 · conference ~4 · hall ~3 items. At ~6 words each: 5 · 5 · 5 · 4. No venue goes past the Capacity max of 5, which holds in every room. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lattice lint` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
 
 ##### Slots
 
@@ -4728,7 +4728,7 @@ Use when the sequence is CIRCULAR: a natural cycle, a feedback loop, a recurring
 
 **Density** aim ~12 words per item; past ~18 it reads as a wall of text — a stage is a name plus one clause, not a paragraph.
 
-**By venue** (`venue:`, ~12 words each) it holds laptop ~5 · huddle ~5 · conference ~4 · hall ~3 items. At ~6 words each: 6 · 6 · 6 · 4. Ending in a `> …` callout (~12 words): 5 · 3 · 2 · 2. No venue goes past the Capacity max of 6, which holds in every room. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lint:deck` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
+**By venue** (`venue:`, ~12 words each) it holds laptop ~5 · huddle ~5 · conference ~4 · hall ~3 items. At ~6 words each: 6 · 6 · 6 · 4. Ending in a `> …` callout (~12 words): 5 · 3 · 2 · 2. No venue goes past the Capacity max of 6, which holds in every room. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lattice lint` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
 
 ##### Slots
 
@@ -4802,7 +4802,7 @@ Use for richer sequential processes where each step needs a paragraph rather tha
 
 **Density** aim ~14 words per item; past ~22 it reads as a wall of text — one sentence per step, not a paragraph. The strip gives every card the tallest card's height, so one long step tightens the whole row, and a body that outgrows the card spills past its bottom edge and is clipped at the stage.
 
-**By venue** (`venue:`, ~14 words each) it holds laptop ~5 · huddle ~4 · conference ~4 · hall ~3 items. At ~6 words each: 5 · 5 · 5 · 5. Ending in a `> …` callout (~14 words): 5 · 3 · 2 · 1. No venue goes past the Capacity max of 5, which holds in every room. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lint:deck` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
+**By venue** (`venue:`, ~14 words each) it holds laptop ~5 · huddle ~4 · conference ~4 · hall ~3 items. At ~6 words each: 5 · 5 · 5 · 5. Ending in a `> …` callout (~14 words): 5 · 3 · 2 · 1. No venue goes past the Capacity max of 5, which holds in every room. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lattice lint` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
 
 ##### Slots
 
@@ -4831,7 +4831,7 @@ Use for richer sequential processes where each step needs a paragraph rather tha
 ##### Common mistakes
 
 - **Writing `-` and expecting STEP numbers.** `1.` numbers the cards (STEP 01, the badge and its counter); `-` renders the same cards and connectors with no number tag. Use `-` only when the steps genuinely have no order.
-- **Writing a step's title and body on one line, e.g. `1. Freeze new integrations — two weeks before cutover, changes stop.`** The whole `1.` line is the step's title, so the sentence renders as one bold block with no body under it. Put the title on the `1.` line and the sentence on a nested line: `1. Freeze new integrations` then `   - Two weeks before cutover, changes stop.` `lint:deck` flags this (`list-steps-inline-body`) and `--fix` splits it. A whole sentence on the `1.` line with no nested body is flagged too, with no fix, because there is no point to split it at: write a short title and move the sentence under it.
+- **Writing a step's title and body on one line, e.g. `1. Freeze new integrations — two weeks before cutover, changes stop.`** The whole `1.` line is the step's title, so the sentence renders as one bold block with no body under it. Put the title on the `1.` line and the sentence on a nested line: `1. Freeze new integrations` then `   - Two weeks before cutover, changes stop.` `lattice lint` flags this (`list-steps-inline-body`) and `--fix` splits it. A whole sentence on the `1.` line with no nested body is flagged too, with no fix, because there is no point to split it at: write a short title and move the sentence under it.
 - **Deleting or reordering a step and not re-reading the other steps' prose for a stale reference to its old position (e.g. "as covered in step 3").** The STEP/PHASE/… badge is generated purely from a CSS `counter()` on the `ol` position — it renumbers automatically, but any prose that names a step by number does not.
 
 #### When to use
@@ -5138,7 +5138,7 @@ Use for KPI dashboards with status framing — current value, target, trend, att
 
 **Density** aim ~8 words per item; past ~14 it reads as a wall of text — a metric label, not a sentence.
 
-**By venue** (`venue:`, ~8 words each) it holds laptop ~3 · huddle ~3 · conference ~3 · hall ~2 items. At ~6 words each: 3 · 3 · 3 · 2. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lint:deck` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
+**By venue** (`venue:`, ~8 words each) it holds laptop ~3 · huddle ~3 · conference ~3 · hall ~2 items. At ~6 words each: 3 · 3 · 3 · 2. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lattice lint` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
 
 ##### Slots
 
@@ -5353,7 +5353,7 @@ Use for at-a-glance metric rows — quarterly results, headline KPIs. Each tile 
 
 **Density** aim ~8 words per item; past ~14 it reads as a wall of text — a metric label, not a sentence.
 
-**By venue** (`venue:`, ~8 words each) it holds laptop ~6 · huddle ~6 · conference ~4 · hall ~3 items. At ~6 words each: 6 · 6 · 6 · 3. No venue goes past the Capacity max of 6, which holds in every room. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lint:deck` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
+**By venue** (`venue:`, ~8 words each) it holds laptop ~6 · huddle ~6 · conference ~4 · hall ~3 items. At ~6 words each: 6 · 6 · 6 · 3. No venue goes past the Capacity max of 6, which holds in every room. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lattice lint` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
 
 ##### Slots
 
@@ -5449,7 +5449,7 @@ Use when several photographs make the argument together: a product line, a site,
 
 #### Agent contract
 
-**By venue** (`venue:`) its description holds laptop ~52 · huddle ~36 · conference ~30 · hall ~20 words on a wide canvas. On a square canvas: laptop ~144 · huddle ~108 · conference ~80 · hall ~46. On a tall canvas: laptop ~54 · huddle ~38 · conference ~28 · hall ~15. On a strip canvas: laptop ~120 · huddle ~88 · conference ~68 · hall ~46. A 0 means that register has no room for its prose at that venue. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lint:deck` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured on the real slide by growing that slot until the page clips (`tools/calibrate-venue-prose.js`); `lint:deck` reads the same numbers.
+**By venue** (`venue:`) its description holds laptop ~52 · huddle ~36 · conference ~30 · hall ~20 words on a wide canvas. On a square canvas: laptop ~144 · huddle ~108 · conference ~80 · hall ~46. On a tall canvas: laptop ~54 · huddle ~38 · conference ~28 · hall ~15. On a strip canvas: laptop ~120 · huddle ~88 · conference ~68 · hall ~46. A 0 means that register has no room for its prose at that venue. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lattice lint` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured on the real slide by growing that slot until the page clips (`tools/calibrate-venue-prose.js`); `lattice lint` reads the same numbers.
 
 ##### Slots
 
@@ -5650,7 +5650,7 @@ Use when a visual carries meaning on its own. You hand it any rectangle; the lay
 
 #### Agent contract
 
-**By venue** (`venue:`) its body holds laptop ~72 · huddle ~60 · conference ~44 · hall ~30 words on a wide canvas. With `split`: laptop ~72 · huddle ~60 · conference ~44 · hall ~24. With `mirror`: laptop ~72 · huddle ~60 · conference ~44 · hall ~24. On a square canvas: laptop ~78 · huddle ~60 · conference ~40 · hall ~28 (each register has its own row in the manifest). On a tall canvas: laptop ~22 · huddle ~10 · conference ~9 · hall ~4 (each register has its own row in the manifest). On a strip canvas: laptop ~54 · huddle ~34 · conference ~25 · hall ~15 (each register has its own row in the manifest). A 0 means that register has no room for its prose at that venue. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lint:deck` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured on the real slide by growing that slot until the page clips (`tools/calibrate-venue-prose.js`); `lint:deck` reads the same numbers.
+**By venue** (`venue:`) its body holds laptop ~72 · huddle ~60 · conference ~44 · hall ~30 words on a wide canvas. With `split`: laptop ~72 · huddle ~60 · conference ~44 · hall ~24. With `mirror`: laptop ~72 · huddle ~60 · conference ~44 · hall ~24. On a square canvas: laptop ~78 · huddle ~60 · conference ~40 · hall ~28 (each register has its own row in the manifest). On a tall canvas: laptop ~22 · huddle ~10 · conference ~9 · hall ~4 (each register has its own row in the manifest). On a strip canvas: laptop ~54 · huddle ~34 · conference ~25 · hall ~15 (each register has its own row in the manifest). A 0 means that register has no room for its prose at that venue. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lattice lint` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured on the real slide by growing that slot until the page clips (`tools/calibrate-venue-prose.js`); `lattice lint` reads the same numbers.
 
 ##### Slots
 
@@ -5676,7 +5676,7 @@ Use when a visual carries meaning on its own. You hand it any rectangle; the lay
 
 ##### Common mistakes
 
-- **Giving the photo a second lone picture, or putting Marp's side keywords in its alt (`![bg left](path)`).** The photo is the slide's ONE lone picture: `![A name](path "A longer description")` alone on its line, or `@image{path, title="…"}`. The slide places it on its panel, and `mirror` moves it to the left. A second lone picture, or a `![bg]` or record already on the slide, keeps the other picture in the text, and an `http:` address is not placed (use `https:`). `lint:deck --fix` rewrites an old `![bg …]` line into the picture and the slide's class.
+- **Giving the photo a second lone picture, or putting Marp's side keywords in its alt (`![bg left](path)`).** The photo is the slide's ONE lone picture: `![A name](path "A longer description")` alone on its line, or `@image{path, title="…"}`. The slide places it on its panel, and `mirror` moves it to the left. A second lone picture, or a `![bg]` or record already on the slide, keeps the other picture in the text, and an `http:` address is not placed (use `https:`). `lattice lint --fix` rewrites an old `![bg …]` line into the picture and the slide's class.
 - **Naming a composition class (`image full-bleed`, `image gallery`, …) reflexively instead of leaving it unset.** The composition RESOLVES from the photo's own aspect ratio plus the deck orientation — an explicit class always wins over the resolver, so naming one out of habit can force a crop (e.g. `full-bleed`'s full-bleed cover) that the auto-picked `clean`/`split` composition would have avoided.
 - **Adding a card control (`image-card-*`) to a `clean`, `split` or `gallery` slide.** Those compositions set the text beside the photo, not over it, so there is no card to move. The card controls act only on `full-bleed` and `statement` — name one of those first: `image full-bleed image-card-top-right image-card-sm`.
 
@@ -6339,8 +6339,8 @@ Use to put a YouTube / Vimeo / TikTok / Instagram video on a slide. Because the 
 
 ##### Common mistakes
 
-- **The clip is still a bare bullet, with `caption` and `poster` bullets beside it.** The bullet form is gone: the address comes only from your own `@video{…}` record, never from slide text. `lint:deck --fix` rewrites the bullets into the record (`video-bullet`).
-- **Writing a second `@video{…}` expecting a second clip or a contact-sheet grid.** The layout seats one clip; the first record on the slide is the one it lays out, and the second is drawn below it and runs off the slide. `lint:deck` says so (`video-extra-record`); give each clip its own slide.
+- **The clip is still a bare bullet, with `caption` and `poster` bullets beside it.** The bullet form is gone: the address comes only from your own `@video{…}` record, never from slide text. `lattice lint --fix` rewrites the bullets into the record (`video-bullet`).
+- **Writing a second `@video{…}` expecting a second clip or a contact-sheet grid.** The layout seats one clip; the first record on the slide is the one it lays out, and the second is drawn below it and runs off the slide. `lattice lint` says so (`video-extra-record`); give each clip its own slide.
 - **Reaching for the `video` slide just to show a clip inside other content.** A `@video{…}` record draws its poster on any slide, with the same frames, finishes and sizes as a picture. Use the `video` slide when the clip IS the slide: it seats the clip beside its heading and adds the `qr` code.
 - **The address holds `=` or `,` unquoted (`@video{https://youtu.be/x?t=90}`).** Quote it: `@video{"https://youtu.be/x?t=90"}`. Segno names the fix.
 
@@ -6759,7 +6759,7 @@ Use when the question is how big a loss to plan for: a reinsurance program's 1-i
 
 - Each point is `{return period, loss}`: the return period a number of years of at least 1, the loss any number Segno reads (`$410M`, `410`).
 - A curve's points are drawn in return-period order whatever the order written; a return period given twice in one curve keeps the first.
-- `lint:deck` names a point it cannot read (a thousands separator, `{1,000, $900M}`, is the commonest), a return period given twice in one curve, and a fifth curve.
+- `lattice lint` names a point it cannot read (a thousands separator, `{1,000, $900M}`, is the commonest), a return period given twice in one curve, and a fifth curve.
 
 #### When to use
 
@@ -7087,21 +7087,21 @@ Use for project plans with overlapping or staggered tasks. Each task is a bar on
 
 #### Agent contract
 
-**By venue** (`venue:`, ~6 words each) it holds laptop ~3 · huddle ~3 · conference ~3 · hall ~3 rows. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lint:deck` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
+**By venue** (`venue:`, ~6 words each) it holds laptop ~3 · huddle ~3 · conference ~3 · hall ~3 rows. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lattice lint` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
 
 ##### Slots
 
 | Slot | Write | Required | Description |
 |---|---|---|---|
 | `title` | a `## ` heading | yes | Slide heading naming the plan. |
-| `tasks` | a list | yes | Outer `li` per workstream LANE; nested bullets per TASK. A task is its name followed by trailing inline-code tokens, in any order. **Span or point:** `Q1..Q3` draws a bar (inclusive — `Q1..Q2` covers both quarters); a single point like `Q4` draws a milestone diamond. `..` is the ONLY span delimiter — a hyphen or en-dash is not recognized. **Time vocabulary:** ISO dates (`2026-03-15`), quarters (`Q1`, or year-qualified `2026 Q1`), or months (`Jan`, `2026 Jan`). One chart uses dates OR ordinals, never both. **Status (optional):** one of on-track / done / live / at-risk / warn / blocked / fail / pilot / decision / deferred — and that is the order the key emits them in, not an alphabetical list. It tints the bar and adds a chip to the key that appears under the chart. A task with NO status is a neutral bar, and when the chart already draws a key it adds a `no status` chip so the reader can tell it from `deferred`, which takes the same neutral ramp and is drawn hollow with a DASHED edge. The key is one centered row that does not wrap, so the EXTRA chip is DROPPED rather than pushed past the frame once the row is full. Only that extra chip is guarded — a chart declaring enough statuses runs its own key past the frame at ten in landscape and seven in portrait, which is a separate limit. Where the row fills depends on the label lengths and the frame, so it is a width, not a count: taking the ten status words in the emitted order above, the neutral chip still fits alongside eight of them in landscape and five in portrait. The bars still differ; only the label goes. **`after=Task name` (optional):** a dependency, validated but never drawn — it must name another task's exact label (case-insensitive) AND that task must itself carry a parseable span. Quote a name that holds a comma or `=` (`after="Plan, phase 2"`), and write two as a list (`after=[Design, Build]`). **`milestone` (optional):** forces the diamond when the point would otherwise read as a span. **The axis (optional)** — `[{Timeline, 2026 Q1..2026 Q4, today=Q3}]` above the H2, the bracketed list `quadrant`, `scatter` and `matrix-grid` use: the name, a `..` part that sets the window and overrides the derived axis, and `today=` for the now rule. It is lifted off the slide; a gantt draws no axis caption, so the name is not drawn. Without it the axis derives from the data. Every token is checked by `lint:deck`: retired delimiter, malformed span, unknown status, dangling or inverted `after=`. |
+| `tasks` | a list | yes | Outer `li` per workstream LANE; nested bullets per TASK. A task is its name followed by trailing inline-code tokens, in any order. **Span or point:** `Q1..Q3` draws a bar (inclusive — `Q1..Q2` covers both quarters); a single point like `Q4` draws a milestone diamond. `..` is the ONLY span delimiter — a hyphen or en-dash is not recognized. **Time vocabulary:** ISO dates (`2026-03-15`), quarters (`Q1`, or year-qualified `2026 Q1`), or months (`Jan`, `2026 Jan`). One chart uses dates OR ordinals, never both. **Status (optional):** one of on-track / done / live / at-risk / warn / blocked / fail / pilot / decision / deferred — and that is the order the key emits them in, not an alphabetical list. It tints the bar and adds a chip to the key that appears under the chart. A task with NO status is a neutral bar, and when the chart already draws a key it adds a `no status` chip so the reader can tell it from `deferred`, which takes the same neutral ramp and is drawn hollow with a DASHED edge. The key is one centered row that does not wrap, so the EXTRA chip is DROPPED rather than pushed past the frame once the row is full. Only that extra chip is guarded — a chart declaring enough statuses runs its own key past the frame at ten in landscape and seven in portrait, which is a separate limit. Where the row fills depends on the label lengths and the frame, so it is a width, not a count: taking the ten status words in the emitted order above, the neutral chip still fits alongside eight of them in landscape and five in portrait. The bars still differ; only the label goes. **`after=Task name` (optional):** a dependency, validated but never drawn — it must name another task's exact label (case-insensitive) AND that task must itself carry a parseable span. Quote a name that holds a comma or `=` (`after="Plan, phase 2"`), and write two as a list (`after=[Design, Build]`). **`milestone` (optional):** forces the diamond when the point would otherwise read as a span. **The axis (optional)** — `[{Timeline, 2026 Q1..2026 Q4, today=Q3}]` above the H2, the bracketed list `quadrant`, `scatter` and `matrix-grid` use: the name, a `..` part that sets the window and overrides the derived axis, and `today=` for the now rule. It is lifted off the slide; a gantt draws no axis caption, so the name is not drawn. Without it the axis derives from the data. Every token is checked by `lattice lint`: retired delimiter, malformed span, unknown status, dangling or inverted `after=`. |
 | `bars` | a list nested 1 level under an item | no | The tasks of a group, one nested `-` item each, with its span and status pills. |
 | `detail` | a list nested 2 levels under an item | no | Optional per-task reveal detail. A nested bullet under a TASK (one level deeper than the task) — plain prose: the owner, the blocker, the why — is captured as that task's detail rather than rendered on the bar. It drives two surfaces from one source: (1) on screen (Drawing Board present/practice/preview) the bar/milestone is tagged data-mark and the prose rides an inert `<template class="chart-detail">` the reveal layer shows in a popover on hover/tap, with the active bar lifted + glowing and the rest dimmed (gantt is reveal-only — no 3D tilt, which would skew the time axis); (2) the static PDF — the same detail folds into the slide's speaker note (`Task (span): item · item`) as a Marp-faithful comment. Renders nothing on the chart face, so a chart with no detail bullets is byte-identical. Must be a nested list item (`-` or `1.`), not a trailing inline-code token. |
 
 ##### Common mistakes
 
 - **Writing the detail prose as a trailing inline-code token instead of a nested bullet.** Detail must be a nested bullet ONE level deeper than the task, not a trailing `` `code` `` token — only a nested bullet drives the reveal popover and the speaker note; a trailing-token 'detail' is not recognized at all.
-- **Joining two dates with a hyphen or en-dash — `Q1-Q2`, `2026-01-01 – 2026-04-01`.** `..` is the only span delimiter. A hyphen is not read as a span, so the task falls back to a full-width muted placeholder and `lint:deck` flags the retired delimiter.
+- **Joining two dates with a hyphen or en-dash — `Q1-Q2`, `2026-01-01 – 2026-04-01`.** `..` is the only span delimiter. A hyphen is not read as a span, so the task falls back to a full-width muted placeholder and `lattice lint` flags the retired delimiter.
 - **Mixing date spans and quarter/month spans in one chart.** A chart resolves to ONE scale — epoch-days for dates, month-index for ordinals. Pick one vocabulary for every task in the chart; convert the odd one out rather than mixing.
 - **Pointing `after=` at a task that carries only a status and no span.** A task with no parseable span is never indexed, so `after=` naming it is flagged dangling even though its label is visibly on the slide. Give the referenced task a span, or drop the dependency.
 - **Expecting a status alone to place a task on the axis.** Status is a tint, not a position. A task with `done` and no span renders as a full-width muted placeholder — the shape that says 'this task has no schedule' — rather than being dropped silently.
@@ -7219,7 +7219,7 @@ Use when the question is 'where does this concentrate', not 'how do these compar
 - The band key is OPT-IN. Add `scale` to the slide and the chart names each of the five ramp bands by the range of values that band actually holds. It sits beside the grid on a wide slide and under it on a squarer one, whichever leaves the grid larger.
 - To name the bands yourself, write a label set in an inline-code span above the table: `[{1, Cold}, {3, Warm}, {5, Hot}]`. The KEY IS THE RAMP STEP, 1 through 5 — not a value from your data. Name only the steps that carry meaning; the rest keep their derived range.
 - The ramp is cut at the matrix's own quantiles, so which step a value lands in depends on the whole matrix. If a step you named carries no cells, its label is dropped and the description says so — check the rendered key rather than assuming step 2 is 'the second-smallest value'.
-- To point at one cell, add a callout with the callout plugin: a paragraph holding `@callout{{Onboarding change, row="Feb 2026", col=M2}}` in inline code under the table. `row=` and `col=` name the cell by its labels as the chart prints them; the short form `for=` takes its index counted row by row from 0 (`for=14`) or `Row/Column` (`for=Feb 2026/M2`). The label sits in a lane to the right of the grid or in a column under it, whichever leaves the grid larger at the slide's shape, and a marker ties it to its cell: the cell is ringed and carries a marker, and the same marker leads the label. A marker is one of six shapes (circle, square, triangle, diamond, hexagon, star) in a color, one shape per callout, with its number inside when the cell has room; on a grid whose values fill their cells the shape goes alone. No line crosses the grid, and a marker goes only where it covers no printed number or name: whole inside the cell's top-left corner, or as a badge just outside it, the same place and size for every marker on the chart. The pill's words pick the marker (`{…, tag, c4}` is a square in `c4`); it is sized from the cell and never larger than its copy in the lane. A callout row is styled like a key row: its marker is the key's swatch size, and its words take the key's typeface, weight and size. At most six callouts draw on one chart; the rest are listed as not drawn and `lint:deck` warns. `detail="…"` joins the cell's card and the speaker note. Several callouts go in a list, `@callout{[{A, for=…}, {B, for=…}]}`. A lane beside the grid takes at most a quarter of the figure's width; a column under it takes none. `callout: off` in the front matter (or `no-callout` on the slide) hides callouts; `with-callout` brings a slide's back. A pre-split `@legend{…}` span still draws. Contract: `lib/plugins/callout/callout.docs.md`.
+- To point at one cell, add a callout with the callout plugin: a paragraph holding `@callout{{Onboarding change, row="Feb 2026", col=M2}}` in inline code under the table. `row=` and `col=` name the cell by its labels as the chart prints them; the short form `for=` takes its index counted row by row from 0 (`for=14`) or `Row/Column` (`for=Feb 2026/M2`). The label sits in a lane to the right of the grid or in a column under it, whichever leaves the grid larger at the slide's shape, and a marker ties it to its cell: the cell is ringed and carries a marker, and the same marker leads the label. A marker is one of six shapes (circle, square, triangle, diamond, hexagon, star) in a color, one shape per callout, with its number inside when the cell has room; on a grid whose values fill their cells the shape goes alone. No line crosses the grid, and a marker goes only where it covers no printed number or name: whole inside the cell's top-left corner, or as a badge just outside it, the same place and size for every marker on the chart. The pill's words pick the marker (`{…, tag, c4}` is a square in `c4`); it is sized from the cell and never larger than its copy in the lane. A callout row is styled like a key row: its marker is the key's swatch size, and its words take the key's typeface, weight and size. At most six callouts draw on one chart; the rest are listed as not drawn and `lattice lint` warns. `detail="…"` joins the cell's card and the speaker note. Several callouts go in a list, `@callout{[{A, for=…}, {B, for=…}]}`. A lane beside the grid takes at most a quarter of the figure's width; a column under it takes none. `callout: off` in the front matter (or `no-callout` on the slide) hides callouts; `with-callout` brings a slide's back. A pre-split `@legend{…}` span still draws. Contract: `lib/plugins/callout/callout.docs.md`.
 - A cell, a column and a row can carry a description, written `{> prose}` in a code span. After a cell's value it describes the cell — `| Jan | 100 | 62 `{> dipped after onboarding}` |` — and shows on hover on the live surfaces, folds into the slide's speaker note for print, and never changes the value. A description on an empty cell is kept, and the cell stays unmeasured. In a header cell it describes the column (`M1 `{> the second month}``), and a column whose header is only `` `{>}` `` holds one plain-text description per row; that column is no data column and is taken out before the 12-column cap. Column and row descriptions are spoken and joined to the chart's text description. The prose runs to the first `}` (a comma, `=` or quote in it is prose; write `\}` for a brace); a `|` in it must be written `\|` in a table. The older `note=dipped` annotation still reads and is rewritten with the other old spellings in phase 4.
 
 #### When to use
@@ -7324,7 +7324,7 @@ Use when the question is how a quantity is spread: annual losses, claim sizes, d
 |---|---|---|---|
 | `title` | a `## ` heading | yes | Slide heading — say what the shape shows ('Most years stay under $10M; one in thirty tops $100M'), not 'Loss histogram'. |
 | `axes` | a line of `inline code` | no | Optional axis line, as ONE bracketed list in its own paragraph ABOVE the heading: x first, then y — `[{Annual loss, $1M..$250M, log}, {Share of years}]`. The x member is `{name, min..max, log}`: the domain is optional and derives from the bands, and `log` draws a log scale, which needs every band edge above zero. The y member is only a name; a histogram prints its values on the bars, not on a value axis. The paragraph is consumed and painted on the axes. Same idiom as `scatter` and `quadrant`. |
-| `bands` | a list | yes | One li per band, in order along the axis: a range pill and a value pill, in either order — `` `$1M..$10M` `55%` ``. `..` is the only range delimiter. Optional lead text names the band (`Attritional `$0..$5M` `61%``); without it the band is named by its range. Bands should join end to end: a gap draws as empty space and an overlap draws two bars over the same stretch, and `lint:deck` names both. |
+| `bands` | a list | yes | One li per band, in order along the axis: a range pill and a value pill, in either order — `` `$1M..$10M` `55%` ``. `..` is the only range delimiter. Optional lead text names the band (`Attritional `$0..$5M` `61%``); without it the band is named by its range. Bands should join end to end: a gap draws as empty space and an overlap draws two bars over the same stretch, and `lattice lint` names both. |
 | `detail` | a list nested 1 level under an item | no | Optional nested sublist under a band. It opens on hover or tap in Present, and folds into the speaker note in the PDF. |
 
 ##### Common mistakes
@@ -7334,8 +7334,8 @@ Use when the question is how a quantity is spread: annual losses, claim sizes, d
 ##### Data shape
 
 - Each row is a band `a..b`, with b above a, and a value. A row without both, or a band that does not climb (`$10M..$1M`), is left out.
-- A value below zero draws with no height, because an area cannot be negative; `lint:deck` warns. For signed values use `bar`.
-- `log` needs the whole axis above zero, the bands and any axis domain; otherwise the chart draws a linear axis, and `lint:deck` says so.
+- A value below zero draws with no height, because an area cannot be negative; `lattice lint` warns. For signed values use `bar`.
+- `log` needs the whole axis above zero, the bands and any axis domain; otherwise the chart draws a linear axis, and `lattice lint` says so.
 
 #### When to use
 
@@ -7626,7 +7626,7 @@ Use when a process or experience needs charting as a horizontal sequence of mome
 
 #### Agent contract
 
-**By venue** (`venue:`, ~6 words each) it holds laptop ~6+ · huddle ~6+ · conference ~3 · hall ~2 items. A `+` means the rig tried that many and the slide still fit. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lint:deck` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
+**By venue** (`venue:`, ~6 words each) it holds laptop ~6+ · huddle ~6+ · conference ~3 · hall ~2 items. A `+` means the rig tried that many and the slide still fit. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lattice lint` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
 
 ##### Slots
 
@@ -7647,7 +7647,7 @@ Use when a process or experience needs charting as a horizontal sequence of mome
 
 ##### Common mistakes
 
-- **Keying a middle step in a label set, e.g. `[{3, Neutral}]`.** Only the two POLES are keyable — `1` and `5`. The steps between show their number, which IS the scale; a word on step 3 would compete with the number beside it. `lint:deck` says so, quoting the manifest's own reason.
+- **Keying a middle step in a label set, e.g. `[{3, Neutral}]`.** Only the two POLES are keyable — `1` and `5`. The steps between show their number, which IS the scale; a word on step 3 would compete with the number beside it. `lattice lint` says so, quoting the manifest's own reason.
 - **Treating the mood scale as if 1 were best instead of worst.** The mood scale runs 1 (worst) to 5 (best) — authoring it inverted flips heatmap tinting and the curve variant's trend direction.
 - **Assuming an omitted `mood=` leaves the task unplotted.** Omitting `mood=` silently defaults the task to a neutral mood of 3 — it still plots normally under every variant, just without a deliberate score. Always give an explicit `mood=` so the chart reflects real affect instead of a silent default.
 
@@ -7810,7 +7810,7 @@ Use for status snapshots: what's in each lane (todo/doing/done or similar). Each
 
 **Density** aim ~8 words per item; past ~14 it reads as a wall of text — a terse card title.
 
-**By venue** (`venue:`, ~19 words each) it holds laptop ~4 · huddle ~3 · conference ~3 · hall ~2 items. At ~15 words each: 5 · 4 · 4 · 3. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lint:deck` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
+**By venue** (`venue:`, ~19 words each) it holds laptop ~4 · huddle ~3 · conference ~3 · hall ~2 items. At ~15 words each: 5 · 4 · 4 · 3. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lattice lint` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
 
 ##### Slots
 
@@ -8153,7 +8153,7 @@ Use when the story is geographic — program reach, service territories, where t
 
 ##### Common mistakes
 
-- **Assuming an unresolved region name is silently dropped.** An unmatched region name isn't silently dropped or fatal — it surfaces as a muted '?' row in the legend and is stamped on the figure, AND `npm run lint:deck` flags it explicitly (an `unknown-map-region` warning naming the region). Fix the spelling; the lint output tells you which name didn't resolve.
+- **Assuming an unresolved region name is silently dropped.** An unmatched region name isn't silently dropped or fatal — it surfaces as a muted '?' row in the legend and is stamped on the figure, AND `lattice lint` flags it explicitly (an `unknown-map-region` warning naming the region). Fix the spelling; the lint output tells you which name didn't resolve.
 - **Using `highlight` with numeric-looking trailing values, expecting a color ramp.** Under `highlight`, the trailing value is just an optional legend LABEL, not a magnitude — it doesn't drive a color ramp the way it does under the default choropleth; a numeric string there is treated as a category label, not a number.
 
 ##### Data shape
@@ -8323,14 +8323,14 @@ Use for a rubric where BOTH axes are ordered categories (a depth ladder × a rea
 
 #### Agent contract
 
-**By venue** (`venue:`, ~6 words each) it holds laptop ~7 · huddle ~4 · conference ~3 · hall ~2 rows. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lint:deck` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
+**By venue** (`venue:`, ~6 words each) it holds laptop ~7 · huddle ~4 · conference ~3 · hall ~2 rows. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lattice lint` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
 
 ##### Slots
 
 | Slot | Write | Required | Description |
 |---|---|---|---|
 | `heading` | a `## ` heading | yes | Slide heading naming the rubric. |
-| `eyebrow` | a line of `inline code` | no | OPTIONAL axis labels: ONE bracketed list in its own paragraph ABOVE the table — `` `[Wider reach, Deeper cognition]` ``. The first member names the column (reach) axis and renders centered above the grid; the second names the row (depth) axis and renders rotated along its left edge — except on a portrait, 9:16 or phone box, where it lies flat above the column title (and wraps if it is long), so the columns get the edge's width. Double quotes are optional and protect a comma inside a name — `["Reach, net", Depth]` is two axes, and a stray `]` right after a quoted name closes the list early (`lint:deck` warns, `bracket-list-closed-early`). Direction arrows are GENERATED — write only the names. Omit the paragraph entirely and the grid renders with no axis labels. A paragraph that is not a bracketed list is an ordinary eyebrow/subtitle and is left alone. |
+| `eyebrow` | a line of `inline code` | no | OPTIONAL axis labels: ONE bracketed list in its own paragraph ABOVE the table — `` `[Wider reach, Deeper cognition]` ``. The first member names the column (reach) axis and renders centered above the grid; the second names the row (depth) axis and renders rotated along its left edge — except on a portrait, 9:16 or phone box, where it lies flat above the column title (and wraps if it is long), so the columns get the edge's width. Double quotes are optional and protect a comma inside a name — `["Reach, net", Depth]` is two axes, and a stray `]` right after a quoted name closes the list early (`lattice lint` warns, `bracket-list-closed-early`). Direction arrows are GENERATED — write only the names. Omit the paragraph entirely and the grid renders with no axis labels. A paragraph that is not a bracketed list is an ordinary eyebrow/subtitle and is left alone. |
 | `subtitle` | a paragraph | no | One supporting sentence under the heading, framing how to read the grid. |
 | `matrix` | a table | yes | Markdown table — the header row is the reach/scope axis, the first column of each body row is the category axis. Cells use the positional grammar ([x] / [-] / [ ]); a filled cell's trailing text is its label. |
 | `key` | a line of `inline code` | no | OPTIONAL label set renaming the cell key: `[{[-], within reach}, {[ ], out of band}]`, one bracketed list in its own paragraph BELOW the table. POSITION is what distinguishes it from the axis — the two are the same shape, so a list above the table names the axes and a list below it renames the key. TWO shapes are keyable — `[-]` and `[ ]`. `[x]` is deliberately NOT: a filled cell's own trailing text IS its label (`[x] Senior`), so the shape has no general name and a row reading 'filled' would repeat on every slide what the cell already says better. Naming a subset is the normal case; the rest keep the defaults declared in this manifest's `labelSet`. |
@@ -8339,7 +8339,7 @@ Use for a rubric where BOTH axes are ordered categories (a depth ladder × a rea
 ##### Common mistakes
 
 - **Authoring `[x]` with no trailing label, e.g. `| [x] |` alone.** A filled cell's text IS the row's title at that reach — `[x] Senior`, not a bare marker. An unlabeled filled cell renders as an empty colored box.
-- **Keying `[x]` in a label set.** `[x]` is deliberately not keyable: a filled cell's own trailing text IS its label (`[x] Senior`), so the shape has no general name and a key row reading 'filled' would repeat on every slide what the cell already says better. Key `[-]` and `[ ]`, the two shapes a reader genuinely cannot infer. `lint:deck` says this back to you, quoting the manifest's own reason.
+- **Keying `[x]` in a label set.** `[x]` is deliberately not keyable: a filled cell's own trailing text IS its label (`[x] Senior`), so the shape has no general name and a key row reading 'filled' would repeat on every slide what the cell already says better. Key `[-]` and `[ ]`, the two shapes a reader genuinely cannot infer. `lattice lint` says this back to you, quoting the manifest's own reason.
 - **Writing the label set ABOVE the table, where the axis lives.** The axis and the key are the SAME shape — a bracketed list — so position is the only thing that tells them apart. A list ABOVE the table names the axes; a list BELOW it renames the key. Put it above and your key becomes an axis label reading 'within reach ▶'.
 
 ##### Data shape
@@ -8547,7 +8547,7 @@ Use for status-tracking across multiple parallel items (project readiness, OKR p
 
 #### Agent contract
 
-**By venue** (`venue:`, ~6 words each) it holds laptop ~9+ · huddle ~6 · conference ~5 · hall ~4 rows. A `+` means the rig tried that many and the slide still fit. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lint:deck` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
+**By venue** (`venue:`, ~6 words each) it holds laptop ~9+ · huddle ~6 · conference ~5 · hall ~4 rows. A `+` means the rig tried that many and the slide still fit. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lattice lint` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
 
 ##### Slots
 
@@ -8640,7 +8640,7 @@ Use to position items by two numeric attributes (cost × value, effort × impact
 | Slot | Write | Required | Description |
 |---|---|---|---|
 | `title` | a `## ` heading | yes | Slide heading framing the analysis. |
-| `axes` | a line of `inline code` | no | Optional axes, as ONE bracketed list in its own paragraph ABOVE the chart list — x first, then y: `[{Effort, 0..10}, {Reach, 0..100}]`. Each member is `{name, min..max, threshold}`; the domain and threshold are optional and derive from the data when absent. The paragraph is consumed and painted on the axes, so it never prints twice. Double quotes are optional and protect a comma inside a name; a stray `]` right after a quoted name closes the list early, and `lint:deck` warns (`bracket-list-closed-early`). A paragraph that is not a bracketed list is the ordinary chart eyebrow and is left alone. Same idiom as `scatter` and `matrix-grid`. |
+| `axes` | a line of `inline code` | no | Optional axes, as ONE bracketed list in its own paragraph ABOVE the chart list — x first, then y: `[{Effort, 0..10}, {Reach, 0..100}]`. Each member is `{name, min..max, threshold}`; the domain and threshold are optional and derive from the data when absent. The paragraph is consumed and painted on the axes, so it never prints twice. Double quotes are optional and protect a comma inside a name; a stray `]` right after a quoted name closes the list early, and `lattice lint` warns (`bracket-list-closed-early`). A paragraph that is not a bracketed list is the ordinary chart eyebrow and is left alone. Same idiom as `scatter` and `matrix-grid`. |
 | `items` | a list nested 1 level under an item | yes | One li per item, nested under the group it belongs to (`- Quick Wins` / `  - Weekly digest `{2, 82}``): its label, then one point record, `{x, y}` or `{x, y, size=n}`. The group is a top-level li that holds items and draws no mark of its own, so a `>` under it describes nothing (lint `chart-row-quote-unread`); a `>` under an item is that point's description. |
 | `detail` | a list nested 2 levels under an item | no | Optional 3rd-level nested sublist under an item (the point is an inline record, so this level is free). Drives two surfaces from one source (shared with pie/funnel/map via the chart-family mark-detail substrate): (1) Present/Practice — the kernel tags the item's `<circle>`/bubble with `data-mark` (a stable global index across all variants) and emits the sublist as an inert `<template class="chart-detail">` the reveal layer reads; (2) the static PDF — the same detail is folded into the slide's speaker note (`Label: item · item`) as a Marp-faithful comment that notes-core lifts into the per-slide note channel. The note rides the existing channel, so the chart pixels stay byte-identical. A quadrant with no sublists emits no note and is unchanged. |
 
@@ -8662,7 +8662,7 @@ Use to position items by two numeric attributes (cost × value, effort × impact
 ##### Data shape
 
 - An item is ONE inline-code point — `Label — {x, y}` as `` `{3, 70}` ``, or `` `{3, 70, size=2.4}` `` under `bubble` — EXCEPT `trail`, which needs TWO points (`` `{5, 60}` `` `` `{3, 78}` ``, from-position then to-position); splitting a non-`trail` item's coordinates into two chips silently zeroes the second axis instead of erroring.
-- The axis list is not just a label — a member's domain SETS the scale (`{Effort, 0..10}` fixes it instead of deriving it from the data), and its optional third part is that axis's threshold, which `threshold` draws as a cutoff line (`[{Effort, 0..10, 5}, {Reach, 0..100, 50}]`); omit either and the chart falls back to a data-derived scale / a midpoint threshold. The retired arrow eyebrow (`Effort 0–10 → Reach 0–100`) now renders as a plain eyebrow — `lint:deck` flags it and rewrites it.
+- The axis list is not just a label — a member's domain SETS the scale (`{Effort, 0..10}` fixes it instead of deriving it from the data), and its optional third part is that axis's threshold, which `threshold` draws as a cutoff line (`[{Effort, 0..10, 5}, {Reach, 0..100, 50}]`); omit either and the chart falls back to a data-derived scale / a midpoint threshold. The retired arrow eyebrow (`Effort 0–10 → Reach 0–100`) now renders as a plain eyebrow — `lattice lint` flags it and rewrites it.
 
 #### When to use
 
@@ -9269,7 +9269,7 @@ Use to show what ships in each phase across multiple parallel workstreams. Cells
 
 **Capacity** ~4 columns (over 5 overflows) — past that, split across slides. Columns INCLUDING the leading workstream label column, so 4 = three phases. Past four phases the landscape grid crushes; at portrait the horizons cards paginate instead (one card per page since #2016 — the four-page budget it used to name is gone).
 
-**By venue** (`venue:`, ~12 words each) it holds laptop ~5 · huddle ~5 · conference ~5 · hall ~5 columns. No venue goes past the Capacity max of 5, which holds in every room. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lint:deck` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
+**By venue** (`venue:`, ~12 words each) it holds laptop ~5 · huddle ~5 · conference ~5 · hall ~5 columns. No venue goes past the Capacity max of 5, which holds in every room. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lattice lint` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
 
 ##### Slots
 
@@ -9291,7 +9291,7 @@ Use to show what ships in each phase across multiple parallel workstreams. Cells
 
 - **Writing the deliverable text before the state marker in a cell.** Each cell must LEAD with the state marker (`[x] Shipped item`), not follow it — a marker placed after the text isn't recognized as the cell's state.
 - **Keying a label set on the state NAME rather than the marker.** `[{shipped, Enacted}]` binds to nothing and the row is dropped. A key is the marker exactly as a cell spells it — `[x]`, `[-]`, `[!]`, `[?]`, `[ ]`, `[/]` — brackets included. The brackets are load-bearing: a bare space key collapses to empty under the parser's whitespace tidy and would take the `[ ]` row with it.
-- **Naming a state the grid does not carry.** A key row for a marker no cell uses would point at nothing, so it is dropped. `lint:deck` names the key when that happens — the rendered key is not the place to discover it.
+- **Naming a state the grid does not carry.** A key row for a marker no cell uses would point at nothing, so it is dropped. `lattice lint` names the key when that happens — the rendered key is not the place to discover it.
 
 ##### Data shape
 
@@ -9301,7 +9301,7 @@ Use to show what ships in each phase across multiple parallel workstreams. Cells
 
 - **Phased delivery across workstreams.** When the question is what each team ships in each phase. Workstreams down the side, phases across the top, deliverables in the cells — the whole plan reads in one glance.
 - **State markers are the second channel.** Every cell can lead with `[x]` shipped, `[-]` in flight, `[!]` missed, `[?]` uncertain, `[ ]` planned, or `[/]` out of scope. The audience sees both 'what' and 'how it's going' without a separate status slide. A status key is emitted automatically below the grid for the markers present (suppressed only on the `status` variant, which already labels every cell).
-- **The key's words are a DEFAULT, not a fixed vocabulary.** 'Shipped' is right for a product plan and wrong for a legislative one. Write a label set above the grid — `` `[{[x], Enacted}, {[-], In committee}]` `` — and those states are renamed; the ones you do not name keep theirs. The key is the MARKER you already type in a cell, brackets included. The defaults are declared in this manifest's `labelSet`, which is also what `lint:deck` checks your keys against, so a key that would be dropped is reported before you render.
+- **The key's words are a DEFAULT, not a fixed vocabulary.** 'Shipped' is right for a product plan and wrong for a legislative one. Write a label set above the grid — `` `[{[x], Enacted}, {[-], In committee}]` `` — and those states are renamed; the ones you do not name keep theirs. The key is the MARKER you already type in a cell, brackets included. The defaults are declared in this manifest's `labelSet`, which is also what `lattice lint` checks your keys against, so a key that would be dropped is reported before you render.
 - **Phase headers carry meta pills.** Append `` `Q2 2026` `` to a phase header and the renderer anchors a meta pill on the right of the column. Use it for date, owner, or status tags that frame the phase.
 
 #### When NOT to use
@@ -9451,7 +9451,7 @@ Use when the argument is that two measures move together (or against each other)
 | Slot | Write | Required | Description |
 |---|---|---|---|
 | `title` | a `## ` heading | yes | Slide heading — name the relationship the dots show, not the chart type. |
-| `axes` | a line of `inline code` | yes | The axis captions, as ONE bracketed list in its own paragraph ABOVE the points — x first, then y; a THIRD member names the bubble size measure. The paragraph is consumed and painted on the axes, so it never prints twice. Double quotes are optional and protect a comma inside a name; a stray `]` right after a quoted name closes the list early, and `lint:deck` warns (`bracket-list-closed-early`). A paragraph that is not a bracketed list is the ordinary chart eyebrow and is left alone, so a slide can carry both. Same idiom as `matrix-grid`. |
+| `axes` | a line of `inline code` | yes | The axis captions, as ONE bracketed list in its own paragraph ABOVE the points — x first, then y; a THIRD member names the bubble size measure. The paragraph is consumed and painted on the axes, so it never prints twice. Double quotes are optional and protect a comma inside a name; a stray `]` right after a quoted name closes the list early, and `lattice lint` warns (`bracket-list-closed-early`). A paragraph that is not a bracketed list is the ordinary chart eyebrow and is left alone, so a slide can carry both. Same idiom as `matrix-grid`. |
 | `points` | a list | yes | One li per entity: the name, then ONE point pill — ``Atlas `{$420k, 18%}` ``. Its first number is x, the second y; a named size (`{$420k, 18%, size=140}`) sizes the dot under `bubble`. Magnitude suffixes are scale (`1.2M` is 1 200 000) and the affix every value agrees on is carried onto that axis, so a series authored in `$` gets a `$` axis. |
 | `detail` | a list nested 1 level under an item | no | Optional nested sublist under a point. Drives two surfaces from one source (shared with pie/funnel/quadrant via the chart-family mark-detail substrate): the Present-mode reveal popover keyed on the dot's `data-mark`, and the PDF speaker note. Renders nowhere on the chart face — a scatter with detail bullets is pixel-identical to one without. |
 
@@ -9927,7 +9927,7 @@ Use to show a finite-state machine — the discrete states a system can be in an
 
 ##### Common mistakes
 
-- **Targeting a state by its number (`- -approve-> 4`) the way v1 did.** A transition names its target state by its text: `- -approve-> Approved`. A number is read as a new state named "4", and `lint:deck` warns when a new name looks like an existing one.
+- **Targeting a state by its number (`- -approve-> 4`) the way v1 did.** A transition names its target state by its text: `- -approve-> Approved`. A number is read as a new state named "4", and `lattice lint` warns when a new name looks like an existing one.
 - **Writing a note as a sub-bullet under a state.** A sub-item that starts with a name is a MEMBER state and makes its parent a composite. A note is a `>` blockquote under the state, which is hidden detail shown on hover and in the speaker notes.
 
 #### When to use
@@ -10142,7 +10142,7 @@ Use for milestone history or annotated timelines. Each event sits on a left-to-r
 
 **Density** aim ~16 words per item; past ~24 it reads as a wall of text — one stage in a sentence.
 
-**By venue** (`venue:`, ~16 words each) it holds laptop ~7 · huddle ~6 · conference ~3 · hall ~3 items. At ~6 words each: 9 · 8 · 6 · 5. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lint:deck` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
+**By venue** (`venue:`, ~16 words each) it holds laptop ~7 · huddle ~6 · conference ~3 · hall ~3 items. At ~6 words each: 9 · 8 · 6 · 5. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lattice lint` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
 
 ##### Slots
 
@@ -10726,7 +10726,7 @@ Use when the slide IS the equation. `$$…$$` renders as a centered display bloc
 
 #### Agent contract
 
-**By venue** (`venue:`, ~6 words each) it holds laptop ~7 · huddle ~6 · conference ~3 · hall ~2 lines. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lint:deck` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
+**By venue** (`venue:`, ~6 words each) it holds laptop ~7 · huddle ~6 · conference ~3 · hall ~2 lines. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lattice lint` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
 
 ##### Slots
 
@@ -11015,7 +11015,7 @@ Use when the code IS the slide — an API snippet, a config example, a migration
 
 #### Agent contract
 
-**By venue** the pane holds laptop ~15 · huddle ~12 · conference ~9 · hall ~8 lines (laptop ~13 · huddle ~11 · conference ~8 · hall ~7 under an eyebrow). Ending in a `> …` callout: laptop ~11 · huddle ~9 · conference ~6 · hall ~5 (laptop ~10 · huddle ~8 · conference ~5 · hall ~4 under an eyebrow). Under a two-line heading: laptop ~13 · huddle ~11 · conference ~8 · hall ~6 (laptop ~12 · huddle ~9 · conference ~7 · hall ~5 under an eyebrow). Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lint:deck` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
+**By venue** the pane holds laptop ~15 · huddle ~12 · conference ~9 · hall ~8 lines (laptop ~13 · huddle ~11 · conference ~8 · hall ~7 under an eyebrow). Ending in a `> …` callout: laptop ~11 · huddle ~9 · conference ~6 · hall ~5 (laptop ~10 · huddle ~8 · conference ~5 · hall ~4 under an eyebrow). Under a two-line heading: laptop ~13 · huddle ~11 · conference ~8 · hall ~6 (laptop ~12 · huddle ~9 · conference ~7 · hall ~5 under an eyebrow). Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lattice lint` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
 
 ##### Slots
 
@@ -11099,7 +11099,7 @@ Use to contrast a before/after refactor, two API styles, or two configurations. 
 
 #### Agent contract
 
-**By venue** the pane holds laptop ~17 · huddle ~14 · conference ~10 · hall ~9 lines (laptop ~15 · huddle ~13 · conference ~9 · hall ~8 under an eyebrow). Ending in a `> …` callout: laptop ~13 · huddle ~11 · conference ~8 · hall ~6 (laptop ~12 · huddle ~9 · conference ~6 · hall ~5 under an eyebrow). Under a two-line heading: laptop ~15 · huddle ~12 · conference ~9 · hall ~7 (laptop ~14 · huddle ~11 · conference ~8 · hall ~6 under an eyebrow). Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lint:deck` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
+**By venue** the pane holds laptop ~17 · huddle ~14 · conference ~10 · hall ~9 lines (laptop ~15 · huddle ~13 · conference ~9 · hall ~8 under an eyebrow). Ending in a `> …` callout: laptop ~13 · huddle ~11 · conference ~8 · hall ~6 (laptop ~12 · huddle ~9 · conference ~6 · hall ~5 under an eyebrow). Under a two-line heading: laptop ~15 · huddle ~12 · conference ~9 · hall ~7 (laptop ~14 · huddle ~11 · conference ~8 · hall ~6 under an eyebrow). Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lattice lint` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
 
 ##### Slots
 
@@ -11204,7 +11204,7 @@ Use when the audience needs to see how a rule descends: what the statute says, h
 
 **Density** aim ~14 words per item; past ~22 it reads as a wall of text — one clause per tier.
 
-**By venue** (`venue:`, ~14 words each) it holds laptop ~5 · huddle ~4 · conference ~3 · hall ~2 items. At ~6 words each: 5 · 4 · 4 · 3. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lint:deck` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
+**By venue** (`venue:`, ~14 words each) it holds laptop ~5 · huddle ~4 · conference ~3 · hall ~2 items. At ~6 words each: 5 · 4 · 4 · 3. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lattice lint` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
 
 ##### Slots
 
@@ -11225,7 +11225,7 @@ Use when the audience needs to see how a rule descends: what the statute says, h
 ##### Common mistakes
 
 - **Reversing the order of the nested citation and gloss lines, or writing the citation as plain text instead of inline code.** The citation chip is matched by `li:first-child:has(> code:only-child)` — it must be the FIRST nested item and contain ONLY inline code; a citation written second, or as plain text, doesn't get the citation-chip treatment.
-- **A `trail` citation or tier label with a word longer than its column.** A trail column is the stage split by the tier count, so its limit is the longest WORD. A citation wraps at its spaces, after a hyphen and around a dash (`16 C.F.R.` / `Part 312`); a word between those cannot break. Four tiers hold a 26-character citation word at laptop, 23 at huddle, 17 at conference and 13 at hall, and a tier label two to four characters fewer (it is bold and tracked). A longer word widens its column, squeezes the others, and past their slack pushes the last column off the slide. `lint:deck` names it as `trail-budget`. Break the citation at a space, or use the default chain, whose body runs the full width.
+- **A `trail` citation or tier label with a word longer than its column.** A trail column is the stage split by the tier count, so its limit is the longest WORD. A citation wraps at its spaces, after a hyphen and around a dash (`16 C.F.R.` / `Part 312`); a word between those cannot break. Four tiers hold a 26-character citation word at laptop, 23 at huddle, 17 at conference and 13 at hall, and a tier label two to four characters fewer (it is bold and tracked). A longer word widens its column, squeezes the others, and past their slack pushes the last column off the slide. `lattice lint` names it as `trail-budget`. Break the citation at a space, or use the default chain, whose body runs the full width.
 
 #### When to use
 
@@ -11389,7 +11389,7 @@ Use when one citation IS the slide. The blockquote carries the verbatim language
 
 #### Agent contract
 
-**By venue** (`venue:`) its text holds laptop ~117+ · huddle ~79 · conference ~55 · hall ~31 words on a wide canvas. On a square canvas: laptop ~100 · huddle ~66 · conference ~40 · hall ~19. On a tall canvas: laptop ~46 · huddle ~29 · conference ~19 · hall ~15. On a strip canvas: laptop ~120 · huddle ~84 · conference ~60 · hall ~42. A 0 means that register has no room for its prose at that venue. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lint:deck` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured on the real slide by growing that slot until the page clips (`tools/calibrate-venue-prose.js`); `lint:deck` reads the same numbers.
+**By venue** (`venue:`) its text holds laptop ~117+ · huddle ~79 · conference ~55 · hall ~31 words on a wide canvas. On a square canvas: laptop ~100 · huddle ~66 · conference ~40 · hall ~19. On a tall canvas: laptop ~46 · huddle ~29 · conference ~19 · hall ~15. On a strip canvas: laptop ~120 · huddle ~84 · conference ~60 · hall ~42. A 0 means that register has no room for its prose at that venue. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lattice lint` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured on the real slide by growing that slot until the page clips (`tools/calibrate-venue-prose.js`); `lattice lint` reads the same numbers.
 
 ##### Slots
 
@@ -11556,7 +11556,7 @@ Use when many regimes need comparing across the same obligations. Cells carry th
 
 #### Agent contract
 
-**By venue** (`venue:`, ~2 words each) it holds laptop ~7 · huddle ~6 · conference ~5 · hall ~4 rows. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lint:deck` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
+**By venue** (`venue:`, ~2 words each) it holds laptop ~7 · huddle ~6 · conference ~5 · hall ~4 rows. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lattice lint` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
 
 ##### Slots
 
@@ -11584,7 +11584,7 @@ Use when many regimes need comparing across the same obligations. Cells carry th
 
 - **Many regimes, shared obligations.** Three or more regulations or jurisdictions compared across the same set of duties. The grid lets the reader scan a row to know a regime and a column to know an obligation.
 - **State markers, not values.** Cells are state markers — the universal six (`[x]` `[-]` `[!]` `[?]` `[ ]` `[/]`), one meaning each in every layout. For textual cell values use `table`.
-- **The key's words are a DEFAULT, not a fixed vocabulary.** 'Applies' and 'Exempt' suit a compliance matrix; a licensing or diligence grid wants other words. Write a label set above the grid — `[{[x], In force}, {[/], Not subject}]` — and those markers are renamed; the ones you do not name keep theirs. The defaults are declared in this manifest's `labelSet`, which is also what `lint:deck` checks your keys against.
+- **The key's words are a DEFAULT, not a fixed vocabulary.** 'Applies' and 'Exempt' suit a compliance matrix; a licensing or diligence grid wants other words. Write a label set above the grid — `[{[x], In force}, {[/], Not subject}]` — and those markers are renamed; the ones you do not name keep theirs. The defaults are declared in this manifest's `labelSet`, which is also what `lattice lint` checks your keys against.
 - **Risk axis with heat.** The `heat` variant flips the palette so applies (`[x]`) reads as alarm. Exempt (`[/]`) and undetermined (`[ ]`) cells stay neutral and are NOT recolored — they don't turn 'relief' green. Use when the matrix is read for exposure, not for coverage.
 
 #### When NOT to use
@@ -11740,7 +11740,7 @@ Use to put ONE policy recommendation before lawmakers. The stance variant (`adop
 
 **Density** aim ~20 words per item; past ~28 it reads as a wall of text — one reason + its cited evidence per row, ~18-20 words; the citation rides a nested inline-code chip.
 
-**By venue** (`venue:`, ~20 words each) it holds laptop ~3 · huddle ~3 · conference ~2 · hall ~2 items. At ~6 words each: 3 · 3 · 3 · 3. No venue goes past the Capacity max of 3, which holds in every room. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lint:deck` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
+**By venue** (`venue:`, ~20 words each) it holds laptop ~3 · huddle ~3 · conference ~2 · hall ~2 items. At ~6 words each: 3 · 3 · 3 · 3. No venue goes past the Capacity max of 3, which holds in every room. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lattice lint` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
 
 ##### Slots
 
@@ -11913,7 +11913,7 @@ Use when a quarter's regulatory motion needs a single-slide digest. Each row car
 
 **Density** aim ~14 words per item; past ~22 it reads as a wall of text — one clause per item.
 
-**By venue** (`venue:`, ~14 words each) it holds laptop ~4 · huddle ~4 · conference ~3 · hall ~2 items. At ~6 words each: 4 · 4 · 3 · 3. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lint:deck` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
+**By venue** (`venue:`, ~14 words each) it holds laptop ~4 · huddle ~4 · conference ~3 · hall ~2 items. At ~6 words each: 4 · 4 · 3 · 3. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lattice lint` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
 
 ##### Slots
 
@@ -12137,7 +12137,7 @@ Use when three or four parallel jurisdictions need to read at a glance: each row
 
 **Density** aim ~16 words per item; past ~24 it reads as a wall of text — one obligation line per statute.
 
-**By venue** (`venue:`, ~16 words each) it holds laptop ~5 · huddle ~4 · conference ~3 · hall ~2 items. At ~6 words each: 5 · 4 · 3 · 2. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lint:deck` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
+**By venue** (`venue:`, ~16 words each) it holds laptop ~5 · huddle ~4 · conference ~3 · hall ~2 items. At ~6 words each: 5 · 4 · 3 · 2. Past the room's number the slide still renders at the venue's size, because a venue is a fixed setting the engine never shrinks to fit, so it clips: `lattice lint` warns first (`capacity-scale`), and the export's `OVERFLOW` line and the Studio's ring name it. Measured at a wide @size by `tools/calibrate-capacity.js`; see engineering/decisions/2026-09-25-font-scale-fit.md.
 
 ##### Slots
 
@@ -12628,7 +12628,7 @@ Use when two wide components make one point together: progress over the table be
 #### When NOT to use
 
 - **Two unrelated points.** Two panes are one argument. If the halves say different things, make two slides.
-- **A tall component.** A component that needs height (a `quote`, a `kpi` row, `radar`) does not read in a band; the engine re-orients or splits the slide, and `lint:deck` says so (`pane-arrange`).
+- **A tall component.** A component that needs height (a `quote`, a `kpi` row, `radar`) does not read in a band; the engine re-orients or splits the slide, and `lattice lint` says so (`pane-arrange`).
 - **Three or more things.** A pane layout holds two panes. Three parallel items are `cards-stack` or `list`.
 
 #### Authoring

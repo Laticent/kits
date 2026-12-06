@@ -15,8 +15,8 @@ Write a slide deck as one Markdown file. One layout per slide.
 2. Read `references/pick-a-layout.md` and choose a layout per slide by intent,
    then check your content against its capacity.
 3. Write the deck.
-4. If the Lattice kit is on disk, run `node <kit>/review/check.mjs your-deck.md` and fix
-   what it names. It is code, so it costs nothing and cannot be argued with.
+4. Check it: `npx @laticent/lattice lint your-deck.md`, and fix what it names. It is
+   code, so it costs nothing and cannot be argued with.
 5. Render it and look at it — `references/render.md` has the commands.
 
 ## Rules that break a deck if you get them wrong

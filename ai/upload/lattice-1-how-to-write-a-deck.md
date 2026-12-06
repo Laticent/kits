@@ -150,7 +150,7 @@ curl -fsSL https://lattice.style/agents/reference/components.json -o lattice/ref
 node lattice/review/check.mjs deck.md
 ```
 
-It is code, not a model: no tokens, offline, about a tenth of a second, and it cannot
+It is code, not a model: no tokens, offline, under a second, and it cannot
 be talked into approving a deck the way a model reviewing its own draft can. It catches
 the wrong Markdown shape for a layout, a layout name that does not exist, and the
 structural traps the reviewer flags.

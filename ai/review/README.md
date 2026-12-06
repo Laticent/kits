@@ -34,7 +34,7 @@ state does NOT mean clean. Keep the kit together and it stays `false`.
 ## Why run it rather than self-review
 
 It is **code, not a model.** It cannot be talked into approving a deck, it costs
-**no tokens**, and it runs in about a tenth of a second offline. It is the same
+**no tokens**, and it runs offline in under a second. It is the same
 reviewer AND the same linter the Lattice Studio runs on decks its own model writes,
 so it cannot drift into a second opinion.
 

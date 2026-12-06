@@ -18,10 +18,6 @@ before you write CSS that sets a `font-size`, a `font-family` or a `max-width` o
 **You'll produce** front-matter choices (`typography:`, `venue:`), slide edits, or component CSS
 bound to `--fs-*` tokens, plus a render you have looked at.
 
-The model in one screen is `design/typography.md`. The ideas and their numbers are
-`design/type-concepts.md`. The binding contract is `engineering/typography.md`. Open those by section
-when this file isn't enough.
-
 ---
 
 ## The 10/10 bar
@@ -30,7 +26,7 @@ A 10/10 page of type:
 
 - **Has one reading size.** Rows, cells and card bodies all read at `--fs-body`.
 - **Reads in order.** Blur it, and the title, then the body, then the labels still rank. Each ranked
-  pair is at least 1.1× apart in prominence (`design/type-concepts.md` §Hierarchy).
+  pair is at least 1.1× apart in prominence.
 - **Keeps its steps.** Levels a reader compares (chrome to body, body to heading) sit at least 1.25×
   apart in x-height, not in px.
 - **Keeps content out of the frame.** Content and chrome that share a slide differ on at least two
@@ -53,7 +49,7 @@ A 10/10 page of type:
    | `festival` | Fraunces over Inter | culture, nonprofit, donor decks |
 
    A `preset:` may already carry a set (`editorial` carries `editorial`, `brand` carries `condensed`).
-   Full reference: `lib/base/base.registers.docs.md` § `typography:`.
+   Full reference: `lattice layouts docs registers` § `typography:`.
 3. **Pick the venue from the room**, not the screen:
 
    | `venue:` | Who is watching | Type step |
@@ -64,9 +60,9 @@ A 10/10 page of type:
    | `hall` | 50 or more people, a stage screen | 1.5× |
    | `phone` · `tablet` | a handheld screen (the default on square and portrait) | set by shape |
 
-   Every role scales together. A bigger venue fits fewer rows, and `lint:deck` reports the overflow.
-4. **Render and look.** `npm run preview`, then `SendUserFile`. Lint with
-   `npm run lint:deck -- <file>`.
+   Every role scales together. A bigger venue fits fewer rows, and `lattice lint` reports the overflow.
+4. **Render and look.** `lattice deck.md deck.png` (one PNG per slide), then open the images and look.
+   Lint with `lattice lint <file>`.
 
 Example front matter and slide:
 
@@ -93,7 +89,7 @@ The eyebrow (`` `Finance` ``) speaks the heading face's italic. The `##` gets `-
 | Symptom | Concept | Fix |
 |---|---|---|
 | Text overflows | — | Cut or split the slide. Never use `--fs-meta` or `--fs-body-compact` to fit prose. |
-| Two sizes of reading text on one deck | Role | Every row and cell reads at `--fs-body`. `npm run audit:reading-size` lists each component's role. |
+| Two sizes of reading text on one deck | Role | Every row and cell reads at `--fs-body`. |
 | A label reads as part of the footer | Collision | Content near chrome must change face, case or ink. The eyebrow already does. |
 | The title doesn't pull | Tension | Check the heading-to-body step in x-height (target 1.8×). A larger set heading (`condensed`) opens it. |
 | A label floats between two things | Proximity | Keep the label-to-heading gap at most a quarter of the gap above it. |
@@ -103,32 +99,13 @@ The eyebrow (`` `Finance` ``) speaks the heading face's italic. The `##` gets `-
 
 ## Recipe: writing component CSS
 
-1. **Bind every `font-size` to a role token.** Reading text uses `var(--fs-body)`. A raw `cqi` font
-   size fails `test/unit/tokens/fs-cqi-guard.test.js`. The exceptions are a floored `cqi`
-   (`max()` or `clamp()`) or an entry in that test's `SANCTIONED` list, each with its reason
-   (`engineering/typography.md` §4).
+1. **Bind every `font-size` to a role token.** Reading text uses `var(--fs-body)`.
 2. **Take faces from tokens:** `var(--font-display)`, `var(--font-body)`, and for chart text
    `var(--chart-text-face)` and `var(--chart-figure-face)`. Never name a family. The set re-points them.
-3. **Write a measure in `em`.** Never cap a line in `cqi` (`engineering/typography.md` §8). Use
+3. **Write a measure in `em`.** Never cap a line in `cqi`. Use
    `text-wrap: balance` on any heading that can wrap.
 4. **Don't style chrome.** The header, footer and page number belong to the frame. A component never
    restyles them.
-5. **Check it.** `node tools/type-voice-audit.mjs --theme <t> --mode <m> --typography <set>` prints
-   every role's face, size and contrast, and every collision. Run it in both modes. Then run
-   `npm test`.
-
-## Gates you will meet
-
-| Gate | What fails it |
-|---|---|
-| `test/unit/tokens/fs-cqi-guard.test.js` | a raw `cqi` font size outside the documented exceptions |
-| `npm run build:check` (`SANCTIONED_READING_ROLE`) | a new `--fs-message` or `--fs-body-compact` use in engine CSS without a sanctioned reason |
-| `test/integration/type-voices/typography-sets.test.js` (nightly) | a zero-axis content/chrome pair, an inverted ink order, or an AA miss, on any theme, set or mode |
-| `test/unit/palette/contrast.test.js` | a theme's chrome under AA on its dark bookend panel |
-| `tools/check-fonts.js` | a font loaded from a CDN. Every face is self-hosted. |
-
-`npm run audit:reading-size` lists every component's reading role at every venue. It is an audit and
-never fails.
 
 ## Finish
 

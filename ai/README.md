@@ -64,9 +64,9 @@ discards folders. Both exist because those two consumers cannot be served by one
 | `layouts.md` — all 80 layouts, every part and skeleton (exact o200k count) | 10,590 |
 | `paste/lattice-instructions-solo.md` — 19 layouts, self-contained, for a small model | ~2.2k |
 | the authoring path: canon → rules → picker | **~9.3k** once |
-| …then one `components/<name>.md` per layout you use | + ~2.2k each |
+| …then one `components/<name>.md` per layout you use | + ~2.3k each |
 | drafting a whole deck in one pass: canon → primer | ~28k |
-| creating a theme, component, finish or lens | 1.8k–6.2k each |
+| creating a theme, component, finish or lens | 1.4k–6.2k each |
 
 The per-layout row is the one that matters: a nine-slide deck reads nine of those files,
 so the fixed figure alone describes a one-slide deck and understates a real one by about 3x.
@@ -78,7 +78,7 @@ nests `- Title` then `  - body`, a title slide is `# H1`, a backtick eyebrow, th
 subtitle. A deck in the wrong shape still renders, just not as the layout you picked.
 
 **Run the checker before you hand a deck over.** `node review/check.mjs your-deck.md`,
-from this folder, is code rather than a model: no tokens, offline, a tenth of a second,
+from this folder, is code rather than a model: no tokens, offline, under a second,
 and it cannot be talked into approving a deck. A model reviewing its own draft will tell
 you the draft is fine.
 

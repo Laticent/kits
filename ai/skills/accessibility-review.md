@@ -59,7 +59,7 @@ an author can supply.
 | `@alt` lands as PPTX alt text and HTML `aria-describedby` | Writing the `@alt` text |
 | Type scales by `venue:` | Naming the venue, and splitting slides instead of shrinking |
 
-**Four notes per slide, each named for where it shows up** (see `speaker-notes.md`):
+**Four notes per slide, each named for where it shows up** (see the `speaker-notes` skill):
 `@note` is for the presenter, `@say` is what the slide speaks (captions, `.vtt`, voice),
 `@alt` is what the slide shows (screen readers, alt text), and `@handout` is for someone
 reading the deck alone. An accessibility review mostly checks `@alt` and uses `@say`.
@@ -68,19 +68,14 @@ reading the deck alone. An accessibility review mostly checks `@alt` and uses `@
 
 ## Where it lives
 
-- **Linter:** `npm run lint:deck -- deck.md` runs `lib/authoring/lint-core.js` and the
-  advisory `lib/authoring/review-core.js` pass. `--strict` fails on warnings.
-- **Contrast of a rendered deck:** `node tools/check-slide-contrast.js deck.html`,
-  run on an HTML render. On demand, not a gate.
+- **Linter:** `lattice lint deck.md` runs the lint rules and the advisory review pass.
+  `--strict` fails on warnings.
 - **CVD themes:** `theme: a11y-deuteranopia`, `a11y-protanopia`, `a11y-tritanopia`,
-  `a11y-achromatopsia` (shared base `themes/a11y-base/a11y-base.css`).
-- **Texture channel:** `lib/core/accessibility-textures.js`; the
-  `--cat-N-texture` tokens.
+  `a11y-achromatopsia`.
+- **Texture channel:** the `--cat-N-texture` tokens.
 - **CLI flags that matter here:** `--read` (the deck as a reading article),
   `--captions` (WebVTT sidecars from `@say`), `--strip-notes` (keeps `@alt`),
   `--raster` (image-only PDF, no selectable text), `--no-player-motion`.
-- **Demo decks:** `examples/accessible-descriptions.md` (`@alt` on every slide),
-  `examples/a11y.md` (a CVD theme), `examples/build.md` (builds).
 
 ---
 
@@ -88,7 +83,7 @@ reading the deck alone. An accessibility review mostly checks `@alt` and uses `@
 
 Review in this order: the cheap machine pass first, then the human passes it cannot do.
 
-1. **Lint.** `npm run lint:deck -- deck.md`. Fix every error and warning, and read the
+1. **Lint.** `lattice lint deck.md`. Fix every error and warning, and read the
    suggestions: `image-no-alt`, `collage-alt`, `typed-shape-glyph`, `capacity-scale`
    and `chart-no-takeaway` all bear on access.
 2. **Text alternatives.** Walk every slide. Does it carry an `@alt` note? Does
@@ -101,9 +96,7 @@ Review in this order: the cheap machine pass first, then the human passes it can
    grayscale, switch to an `a11y-*` theme or `color-mode: print` and look again.
 4. **Contrast an author can break.** Search the source for `style=`, a `style:` front
    matter block, `\color`, `classDef`, `style ` lines in Mermaid fences, and text laid
-   over a placed photo. Render to HTML and run `tools/check-slide-contrast.js`. It
-   always reports the muted footer and pagination (exempt by palette contract), and
-   it cannot measure text over a photo, so look at those slides yourself.
+   over a placed photo.
 5. **Type size.** Check `venue:` matches the room (`laptop`, `huddle`, `conference`,
    `hall`). A slide that only fits by shrinking type is too full: split it.
    `capacity-scale` names slides past their venue budget.
@@ -191,7 +184,6 @@ fills, shapes on status pills, and dash patterns on multi-series lines.
 | `note-key-retired` (lint) | an old note key (`say:`, `describe:`, `reader:`), which the engine ignores; use `@say`, `@alt`, `@handout` | error |
 | `note-malformed` (lint) | a near-miss note (`@Alt{…}`, an unclosed brace), which reaches nothing | error |
 | `narration-acronyms` (lint-deck) | all-caps tokens read letter by letter | suggestion |
-| `tools/check-slide-contrast.js` | sub-AA text runs on a rendered HTML deck | on demand |
 
 **What no check catches:** a missing or wrong `@alt`, meaning carried by color in
 your own words ("the red bars"), text over a photograph, and a reading order that only
@@ -227,12 +219,12 @@ works visually. Those are this skill's human passes.
 
 ## Ship checklist
 
-- [ ] `npm run lint:deck -- deck.md` reports no errors or warnings; suggestions read.
+- [ ] `lattice lint deck.md` reports no errors or warnings; suggestions read.
 - [ ] Every slide carries an `<!-- @alt{…} -->` note.
 - [ ] Every picture has a name, the slide's placed photo included.
 - [ ] No meaning rests on color alone; status uses marks or words.
 - [ ] No hand-set color (`style=`, `style:` front matter, `\color`, Mermaid hex).
-- [ ] Text over images checked by eye; `tools/check-slide-contrast.js` run on the HTML.
+- [ ] Text over images checked by eye.
 - [ ] `venue:` matches the room; no slide past its venue budget.
 - [ ] The `--read` article read top to bottom and makes sense.
 - [ ] `@say` lines read aloud cleanly; acronyms registered where needed.
@@ -265,16 +257,9 @@ works visually. Those are this skill's human passes.
 
 ## Canonical sources
 
-- `lib/base/base.docs.md` — §"Accessibility — color-vision-deficiency themes
+- `lattice layouts docs base` — §"Accessibility — color-vision-deficiency themes
   (`a11y-*`)", §"Accessibility — tracked changes (`<ins>` / `<del>`)", §"Inline state
   marks", and the `scale-*` modifiers.
-- `engineering/textures.md` — the texture channel and the `--cat-N-texture` tokens.
-- `engineering/typography.md` §7 — the global font scale and `venue:`.
-- `design/skills/speaker-notes.md` — the four notes: `@note`, `@say`, `@alt`, `@handout`.
-- `design/skills/theme.md` — the AA contract every theme holds.
-- `design/skills/cli.md` — `--read`, `--captions`, `--strip-notes`, `--raster`.
-- `lib/authoring/review-core.js` (`RUBRIC`) — the advisory review rules and their fixes.
-- `engineering/decisions/2026-06-16-cvd-redundant-encoding.md` — why meaning rides
-  more than one channel.
-- `engineering/decisions/2026-08-25-typed-glyphs.md` — why we draw shapes instead of
-  typing them (HARD RULE #29).
+- The `speaker-notes` skill — the four notes: `@note`, `@say`, `@alt`, `@handout`.
+- The `theme` skill — the AA contract every theme holds.
+- The `cli` skill — `--read`, `--captions`, `--strip-notes`, `--raster`.
