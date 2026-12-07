@@ -10,7 +10,7 @@ renders the result. Nothing vendor-specific.
 
 Read [`start.md`](./start.md) (981 tokens). It is the short contract: the file shape, what a
 good deck is, the rules, the common layouts, the modifiers, and how to check and render.
-[`layouts.md`](./layouts.md) (10,590 tokens) has every layout, part and skeleton. Then open
+[`layouts.md`](./layouts.md) (10,594 tokens) has every layout, part and skeleton. Then open
 `components/<name>.md` for each layout you use.
 
 ## Setting the kit up in a product
@@ -61,7 +61,7 @@ discards folders. Both exist because those two consumers cannot be served by one
 | Reading… | ~tokens |
 |---|---|
 | `start.md` — the short contract, 19 common layouts (exact o200k count) | **981** |
-| `layouts.md` — all 80 layouts, every part and skeleton (exact o200k count) | 10,590 |
+| `layouts.md` — all 80 layouts, every part and skeleton (exact o200k count) | 10,594 |
 | `paste/lattice-instructions-solo.md` — 19 layouts, self-contained, for a small model | ~2.2k |
 | the authoring path: canon → rules → picker | **~9.3k** once |
 | …then one `components/<name>.md` per layout you use | + ~2.2k each |

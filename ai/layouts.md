@@ -129,7 +129,7 @@ past the maximum, split the slide or pick a roomier layout. If nothing fits, use
 **Steps, stages, time**
 
 - [`cycle`](./components/cycle.md): Use when the sequence is CIRCULAR: a natural cycle, a feedback loop, a recurring phase. (best 4, max 6 items) ~12 words per item.
-- [`list-steps`](./components/list-steps.md): Use for richer sequential processes where each step needs a paragraph rather than a label. (best 4, max 5 items) ~14 words per item. Variants: `vertical`, `chevron`, `converge`, `ghost`, `timeline`, `phase`, `milestone`, `lettered`, `stage`, `rank`, `tier`, `roman`, `capsule`.
+- [`list-steps`](./components/list-steps.md): Use for richer sequential processes where each step needs a paragraph rather than a label. (best 4, max 5 items) ~14 words per item. Variants: `vertical`, `chevron`, `converge`, `ghost`, `timeline`, `phase`, `milestone`, `lettered`, `stage`, `rank`, `tier`, `roman`, `capsule`, `no-step`.
 
 **Numbers and proof**
 

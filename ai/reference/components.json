@@ -715,6 +715,7 @@
         "label": "Card tag",
         "tokens": [
           "card-tag-color",
+          "card-tag-accent",
           "card-tag-neutral",
           "card-tag-bare",
           "card-tag-small",
@@ -732,6 +733,7 @@
         "axes": [
           [
             "card-tag-color",
+            "card-tag-accent",
             "card-tag-neutral",
             "card-tag-bare"
           ],
@@ -1513,7 +1515,7 @@
       "proof": 41,
       "capstone": 10,
       "headline-align-center": 4,
-      "capsule": 3,
+      "capsule": 4,
       "theorem": 4,
       "state-cells": 16,
       "scale": 11,
@@ -1529,14 +1531,14 @@
       "card-tag-band": 6,
       "card-tag-center": 1,
       "transition": 6,
-      "card-tag-inline": 1,
+      "card-tag-inline": 2,
       "card-tag-corner": 1,
       "card-tag-end": 1,
       "card-tag-bare": 2,
       "sketch": 7,
       "card-tag-neutral": 2,
       "card-tag-large": 1,
-      "phase": 3,
+      "phase": 4,
       "chosen": 8,
       "horizontal": 5,
       "trajectory": 3,
@@ -1582,12 +1584,12 @@
       "ordered": 2,
       "fill": 1,
       "above": 1,
-      "vertical": 6,
+      "vertical": 7,
       "progress-2": 6,
       "progress-3": 1,
       "decision": 3,
       "converge": 5,
-      "compact": 86,
+      "compact": 87,
       "cover-masthead": 3,
       "cover-light": 7,
       "cover-ledger": 2,
@@ -1626,7 +1628,7 @@
       "wip": 4,
       "no-note": 1,
       "flex-meta": 1,
-      "milestone": 2,
+      "milestone": 3,
       "lettered": 2,
       "robinson": 1,
       "rearrange": 3,
@@ -1678,7 +1680,9 @@
       "area": 1,
       "step": 1,
       "stacked-area": 1,
-      "roman": 2,
+      "roman": 3,
+      "card-tag-accent": 1,
+      "no-step": 1,
       "fixed": 1,
       "flex-name": 1,
       "fit-body": 1,
@@ -14403,7 +14407,8 @@
         "rank",
         "tier",
         "roman",
-        "capsule"
+        "capsule",
+        "no-step"
       ],
       "variantAxes": [
         {
@@ -14435,6 +14440,13 @@
           "members": [
             "lettered",
             "roman"
+          ]
+        },
+        {
+          "label": "Step tag",
+          "exclusive": true,
+          "members": [
+            "no-step"
           ]
         }
       ],
@@ -14476,6 +14488,7 @@
         "no-period",
         "no-progress",
         "no-row-label",
+        "no-step",
         "no-table-reflow",
         "no-table-stripes",
         "no-treatment",
@@ -14530,17 +14543,21 @@
       "excludedModifiers": [],
       "modifierUsage": {
         "timeline": 9,
-        "capsule": 3,
+        "capsule": 4,
         "card-tag-corner": 1,
-        "phase": 3,
+        "phase": 4,
         "align-fill": 1,
         "converge": 5,
         "dark": 2,
         "chevron": 3,
-        "milestone": 2,
+        "milestone": 3,
         "lettered": 2,
-        "vertical": 2,
-        "compact": 4,
+        "vertical": 3,
+        "compact": 5,
+        "card-tag-accent": 1,
+        "roman": 1,
+        "card-tag-inline": 1,
+        "no-step": 1,
         "heading-rule-auto": 1,
         "ghost": 1
       },
@@ -15397,7 +15414,7 @@
             "marker": "ordered"
           },
           "required": true,
-          "description": "Ordered list; each li is one step and gets a step number. The `1.` line is the step's TITLE and renders bold; its body goes on a nested `- ` line indented three spaces under it. A title and body on one line (`1. Freeze — two weeks before cutover`) renders the whole sentence as the bold title."
+          "description": "Ordered list; each li is one step and gets a step number, a tag in the card's top-left corner in that step's own categorical color (`card-tag-accent` puts one accent color on every step; `card-tag-inline` sets the number as plain text above the title). The `1.` line is the step's TITLE and renders bold; its body goes on a nested `- ` line indented three spaces under it. A title and body on one line (`1. Freeze — two weeks before cutover`) renders the whole sentence as the bold title."
         },
         "body": {
           "selector": "ol > li > ul > li",

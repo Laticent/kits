@@ -4993,7 +4993,7 @@
             "marker": "ordered"
           },
           "required": true,
-          "description": "Ordered list; each li is one step and gets a step number. The `1.` line is the step's TITLE and renders bold; its body goes on a nested `- ` line indented three spaces under it. A title and body on one line (`1. Freeze — two weeks before cutover`) renders the whole sentence as the bold title."
+          "description": "Ordered list; each li is one step and gets a step number, a tag in the card's top-left corner in that step's own categorical color (`card-tag-accent` puts one accent color on every step; `card-tag-inline` sets the number as plain text above the title). The `1.` line is the step's TITLE and renders bold; its body goes on a nested `- ` line indented three spaces under it. A title and body on one line (`1. Freeze — two weeks before cutover`) renders the whole sentence as the bold title."
         },
         "body": {
           "selector": "ol > li > ul > li",
@@ -5048,6 +5048,7 @@
         "no-period",
         "no-progress",
         "no-row-label",
+        "no-step",
         "no-table-reflow",
         "no-table-stripes",
         "no-treatment",

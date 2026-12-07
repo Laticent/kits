@@ -828,10 +828,10 @@ Budget: ≤ 5 items, ≤ ~12 words each — a stage is a name plus one clause, n
 ````
 
 ### list-steps — Horizontal row of ordered step cards, each with a full description body (the `vertical` variant stacks them instead).
-Variants: vertical, chevron, converge, ghost, timeline, phase, milestone, lettered, stage, rank, tier, roman, capsule (add to `class=`, e.g. `@meta{list-steps, class=vertical}`).
+Variants: vertical, chevron, converge, ghost, timeline, phase, milestone, lettered, stage, rank, tier, roman, capsule, no-step (add to `class=`, e.g. `@meta{list-steps, class=vertical}`).
 Budget: ≤ 5 items, ≤ ~14 words each — one sentence per step, not a paragraph. The strip gives every card the tallest card's height, so one long step tightens the whole row, and a body that outgrows the card spills past its bottom edge and is clipped at the stage. Keep it tight; push detail to speaker notes.
 - `title`: Slide heading naming the process.
-- `steps`: Ordered list; each li is one step and gets a step number. The `1.` line is the step's TITLE and renders bold; its body goes on a nested `- ` line indented three spaces under it. A title and body on one line (`1. Freeze — two weeks before cu
+- `steps`: Ordered list; each li is one step and gets a step number, a tag in the card's top-left corner in that step's own categorical color (`card-tag-accent` puts one accent color on every step; `card-tag-inline` sets the number as plain text above
 - `body` (optional): The step's body line, nested under its title. `-` or `1.` read the same here: the layout styles it as the card body.
 ````
 <!-- @meta{list-steps} -->

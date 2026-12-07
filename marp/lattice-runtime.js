@@ -61415,7 +61415,7 @@ ${body}
   var require_resolve_card_tag = __commonJS({
     "lib/core/resolve-card-tag.js"(exports, module) {
       var { makeRegister } = require_register_factory();
-      var CARD_TAG_COLOR_NAMES = Object.freeze(["color", "neutral", "bare"]);
+      var CARD_TAG_COLOR_NAMES = Object.freeze(["color", "accent", "neutral", "bare"]);
       var CARD_TAG_SIZE_NAMES = Object.freeze(["small", "regular", "large"]);
       var CARD_TAG_PLACEMENT_NAMES = Object.freeze(["corner", "foot", "notch", "band", "inline"]);
       var CARD_TAG_ALIGN_NAMES = Object.freeze(["start", "center", "end"]);
