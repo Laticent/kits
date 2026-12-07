@@ -20469,7 +20469,7 @@ var require_list_contract_generated = __commonJS({
       "kanban": { "lists": "neutral", "depths": 3, "markers": [] },
       "kpi": { "lists": "neutral", "depths": 2, "markers": ["ol"] },
       "line": { "lists": "neutral", "depths": 2, "markers": [] },
-      "list": { "lists": "prose", "depths": 1, "markers": [], "variants": { "principles": { "lists": "prose", "depths": 1, "markers": ["ol"] } } },
+      "list": { "lists": "neutral", "depths": 2, "markers": [], "variants": { "principles": { "lists": "neutral", "depths": 2, "markers": ["ol"] } } },
       "list-steps": { "lists": "numbered-tags", "depths": 2, "markers": ["ol"] },
       "list-tabular": { "lists": "neutral", "depths": 2, "markers": ["ol"] },
       "logo-wall": { "lists": "neutral", "depths": 2, "markers": ["ul"] },
@@ -39506,26 +39506,6 @@ var require_lint_core = __commonJS({
       const to = layout && RENAMED_VARIANTS[layout]?.[t];
       return to ? { to, autofix: true, severity: "error", message: `'${layout} ${t}' is now '${layout} ${to}'; the old name does nothing.`, loses: "Until then the slide wears the layout's default look." } : void 0;
     }
-    function topLevelListKind(slide) {
-      let fence3 = null;
-      for (const line of String(slide || "").split(/\r?\n/)) {
-        const f = line.match(/^ {0,3}(`{3,}|~{3,})/);
-        if (f) {
-          if (!fence3) {
-            fence3 = f[1];
-            continue;
-          }
-          if (f[1][0] === fence3[0] && f[1].length >= fence3.length && !line.slice(f.index + f[0].length).trim()) {
-            fence3 = null;
-            continue;
-          }
-        }
-        if (fence3) continue;
-        if (/^ {0,3}\d+[.)]\s/.test(line)) return "ol";
-        if (/^ {0,3}[-*+]\s/.test(line)) return "ul";
-      }
-      return null;
-    }
     var { sizeFor, SIZES } = require_sizes();
     function deckSizeName(source) {
       const fm = source.match(/^---\r?\n[\s\S]*?\r?\n---/)?.[0];
@@ -43701,13 +43681,12 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
           }
         }
         if (tokens.includes("list")) {
-          const kind = topLevelListKind(slide);
           const inertList = [];
           if (tokens.includes("numbered")) {
             inertList.push({
               token: "numbered",
-              why: kind === "ul" ? "`numbered` no longer numbers a list: the marker does, and this one is `-`" : "`numbered` no longer does anything on a list: the `1.` marker numbers the rows",
-              fix: kind === "ul" ? "Write the items as `1.` to number them, and drop `numbered`." : "Drop `numbered`."
+              why: "`numbered` does nothing on a list: `principles` numbers the rows, whatever the marker",
+              fix: "Drop `numbered`; write `list principles` to number the rows."
             });
           }
           for (const t of ["lettered", "roman", "bullet"]) {

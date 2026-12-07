@@ -59,7 +59,7 @@ Use when the audience needs to see how a rule descends: what the statute says, h
 
 ### When NOT to use
 
-- **Flat list of citations.** If the rows have no tier hierarchy, use `list takeaway` over a `1.` list or `regulatory-update`. authority-chain earns its chrome only when the descent from statute to case is the point.
+- **Flat list of citations.** If the rows have no tier hierarchy, use `list takeaway` or `regulatory-update`. authority-chain earns its chrome only when the descent from statute to case is the point.
 - **Missing citation chip.** The inline-code citation is the row's anchor; without it the gloss reads as opinion. Always cite, even for guidance and case rows.
 - **Out-of-order tiers.** The chain reads as a descent: statute first, case last. Reversing it or skipping a tier breaks the metaphor the audience is using to follow you.
 
@@ -195,7 +195,7 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Related components
 
 - [`regulatory-update`](#regulatory-update) — period-bounded changelog rather than a single rule's lineage
-- `list` — `list takeaway` over a `1.` list: flat enumeration of requirements without tier hierarchy
+- `list` — `list takeaway`: flat enumeration of requirements without tier hierarchy
 - `list-steps` — the rows are procedural steps rather than authority tiers
 
 ### Demo deck
@@ -565,11 +565,11 @@ Every variant rendered, with a live preview and an in-browser editor:
 
 **Tags** `recommendation` · `regulation` · `risk` · `takeaway`
 
-Use to put ONE policy recommendation before lawmakers. The stance variant (`adopt` / `amend` / `oppose` / `defer`) colors the verdict badge and the rail; the `## ` heading states the recommendation as a claim; a framing line names the stakes; two-to-four evidence-grounded reasons substantiate it; and a closing blockquote carries the specific legislative ask (sponsor / vote / amend, with the bill reference). For weighing options before landing a pick, use `split-compare`; for a flat requirements list, `list takeaway` over a `1.` list.
+Use to put ONE policy recommendation before lawmakers. The stance variant (`adopt` / `amend` / `oppose` / `defer`) colors the verdict badge and the rail; the `## ` heading states the recommendation as a claim; a framing line names the stakes; two-to-four evidence-grounded reasons substantiate it; and a closing blockquote carries the specific legislative ask (sponsor / vote / amend, with the bill reference). For weighing options before landing a pick, use `split-compare`; for a flat requirements list, `list takeaway`.
 
 ### Agent contract
 
-**Capacity** ~3 items (over 3 overflows) — past that, list takeaway / split across slides. Past three reasons the panel reads as a memo, not a recommendation — move the evidence to a `list takeaway` slide written as a `1.` list and keep the recommendation slide to its strongest three.
+**Capacity** ~3 items (over 3 overflows) — past that, list takeaway / split across slides. Past three reasons the panel reads as a memo, not a recommendation — move the evidence to a `list takeaway` slide (or `list principles`, to number it) and keep the recommendation slide to its strongest three.
 
 **Density** aim ~20 words per item; past ~28 it reads as a wall of text — one reason + its cited evidence per row, ~18-20 words; the citation rides a nested inline-code chip.
 
@@ -607,7 +607,7 @@ Use to put ONE policy recommendation before lawmakers. The stance variant (`adop
 ### When NOT to use
 
 - **Weighing two options.** If the slide compares alternatives before choosing, use `split-compare` — its right zone is a 2-option grid plus a verdict card. policy-recommendation states one already-chosen position.
-- **More than four reasons.** Past four the panel reads as a memo and the ask loses force. Keep the three strongest reasons here and move the full evidence to `list takeaway` over a `1.` list.
+- **More than four reasons.** Past four the panel reads as a memo and the ask loses force. Keep the three strongest reasons here and move the full evidence to `list takeaway`.
 - **A recommendation with no ask.** Omitting the closing blockquote leaves the reader with a position but no action. Always name the specific legislative move — the bill, the section, the vote.
 - **A topic-label heading.** `## Breach Notification` is a topic, not a recommendation. Say the action: `## Adopt a 30-day breach-notification deadline.`
 
@@ -724,7 +724,7 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 
 - `split-compare` — two options weighed before a verdict card
 - `decision` — naming a chosen path among options already presented
-- `list` — `list takeaway` over a `1.` list: a flat enumeration of requirements without a stance or an ask
+- `list` — `list takeaway`: a flat enumeration of requirements without a stance or an ask
 - [`regulatory-update`](#regulatory-update) — a period digest of what changed, not a recommendation on one measure
 
 ### Demo deck
@@ -950,7 +950,7 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 
 - `timeline-list` — dated entries with a status read and a sentence each, but no citation per row
 - [`authority-chain`](#authority-chain) — single rule walked from statute to regulation to guidance to case
-- `list` — `list takeaway` over a `1.` list: flat enumeration of requirements without dates or citations
+- `list` — `list takeaway`: flat enumeration of requirements without dates or citations
 - `list-steps` — lighter dots-on-a-spine sequence — the `timeline` variant
 - `list-tabular` — structured metadata per row but no regulatory framing
 

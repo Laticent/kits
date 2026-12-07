@@ -381,12 +381,12 @@ Use when the audience needs to compare or scan a small set of options at a glanc
 - **Parallel items.** Four cards or fewer, each item gets equal weight in the layout. Audience compares them at a glance.
 - **Scannable at a glance.** The audience absorbs the whole set in one look — no scrolling, no eye-leaping between rows.
 - **Equal information density.** Each card carries roughly the same text length. Uneven density makes the grid feel unbalanced.
-- **Order is decorative.** When sequence carries meaning, use list-steps or `list takeaway` over a `1.` list instead. cards-grid is for parallel options.
+- **Order is decorative.** When sequence carries meaning, use list-steps or `list principles` instead. cards-grid is for parallel options.
 
 ### When NOT to use
 
 - **More than 4 items.** Split into multiple slides instead. The grid loses scannability past 4 cards.
-- **Order carries meaning.** Use list-steps or `list takeaway` over a `1.` list. cards-grid is for parallel options, not sequences.
+- **Order carries meaning.** Use list-steps or `list principles`. cards-grid is for parallel options, not sequences.
 - **Lopsided density.** Equalize the prose when one card has three sentences and the rest have one. Otherwise change layout.
 - **Inline-code-only body.** A body bullet containing only `code` gets promoted to an eyebrow label. Mix it with surrounding prose.
 
@@ -547,7 +547,7 @@ Use when the items want vertical reading order — sequential exploration rather
 
 - **Five or more items.** Past four the stack overflows. For five or more parallel items reach for cards-grid four, or split across slides.
 - **One-line cards.** If each card is a single short phrase, the stack reads as a padded list. Drop to `list` (or its `takeaway` variant) and reclaim the vertical space.
-- **Forced sequence.** Cards-stack is parallel content read in vertical order, not a numbered sequence. For explicit steps, use list-steps or `list takeaway` over a `1.` list.
+- **Forced sequence.** Cards-stack is parallel content read in vertical order, not a numbered sequence. For explicit steps, use list-steps or `list principles`.
 
 ### Authoring
 
@@ -863,7 +863,7 @@ Use for a small register of related items where each carries similar weight. Aut
 ### When NOT to use
 
 - **More than five items.** Past five rows at 16:9 the looks lose scannability (cards and timeline past four). Escalate to list-tabular or split across slides.
-- **Ordered steps.** If sequence carries meaning, use list-steps or `list takeaway` over a `1.` list. inventory entries are parallel, of similar weight.
+- **Ordered steps.** If sequence carries meaning, use list-steps or `list principles`. inventory entries are parallel, of similar weight.
 - **An inline bold lead.** inventory reads the nested `- Lead` / `  - detail` shape that card-style components use. `- **Lead.** detail` on one line renders as one title run: bold is emphasis, never the entry name (`lattice lint --fix` rewrites it).
 - **Lopsided density.** Equalize the prose when one entry has three sentences and the rest have one — uneven density unbalances every look.
 
@@ -994,13 +994,13 @@ Every variant rendered, with a live preview and an in-browser editor:
 
 ## list
 
-> A list under a heading — plain pills, hairline takeaways (a `1.` list numbers them; a nested gloss line makes criteria), or display-weight principles.
+> A list under a heading — plain pills, hairline takeaways (a nested gloss line makes criteria), or display-weight principles.
 
 **Function** inventory · **Form** stack · **Substance** prose
 
 **Tags** `overview` · `summary` · `takeaway` · `walkthrough` · `requirements`
 
-Use when the items are genuinely a flat list of one-line points. The default renders accent-bordered pills; the `takeaway` variant renders hairline-ruled single-line takeaways (former tldr), and an item with a nested `- gloss` bullet stacks a bold lead over a muted gloss line (written as a `1.` list, the former list-criteria); the `principles` variant renders display-weight statements with a large counter (former principles). In every register the marker decides: `1.` numbers the rows and `-` does not. For richer per-item structure, prefer cards-grid, cards-stack, or list-tabular.
+Use when the items are genuinely a flat list of one-line points. The default renders accent-bordered pills; the `takeaway` variant renders hairline-ruled single-line takeaways (former tldr), and an item with a nested `- gloss` bullet stacks a bold lead over a muted gloss line (the former list-criteria); the `principles` variant renders display-weight statements with a large counter (former principles). The marker never changes the look: `-` and `1.` render the same in every register, and only `principles` counts. For richer per-item structure, prefer cards-grid, cards-stack, or list-tabular.
 
 ### Agent contract
 
@@ -1016,6 +1016,7 @@ Use when the items are genuinely a flat list of one-line points. The default ren
 |---|---|---|---|
 | `title` | a `## ` heading | yes | Slide heading. |
 | `items` | a list | yes | List items. Keep each under ~12 words. |
+| `gloss` | a list nested 1 level under an item | no | An optional support line under an item: a muted line in a pill, or the gloss under a takeaway lead. `-` or `1.` read the same here. |
 
 Under a variant, a slot changes shape:
 
@@ -1032,16 +1033,16 @@ Under a variant, a slot changes shape:
 
 #### Common mistakes
 
-- **Combining `lettered`/`roman`/`bullet` with `takeaway`, or adding `numbered` to number a `-` list, expecting the counter to change.** `lettered`/`roman`/`bullet` only compose with `principles` (they swap ITS counter format). `numbered` was retired from `list` in W2: the `1.` marker numbers the rows in every register, so write `1.` instead. `lattice lint` warns on each (`list-modifier-inert`).
-- **Picking `ol` or `ul` arbitrarily under the default/`takeaway` look, without regard to whether order matters.** In every register the list type is a real authoring signal: `1.` renders a leading number column implying sequence, and `-` doesn't (a dot under `principles`). Use `1.` only when the sequence is load-bearing.
+- **Combining `lettered`/`roman`/`bullet` with `takeaway`, or adding `numbered` to number a `-` list, expecting the counter to change.** `lettered`/`roman`/`bullet` only compose with `principles` (they swap ITS counter format). `numbered` was retired from `list` in W2: only `principles` counts, so write `class=principles` to number the rows. `lattice lint` warns on each (`list-modifier-inert`).
+- **Writing `1.` to number a plain or `takeaway` list.** The marker never changes a list: `-` and `1.` render the same in every register. Only `principles` counts, for either marker, so write `class=principles` when the order is load-bearing.
 
 ### When to use
 
 - **Genuinely a list.** Five to six short points, each under twelve words. No internal structure per item — just a heading and the bullets.
 - **Numbered when order matters.** Use `ol` (`1.` source) when sequence is load-bearing; `ul` when order is interchangeable. Numbers render as a tabular leading column.
 - **Pills via inline code.** Inline code at the end of a row becomes a pill (status tag, metric, owner). Lets the list double as a lightweight ledger without changing layout.
-- **Takeaways at a section close.** The `takeaway` variant renders each item as a hairline-ruled single line at message weight — the deck or section's headline points. Write the items as a `1.` list for a large accent counter; a `-` list has none. (Absorbed the standalone `tldr` component on 2026-06-07.)
-- **Criteria a decision must meet.** `takeaway` over a `1.` list with a nested `- gloss` under each item stacks a bold lead over a muted reason line, with a fixed-size counter in a left gutter. Numbering reads as priority: put the criterion most likely to veto first. (Absorbed the standalone `list-criteria` component on 2026-09-25.)
+- **Takeaways at a section close.** The `takeaway` variant renders each item as a hairline-ruled single line at message weight — the deck or section's headline points. It never counts, whether written `-` or `1.`; to number the rows, use `principles`. (Absorbed the standalone `tldr` component on 2026-06-07.)
+- **Criteria a decision must meet.** `takeaway` with a nested `- gloss` under each item stacks a bold lead over a muted reason line, with no counter. Order still reads as priority: put the criterion most likely to veto first. (Absorbed the standalone `list-criteria` component on 2026-09-25.)
 - **Declared principles or tenets.** The `principles` variant renders single-sentence declarations at display weight with a large accent counter. Compose `lettered`, `roman`, or `bullet` to switch the counter format; a `-` list sets a dot instead of a counter. (Absorbed the standalone `principles` component on 2026-06-07.)
 
 ### When NOT to use
@@ -1702,7 +1703,7 @@ Use to pre-empt the room: line up the three or four hardest questions the audien
 
 - **A flat FAQ of one-liners.** Six or more terse question/answer pairs you flip back to as a reference belong in `list-tabular` or `glossary`, which are built to stack many short look-ups. q-and-a is for a few defended answers, not a help page.
 - **Rhetorical questions with no answer.** Every question needs a nested answer that genuinely closes it. A bare question used as a section header or a hook is a `divider` or a `statement`, not a Q&A pair.
-- **Evaluation criteria in disguise.** If the top-level item is a requirement you are scoring against (with a rationale below), that is `list takeaway` over a `1.` list, not a question you expect to be asked. q-and-a defends; a numbered `list takeaway` evaluates.
+- **Evaluation criteria in disguise.** If the top-level item is a requirement you are scoring against (with a rationale below), that is `list takeaway` with a gloss, not a question you expect to be asked. q-and-a defends; a numbered `list takeaway` evaluates.
 
 ### Authoring
 
@@ -1829,7 +1830,7 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 
 - [`list-tabular`](#list-tabular) — many terse question/answer look-ups to flip back to, not a few weighty defenses
 - [`glossary`](#glossary) — term/definition reference pairs rather than question/answer pairs
-- [`list`](#list) — `list takeaway` over a `1.` list: numbered criteria with rationale — evaluation, not anticipated objections
+- [`list`](#list) — `list takeaway` with a gloss: criteria with rationale — evaluation, not anticipated objections
 - [`cards-stack`](#cards-stack) — parallel co-equal cards with no question/answer role split
 - `decision` — a single verdict to state rather than a set of questions to defend
 

@@ -326,7 +326,7 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 
 - [`split-panel`](./split-panel.md) — phase label + heading on the left, steps on the right
 - [`roadmap`](./roadmap.md) — phased grid across multiple workstreams
-- [`list`](./list.md) — tenets or values (the `principles` variant) rather than a sequence; `list takeaway` over a `1.` list for gating requirements rather than a sequence of actions
+- [`list`](./list.md) — tenets or values (the `principles` variant) rather than a sequence; `list takeaway` for gating requirements rather than a sequence of actions
 - [`funnel`](./funnel.md) — a value-driven funnel with conversion percentages, rather than the qualitative `converge` variant
 
 ## Demo deck

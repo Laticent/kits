@@ -1436,7 +1436,7 @@
       }
     ],
     "modifierUsage": {
-      "silent": 392,
+      "silent": 393,
       "trim-spectrum-mono": 2,
       "spectrum-left": 8,
       "spectrum-bottom": 4,
@@ -1453,8 +1453,8 @@
       "gallery": 15,
       "statement": 59,
       "full-bleed": 29,
-      "takeaway": 43,
-      "principles": 6,
+      "takeaway": 44,
+      "principles": 10,
       "grid": 3,
       "split": 6,
       "triptych": 2,
@@ -1678,6 +1678,7 @@
       "area": 1,
       "step": 1,
       "stacked-area": 1,
+      "roman": 2,
       "fixed": 1,
       "flex-name": 1,
       "fit-body": 1,
@@ -2684,7 +2685,7 @@
       "antiPatterns": [
         {
           "title": "Flat list of citations",
-          "body": "If the rows have no tier hierarchy, use `list takeaway` over a `1.` list or `regulatory-update`. authority-chain earns its chrome only when the descent from statute to case is the point."
+          "body": "If the rows have no tier hierarchy, use `list takeaway` or `regulatory-update`. authority-chain earns its chrome only when the descent from statute to case is the point."
         },
         {
           "title": "Missing citation chip",
@@ -2702,7 +2703,7 @@
         },
         {
           "name": "list",
-          "when": "`list takeaway` over a `1.` list: flat enumeration of requirements without tier hierarchy"
+          "when": "`list takeaway`: flat enumeration of requirements without tier hierarchy"
         },
         {
           "name": "list-steps",
@@ -4266,7 +4267,7 @@
         },
         {
           "title": "Order is decorative",
-          "body": "When sequence carries meaning, use list-steps or `list takeaway` over a `1.` list instead. cards-grid is for parallel options."
+          "body": "When sequence carries meaning, use list-steps or `list principles` instead. cards-grid is for parallel options."
         }
       ],
       "antiPatterns": [
@@ -4276,7 +4277,7 @@
         },
         {
           "title": "Order carries meaning",
-          "body": "Use list-steps or `list takeaway` over a `1.` list. cards-grid is for parallel options, not sequences."
+          "body": "Use list-steps or `list principles`. cards-grid is for parallel options, not sequences."
         },
         {
           "title": "Lopsided density",
@@ -4596,7 +4597,7 @@
         },
         {
           "title": "Forced sequence",
-          "body": "Cards-stack is parallel content read in vertical order, not a numbered sequence. For explicit steps, use list-steps or `list takeaway` over a `1.` list."
+          "body": "Cards-stack is parallel content read in vertical order, not a numbered sequence. For explicit steps, use list-steps or `list principles`."
         }
       ],
       "related": [
@@ -12411,7 +12412,7 @@
         },
         {
           "title": "Ordered steps",
-          "body": "If sequence carries meaning, use list-steps or `list takeaway` over a `1.` list. inventory entries are parallel, of similar weight."
+          "body": "If sequence carries meaning, use list-steps or `list principles`. inventory entries are parallel, of similar weight."
         },
         {
           "title": "An inline bold lead",
@@ -13707,8 +13708,8 @@
         "walkthrough",
         "requirements"
       ],
-      "description": "A list under a heading — plain pills, hairline takeaways (a `1.` list numbers them; a nested gloss line makes criteria), or display-weight principles.",
-      "purpose": "Use when the items are genuinely a flat list of one-line points. The default renders accent-bordered pills; the `takeaway` variant renders hairline-ruled single-line takeaways (former tldr), and an item with a nested `- gloss` bullet stacks a bold lead over a muted gloss line (written as a `1.` list, the former list-criteria); the `principles` variant renders display-weight statements with a large counter (former principles). In every register the marker decides: `1.` numbers the rows and `-` does not. For richer per-item structure, prefer cards-grid, cards-stack, or list-tabular.",
+      "description": "A list under a heading — plain pills, hairline takeaways (a nested gloss line makes criteria), or display-weight principles.",
+      "purpose": "Use when the items are genuinely a flat list of one-line points. The default renders accent-bordered pills; the `takeaway` variant renders hairline-ruled single-line takeaways (former tldr), and an item with a nested `- gloss` bullet stacks a bold lead over a muted gloss line (the former list-criteria); the `principles` variant renders display-weight statements with a large counter (former principles). The marker never changes the look: `-` and `1.` render the same in every register, and only `principles` counts. For richer per-item structure, prefer cards-grid, cards-stack, or list-tabular.",
       "variants": [
         "takeaway",
         "principles",
@@ -13818,13 +13819,14 @@
       ],
       "excludedModifiers": [],
       "modifierUsage": {
-        "takeaway": 43,
-        "principles": 6,
+        "takeaway": 44,
+        "principles": 10,
         "align-middle": 1,
         "align-right": 1,
         "note-warn": 1,
         "align-top": 1,
         "align-fill": 1,
+        "roman": 2,
         "dark": 2,
         "compact": 1
       },
@@ -14268,6 +14270,16 @@
           },
           "required": true,
           "description": "List items. Keep each under ~12 words."
+        },
+        "gloss": {
+          "selector": ":is(ul, ol) > li > ul > li",
+          "match": {
+            "kind": "list",
+            "depth": 2,
+            "marker": "any"
+          },
+          "required": false,
+          "description": "An optional support line under an item: a muted line in a pill, or the gloss under a takeaway lead. `-` or `1.` read the same here."
         }
       },
       "authoring": {
@@ -14299,11 +14311,11 @@
         },
         {
           "title": "Takeaways at a section close",
-          "body": "The `takeaway` variant renders each item as a hairline-ruled single line at message weight — the deck or section's headline points. Write the items as a `1.` list for a large accent counter; a `-` list has none. (Absorbed the standalone `tldr` component on 2026-06-07.)"
+          "body": "The `takeaway` variant renders each item as a hairline-ruled single line at message weight — the deck or section's headline points. It never counts, whether written `-` or `1.`; to number the rows, use `principles`. (Absorbed the standalone `tldr` component on 2026-06-07.)"
         },
         {
           "title": "Criteria a decision must meet",
-          "body": "`takeaway` over a `1.` list with a nested `- gloss` under each item stacks a bold lead over a muted reason line, with a fixed-size counter in a left gutter. Numbering reads as priority: put the criterion most likely to veto first. (Absorbed the standalone `list-criteria` component on 2026-09-25.)"
+          "body": "`takeaway` with a nested `- gloss` under each item stacks a bold lead over a muted reason line, with no counter. Order still reads as priority: put the criterion most likely to veto first. (Absorbed the standalone `list-criteria` component on 2026-09-25.)"
         },
         {
           "title": "Declared principles or tenets",
@@ -15452,7 +15464,7 @@
         },
         {
           "name": "list",
-          "when": "tenets or values (the `principles` variant) rather than a sequence; `list takeaway` over a `1.` list for gating requirements rather than a sequence of actions"
+          "when": "tenets or values (the `principles` variant) rather than a sequence; `list takeaway` for gating requirements rather than a sequence of actions"
         },
         {
           "name": "funnel",
@@ -17930,7 +17942,7 @@
         "takeaway"
       ],
       "description": "A legislative recommendation — a stance verdict beside the recommendation, its evidence, and the specific ask to lawmakers.",
-      "purpose": "Use to put ONE policy recommendation before lawmakers. The stance variant (`adopt` / `amend` / `oppose` / `defer`) colors the verdict badge and the rail; the `## ` heading states the recommendation as a claim; a framing line names the stakes; two-to-four evidence-grounded reasons substantiate it; and a closing blockquote carries the specific legislative ask (sponsor / vote / amend, with the bill reference). For weighing options before landing a pick, use `split-compare`; for a flat requirements list, `list takeaway` over a `1.` list.",
+      "purpose": "Use to put ONE policy recommendation before lawmakers. The stance variant (`adopt` / `amend` / `oppose` / `defer`) colors the verdict badge and the rail; the `## ` heading states the recommendation as a claim; a framing line names the stakes; two-to-four evidence-grounded reasons substantiate it; and a closing blockquote carries the specific legislative ask (sponsor / vote / amend, with the bill reference). For weighing options before landing a pick, use `split-compare`; for a flat requirements list, `list takeaway`.",
       "variants": [
         "adopt",
         "amend",
@@ -18045,7 +18057,7 @@
           "list takeaway",
           "split across slides"
         ],
-        "note": "past three reasons the panel reads as a memo, not a recommendation — move the evidence to a `list takeaway` slide written as a `1.` list and keep the recommendation slide to its strongest three",
+        "note": "past three reasons the panel reads as a memo, not a recommendation — move the evidence to a `list takeaway` slide (or `list principles`, to number it) and keep the recommendation slide to its strongest three",
         "withClaim": {
           "hero": {
             "soft": 4,
@@ -18184,7 +18196,7 @@
         },
         {
           "title": "More than four reasons",
-          "body": "Past four the panel reads as a memo and the ask loses force. Keep the three strongest reasons here and move the full evidence to `list takeaway` over a `1.` list."
+          "body": "Past four the panel reads as a memo and the ask loses force. Keep the three strongest reasons here and move the full evidence to `list takeaway`."
         },
         {
           "title": "A recommendation with no ask",
@@ -18206,7 +18218,7 @@
         },
         {
           "name": "list",
-          "when": "`list takeaway` over a `1.` list: a flat enumeration of requirements without a stance or an ask"
+          "when": "`list takeaway`: a flat enumeration of requirements without a stance or an ask"
         },
         {
           "name": "regulatory-update",
@@ -19347,7 +19359,7 @@
         },
         {
           "title": "Evaluation criteria in disguise",
-          "body": "If the top-level item is a requirement you are scoring against (with a rationale below), that is `list takeaway` over a `1.` list, not a question you expect to be asked. q-and-a defends; a numbered `list takeaway` evaluates."
+          "body": "If the top-level item is a requirement you are scoring against (with a rationale below), that is `list takeaway` with a gloss, not a question you expect to be asked. q-and-a defends; a numbered `list takeaway` evaluates."
         }
       ],
       "related": [
@@ -19361,7 +19373,7 @@
         },
         {
           "name": "list",
-          "when": "`list takeaway` over a `1.` list: numbered criteria with rationale — evaluation, not anticipated objections"
+          "when": "`list takeaway` with a gloss: criteria with rationale — evaluation, not anticipated objections"
         },
         {
           "name": "cards-stack",
@@ -20815,7 +20827,7 @@
         },
         {
           "name": "list",
-          "when": "`list takeaway` over a `1.` list: flat enumeration of requirements without dates or citations"
+          "when": "`list takeaway`: flat enumeration of requirements without dates or citations"
         },
         {
           "name": "list-steps",
@@ -26189,7 +26201,7 @@
         "compact"
       ],
       "modifierUsage": {
-        "silent": 280,
+        "silent": 281,
         "finish-atrium": 2,
         "spectrum": 4,
         "cover-masthead": 2,

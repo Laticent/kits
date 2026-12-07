@@ -4869,6 +4869,16 @@
           },
           "required": true,
           "description": "List items. Keep each under ~12 words."
+        },
+        "gloss": {
+          "selector": ":is(ul, ol) > li > ul > li",
+          "match": {
+            "kind": "list",
+            "depth": 2,
+            "marker": "any"
+          },
+          "required": false,
+          "description": "An optional support line under an item: a muted line in a pill, or the gloss under a takeaway lead. `-` or `1.` read the same here."
         }
       },
       "requiredSlots": [
@@ -4950,7 +4960,7 @@
       "familyModifiers": [],
       "readsStateMarkers": false,
       "dataSlots": [],
-      "lists": "prose",
+      "lists": "neutral",
       "titledItems": null,
       "beats": [
         "key-insight",

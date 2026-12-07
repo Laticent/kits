@@ -402,10 +402,11 @@ Budget: ≤ 5 items, ≤ ~14 words each — one clause of body per part. Keep it
 > Optional trailing insight.
 ````
 
-### list — A list under a heading — plain pills, hairline takeaways (a `1.` list numbers them; a nested gloss line makes criteria), or display-weight principles.
+### list — A list under a heading — plain pills, hairline takeaways (a nested gloss line makes criteria), or display-weight principles.
 Variants: takeaway, principles, lettered, roman, bullet (add to `class=`, e.g. `@meta{list, class=takeaway}`).
 Budget: ≤ 6 items, ≤ ~14 words each — one statement per line, not a paragraph. Keep it tight; push detail to speaker notes.
 - `items`: List items. Keep each under ~12 words.
+- `gloss` (optional): An optional support line under an item: a muted line in a pill, or the gloss under a takeaway lead. `-` or `1.` read the same here.
 ````
 <!-- @meta{list} -->
 

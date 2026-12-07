@@ -64,7 +64,7 @@ discards folders. Both exist because those two consumers cannot be served by one
 | `layouts.md` — all 80 layouts, every part and skeleton (exact o200k count) | 10,590 |
 | `paste/lattice-instructions-solo.md` — 19 layouts, self-contained, for a small model | ~2.2k |
 | the authoring path: canon → rules → picker | **~9.3k** once |
-| …then one `components/<name>.md` per layout you use | + ~2.3k each |
+| …then one `components/<name>.md` per layout you use | + ~2.2k each |
 | drafting a whole deck in one pass: canon → primer | ~28k |
 | creating a theme, component, finish or lens | 1.3k–6.2k each |
 

@@ -7,7 +7,7 @@ variants, budgets, common mistakes, the data shape.
 
 1. Find your intent in the families below. Each entry says what it is **for**, what it
    is **not for**, and which component to use **instead** when yours is the wrong fit.
-2. Open `<name>.md` — median ~2.3k tokens.
+2. Open `<name>.md` — median ~2.2k tokens.
 3. Author the slide against that file, plus the rules in `../authoring/rules.md`.
 
 `_index.md` (~6.1k tokens) is the same catalog as a flat, greppable table —
@@ -91,7 +91,7 @@ anti-pattern, not the purpose.
   - *not for:* More than five items
   - *use `cards-grid` when* you want a fixed cards grid with nested-bullet authoring
   - *use `list-steps` when* the items carry an explicit sequence
-- **`list`** — A list under a heading — plain pills, hairline takeaways (a `1.` list numbers them; a nested gloss line makes criteria), or display-weight principles.
+- **`list`** — A list under a heading — plain pills, hairline takeaways (a nested gloss line makes criteria), or display-weight principles.
   - *not for:* Title plus body per item
   - *use `cards-stack` when* each item has a title plus body sentence
   - *use `list-tabular` when* five or more rows with label-plus-description
@@ -331,7 +331,7 @@ anti-pattern, not the purpose.
 - **`authority-chain`** — Provenance chain — statute to regulation to guidance to case, walked in order.
   - *not for:* Flat list of citations
   - *use `regulatory-update` when* period-bounded changelog rather than a single rule's lineage
-  - *use `list` when* `list takeaway` over a `1.` list: flat enumeration of requirements without tier hierarchy
+  - *use `list` when* `list takeaway`: flat enumeration of requirements without tier hierarchy
 - **`citation-card`** — Single authoritative reference — heading + citation + verbatim quote + plain-English gloss.
   - *not for:* Multiple citations on one slide
   - *use `statute-stack` when* two or three citations need to land on one slide
