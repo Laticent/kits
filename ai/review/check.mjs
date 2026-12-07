@@ -40005,6 +40005,67 @@ var require_lint_core = __commonJS({
       }
       return null;
     }
+    var KPI_PILL_ROWS = Object.freeze({
+      briefing: Object.freeze(["pass", "pass", "pass", "pass"]),
+      attention: Object.freeze(["warn", "pass", "pass", "pass"]),
+      ops: Object.freeze(["warn", "pass", "warn", "pass"]),
+      compliance: Object.freeze(["pass", "pass", "warn", "pass"]),
+      trajectory: Object.freeze(["pass", "pass", "pass", "pass"]),
+      lead: Object.freeze(["pass", null, null, null])
+    });
+    var KPI_PILL_WORDS = Object.freeze({
+      warn: /^(?:at risk|breach(?:ing|ed)?|remediating|off (?:plan|track)|behind|late|missed|failing|overdue)$/i,
+      pass: /^(?:on (?:plan|track)|compliant|ahead|met|healthy)$/i
+    });
+    function kpiRows(slide) {
+      const rows = [];
+      for (const line of stripFencedCode(slide).split("\n")) {
+        if (/^(?:\d+[.)]|[-*+])\s+\S/.test(line)) rows.push([line]);
+        else if (rows.length && /^\s+\S/.test(line)) rows[rows.length - 1].push(line);
+        else if (rows.length && line.trim() && !/^\s/.test(line)) break;
+      }
+      return rows;
+    }
+    function kpiModifier(tokens) {
+      return ["attention", "ops", "compliance", "trajectory", "lead"].find((m) => tokens.includes(m)) || (tokens.includes("spotlight") ? "lead" : "briefing");
+    }
+    function kpiPillContradictions(slide, tokens) {
+      const modifier = kpiModifier(tokens);
+      const colors = KPI_PILL_ROWS[modifier];
+      const rows = kpiRows(slide);
+      const out = [];
+      rows.forEach((lines, i3) => {
+        const color = colors[i3];
+        if (!color) return;
+        for (const line of lines) {
+          const pill = /`\{([^}`]+)\}`/.exec(line);
+          if (!pill) continue;
+          const word = pill[1].trim();
+          const said = KPI_PILL_WORDS.warn.test(word) ? "warn" : KPI_PILL_WORDS.pass.test(word) ? "pass" : null;
+          if (said && said !== color) out.push({ row: i3 + 1, word, line: line.trim(), color, modifier });
+          return;
+        }
+      });
+      return out;
+    }
+    function kpiFourthMetricCrowding(slide, tokens) {
+      const modifier = kpiModifier(tokens);
+      if (modifier !== "briefing" && modifier !== "attention") return [];
+      const rows = kpiRows(slide);
+      if (rows.length !== 4) return [];
+      const out = [];
+      rows.forEach((lines, i3) => {
+        if (i3 === 0) return;
+        for (const line of lines) {
+          const pills = (line.match(/`\{[^}`]+\}`/g) || []).length;
+          if (pills > 1) {
+            out.push({ row: i3 + 1, pills, line: line.trim() });
+            return;
+          }
+        }
+      });
+      return out;
+    }
     function findBigNumberHeroInHeading(slide) {
       if (!slide) return false;
       const body = slide.replace(/^[ \t]*```[\s\S]*?^[ \t]*```/gm, "");
@@ -43413,6 +43474,35 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
               line: offending.trim(),
               message: "This number has no nested label, so it won't show in large type.",
               fix: "Use the nested shape:\n    1. 73%\n       - faster close"
+            });
+          }
+        }
+        if (tokens.includes("kpi")) {
+          for (const c of kpiPillContradictions(slide, tokens)) {
+            const colors = KPI_PILL_ROWS[c.modifier];
+            const rowsFor = (want) => colors.map((col, i3) => col === want ? i3 + 1 : 0).filter(Boolean);
+            const right = rowsFor(c.color === "pass" ? "warn" : "pass");
+            findings.push({
+              slide: idx - fm + 1,
+              rule: "kpi-pill-status-row",
+              severity: "warning",
+              classToken: "kpi",
+              line: c.line,
+              message: `\`{${c.word}}\` is on row ${c.row}, which this kpi colors ${c.color === "pass" ? "green (on plan)" : "amber (at risk)"}. The color comes from the row, not the words.`,
+              fix: right.length ? `Move this metric to row ${right.join(" or ")}${c.color === "pass" && c.modifier === "briefing" ? ", or use `kpi attention`, which colors row 1 amber" : ""}.` : `Use a modifier that colors a row ${c.color === "pass" ? "amber: `attention` (row 1), `ops` or `compliance` (row 3)" : "green"}.`
+            });
+          }
+        }
+        if (tokens.includes("kpi") && family === "wide") {
+          for (const c of kpiFourthMetricCrowding(slide, tokens)) {
+            findings.push({
+              slide: idx - fm + 1,
+              rule: "kpi-fourth-metric-pills",
+              severity: "warning",
+              classToken: "kpi",
+              line: c.line,
+              message: `Row ${c.row} has ${c.pills} pills on one line. With four metrics, each row beside the hero holds one pill on a line; more wrap, and the rows can run off the slide.`,
+              fix: "Keep one status pill on each of rows 2 to 4 (kpi colors only the first anyway), or use three metrics."
             });
           }
         }
@@ -47620,6 +47710,8 @@ ${strip(lines[c])}`;
     module.exports = {
       // The rename table, read by the test that holds every setting's help text to its live words.
       KEY_RENAMES,
+      // The kpi pill colors by row, held to kpi.styles.css by test/unit/authoring/kpi-pill-rows.test.js.
+      KPI_PILL_ROWS,
       findLegacyTermKeys,
       agendaLintPlan,
       // TEST-ONLY: the agenda lint's two strippers, held to the regexes they replaced (test/unit/core/agenda-progress-readers.test.js).

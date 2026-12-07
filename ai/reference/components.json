@@ -1436,7 +1436,7 @@
       }
     ],
     "modifierUsage": {
-      "silent": 390,
+      "silent": 391,
       "trim-spectrum-mono": 2,
       "spectrum-left": 8,
       "spectrum-bottom": 4,
@@ -1703,6 +1703,7 @@
       "decompose": 1,
       "stats": 2,
       "no-sketch": 1,
+      "attention": 1,
       "heat": 1,
       "branching": 2,
       "stamp-shape-pin": 1,
@@ -1941,7 +1942,6 @@
       "familyModifiers": [],
       "surfaces": [
         "below-note",
-        "card-row",
         "card-surface",
         "heading",
         "insight-label",
@@ -3683,7 +3683,6 @@
       "surfaces": [
         "below-note",
         "card-rail",
-        "card-row",
         "card-surface",
         "heading",
         "insight-label",
@@ -4425,7 +4424,6 @@
       "surfaces": [
         "below-note",
         "card-rail",
-        "card-row",
         "card-surface",
         "heading",
         "insight-label",
@@ -5022,7 +5020,6 @@
       "familyModifiers": [],
       "surfaces": [
         "below-note",
-        "card-row",
         "card-surface",
         "eyebrow",
         "heading",
@@ -5564,7 +5561,6 @@
       "familyModifiers": [],
       "surfaces": [
         "below-note",
-        "card-row",
         "eyebrow",
         "heading",
         "insight-label",
@@ -6163,7 +6159,6 @@
       "familyModifiers": [],
       "surfaces": [
         "below-note",
-        "card-row",
         "card-surface",
         "chart-marks",
         "eyebrow",
@@ -6387,7 +6382,6 @@
       "familyModifiers": [],
       "surfaces": [
         "below-note",
-        "card-row",
         "eyebrow",
         "insight-label",
         "key-insight",
@@ -6745,7 +6739,6 @@
       "familyModifiers": [],
       "surfaces": [
         "below-note",
-        "card-row",
         "card-surface",
         "heading",
         "insight-label",
@@ -7615,7 +7608,6 @@
       ],
       "familyModifiers": [],
       "surfaces": [
-        "card-row",
         "card-surface",
         "slide"
       ],
@@ -8641,7 +8633,6 @@
       "familyModifiers": [],
       "surfaces": [
         "below-note",
-        "card-row",
         "card-surface",
         "heading",
         "insight-label",
@@ -10366,7 +10357,6 @@
       ],
       "familyModifiers": [],
       "surfaces": [
-        "card-row",
         "slide"
       ],
       "inertSurfaces": [
@@ -12259,7 +12249,6 @@
       ],
       "variantSurfaces": {
         "cards": [
-          "card-row",
           "card-surface"
         ]
       },
@@ -13065,7 +13054,7 @@
               "stats",
               "split across slides"
             ],
-            "note": "a 4th metric needs one pill, no eyebrow, and a one-line title"
+            "note": "a 4th metric needs one pill on each row beside the hero and a one-line title"
           },
           "square": {
             "sweet": 4,
@@ -13190,7 +13179,6 @@
       "familyModifiers": [],
       "surfaces": [
         "below-note",
-        "card-row",
         "eyebrow",
         "heading",
         "insight-label",
@@ -13215,6 +13203,7 @@
         "finish": 1,
         "finish-recede": 1,
         "compliance": 1,
+        "attention": 1,
         "compact": 26,
         "dark": 13
       },
@@ -13227,7 +13216,7 @@
           "stats",
           "split across slides"
         ],
-        "note": "a 4th metric needs one pill, no eyebrow, and a one-line title",
+        "note": "a 4th metric needs one pill on each row beside the hero and a one-line title",
         "family": "wide"
       },
       "density": {
@@ -13342,11 +13331,11 @@
       "antiPatterns": [
         {
           "title": "Decorative pills without status semantics",
-          "body": "The pills read as status, not freeform tags. Status color is assigned by each KPI's row position within the modifier — the engine never reads the pill text — so reserve them for the status vocabulary the position implies (`On plan`, `At risk`, `Breaching`, `Compliant`, `Remediating`). Arbitrary labels land a color that has nothing to do with the words."
+          "body": "The pills read as status, not freeform tags. Status color is assigned by each KPI's row position within the modifier — the engine never reads the pill text — so reserve them for the status vocabulary the position implies (`On plan`, `At risk`, `Breaching`, `Compliant`, `Remediating`). Arbitrary labels land a color that has nothing to do with the words. `lattice lint` warns when a pill's words contradict its row's color (`kpi-pill-status-row`)."
         },
         {
           "title": "A fifth metric — or a fourth that is not terse",
-          "body": "Three is the allowance at a wide @size; a fourth needs everything terse — one status pill, no eyebrow, a one-line title. A fifth fits at no label length: the export clips it and names the page. Split across slides, or use `stats`, which drops the targets and pills and holds more rows."
+          "body": "Three is the allowance at a wide @size; a fourth fits when each row beside the hero keeps one status pill and the title holds one line (an eyebrow fits; `lattice lint` warns on a second pill, `kpi-fourth-metric-pills`). A fifth fits at no label length: the export clips it and names the page. Split across slides, or use `stats`, which drops the targets and pills and holds more rows."
         },
         {
           "title": "Reaching for attention or lead to carry a fifth metric",
@@ -13820,7 +13809,6 @@
       "familyModifiers": [],
       "surfaces": [
         "below-note",
-        "card-row",
         "card-surface",
         "heading",
         "insight-label",
@@ -14520,7 +14508,6 @@
       "familyModifiers": [],
       "surfaces": [
         "below-note",
-        "card-row",
         "card-surface",
         "heading",
         "insight-label",
@@ -16953,7 +16940,6 @@
       "familyModifiers": [],
       "surfaces": [
         "below-note",
-        "card-row",
         "card-surface",
         "heading",
         "insight-label",
@@ -18624,7 +18610,6 @@
       "surfaces": [
         "below-note",
         "card-rail",
-        "card-row",
         "card-surface",
         "heading",
         "insight-label",
@@ -19184,11 +19169,6 @@
         "key-insight",
         "slide"
       ],
-      "variantSurfaces": {
-        "grid": [
-          "card-row"
-        ]
-      },
       "excludedModifiers": [
         "accent"
       ],
@@ -20675,7 +20655,6 @@
       "familyModifiers": [],
       "surfaces": [
         "below-note",
-        "card-row",
         "card-surface",
         "eyebrow",
         "heading",
@@ -21481,7 +21460,6 @@
       "familyModifiers": [],
       "surfaces": [
         "below-note",
-        "card-row",
         "heading",
         "insight-label",
         "key-insight",
@@ -22540,7 +22518,6 @@
       "familyModifiers": [],
       "surfaces": [
         "below-note",
-        "card-row",
         "card-surface",
         "insight-label",
         "slide"
@@ -22897,7 +22874,6 @@
       "familyModifiers": [],
       "surfaces": [
         "below-note",
-        "card-row",
         "insight-label",
         "key-insight",
         "slide"
@@ -24744,7 +24720,6 @@
       "surfaces": [
         "below-note",
         "card-rail",
-        "card-row",
         "card-surface",
         "eyebrow",
         "heading",
@@ -25048,7 +25023,6 @@
       "familyModifiers": [],
       "surfaces": [
         "below-note",
-        "card-row",
         "card-surface",
         "heading",
         "insight-label",
@@ -25647,7 +25621,6 @@
       "familyModifiers": [],
       "surfaces": [
         "below-note",
-        "card-row",
         "eyebrow",
         "heading",
         "insight-label",
@@ -26215,7 +26188,7 @@
         "compact"
       ],
       "modifierUsage": {
-        "silent": 278,
+        "silent": 279,
         "finish-atrium": 2,
         "spectrum": 4,
         "cover-masthead": 2,
@@ -26897,7 +26870,6 @@
       "surfaces": [
         "below-note",
         "card-rail",
-        "card-row",
         "card-surface",
         "heading",
         "insight-label",
@@ -27697,7 +27669,6 @@
       ],
       "familyModifiers": [],
       "surfaces": [
-        "card-row",
         "slide"
       ],
       "inertSurfaces": [
