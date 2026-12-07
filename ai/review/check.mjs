@@ -42416,6 +42416,139 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       });
       return findings;
     }
+    var AXIS_WORDS = Object.freeze({ lede: 24, title: 4, body: 24 });
+    var AXIS_HALL_BODY = Object.freeze([[16, 18], [24, 12]]);
+    function findAxisBudgetIssues(source) {
+      const fmBlock = source.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+      const deckTokens = [
+        ...drawingClassesFromSource(source).split(/\s+/),
+        ...fmBlock ? deckClassTokensFromFrontMatter(fmBlock[1]) : []
+      ].filter(Boolean);
+      const venue = fmBlock ? venueClassFromFrontMatter(fmBlock[1]) : null;
+      const wide = deckFamily(source) === "wide";
+      const findings = [];
+      const slides = splitTopLevel(source);
+      const directives = slideClassDirectives2(source);
+      const fm = fmChunks(source);
+      const words = (t) => t.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+      slides.forEach((slide, idx) => {
+        if (idx < fm) return;
+        const own2 = (directives[idx]?.payload || "").split(/\s+/).filter(Boolean);
+        const tokens = [...deckTokens, ...own2, ...venue ? [venue] : []];
+        if (!own2.includes("compare-prose") || !tokens.includes("axis")) return;
+        const slideNo = Math.max(1, idx - fm + 1);
+        const warn = (line, message, fix2) => findings.push({ slide: slideNo, rule: "axis-budget", severity: "warning", classToken: "compare-prose", line: line.trim(), message, fix: fix2 });
+        const lines = blankHiddenComments(normalizeSource2(slide)).split("\n");
+        let fence3 = null;
+        let lede = null;
+        let para = null;
+        const cards = [];
+        let listDone = false;
+        let blank = true;
+        const after = [];
+        const close = () => {
+          if (!para) return;
+          const text3 = para.map((l) => l.trim()).join(" ");
+          if (!/^`[^`]*`$/.test(text3)) {
+            if (cards.length) after.push({ line: para[0], text: text3 });
+            else if (!lede) lede = { line: para[0], text: text3 };
+          }
+          para = null;
+        };
+        for (const line of lines) {
+          const f = line.match(/^\s*(```+|~~~+)/);
+          if (f) {
+            fence3 = fence3 ? null : f[1];
+            continue;
+          }
+          if (fence3) continue;
+          if (!line.trim() || /^\s*<!--/.test(line)) {
+            close();
+            blank = true;
+            continue;
+          }
+          const wasBlank = blank;
+          blank = false;
+          if (/^#{1,6}\s/.test(line)) {
+            close();
+            continue;
+          }
+          const top3 = line.match(/^(?:[-*+]|\d+[.)])[ \t]+(\S.*)$/);
+          if (top3 && !listDone && !para) {
+            cards.push({ line, title: top3[1], body: "" });
+            continue;
+          }
+          const sub = line.match(/^(?:\t| {2})[ \t]*(?:[-*+]|\d+[.)])[ \t]+(\S.*)$/);
+          if (cards.length && !listDone && (/^\s/.test(line) || !wasBlank)) {
+            const card = cards[cards.length - 1];
+            if (sub) card.body += ` ${sub[1]}`;
+            else if (card.body) card.body += ` ${line.trim()}`;
+            else card.title += ` ${line.trim()}`;
+            continue;
+          }
+          if (cards.length) listDone = true;
+          (para ||= []).push(line);
+        }
+        close();
+        if (cards.length && cards.length !== 2) {
+          warn(
+            cards[0].line,
+            `An \`axis\` slide pairs exactly two facets; this one lists ${cards.length}.`,
+            cards.length > 2 ? "Keep two items, or use `cards-grid` for three or more." : "Add the second facet, or use a layout for one idea."
+          );
+        }
+        for (const p of after) {
+          warn(
+            p.line,
+            "An `axis` slide has no paragraph below its cards; this one renders as a loose line under the pair.",
+            "Fold the point into the lede above the cards, or into a card body, and delete the paragraph."
+          );
+        }
+        const ledeWords = lede ? words(lede.text) : 0;
+        if (ledeWords > AXIS_WORDS.lede) {
+          warn(
+            lede.line,
+            `The \`axis\` lede runs ${ledeWords} words; it frames the pair in ${AXIS_WORDS.lede} or fewer.`,
+            `Cut the lede to ${AXIS_WORDS.lede} words: one framing sentence, the case belongs in the cards.`
+          );
+        }
+        const hall = wide && fontScaleKey(tokens) === "2xl" && ledeWords <= AXIS_WORDS.lede;
+        const hallBody = hall ? AXIS_HALL_BODY.find(([l]) => ledeWords <= l)[1] : 0;
+        if (wide && fontScaleKey(tokens) === "2xl" && tokens.includes("vertical")) {
+          warn(
+            cards[0]?.line || "",
+            "At hall a stacked (`vertical`) `axis` pair runs off the foot of a 16:9 slide, whatever its length.",
+            "Drop `vertical`: side by side, the pair fits at hall within the word budget."
+          );
+          return;
+        }
+        for (const c of cards) {
+          const t = words(c.title);
+          if (t > AXIS_WORDS.title) {
+            warn(
+              c.line,
+              `The \`axis\` card title "${c.title.trim()}" runs ${t} words; a facet is named in ${AXIS_WORDS.title} or fewer.`,
+              "Shorten the title to a name; move the rest into the card body."
+            );
+          }
+          const b = words(c.body);
+          if (b > AXIS_WORDS.body) {
+            warn(
+              c.line,
+              `The \`axis\` card "${c.title.trim()}" carries ${b} words; a card body holds ${AXIS_WORDS.body}.`,
+              `Cut the body to ${AXIS_WORDS.body} words, the same length in both cards.`
+            );
+          } else if (hall && b > hallBody) {
+            warn(
+              c.line,
+              `At hall the \`axis\` card "${c.title.trim()}" (${b} words) runs off the foot of the slide: under this lede (${ledeWords} words) a card body holds ${hallBody}.`,
+              ledeWords > AXIS_HALL_BODY[0][0] ? `Cut the lede to ${AXIS_HALL_BODY[0][0]} words (a card then holds ${AXIS_HALL_BODY[0][1]}), or the body to ${hallBody}.` : `Cut the body to ${hallBody} words.`
+            );
+          }
+        }
+      });
+      return findings;
+    }
     function deckViewFor(source) {
       let slides = null;
       return Object.freeze({
@@ -43712,6 +43845,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       findings.push(...findMixedSpellings(source));
       findings.push(...findTagBudgetIssues(source));
       findings.push(...findTrailBudgetIssues(source));
+      findings.push(...findAxisBudgetIssues(source));
       return findings;
     }
     var SPLIT_RULE = /^[ \t]*split:[ \t]*["']?rule["']?[ \t]*(?:#.*)?$/im;
@@ -47849,7 +47983,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { realpathSync } from "node:fs";
 var UNIVERSALS = ["accent", "archived", "claim-bleed", "claim-framed", "claim-hero", "claim-quiet", "compact", "confidential", "dark", "draft", "insight-bottom-line", "insight-implication", "insight-key", "insight-next-step", "insight-our-view", "insight-recommendation", "insight-so-what", "insight-takeaway", "insight-the-ask", "insight-verdict", "insight-why", "mark-orbit", "mark-threads", "no-footer", "no-header", "no-logo", "no-note", "no-pagination", "no-period", "no-progress", "no-row-label", "no-table-reflow", "no-table-stripes", "no-treatment", "note-warn", "pinned", "redacted", "revised", "safe", "scale-2xl", "scale-l", "scale-xl", "silent", "state-cells", "table-cards", "table-fill", "table-lists", "table-pairs", "tbd", "tint-corner at-tl", "tint-edge at-right", "tint-vignette", "tone-fail", "tone-pass", "tone-skip", "tone-warn", "wip", "with-footer", "with-header", "with-logo", "with-note", "with-pagination", "with-period", "with-progress", "with-row-label"];
-var SLOT_CONTRACT = "actors|title=h2! rows=l1a!;agenda|title=h2!|progress-1 progress-2 progress-3 progress-4 progress-5 progress-6 circles checks;authority-chain|heading=h2! tiers=l1a!|branching trail pyramid bracket;bar|title=h2! categories=l1a!|row grouped diverging;big-number|number=l1a!;bullet|title=h2! rows=l1a!|shared-axis own-axis;cards-grid|title=h2! cards=l1a!|four three||numbered=s;cards-stack|title=h2! cards=l1a!|||numbered=s;checklist|title=h2! items=l1a!;citation-card|heading=h2! citation=c! quotation=q!|pull-quote split margin triptych;closing|heading=h12!|qr index spectrum cover-masthead cover-ledger cover-column cover-label cover-stage cover-frame cover-poster;code|title=h2! code=f!;collage|photos=i!|ordered fill above;columns|heading=h2! pane=n!;compare-code|title=h2! left=f#1! right=f#2!;compare-prose|title=h2! options=l1a!|transition chosen decision vertical rejected axis|axis:options=l1a;contact|fields=l1a!;content|heading=h2!;cycle|title=h2! stages=l1a!;decision|title=h2! options=l1a!;diagram|title=h2! mermaid=f:mermaid!;divider|heading=h12!|qr;ep-curve|title=h2! curves=l1a!;flowchart|title=h2! shapes=l1a!|lr tb curved rearrange;funnel|title=h2! stages=l1a!;gantt|title=h2! tasks=l1a!;gift-card|fields=l1a!;glossary|title=h2! entries=l1a,t!;heatmap|title=h2! rows=t!|scale diverging;histogram|title=h2! bands=l1a!;hub-spoke|title=h2! hub=l1a! satellites=l2a!|sized flow-out flow-in flow-both tiered;image|image=i,c:@image!|clean split full-bleed gallery statement image-card-top-left image-card-top image-card-top-right image-card-center image-card-bottom-left image-card-bottom image-card-bottom-right image-card-solid image-card-soft image-card-sheer image-card-clear image-card-light image-card-dark image-card-sm image-card-md image-card-lg image-card-regular image-card-compact image-card-band image-card-float;inventory|title=h2! items=l1a!|cards timeline magazine;journey|heading=h12! sections=l1a!|heatmap curve swimlane weighted;kanban|title=h2! lanes=l1a!|keyline tinted;kpi|title=h2! kpis=l1a!|attention ops compliance trajectory lead;line|title=h2! points=l1a!|area stacked-area step;list|title=h2! items=l1a!|takeaway principles lettered roman bullet|principles:items=l1a;list-steps|title=h2! steps=l1a!|vertical chevron converge ghost timeline phase milestone lettered stage rank tier roman capsule;list-tabular|title=h2! rows=l1a!|def metric spec register rule solid stacked outline fit-name fit-body fit-meta flex-name flex-meta fixed;logo-wall|logos=l1a!|color dense;map|title=h2! regions=l1a!|us world highlight diverging robinson grouped;math|heading=h2! equation=m,f:math!|feature derivation theorem compare matrix stats decompose|derivation:equation=t,m theorem:equation=q;matrix-2x2|title=h2! axes=l1a!;matrix-grid|heading=h2! matrix=t!;obligation-matrix|heading=h2! matrix=t!|asymmetric pills lanes;piechart|title=h2! slices=l1a!|donut;policy-recommendation|recommendation=h2! rationale=l1a!|adopt amend oppose defer;premise|heading=h2! lede=p! rows=l1a!;pricing|title=h2! tiers=l1a! features=l2a!|two four;progress|title=h2! rows=l1a!;q-and-a|question=l1a! answer=l2a!|spine rail tab grid solo;quadrant|title=h2! items=l2a!|bubble trail cohort threshold magic minimal;quote|quotation=q!|bare;radar|title=h2! series=l1a!|target delta benchmark quadrant small-multiples minimal;redline|heading=h2! citation=c! redline=q!|annotated three-col split stacked;regulatory-update|heading=h2! items=l1a!|timeline priority cards diff-bands;risk-matrix|title=h2! risks=l1a!;roadmap|title=h2! rows=t!|horizons status swimlane milestones;rows|heading=h2! pane=n!;scatter|title=h2! axes=c! points=l1a!|bubble trend;scene|scene=x:svg,f!|clean split full-bleed gallery statement;slope|title=h2! entities=l1a! points=l2a!|dumbbell signal;split-compare|heading=h2! options=l1a!|panel-narrow panel-wide;split-panel|heading=h2! points=l1a!|metric pullquote steps proof capstone qr cat-1 cat-2 cat-3 cat-4 cat-5 cat-6 cat-7 cat-8 panel-narrow panel-wide|pullquote:heading=?+quote=q! steps:points=l1a watermark:points=l1a;stacked-bar|title=h2! categories=l1a! parts=l2a!|share row;state-chart|title=h2! states=l1a!|lr tb inline curved unnumbered rearrange;stats|title=h2! tiles=l1a!;statute-stack|heading=h2! rows=l1a!|hierarchy bands preemption lane|lane:rows=t;table|title=h2! table=t,x:table!;team-profile|people=l1a!|lead bench sides bio;timeline-list|title=h2! events=l1a!;title|heading=h1!|spectrum cover-masthead cover-ledger cover-column cover-label cover-stage cover-frame cover-poster;topic|heading=h2!|fact;tower|title=h2! layers=l1a!;verdict-grid|title=h2! options=l1a! rationale=l2a!;video|video=c:@video!|companion gallery qr;waterfall|title=h2! steps=l1a!|zoom lower-is-better;wifi|title=h2! fields=l1a!;word-cloud|title=h2! words=l1a!|constellation dense gradient focal;~c=a line of `inline code`|c:@image=a `@image\u2026` line|c:@video=a `@video\u2026` line|f=a fenced code block|f#1=a fenced code block|f#2=the second fenced code block|f:math=a fenced code block tagged `math`|f:mermaid=a fenced code block tagged `mermaid`|h1=a `# ` heading|h12=a `# ` heading or a `## ` heading|h2=a `## ` heading|i=an image (`![alt](src)`)|l1a=a list|l2a=a list nested 1 level under an item|m=a `$$` equation|n=two panes|p=a paragraph|q=a `>` blockquote|t=a table|x:svg=an inline `<svg>`|x:table=an inline `<table>`|@level='{c}' reads its {s} from {w}, but this slide writes {g}, so no {s} is built.|@levelFix=Write it as {w} instead.|@missing='{c}' needs its {s}, written as {w}. This slide has none, so that part of the layout is empty.|@missingFix=Add {w}.|@source='{t}' is not a class on '{c}': the layout reads it from how the Markdown is written, so the class does nothing.|@sourceFix=Remove '{t}' from the `_class`. {c}.docs.md says what to write instead.|@requires='{c} {t}' acts only with '{n}', so on its own it does nothing.|@requiresFix=Add '{n}', or remove '{t}'.|@foreign='{t}' is a variant of '{n}', not of '{c}', so it does nothing here.|@foreignFix=Remove '{t}', or use one of the variants '{c}'.docs.md lists.";
+var SLOT_CONTRACT = "actors|title=h2! rows=l1a!;agenda|title=h2!|progress-1 progress-2 progress-3 progress-4 progress-5 progress-6 circles checks;authority-chain|heading=h2! tiers=l1a!|branching trail pyramid bracket;bar|title=h2! categories=l1a!|row grouped diverging;big-number|number=l1a!;bullet|title=h2! rows=l1a!|shared-axis own-axis;cards-grid|title=h2! cards=l1a!|four three||numbered=s;cards-stack|title=h2! cards=l1a!|||numbered=s;checklist|title=h2! items=l1a!;citation-card|heading=h2! citation=c! quotation=q!|pull-quote split margin triptych;closing|heading=h12!|qr index spectrum cover-masthead cover-ledger cover-column cover-label cover-stage cover-frame cover-poster;code|title=h2! code=f!;collage|photos=i!|ordered fill above;columns|heading=h2! pane=n!;compare-code|title=h2! left=f#1! right=f#2!;compare-prose|title=h2! options=l1a!|transition chosen decision vertical rejected axis|axis:options=l1a+note=-;contact|fields=l1a!;content|heading=h2!;cycle|title=h2! stages=l1a!;decision|title=h2! options=l1a!;diagram|title=h2! mermaid=f:mermaid!;divider|heading=h12!|qr;ep-curve|title=h2! curves=l1a!;flowchart|title=h2! shapes=l1a!|lr tb curved rearrange;funnel|title=h2! stages=l1a!;gantt|title=h2! tasks=l1a!;gift-card|fields=l1a!;glossary|title=h2! entries=l1a,t!;heatmap|title=h2! rows=t!|scale diverging;histogram|title=h2! bands=l1a!;hub-spoke|title=h2! hub=l1a! satellites=l2a!|sized flow-out flow-in flow-both tiered;image|image=i,c:@image!|clean split full-bleed gallery statement image-card-top-left image-card-top image-card-top-right image-card-center image-card-bottom-left image-card-bottom image-card-bottom-right image-card-solid image-card-soft image-card-sheer image-card-clear image-card-light image-card-dark image-card-sm image-card-md image-card-lg image-card-regular image-card-compact image-card-band image-card-float;inventory|title=h2! items=l1a!|cards timeline magazine;journey|heading=h12! sections=l1a!|heatmap curve swimlane weighted;kanban|title=h2! lanes=l1a!|keyline tinted;kpi|title=h2! kpis=l1a!|attention ops compliance trajectory lead;line|title=h2! points=l1a!|area stacked-area step;list|title=h2! items=l1a!|takeaway principles lettered roman bullet|principles:items=l1a;list-steps|title=h2! steps=l1a!|vertical chevron converge ghost timeline phase milestone lettered stage rank tier roman capsule;list-tabular|title=h2! rows=l1a!|def metric spec register rule solid stacked outline fit-name fit-body fit-meta flex-name flex-meta fixed;logo-wall|logos=l1a!|color dense;map|title=h2! regions=l1a!|us world highlight diverging robinson grouped;math|heading=h2! equation=m,f:math!|feature derivation theorem compare matrix stats decompose|derivation:equation=t,m theorem:equation=q;matrix-2x2|title=h2! axes=l1a!;matrix-grid|heading=h2! matrix=t!;obligation-matrix|heading=h2! matrix=t!|asymmetric pills lanes;piechart|title=h2! slices=l1a!|donut;policy-recommendation|recommendation=h2! rationale=l1a!|adopt amend oppose defer;premise|heading=h2! lede=p! rows=l1a!;pricing|title=h2! tiers=l1a! features=l2a!|two four;progress|title=h2! rows=l1a!;q-and-a|question=l1a! answer=l2a!|spine rail tab grid solo;quadrant|title=h2! items=l2a!|bubble trail cohort threshold magic minimal;quote|quotation=q!|bare;radar|title=h2! series=l1a!|target delta benchmark quadrant small-multiples minimal;redline|heading=h2! citation=c! redline=q!|annotated three-col split stacked;regulatory-update|heading=h2! items=l1a!|timeline priority cards diff-bands;risk-matrix|title=h2! risks=l1a!;roadmap|title=h2! rows=t!|horizons status swimlane milestones;rows|heading=h2! pane=n!;scatter|title=h2! axes=c! points=l1a!|bubble trend;scene|scene=x:svg,f!|clean split full-bleed gallery statement;slope|title=h2! entities=l1a! points=l2a!|dumbbell signal;split-compare|heading=h2! options=l1a!|panel-narrow panel-wide;split-panel|heading=h2! points=l1a!|metric pullquote steps proof capstone qr cat-1 cat-2 cat-3 cat-4 cat-5 cat-6 cat-7 cat-8 panel-narrow panel-wide|pullquote:heading=?+quote=q! steps:points=l1a watermark:points=l1a;stacked-bar|title=h2! categories=l1a! parts=l2a!|share row;state-chart|title=h2! states=l1a!|lr tb inline curved unnumbered rearrange;stats|title=h2! tiles=l1a!;statute-stack|heading=h2! rows=l1a!|hierarchy bands preemption lane|lane:rows=t;table|title=h2! table=t,x:table!;team-profile|people=l1a!|lead bench sides bio;timeline-list|title=h2! events=l1a!;title|heading=h1!|spectrum cover-masthead cover-ledger cover-column cover-label cover-stage cover-frame cover-poster;topic|heading=h2!|fact;tower|title=h2! layers=l1a!;verdict-grid|title=h2! options=l1a! rationale=l2a!;video|video=c:@video!|companion gallery qr;waterfall|title=h2! steps=l1a!|zoom lower-is-better;wifi|title=h2! fields=l1a!;word-cloud|title=h2! words=l1a!|constellation dense gradient focal;~c=a line of `inline code`|c:@image=a `@image\u2026` line|c:@video=a `@video\u2026` line|f=a fenced code block|f#1=a fenced code block|f#2=the second fenced code block|f:math=a fenced code block tagged `math`|f:mermaid=a fenced code block tagged `mermaid`|h1=a `# ` heading|h12=a `# ` heading or a `## ` heading|h2=a `## ` heading|i=an image (`![alt](src)`)|l1a=a list|l2a=a list nested 1 level under an item|m=a `$$` equation|n=two panes|p=a paragraph|q=a `>` blockquote|t=a table|x:svg=an inline `<svg>`|x:table=an inline `<table>`|@level='{c}' reads its {s} from {w}, but this slide writes {g}, so no {s} is built.|@levelFix=Write it as {w} instead.|@missing='{c}' needs its {s}, written as {w}. This slide has none, so that part of the layout is empty.|@missingFix=Add {w}.|@source='{t}' is not a class on '{c}': the layout reads it from how the Markdown is written, so the class does nothing.|@sourceFix=Remove '{t}' from the `_class`. {c}.docs.md says what to write instead.|@requires='{c} {t}' acts only with '{n}', so on its own it does nothing.|@requiresFix=Add '{n}', or remove '{t}'.|@foreign='{t}' is a variant of '{n}', not of '{c}', so it does nothing here.|@foreignFix=Remove '{t}', or use one of the variants '{c}'.docs.md lists.";
 function catalogLookups() {
   try {
     const here = dirname(fileURLToPath(import.meta.url));

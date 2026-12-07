@@ -607,8 +607,8 @@ Variants: transition, mirror, chosen, decision, vertical, card-tag-band, rejecte
 Budget: ≤ ~20 words each — each side's case in a sentence or two. Keep it tight; push detail to speaker notes.
 - `title`: Slide heading framing the comparison.
 - `options`: Exactly two list items, each one option. The lead text is the option label — it renders bold automatically (no `**…**` needed); follow it with a nested bullet carrying 1–3 sentences. In `axis`, nest one description bullet under each of the 
-- `lede` (optional): `axis` only. A framing sentence between the heading and the two facet cards.
-- `note` (optional): A closing line after the two cards. Plain prose in the base layout; `axis` renders it centered and italic.
+- `lede` (optional): `axis` only. One framing sentence between the heading and the two facet cards, 24 words or fewer (lint `axis-budget`). It spans the cards' width. `axis` has no paragraph below the cards: what a closing line would say belongs here or in a ca
+- `note` (optional): A closing line after the two cards. Not in `axis`, where lint flags it (`axis-budget`).
 - `body` (optional): Body lines nested under an item. `-` or `1.` read the same here: the layout draws them as the item's plain body lines, so the engine hands it a `ul` either way. A list nested a level below is not part of the design: lint warns (`list-depth-
 ````
 <!-- @meta{compare-prose} -->
@@ -620,7 +620,7 @@ Budget: ≤ ~20 words each — each side's case in a sentence or two. Keep it ti
 - Second option
   - Two-sentence description of the second option, including the strongest argument for it.
 ````
-`compare-prose` with `class=axis` is authored differently — A lede above, numeral-led facet cards, a closing note below.:
+`compare-prose` with `class=axis` is authored differently — A lede above, two numeral-led facet cards, nothing below.:
 ````
 <!-- @meta{compare-prose, class=axis} -->
 
@@ -629,11 +629,9 @@ Budget: ≤ ~20 words each — each side's case in a sentence or two. Keep it ti
 The verb is one axis — how you think. **Reach** is the other — how far what you make travels.
 
 1. Own the verb
-   - You can do the cognitive work — correct, clear, complete. It reaches only you.
+   - You do the cognitive work — correct, clear, complete. It reaches only you.
 2. Widen the reach
    - The work travels: team, org, field. Documented, adopted, durable.
-
-*Most engineers stall on making it travel, not on the thinking.*
 ````
 
 ### decision — The verdict slide — one chosen path, named explicitly.

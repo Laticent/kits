@@ -1436,7 +1436,7 @@
       }
     ],
     "modifierUsage": {
-      "silent": 391,
+      "silent": 392,
       "trim-spectrum-mono": 2,
       "spectrum-left": 8,
       "spectrum-bottom": 4,
@@ -1480,10 +1480,10 @@
       "bracket": 2,
       "trail": 4,
       "scale-xl": 5,
-      "scale-2xl": 2,
+      "scale-2xl": 3,
       "pyramid": 2,
       "register": 3,
-      "axis": 4,
+      "axis": 7,
       "horizons": 1,
       "pullquote": 22,
       "bench": 2,
@@ -1521,7 +1521,7 @@
       "dumbbell": 2,
       "donut": 12,
       "us": 8,
-      "lr": 30,
+      "lr": 31,
       "grouped": 7,
       "card-tag-foot": 1,
       "four": 15,
@@ -1559,7 +1559,7 @@
       "status": 2,
       "chart-finish-pigment": 2,
       "signal": 1,
-      "tb": 8,
+      "tb": 9,
       "inline": 2,
       "icon-etch": 1,
       "table-fill": 32,
@@ -6623,7 +6623,7 @@
         "retrospective"
       ],
       "description": "Two prose options side-by-side with a labeled corner tag on each.",
-      "purpose": "Use to weigh two approaches against each other in body text. Add the `chosen` or `decision` modifier to mark the verdict; add `vertical` to stack top/bottom instead of side-by-side. `axis` reframes the pair as two facets of one idea — a lede above, a numeral-led card per facet, a closing note below.",
+      "purpose": "Use to weigh two approaches against each other in body text. Add the `chosen` or `decision` modifier to mark the verdict; add `vertical` to stack top/bottom instead of side-by-side. `axis` reframes the pair as two facets of one idea — a lede above, a numeral-led card per facet, nothing below.",
       "variants": [
         "transition",
         "mirror",
@@ -6747,11 +6747,12 @@
       ],
       "excludedModifiers": [],
       "modifierUsage": {
-        "axis": 4,
+        "axis": 7,
         "transition": 6,
         "card-tag-inline": 1,
         "chosen": 8,
         "vertical": 4,
+        "scale-2xl": 1,
         "decision": 3,
         "mirror": 1
       },
@@ -7425,7 +7426,7 @@
             "kind": "paragraph"
           },
           "required": false,
-          "description": "`axis` only. A framing sentence between the heading and the two facet cards."
+          "description": "`axis` only. One framing sentence between the heading and the two facet cards, 24 words or fewer (lint `axis-budget`). It spans the cards' width. `axis` has no paragraph below the cards: what a closing line would say belongs here or in a card."
         },
         "note": {
           "selector": ":is(ul, ol) + p",
@@ -7433,7 +7434,7 @@
             "kind": "paragraph"
           },
           "required": false,
-          "description": "A closing line after the two cards. Plain prose in the base layout; `axis` renders it centered and italic."
+          "description": "A closing line after the two cards. Not in `axis`, where lint flags it (`axis-budget`)."
         },
         "body": {
           "selector": "li > ul > li",
@@ -9598,8 +9599,8 @@
       ],
       "excludedModifiers": [],
       "modifierUsage": {
-        "lr": 5,
-        "tb": 4,
+        "lr": 6,
+        "tb": 5,
         "icon-etch": 1,
         "compact": 1,
         "rearrange": 1
@@ -26188,7 +26189,7 @@
         "compact"
       ],
       "modifierUsage": {
-        "silent": 279,
+        "silent": 280,
         "finish-atrium": 2,
         "spectrum": 4,
         "cover-masthead": 2,

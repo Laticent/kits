@@ -63,7 +63,7 @@ against `../authoring/deck-canon.md`.
 
 ## Files
 
-- `check.mjs` — the checker (2086 KB, self-contained, needs Node 18+)
+- `check.mjs` — the checker (2092 KB, self-contained, needs Node 18+)
 - `rubric.md` — the same checks in plain form, for reading or for a human pass
 
 The checker reads `../reference/components.json` for per-element word budgets. Keep the

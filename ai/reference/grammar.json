@@ -1996,7 +1996,7 @@
             "kind": "paragraph"
           },
           "required": false,
-          "description": "`axis` only. A framing sentence between the heading and the two facet cards."
+          "description": "`axis` only. One framing sentence between the heading and the two facet cards, 24 words or fewer (lint `axis-budget`). It spans the cards' width. `axis` has no paragraph below the cards: what a closing line would say belongs here or in a card."
         },
         "note": {
           "selector": ":is(ul, ol) + p",
@@ -2004,7 +2004,7 @@
             "kind": "paragraph"
           },
           "required": false,
-          "description": "A closing line after the two cards. Plain prose in the base layout; `axis` renders it centered and italic."
+          "description": "A closing line after the two cards. Not in `axis`, where lint flags it (`axis-budget`)."
         },
         "body": {
           "selector": "li > ul > li",

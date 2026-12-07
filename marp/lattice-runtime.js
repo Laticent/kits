@@ -51338,7 +51338,43 @@ ${css.slice(end)}`;
       else box2.style.removeProperty("--chart-text-min");
       return k;
     }
+    function unskip(fig) {
+      const F = fig;
+      if (typeof F.checkVisibility !== "function") return () => {
+      };
+      try {
+        if (F.checkVisibility({ contentVisibilityAuto: true }) || !F.checkVisibility()) return () => {
+        };
+      } catch (_e) {
+        return () => {
+        };
+      }
+      const lifted = [];
+      for (let e = fig.parentElement; e; e = e.parentElement) {
+        if (getComputedStyle(e).contentVisibility !== "auto") continue;
+        lifted.push([e, e.style.getPropertyValue("content-visibility"), e.style.getPropertyPriority("content-visibility"), e.hasAttribute("style")]);
+        e.style.setProperty("content-visibility", "visible", "important");
+      }
+      return () => {
+        for (const [e, v, pr, had] of lifted) {
+          if (v) e.style.setProperty("content-visibility", v, pr);
+          else e.style.removeProperty("content-visibility");
+          if (!had && e.getAttribute("style") === "") e.removeAttribute("style");
+        }
+      };
+    }
+    function laidOut(fig, fn) {
+      const restore = unskip(fig);
+      try {
+        fn();
+      } finally {
+        restore();
+      }
+    }
     function draw(fig) {
+      laidOut(fig, () => drawIn(fig));
+    }
+    function drawIn(fig) {
       const F = fig;
       const dagre = globalThis.__latticeDagre;
       const parts = A.parts(fig);
@@ -51417,7 +51453,7 @@ ${css.slice(end)}`;
       const ids = model.shapes.map((x) => x.id);
       const same = prev ? ids.filter((id2) => prev.ids.includes(id2)).length : 0;
       const sameChart = Boolean(prev && same >= Math.max(ids.length, prev.ids.length) - 2);
-      if (!sameChart) kGuess = 1;
+      if (!sameChart || !live) kGuess = 1;
       const REWRAP_AFTER = 300;
       const W = live && sec && sameChart ? liveWorker() : null;
       if (W) {
@@ -51435,7 +51471,7 @@ ${css.slice(end)}`;
           if (pin) m2.pinned = true;
           const args = pin ? [m2.args[0], m2.args[1], pin.lines ? { ...opts2, wrap: false, dir: pin.dir, grid: pin.lines, grow: false, ...pin.breaks ? { breaks: pin.breaks } : {}, ...pin.seq ? { seq: pin.seq } : {} } : { ...opts2, wrap: false, dir: pin.dir }] : m2.args;
           showPrev(D[key("Prev")].get(fitKey) || prev);
-          via.post(fitKey, args, (geo) => {
+          via.post(fitKey, args, (geo) => laidOut(fig, () => {
             if (D[key("Latest")].get(fitKey) !== token2 || !fig.isConnected) return;
             if (!geo && pin) {
               D[key("Wrap")].delete(fitKey);
@@ -51463,9 +51499,9 @@ ${css.slice(end)}`;
               kGuess = 1;
               last = null;
               readMins();
-              round(0, true, liveWorker("Search") || W, true);
+              laidOut(fig, () => round(0, true, liveWorker("Search") || W, true));
             }, REWRAP_AFTER);
-          });
+          }));
           F[key("PendingSig")] = sigNow();
         };
         round(0, false);
@@ -51499,7 +51535,7 @@ ${css.slice(end)}`;
       if (!m) return;
       finish(m);
       if (live && sec && sameChart && warm) {
-        setTimeout(() => {
+        setTimeout(() => laidOut(fig, () => {
           if (D[key("Latest")].get(fitKey) !== token || !fig.isConnected) return;
           if (port0.clientWidth > 0 && !(port0.clientHeight > 0)) return;
           try {
@@ -51513,7 +51549,7 @@ ${css.slice(end)}`;
           last = null;
           const cold = fitHere();
           if (cold) finish(cold);
-        }, REWRAP_AFTER);
+        }), REWRAP_AFTER);
       }
       function finish(m2, final = true) {
         const geo = m2.geo;
