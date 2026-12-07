@@ -4814,7 +4814,7 @@ Use for richer sequential processes where each step needs a paragraph rather tha
 
 ##### Variant decision rule
 
-- **`capsule`.** The tone is warmer and more editorial than an ops checklist — a personal or reflective process (a practice, a ritual, a habit). One class carries the whole look: centered masthead and cards, a pill badge per step in its own categorical hue, a serif title, no connector arrows, and no masthead hairline. Add `heading-rule-full` if you want the hairline back. Its pill is the card tag at the `inline` placement, centered, in the categorical `--cat-N-edge` tier, so the `card-tag:` words (`card-tag-neutral`, `card-tag-bare`, `card-tag-large`, `card-tag-foot`) restyle it.
+- **`capsule`.** The tone is warmer and more editorial than an ops checklist — a personal or reflective process (a practice, a ritual, a habit). One class carries the whole look: centered masthead and cards, a pill badge per step in its own categorical hue, a serif title, no connector arrows, and no masthead hairline. Add `heading-rule-full` if you want the hairline back. Its pill is the card tag at the `inline` placement, centered, in the chart's categorical solid (`--cat-N` with `--on-cat` ink, saturated on light and dark), so the `card-tag:` words (`card-tag-neutral`, `card-tag-bare`, `card-tag-large`, `card-tag-foot`) restyle it.
 - **`vertical`.** The frame is narrow or portrait, or the step bodies need more vertical room — stacks steps down the page instead of across a row.
 - **`chevron`.** The story argues through cascading stages (problem → vision → approach → plan) — down-chevron tabs read as a persuasive cascade rather than a neutral sequence.
 - **`converge`.** The process narrows toward one outcome — a qualitative funnel shape without literal conversion percentages (use `funnel` when you have numbers).
@@ -6248,7 +6248,7 @@ A wide scene owns the frame.
 
 ## full-bleed lets a wide scene carry the slide.
 
-<svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="55" width="90" height="40" rx="9" fill="none" stroke="var(--cat-2-edge)" stroke-width="6"/><path d="M110 75 H150 M140 67 L152 75 L140 83" fill="none" stroke="var(--text-muted)" stroke-width="5"/><rect x="152" y="55" width="90" height="40" rx="9" fill="none" stroke="var(--accent)" stroke-width="6"/><path d="M242 75 H282 M272 67 L284 75 L272 83" fill="none" stroke="var(--text-muted)" stroke-width="5"/><rect x="284" y="55" width="56" height="40" rx="9" fill="var(--cat-6-edge)"/></svg>
+<svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="55" width="90" height="40" rx="9" fill="none" stroke="var(--cat-2-edge)" stroke-width="6"/><path d="M110 75 H150 M140 67 L152 75 L140 83" fill="none" stroke="var(--text-muted)" stroke-width="5"/><rect x="152" y="55" width="90" height="40" rx="9" fill="none" stroke="var(--accent)" stroke-width="6"/><path d="M242 75 H282 M272 67 L284 75 L272 83" fill="none" stroke="var(--text-muted)" stroke-width="5"/><rect x="284" y="55" width="56" height="40" rx="9" fill="var(--cat-6)"/></svg>
 
 When the scene already matches the canvas, let it own the frame.
 ```

@@ -7073,20 +7073,22 @@ section.decision:where([data-family="tall"], [data-family="strip"]):where(:not(.
  * mirrors the KPI palette so the two layouts read as siblings (KPI = top
  * accent, decision = bottom accent). Each card's corner-tag fill follows
  * the same variable so the card reads as one color. */
-section.decision:where(:not(.compare-prose)) > .cell-stage > :is(ul, ol) > li:nth-child(8n+1) { --decision-accent:var(--cat-1-edge);   --decision-accent-deep:var(--cat-1-edge); }
-section.decision:where(:not(.compare-prose)) > .cell-stage > :is(ul, ol) > li:nth-child(8n+2) { --decision-accent:var(--cat-2-edge);  --decision-accent-deep:var(--cat-2-edge); }
-section.decision:where(:not(.compare-prose)) > .cell-stage > :is(ul, ol) > li:nth-child(8n+3) { --decision-accent:var(--cat-3-edge); --decision-accent-deep:var(--cat-3-edge); }
-section.decision:where(:not(.compare-prose)) > .cell-stage > :is(ul, ol) > li:nth-child(8n+4) { --decision-accent:var(--cat-4-edge); --decision-accent-deep:var(--cat-4-edge); }
-section.decision:where(:not(.compare-prose)) > .cell-stage > :is(ul, ol) > li:nth-child(8n+5) { --decision-accent:var(--cat-5-edge);   --decision-accent-deep:var(--cat-5-edge); }
-section.decision:where(:not(.compare-prose)) > .cell-stage > :is(ul, ol) > li:nth-child(8n+6) { --decision-accent:var(--cat-6-edge);   --decision-accent-deep:var(--cat-6-edge); }
-section.decision:where(:not(.compare-prose)) > .cell-stage > :is(ul, ol) > li:nth-child(8n+7) { --decision-accent:var(--cat-7-edge);  --decision-accent-deep:var(--cat-7-edge); }
-section.decision:where(:not(.compare-prose)) > .cell-stage > :is(ul, ol) > li:nth-child(8n)   { --decision-accent:var(--cat-8-edge);  --decision-accent-deep:var(--cat-8-edge); }
-/* The card's tag wears the categorical pair: the per-card mark and its paired ink,
- * AA-gated per theme and mode (test/unit/palette/contrast.test.js). The tag is drawn
- * by lib/base/base.card-tag.css, flush corner or `card-tag-band` band. */
+section.decision:where(:not(.compare-prose)) > .cell-stage > :is(ul, ol) > li:nth-child(8n+1) { --decision-accent:var(--cat-1); --decision-accent-deep:var(--cat-1); }
+section.decision:where(:not(.compare-prose)) > .cell-stage > :is(ul, ol) > li:nth-child(8n+2) { --decision-accent:var(--cat-2); --decision-accent-deep:var(--cat-2); }
+section.decision:where(:not(.compare-prose)) > .cell-stage > :is(ul, ol) > li:nth-child(8n+3) { --decision-accent:var(--cat-3); --decision-accent-deep:var(--cat-3); }
+section.decision:where(:not(.compare-prose)) > .cell-stage > :is(ul, ol) > li:nth-child(8n+4) { --decision-accent:var(--cat-4); --decision-accent-deep:var(--cat-4); }
+section.decision:where(:not(.compare-prose)) > .cell-stage > :is(ul, ol) > li:nth-child(8n+5) { --decision-accent:var(--cat-5); --decision-accent-deep:var(--cat-5); }
+section.decision:where(:not(.compare-prose)) > .cell-stage > :is(ul, ol) > li:nth-child(8n+6) { --decision-accent:var(--cat-6); --decision-accent-deep:var(--cat-6); }
+section.decision:where(:not(.compare-prose)) > .cell-stage > :is(ul, ol) > li:nth-child(8n+7) { --decision-accent:var(--cat-7); --decision-accent-deep:var(--cat-7); }
+section.decision:where(:not(.compare-prose)) > .cell-stage > :is(ul, ol) > li:nth-child(8n)   { --decision-accent:var(--cat-8); --decision-accent-deep:var(--cat-8); }
+/* The card's tag wears the CHART's categorical pair: the strong solid `--cat-N` and its ink `--on-cat`,
+ * the same colors a bar or slice of category N paints, in both modes, AA-gated by the theme gate
+ * (test/unit/palette/theme-gate.test.js). Not the bare mark: `--cat-N-edge` is a pale tint on a dark
+ * canvas, and a band filled from it washed to cream and pale blue (2026-12-07-categorical-solid-fill.md).
+ * The tag is drawn by lib/base/base.card-tag.css, flush corner or `card-tag-band` band. */
 section.decision:where(:not(.compare-prose)) > .cell-stage > :is(ul, ol) > li {
   --card-tag-fill: var(--decision-accent-deep, var(--accent));
-  --card-tag-ink: var(--on-cat-edge);
+  --card-tag-ink: var(--on-cat);
 }
 section.decision:where(:not(.compare-prose)) > .cell-stage > ul > li > .lat-label,
 section.decision:where(:not(.compare-prose)) > .cell-stage > ol > li > .lat-label {
@@ -14189,18 +14191,19 @@ section.list-steps.capsule ol:where(.cell-stage > *) > li > ul > li {
 /* The pair is set on the CARD as the card-tag tokens (the pill reads them), the way
  * decision sets its own; a register word on the pill itself then wins.
  * The SATURATED tier, like every other categorical card tag (owner decision Q4): a
- * `--cat-N-edge` fill with `--on-cat-edge` ink, the pair the categorical contract pins at
- * >=4.5:1 (test/unit/palette/contrast.test.js). It was the pale `--cat-N-pale` with
+ * `--cat-N` fill with `--on-cat` ink, the chart's own categorical pair, which the theme gate pins at
+ * >=4.5:1 in both modes. Not the bare `--cat-N-edge` mark, which is a pale tint on a dark canvas
+ * (2026-12-07-categorical-solid-fill.md). Before that it was the pale `--cat-N-pale` with
  * `--on-cat-pale`, the one categorical tag on the soft tier. (Mark INK on the pale fill was
  * the pair that failed AA, at 4.25:1 — mark as a FILL under on-mark ink is the pinned pair.) */
-section.list-steps.capsule ol:where(.cell-stage > *) > li:nth-child(8n+1) { --card-tag-fill: var(--cat-1-edge); --card-tag-ink: var(--on-cat-edge); }
-section.list-steps.capsule ol:where(.cell-stage > *) > li:nth-child(8n+2) { --card-tag-fill: var(--cat-2-edge); --card-tag-ink: var(--on-cat-edge); }
-section.list-steps.capsule ol:where(.cell-stage > *) > li:nth-child(8n+3) { --card-tag-fill: var(--cat-3-edge); --card-tag-ink: var(--on-cat-edge); }
-section.list-steps.capsule ol:where(.cell-stage > *) > li:nth-child(8n+4) { --card-tag-fill: var(--cat-4-edge); --card-tag-ink: var(--on-cat-edge); }
-section.list-steps.capsule ol:where(.cell-stage > *) > li:nth-child(8n+5) { --card-tag-fill: var(--cat-5-edge); --card-tag-ink: var(--on-cat-edge); }
-section.list-steps.capsule ol:where(.cell-stage > *) > li:nth-child(8n+6) { --card-tag-fill: var(--cat-6-edge); --card-tag-ink: var(--on-cat-edge); }
-section.list-steps.capsule ol:where(.cell-stage > *) > li:nth-child(8n+7) { --card-tag-fill: var(--cat-7-edge); --card-tag-ink: var(--on-cat-edge); }
-section.list-steps.capsule ol:where(.cell-stage > *) > li:nth-child(8n) { --card-tag-fill: var(--cat-8-edge); --card-tag-ink: var(--on-cat-edge); }
+section.list-steps.capsule ol:where(.cell-stage > *) > li:nth-child(8n+1) { --card-tag-fill: var(--cat-1); --card-tag-ink: var(--on-cat); }
+section.list-steps.capsule ol:where(.cell-stage > *) > li:nth-child(8n+2) { --card-tag-fill: var(--cat-2); --card-tag-ink: var(--on-cat); }
+section.list-steps.capsule ol:where(.cell-stage > *) > li:nth-child(8n+3) { --card-tag-fill: var(--cat-3); --card-tag-ink: var(--on-cat); }
+section.list-steps.capsule ol:where(.cell-stage > *) > li:nth-child(8n+4) { --card-tag-fill: var(--cat-4); --card-tag-ink: var(--on-cat); }
+section.list-steps.capsule ol:where(.cell-stage > *) > li:nth-child(8n+5) { --card-tag-fill: var(--cat-5); --card-tag-ink: var(--on-cat); }
+section.list-steps.capsule ol:where(.cell-stage > *) > li:nth-child(8n+6) { --card-tag-fill: var(--cat-6); --card-tag-ink: var(--on-cat); }
+section.list-steps.capsule ol:where(.cell-stage > *) > li:nth-child(8n+7) { --card-tag-fill: var(--cat-7); --card-tag-ink: var(--on-cat); }
+section.list-steps.capsule ol:where(.cell-stage > *) > li:nth-child(8n) { --card-tag-fill: var(--cat-8); --card-tag-ink: var(--on-cat); }
 
 /* ── timeline variant — former `timeline` component (progression.list-steps.timeline) ──
  * Dots-on-a-spine: ordered stages as labeled nodes along one horizontal axis.
@@ -21927,9 +21930,12 @@ section.roadmap thead th:not(:first-child) > .lat-pill, figure.roadmap thead th:
   z-index:1;
 }
 section.roadmap thead th:not(:first-child) > .lat-pill:not([data-c]), figure.roadmap thead th:not(:first-child) > .lat-pill:not([data-c]){
-  --lat-pill-ink:var(--on-cat-edge);     /* white on the saturated light-canvas mark, near-black on the pale dark-canvas mark */
-  --lat-pill-bg:var(--phase-accent, var(--accent));
-  --lat-pill-edge:var(--phase-accent, var(--accent));
+  /* A solid pill: the chart's categorical solid and its ink (`--cat-N` / `--on-cat`, via --phase-fill),
+   * saturated on both canvases. --phase-accent's -edge tier is a pale tint on dark: it stays the stripe.
+   * A chart finish that draws one hue (tone) sets --finish-phase-fill, read first. */
+  --lat-pill-ink:var(--on-cat);
+  --lat-pill-bg:var(--finish-phase-fill, var(--phase-fill, var(--accent)));
+  --lat-pill-edge:var(--finish-phase-fill, var(--phase-fill, var(--accent)));
 }
 /* Categorical rotation across phase columns and workstream rows.
    The workstream column reads `--phase-accent` for its lane stripe
@@ -21941,14 +21947,14 @@ section.roadmap thead th:not(:first-child) > .lat-pill:not([data-c]), figure.roa
  * misses on 372 of 1536 theme x mode x slot x surface pairs (worst 1.28:1).
  * --cat-N-text is the shared on-canvas tier that clears the floor while keeping the
  * hue; see lib/base/base.tokens.css. Stroke keeps the mark, text takes the ink. */
-section.roadmap thead th:nth-child(8n+2), figure.roadmap thead th:nth-child(8n+2), section.roadmap tbody tr:nth-child(8n+1) > td:first-child, figure.roadmap tbody tr:nth-child(8n+1) > td:first-child{ --phase-accent:var(--cat-1-edge); --phase-ink:var(--cat-1-text, var(--cat-1-edge)); }
-section.roadmap thead th:nth-child(8n+3), figure.roadmap thead th:nth-child(8n+3), section.roadmap tbody tr:nth-child(8n+2) > td:first-child, figure.roadmap tbody tr:nth-child(8n+2) > td:first-child{ --phase-accent:var(--cat-2-edge); --phase-ink:var(--cat-2-text, var(--cat-2-edge)); }
-section.roadmap thead th:nth-child(8n+4), figure.roadmap thead th:nth-child(8n+4), section.roadmap tbody tr:nth-child(8n+3) > td:first-child, figure.roadmap tbody tr:nth-child(8n+3) > td:first-child{ --phase-accent:var(--cat-3-edge); --phase-ink:var(--cat-3-text, var(--cat-3-edge)); }
-section.roadmap thead th:nth-child(8n+5), figure.roadmap thead th:nth-child(8n+5), section.roadmap tbody tr:nth-child(8n+4) > td:first-child, figure.roadmap tbody tr:nth-child(8n+4) > td:first-child{ --phase-accent:var(--cat-4-edge); --phase-ink:var(--cat-4-text, var(--cat-4-edge)); }
-section.roadmap thead th:nth-child(8n+6), figure.roadmap thead th:nth-child(8n+6), section.roadmap tbody tr:nth-child(8n+5) > td:first-child, figure.roadmap tbody tr:nth-child(8n+5) > td:first-child{ --phase-accent:var(--cat-5-edge); --phase-ink:var(--cat-5-text, var(--cat-5-edge)); }
-section.roadmap thead th:nth-child(8n+7), figure.roadmap thead th:nth-child(8n+7), section.roadmap tbody tr:nth-child(8n+6) > td:first-child, figure.roadmap tbody tr:nth-child(8n+6) > td:first-child{ --phase-accent:var(--cat-6-edge); --phase-ink:var(--cat-6-text, var(--cat-6-edge)); }
-section.roadmap thead th:nth-child(8n), figure.roadmap thead th:nth-child(8n), section.roadmap tbody tr:nth-child(8n+7) > td:first-child, figure.roadmap tbody tr:nth-child(8n+7) > td:first-child{ --phase-accent:var(--cat-7-edge); --phase-ink:var(--cat-7-text, var(--cat-7-edge)); }
-section.roadmap thead th:nth-child(8n+1), figure.roadmap thead th:nth-child(8n+1), section.roadmap tbody tr:nth-child(8n)   > td:first-child, figure.roadmap tbody tr:nth-child(8n)   > td:first-child{ --phase-accent:var(--cat-8-edge); --phase-ink:var(--cat-8-text, var(--cat-8-edge)); }
+section.roadmap thead th:nth-child(8n+2), figure.roadmap thead th:nth-child(8n+2), section.roadmap tbody tr:nth-child(8n+1) > td:first-child, figure.roadmap tbody tr:nth-child(8n+1) > td:first-child{ --phase-accent:var(--cat-1-edge); --phase-fill:var(--cat-1); --phase-ink:var(--cat-1-text, var(--cat-1-edge)); }
+section.roadmap thead th:nth-child(8n+3), figure.roadmap thead th:nth-child(8n+3), section.roadmap tbody tr:nth-child(8n+2) > td:first-child, figure.roadmap tbody tr:nth-child(8n+2) > td:first-child{ --phase-accent:var(--cat-2-edge); --phase-fill:var(--cat-2); --phase-ink:var(--cat-2-text, var(--cat-2-edge)); }
+section.roadmap thead th:nth-child(8n+4), figure.roadmap thead th:nth-child(8n+4), section.roadmap tbody tr:nth-child(8n+3) > td:first-child, figure.roadmap tbody tr:nth-child(8n+3) > td:first-child{ --phase-accent:var(--cat-3-edge); --phase-fill:var(--cat-3); --phase-ink:var(--cat-3-text, var(--cat-3-edge)); }
+section.roadmap thead th:nth-child(8n+5), figure.roadmap thead th:nth-child(8n+5), section.roadmap tbody tr:nth-child(8n+4) > td:first-child, figure.roadmap tbody tr:nth-child(8n+4) > td:first-child{ --phase-accent:var(--cat-4-edge); --phase-fill:var(--cat-4); --phase-ink:var(--cat-4-text, var(--cat-4-edge)); }
+section.roadmap thead th:nth-child(8n+6), figure.roadmap thead th:nth-child(8n+6), section.roadmap tbody tr:nth-child(8n+5) > td:first-child, figure.roadmap tbody tr:nth-child(8n+5) > td:first-child{ --phase-accent:var(--cat-5-edge); --phase-fill:var(--cat-5); --phase-ink:var(--cat-5-text, var(--cat-5-edge)); }
+section.roadmap thead th:nth-child(8n+7), figure.roadmap thead th:nth-child(8n+7), section.roadmap tbody tr:nth-child(8n+6) > td:first-child, figure.roadmap tbody tr:nth-child(8n+6) > td:first-child{ --phase-accent:var(--cat-6-edge); --phase-fill:var(--cat-6); --phase-ink:var(--cat-6-text, var(--cat-6-edge)); }
+section.roadmap thead th:nth-child(8n), figure.roadmap thead th:nth-child(8n), section.roadmap tbody tr:nth-child(8n+7) > td:first-child, figure.roadmap tbody tr:nth-child(8n+7) > td:first-child{ --phase-accent:var(--cat-7-edge); --phase-fill:var(--cat-7); --phase-ink:var(--cat-7-text, var(--cat-7-edge)); }
+section.roadmap thead th:nth-child(8n+1), figure.roadmap thead th:nth-child(8n+1), section.roadmap tbody tr:nth-child(8n)   > td:first-child, figure.roadmap tbody tr:nth-child(8n)   > td:first-child{ --phase-accent:var(--cat-8-edge); --phase-fill:var(--cat-8); --phase-ink:var(--cat-8-text, var(--cat-8-edge)); }
 
 section.roadmap td, figure.roadmap td{
   padding:var(--sp-xs) var(--sp-md);
@@ -22335,9 +22341,9 @@ section.roadmap.horizons .horizon-head > .lat-pill, figure.roadmap.horizons .hor
   z-index:1;
 }
 section.roadmap.horizons .horizon-head > .lat-pill:not([data-c]), figure.roadmap.horizons .horizon-head > .lat-pill:not([data-c]){
-  --lat-pill-ink:var(--on-cat-edge);
-  --lat-pill-bg:var(--phase-accent, var(--accent));
-  --lat-pill-edge:var(--phase-accent, var(--accent));
+  --lat-pill-ink:var(--on-cat);
+  --lat-pill-bg:var(--finish-phase-fill, var(--phase-fill, var(--accent)));
+  --lat-pill-edge:var(--finish-phase-fill, var(--phase-fill, var(--accent)));
 }
 section.roadmap.horizons .horizon-eyebrow, figure.roadmap.horizons .horizon-eyebrow{
   font-family:var(--font-label);
@@ -46243,10 +46249,11 @@ section .titleText, figure .titleText, section .pieTitleText, figure .pieTitleTe
  * RADAR (radar-beta)
  * ──────────────────────────────────────────────────────────────────────
  * Mermaid's radar ships its curves gray with no per-curve theme hook, so we
- * paint them from the engine `--cN` categorical palette — like the band cycle
- * — giving each series a distinct, theme-flavored color, extensible to eight
- * curves (not the two brand accents this used to hard-code). `--cN-dark` is the
- * saturated stroke tone that flips per canvas (vivid on light, pale on dark).
+ * paint them from the categorical cycle — like the band cycle — giving each series a distinct,
+ * theme-flavored color, extensible to eight curves. Mermaid keeps its own design language, apart from our
+ * charts (`--cat-N` is theirs alone): each area and legend swatch fills from the fill tier `--cat-N-pale`
+ * (pale on light, a jewel tone on dark) and is outlined in the mark tier `--cat-N-edge`, as a Mermaid
+ * node is (2026-12-07-categorical-solid-fill.md).
  * Moved here from radar.styles.css (the NATIVE radar component): this is
  * Mermaid output and belongs with the diagram overrides. `!important` beats
  * Mermaid's auto-emitted inline CSS. (`.radarTitle` is suppressed above.)
@@ -46256,13 +46263,14 @@ section .titleText, figure .titleText, section .pieTitleText, figure .pieTitleTe
  * to `!important`. See engineering/decisions/2026-06-18-chart-mermaid-style-separation.md.
  */
 section .radarGraticule, figure .radarGraticule{
-  /* Decorative background grid, NOT a category — stays a flat tint (a texture
-     pattern here reads as speckle behind the plot). Universal texture channel
-     deliberately skipped. See 2026-07-16-universal-texture-channel.md. */
-  fill: var(--cat-1-pale) !important;
-  fill-opacity: 0.25 !important;
+  /* Decorative background grid, NOT a category, so it wears no categorical fill: rings only. It was
+     `--cat-1-pale` at 0.25, and the rings are nested filled circles, so the tint compounded toward the
+     center; on a dark canvas -pale is the JEWEL tier and the grid became a brown disc behind the series
+     (2026-12-07-categorical-solid-fill.md). No texture either: a pattern here reads as speckle
+     (2026-07-16-universal-texture-channel.md). */
+  fill: none !important;
   stroke: var(--mermaid-stroke) !important;
-  stroke-opacity: 0.20 !important;
+  stroke-opacity: 0.35 !important;
   stroke-width: 1 !important;
 }
 section .radarAxisLine, figure .radarAxisLine{
@@ -46278,27 +46286,44 @@ section .radarAxisLabel, figure .radarAxisLabel{
   font-weight: 600 !important;
   font-size: inherit !important;
 }
-section .radarLegendText, figure .radarLegendText{ fill: var(--text-heading) !important; }
+section .radarLegendText, figure .radarLegendText{ fill: var(--text-heading) !important; font-size: inherit !important; }
 section .radarCurve-0, figure .radarCurve-0, section .radarCurve-1, figure .radarCurve-1, section .radarCurve-2, figure .radarCurve-2, section .radarCurve-3, figure .radarCurve-3, section .radarCurve-4, figure .radarCurve-4, section .radarCurve-5, figure .radarCurve-5, section .radarCurve-6, figure .radarCurve-6, section .radarCurve-7, figure .radarCurve-7{
-  fill-opacity: 0.28 !important;
+  fill-opacity: 0.55 !important;
   stroke-width: 2.5 !important;
 }
-section .radarCurve-0, figure .radarCurve-0{ fill: var(--cat-1-edge) !important; stroke: var(--cat-1-edge) !important; }
-section .radarCurve-1, figure .radarCurve-1{ fill: var(--cat-2-edge) !important; stroke: var(--cat-2-edge) !important; }
-section .radarCurve-2, figure .radarCurve-2{ fill: var(--cat-3-edge) !important; stroke: var(--cat-3-edge) !important; }
-section .radarCurve-3, figure .radarCurve-3{ fill: var(--cat-4-edge) !important; stroke: var(--cat-4-edge) !important; }
-section .radarCurve-4, figure .radarCurve-4{ fill: var(--cat-5-edge) !important; stroke: var(--cat-5-edge) !important; }
-section .radarCurve-5, figure .radarCurve-5{ fill: var(--cat-6-edge) !important; stroke: var(--cat-6-edge) !important; }
-section .radarCurve-6, figure .radarCurve-6{ fill: var(--cat-7-edge) !important; stroke: var(--cat-7-edge) !important; }
-section .radarCurve-7, figure .radarCurve-7{ fill: var(--cat-8-edge) !important; stroke: var(--cat-8-edge) !important; }
-section .radarLegendBox-0, figure .radarLegendBox-0{ fill: var(--cat-1-edge) !important; }
-section .radarLegendBox-1, figure .radarLegendBox-1{ fill: var(--cat-2-edge) !important; }
-section .radarLegendBox-2, figure .radarLegendBox-2{ fill: var(--cat-3-edge) !important; }
-section .radarLegendBox-3, figure .radarLegendBox-3{ fill: var(--cat-4-edge) !important; }
-section .radarLegendBox-4, figure .radarLegendBox-4{ fill: var(--cat-5-edge) !important; }
-section .radarLegendBox-5, figure .radarLegendBox-5{ fill: var(--cat-6-edge) !important; }
-section .radarLegendBox-6, figure .radarLegendBox-6{ fill: var(--cat-7-edge) !important; }
-section .radarLegendBox-7, figure .radarLegendBox-7{ fill: var(--cat-8-edge) !important; }
+section .radarCurve-0, figure .radarCurve-0{ fill: var(--cat-1-pale) !important; stroke: var(--cat-1-edge) !important; }
+section .radarCurve-1, figure .radarCurve-1{ fill: var(--cat-2-pale) !important; stroke: var(--cat-2-edge) !important; }
+section .radarCurve-2, figure .radarCurve-2{ fill: var(--cat-3-pale) !important; stroke: var(--cat-3-edge) !important; }
+section .radarCurve-3, figure .radarCurve-3{ fill: var(--cat-4-pale) !important; stroke: var(--cat-4-edge) !important; }
+section .radarCurve-4, figure .radarCurve-4{ fill: var(--cat-5-pale) !important; stroke: var(--cat-5-edge) !important; }
+section .radarCurve-5, figure .radarCurve-5{ fill: var(--cat-6-pale) !important; stroke: var(--cat-6-edge) !important; }
+section .radarCurve-6, figure .radarCurve-6{ fill: var(--cat-7-pale) !important; stroke: var(--cat-7-edge) !important; }
+section .radarCurve-7, figure .radarCurve-7{ fill: var(--cat-8-pale) !important; stroke: var(--cat-8-edge) !important; }
+section .radarLegendBox-0, figure .radarLegendBox-0{ fill: var(--cat-1-pale) !important; stroke: var(--cat-1-edge) !important; stroke-width: 1.5 !important; }
+section .radarLegendBox-1, figure .radarLegendBox-1{ fill: var(--cat-2-pale) !important; stroke: var(--cat-2-edge) !important; stroke-width: 1.5 !important; }
+section .radarLegendBox-2, figure .radarLegendBox-2{ fill: var(--cat-3-pale) !important; stroke: var(--cat-3-edge) !important; stroke-width: 1.5 !important; }
+section .radarLegendBox-3, figure .radarLegendBox-3{ fill: var(--cat-4-pale) !important; stroke: var(--cat-4-edge) !important; stroke-width: 1.5 !important; }
+section .radarLegendBox-4, figure .radarLegendBox-4{ fill: var(--cat-5-pale) !important; stroke: var(--cat-5-edge) !important; stroke-width: 1.5 !important; }
+section .radarLegendBox-5, figure .radarLegendBox-5{ fill: var(--cat-6-pale) !important; stroke: var(--cat-6-edge) !important; stroke-width: 1.5 !important; }
+section .radarLegendBox-6, figure .radarLegendBox-6{ fill: var(--cat-7-pale) !important; stroke: var(--cat-7-edge) !important; stroke-width: 1.5 !important; }
+section .radarLegendBox-7, figure .radarLegendBox-7{ fill: var(--cat-8-pale) !important; stroke: var(--cat-8-edge) !important; stroke-width: 1.5 !important; }
+
+/* XY CHART (xychart-beta): Mermaid paints bars and lines from one palette, `plotColorPalette`, which the
+ * theme map feeds the fill tier `--cat-N-pale`. A bar is a fill, so it keeps that and is outlined in the
+ * series' mark tier; a line is a mark, so it strokes in `--cat-N-edge` (2026-12-07-categorical-solid-fill.md).
+ * Mermaid numbers plots in palette order across both kinds: `bar-plot-0`, `line-plot-1` take slots 1 and 2. */
+section .bar-plot-0 rect, figure .bar-plot-0 rect{ stroke: var(--cat-1-edge) !important; stroke-width: 1.5 !important; }
+section .bar-plot-1 rect, figure .bar-plot-1 rect{ stroke: var(--cat-2-edge) !important; stroke-width: 1.5 !important; }
+section .bar-plot-2 rect, figure .bar-plot-2 rect{ stroke: var(--cat-3-edge) !important; stroke-width: 1.5 !important; }
+section .bar-plot-3 rect, figure .bar-plot-3 rect{ stroke: var(--cat-4-edge) !important; stroke-width: 1.5 !important; }
+section .bar-plot-4 rect, figure .bar-plot-4 rect{ stroke: var(--cat-5-edge) !important; stroke-width: 1.5 !important; }
+section .bar-plot-5 rect, figure .bar-plot-5 rect{ stroke: var(--cat-6-edge) !important; stroke-width: 1.5 !important; }
+section .line-plot-0 path, figure .line-plot-0 path{ stroke: var(--cat-1-edge) !important; }
+section .line-plot-1 path, figure .line-plot-1 path{ stroke: var(--cat-2-edge) !important; }
+section .line-plot-2 path, figure .line-plot-2 path{ stroke: var(--cat-3-edge) !important; }
+section .line-plot-3 path, figure .line-plot-3 path{ stroke: var(--cat-4-edge) !important; }
+section .line-plot-4 path, figure .line-plot-4 path{ stroke: var(--cat-5-edge) !important; }
+section .line-plot-5 path, figure .line-plot-5 path{ stroke: var(--cat-6-edge) !important; }
 
 /* ──────────────────────────────────────────────────────────────────────
  * EDGE LABELS — ink that pairs with the CANVAS, not with a node chip
@@ -46568,6 +46593,26 @@ section .arrow, figure .arrow, section .arrow0, figure .arrow0, section .arrow1,
   fill: none !important;
 }
 
+/* Gitgraph branch lines and commit dots. A branch line is wide and it IS the branch's identity, so it must
+ * keep its hue on both canvases: the mark tier `--cat-N-edge` on light (deep) and the fill tier `--cat-N-pale`
+ * on dark (a jewel tone, the color of the branch's own label pill). The mark tier alone is a pale tint on
+ * dark, and every branch washed to cream, ice blue and lavender (2026-12-07-categorical-solid-fill.md). */
+section .commit0, figure .commit0{ fill: light-dark(var(--cat-1-edge), var(--cat-1-pale)) !important; stroke: light-dark(var(--cat-1-edge), var(--cat-1-pale)) !important; }
+section .arrow0, figure .arrow0{ stroke: light-dark(var(--cat-1-edge), var(--cat-1-pale)) !important; }
+section .commit1, figure .commit1{ fill: light-dark(var(--cat-2-edge), var(--cat-2-pale)) !important; stroke: light-dark(var(--cat-2-edge), var(--cat-2-pale)) !important; }
+section .arrow1, figure .arrow1{ stroke: light-dark(var(--cat-2-edge), var(--cat-2-pale)) !important; }
+section .commit2, figure .commit2{ fill: light-dark(var(--cat-3-edge), var(--cat-3-pale)) !important; stroke: light-dark(var(--cat-3-edge), var(--cat-3-pale)) !important; }
+section .arrow2, figure .arrow2{ stroke: light-dark(var(--cat-3-edge), var(--cat-3-pale)) !important; }
+section .commit3, figure .commit3{ fill: light-dark(var(--cat-4-edge), var(--cat-4-pale)) !important; stroke: light-dark(var(--cat-4-edge), var(--cat-4-pale)) !important; }
+section .arrow3, figure .arrow3{ stroke: light-dark(var(--cat-4-edge), var(--cat-4-pale)) !important; }
+section .commit4, figure .commit4{ fill: light-dark(var(--cat-5-edge), var(--cat-5-pale)) !important; stroke: light-dark(var(--cat-5-edge), var(--cat-5-pale)) !important; }
+section .arrow4, figure .arrow4{ stroke: light-dark(var(--cat-5-edge), var(--cat-5-pale)) !important; }
+section .commit5, figure .commit5{ fill: light-dark(var(--cat-6-edge), var(--cat-6-pale)) !important; stroke: light-dark(var(--cat-6-edge), var(--cat-6-pale)) !important; }
+section .arrow5, figure .arrow5{ stroke: light-dark(var(--cat-6-edge), var(--cat-6-pale)) !important; }
+section .commit6, figure .commit6{ fill: light-dark(var(--cat-7-edge), var(--cat-7-pale)) !important; stroke: light-dark(var(--cat-7-edge), var(--cat-7-pale)) !important; }
+section .arrow6, figure .arrow6{ stroke: light-dark(var(--cat-7-edge), var(--cat-7-pale)) !important; }
+section .commit7, figure .commit7{ fill: light-dark(var(--cat-8-edge), var(--cat-8-pale)) !important; stroke: light-dark(var(--cat-8-edge), var(--cat-8-pale)) !important; }
+section .arrow7, figure .arrow7{ stroke: light-dark(var(--cat-8-edge), var(--cat-8-pale)) !important; }
 /* Gitgraph branch label pills — band fills, paired dark text. */
 section rect.branchLabelBkg.label0, figure rect.branchLabelBkg.label0{ fill: var(--cat-1-texture, var(--cat-1-pale)) !important; stroke: var(--mermaid-stroke) !important; }
 section rect.branchLabelBkg.label1, figure rect.branchLabelBkg.label1{ fill: var(--cat-2-texture, var(--cat-2-pale)) !important; stroke: var(--mermaid-stroke) !important; }
@@ -49920,6 +49965,10 @@ section.chart-finish-tone :where(:is(.roadmap thead th:not(:first-child), .roadm
 figure.chart-finish-tone :where(:is(.roadmap thead th:not(:first-child), .roadmap td:first-child, .roadmap .horizon-card)) {
   --phase-accent: var(--finish-one) !important;
   --phase-ink: var(--finish-one-ink) !important;
+}
+section.chart-finish-tone :where(:is(.roadmap thead th:not(:first-child), .roadmap td:first-child, .roadmap .horizon-card)),
+figure.chart-finish-tone :where(:is(.roadmap thead th:not(:first-child), .roadmap td:first-child, .roadmap .horizon-card)) {
+  --finish-phase-fill: var(--finish-one);
 }
 section.chart-finish-tone :where(:is(.roadmap .horizon-head > .lat-pill, .roadmap thead th:not(:first-child) > .lat-pill)),
 figure.chart-finish-tone :where(:is(.roadmap .horizon-head > .lat-pill, .roadmap thead th:not(:first-child) > .lat-pill)) {

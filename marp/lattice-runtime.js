@@ -32646,6 +32646,7 @@ ${html.slice(h)}`;
         const cardHtml = phaseHeaders.map((header, idx) => {
           const accent = HORIZON_ACCENTS[idx % HORIZON_ACCENTS.length];
           const ink = HORIZON_INKS[idx % HORIZON_INKS.length];
+          const solid = `var(--cat-${idx % HORIZON_ACCENTS.length + 1})`;
           const phaseNum = String(idx + 1).padStart(2, "0");
           let headerText = header;
           let metaPill = "";
@@ -32669,9 +32670,9 @@ ${html.slice(h)}`;
             return !t || t === "\u2014" || t === "-" ? "\u2014" : plainCell(t);
           }), marked: bodyRows.map((r) => {
             const c = r.cells[idx];
-            return Boolean(c && c.state && c.text && c.text !== "\u2014" && c.text !== "-");
+            return Boolean(c?.state && c.text && c.text !== "\u2014" && c.text !== "-");
           }) });
-          return `<div class="horizon-card" style="--phase-accent:${accent};--phase-ink:${ink}"><div class="horizon-head" role="heading" aria-level="3" data-label="${_escAttr(plainCell(headerText))}"><span class="horizon-eyebrow">Phase ${phaseNum}</span><span class="horizon-title">${headerText}</span>` + metaPill + `</div><ul class="horizon-rows">${rows}</ul></div>`;
+          return `<div class="horizon-card" style="--phase-accent:${accent};--phase-ink:${ink};--phase-fill:${solid}"><div class="horizon-head" role="heading" aria-level="3" data-label="${_escAttr(plainCell(headerText))}"><span class="horizon-eyebrow">Phase ${phaseNum}</span><span class="horizon-title">${headerText}</span>` + metaPill + `</div><ul class="horizon-rows">${rows}</ul></div>`;
         });
         cardHtml.forEach((h, i3) => {
           built[i3].html = h;
@@ -55651,11 +55652,15 @@ ${source.join("\n")}`;
           yAxisTitleColor: { var: "text-heading" },
           yAxisLineColor: { var: "mermaid-stroke" },
           yAxisTickColor: { var: "mermaid-stroke" },
-          // The in-bar value label is drawn ON a plot series, and the series come from
-          // the MARK tier below — so its ink is `--on-cat-edge`, the tier gated against
-          // exactly those values, not `--text-heading`, which pairs with the canvas.
-          dataLabelColor: { var: "on-cat-edge" },
-          plotColorPalette: { joinVars: ["cat-1-edge", "cat-2-edge", "cat-3-edge", "cat-4-edge", "cat-5-edge", "cat-6-edge"] }
+          // Mermaid keeps its own design language, apart from our charts (owner, 2026-12-07: "mermaid should
+          // be using the pale colors and have the same design language distinct from our charts";
+          // "cat-n are reserved for our charts"). A bar is a FILL, so the series read the fill tier
+          // `--cat-N-pale` like every other Mermaid shape: pale on light, a jewel tone on dark. They were the
+          // `-edge` mark tier, a pale tint on a dark canvas, and the bars washed to near-white. mermaid.styles.css
+          // outlines each bar and draws each line series in the series' mark tier, `--cat-N-edge`.
+          // The in-bar value label is drawn ON a series, so its ink is the fill tier's `--on-cat-pale`.
+          dataLabelColor: { var: "on-cat-pale" },
+          plotColorPalette: { joinVars: ["cat-1-pale", "cat-2-pale", "cat-3-pale", "cat-4-pale", "cat-5-pale", "cat-6-pale"] }
         } }
       };
       function buildDiagramTheme(readToken, voice) {
@@ -56061,6 +56066,13 @@ ${source.join("\n")}`;
             yAxisLabelFontSize: 22,
             xAxisLabelFontSize: 22
           },
+          // Radar, sized for the SLIDE. Mermaid draws it in a 700-unit box (600 + 50 margins) and the slide
+          // shows it about 446 px tall, so every label shrank to 64%: the axis names landed near 10 px and the
+          // legend near 8 px, under --fs-meta and the 11 px chart floor (the owner, 2026-12-07: "the labels and
+          // axis are hardly readable"). A 360-unit plot inside 50-unit margins (460 total) draws at about 1:1, so
+          // the voice's label size reaches the slide intact; the margins hold the longest axis name beside the
+          // ring at that size.
+          radar: { width: 360, height: 360, marginTop: 50, marginBottom: 50, marginLeft: 50, marginRight: 50 },
           // C4 ships with shape widths tuned for very short Person()/System()
           // labels and never wraps. Limit shapes-per-row to 3 (default 4) so a
           // 5-shape diagram fans across two rows rather than cramming a single
