@@ -16257,10 +16257,12 @@ ${text2}`;
           embedded: false,
           optional: Object.freeze([]),
           degradesTo: "hidden",
+          output: "html",
+          limits: Object.freeze({}),
           diagnostics: Object.freeze({}),
           syntax: Object.freeze({}),
           fences: Object.freeze({
-            "anima": Object.freeze({ body: "json", aliases: Object.freeze([]) })
+            "anima": Object.freeze({ body: "json", aliases: Object.freeze([]), marker: false })
           }),
           hydrate: false,
           pass: false,
@@ -16273,6 +16275,8 @@ ${text2}`;
           embedded: false,
           optional: Object.freeze([]),
           degradesTo: "source",
+          output: "html",
+          limits: Object.freeze({}),
           diagnostics: Object.freeze({}),
           syntax: Object.freeze({}),
           fences: Object.freeze({}),
@@ -16287,6 +16291,8 @@ ${text2}`;
           embedded: false,
           optional: Object.freeze([]),
           degradesTo: "source",
+          output: "html",
+          limits: Object.freeze({}),
           diagnostics: Object.freeze({}),
           syntax: Object.freeze({}),
           fences: Object.freeze({}),
@@ -16301,6 +16307,8 @@ ${text2}`;
           embedded: false,
           optional: Object.freeze([]),
           degradesTo: "source",
+          output: "html",
+          limits: Object.freeze({}),
           diagnostics: Object.freeze({}),
           syntax: Object.freeze({}),
           fences: Object.freeze({}),
@@ -16315,9 +16323,11 @@ ${text2}`;
           embedded: false,
           optional: Object.freeze([]),
           degradesTo: "code-block",
+          output: "html",
+          limits: Object.freeze({}),
           diagnostics: Object.freeze({}),
           syntax: Object.freeze({
-            code_record: Object.freeze({ kind: "block", anchor: Object.freeze({ "before": "fence" }), triggers: Object.freeze(["`"]), opaque: true, run: guardedRule(codeRecordRule, "code", /* @__PURE__ */ new Set(["code_record"])) })
+            code_record: Object.freeze({ kind: "block", anchor: Object.freeze({ "before": "fence" }), triggers: Object.freeze(["`"]), opaque: true, atomic: false, marker: false, preview: null, run: guardedRule(codeRecordRule, "code", /* @__PURE__ */ new Set(["code_record"])) })
           }),
           fences: Object.freeze({}),
           hydrate: false,
@@ -16331,10 +16341,12 @@ ${text2}`;
           embedded: false,
           optional: Object.freeze([]),
           degradesTo: "source",
+          output: "html",
+          limits: Object.freeze({}),
           diagnostics: Object.freeze({}),
           syntax: Object.freeze({}),
           fences: Object.freeze({
-            "functionplot": Object.freeze({ body: "json", aliases: Object.freeze([]) })
+            "functionplot": Object.freeze({ body: "json", aliases: Object.freeze([]), marker: false })
           }),
           hydrate: true,
           pass: false,
@@ -16347,6 +16359,8 @@ ${text2}`;
           embedded: false,
           optional: Object.freeze([]),
           degradesTo: "source",
+          output: "html",
+          limits: Object.freeze({}),
           diagnostics: Object.freeze({}),
           syntax: Object.freeze({}),
           fences: Object.freeze({}),
@@ -16361,6 +16375,8 @@ ${text2}`;
           embedded: false,
           optional: Object.freeze([]),
           degradesTo: "source",
+          output: "html",
+          limits: Object.freeze({}),
           diagnostics: Object.freeze({}),
           syntax: Object.freeze({}),
           fences: Object.freeze({}),
@@ -16375,6 +16391,8 @@ ${text2}`;
           embedded: false,
           optional: Object.freeze([]),
           degradesTo: "source",
+          output: "html",
+          limits: Object.freeze({}),
           diagnostics: Object.freeze({}),
           syntax: Object.freeze({}),
           fences: Object.freeze({}),
@@ -16389,13 +16407,15 @@ ${text2}`;
           embedded: false,
           optional: Object.freeze([]),
           degradesTo: "source",
+          output: "mathml",
+          limits: Object.freeze({ "maxSize": 20, "maxExpand": 500, "trust": false }),
           diagnostics: Object.freeze({}),
           syntax: Object.freeze({
-            math_inline: Object.freeze({ kind: "inline", anchor: Object.freeze({ "after": "escape" }), triggers: Object.freeze(["$"]), opaque: false, run: guardedRule(mathInlineRule, "math", /* @__PURE__ */ new Set(["math_inline", "math_block"])) }),
-            math_block: Object.freeze({ kind: "block", anchor: Object.freeze({ "before": "fence" }), triggers: Object.freeze(["$"]), opaque: true, run: guardedRule(mathBlockRule, "math", /* @__PURE__ */ new Set(["math_inline", "math_block"])) })
+            math_inline: Object.freeze({ kind: "inline", anchor: Object.freeze({ "after": "escape" }), triggers: Object.freeze(["$"]), opaque: false, atomic: true, marker: true, preview: "render", run: guardedRule(mathInlineRule, "math", /* @__PURE__ */ new Set(["math_inline", "math_block"])) }),
+            math_block: Object.freeze({ kind: "block", anchor: Object.freeze({ "before": "fence" }), triggers: Object.freeze(["$"]), opaque: true, atomic: true, marker: true, preview: null, run: guardedRule(mathBlockRule, "math", /* @__PURE__ */ new Set(["math_inline", "math_block"])) })
           }),
           fences: Object.freeze({
-            "math": Object.freeze({ body: "tex", aliases: Object.freeze([]) })
+            "math": Object.freeze({ body: "tex", aliases: Object.freeze([]), marker: true })
           }),
           hydrate: false,
           pass: false,
@@ -16408,10 +16428,12 @@ ${text2}`;
           embedded: false,
           optional: Object.freeze([]),
           degradesTo: "code-block",
+          output: "html",
+          limits: Object.freeze({}),
           diagnostics: Object.freeze({}),
           syntax: Object.freeze({}),
           fences: Object.freeze({
-            "mermaid": Object.freeze({ body: "mermaid", as: "code", aliases: Object.freeze([]) })
+            "mermaid": Object.freeze({ body: "mermaid", as: "code", aliases: Object.freeze([]), marker: false })
           }),
           hydrate: true,
           pass: true,
@@ -16424,6 +16446,8 @@ ${text2}`;
           embedded: true,
           optional: Object.freeze([]),
           degradesTo: "source",
+          output: "html",
+          limits: Object.freeze({}),
           diagnostics: Object.freeze({ "meta/url-scheme": "A URL-typed field (a background image, the deck logo) named a scheme outside the allowlist and was dropped.", "meta/record": "A slide-metadata record (`<!-- {\u2026} -->`) did not read, or set a field it may not (a deck-only key, an unknown field, a value of the wrong kind); the field, or the whole record, was dropped and nothing else changed.", "meta/forged": "A comment written in the engine's internal form (`lat-meta`, `lat-pane`, `lat-panes`) was ignored: only the engine writes those." }),
           syntax: Object.freeze({}),
           fences: Object.freeze({}),
@@ -16438,6 +16462,8 @@ ${text2}`;
           embedded: true,
           optional: Object.freeze(["icons"]),
           degradesTo: "source",
+          output: "html",
+          limits: Object.freeze({}),
           diagnostics: Object.freeze({}),
           syntax: Object.freeze({}),
           fences: Object.freeze({}),
@@ -16452,6 +16478,8 @@ ${text2}`;
           embedded: true,
           optional: Object.freeze([]),
           degradesTo: "source",
+          output: "html",
+          limits: Object.freeze({}),
           diagnostics: Object.freeze({}),
           syntax: Object.freeze({}),
           fences: Object.freeze({}),
@@ -16466,6 +16494,8 @@ ${text2}`;
           embedded: false,
           optional: Object.freeze([]),
           degradesTo: "source",
+          output: "html",
+          limits: Object.freeze({}),
           diagnostics: Object.freeze({}),
           syntax: Object.freeze({}),
           fences: Object.freeze({}),
@@ -16480,6 +16510,8 @@ ${text2}`;
           embedded: false,
           optional: Object.freeze([]),
           degradesTo: "source",
+          output: "html",
+          limits: Object.freeze({}),
           diagnostics: Object.freeze({}),
           syntax: Object.freeze({}),
           fences: Object.freeze({}),
@@ -17400,6 +17432,79 @@ ${cr}` : "";
     }
   });
 
+  // lib/plugins/math/math.services.js
+  var require_math_services = __commonJS({
+    "lib/plugins/math/math.services.js"(exports, module) {
+      var INVISIBLE = /[⁡-⁤​]/g;
+      var ERROR_INK = /mathcolor="(?:var\(--warn\)|#cc0000)"/;
+      var stripTags2 = (html) => {
+        let out = "";
+        let at = 0;
+        for (let lt = html.indexOf("<"); lt >= 0; lt = html.indexOf("<", at)) {
+          out += html.slice(at, lt);
+          const gt = html.indexOf(">", lt + 1);
+          if (gt < 0) return out;
+          at = gt + 1;
+        }
+        return out + html.slice(at);
+      };
+      var ENTITIES2 = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: "\xA0" };
+      var decode = (text2) => text2.replace(/&(?:#(\d{1,7})|#x([0-9a-f]{1,6})|([a-z]{2,5}));/gi, (m, d, h, n3) => {
+        if (n3) return Object.hasOwn(ENTITIES2, n3.toLowerCase()) ? ENTITIES2[n3.toLowerCase()] : m;
+        const cp = d ? Number(d) : Number.parseInt(h, 16);
+        return cp > 1114111 || cp >= 55296 && cp <= 57343 ? m : String.fromCodePoint(cp);
+      });
+      function tagEnd(html, at) {
+        for (let i3 = at + 1; i3 < html.length; i3++) {
+          const c = html[i3];
+          if (c === ">") return i3;
+          if ((c === '"' || c === "'") && html[i3 - 1] === "=") {
+            const close = html.indexOf(c, i3 + 1);
+            if (close < 0) return -1;
+            i3 = close;
+          }
+        }
+        return -1;
+      }
+      function* elements(html, name) {
+        for (let open = html.indexOf(`<${name}`); open >= 0; open = html.indexOf(`<${name}`, open + 1)) {
+          if (!/[\s>]/.test(html.charAt(open + name.length + 1))) continue;
+          const start = tagEnd(html, open);
+          const end = start < 0 ? -1 : html.indexOf(`</${name}>`, start);
+          if (end < 0) return;
+          yield { at: open, tag: html.slice(open, start + 1), start: start + 1, end, close: end + name.length + 3 };
+        }
+      }
+      var first = (html, name) => elements(html, name).next().value || null;
+      var isTexAnnotation = (tag) => /encoding=(["'])application\/x-tex\1/.test(tag);
+      function plainText2(html) {
+        const s3 = String(html ?? "");
+        if (s3.includes('class="katex-error"')) return null;
+        const math = first(s3, "math");
+        if (math) {
+          const body = s3.slice(math.start, math.end);
+          if (ERROR_INK.test(body)) return null;
+          let bare2 = "";
+          let cursor = 0;
+          let tex = "";
+          for (const ann of elements(body, "annotation")) {
+            if (!isTexAnnotation(ann.tag)) continue;
+            bare2 += body.slice(cursor, ann.at);
+            cursor = ann.close;
+            tex ||= decode(body.slice(ann.start, ann.end)).trim();
+          }
+          bare2 += body.slice(cursor);
+          const chars = decode(stripTags2(bare2)).replace(INVISIBLE, "").trim();
+          return chars || tex || null;
+        }
+        const visual = decode(stripTags2(s3)).replace(INVISIBLE, "").replace(/\s+/g, " ").trim();
+        return visual || null;
+      }
+      var services = (_ctx) => Object.freeze({ plainText: plainText2 });
+      module.exports = { services };
+    }
+  });
+
   // lib/plugins/pills/pills.inline.js
   var require_pills_inline = __commonJS({
     "lib/plugins/pills/pills.inline.js"(exports, module) {
@@ -18033,6 +18138,7 @@ ${cr}` : "";
         "avatars": require_avatars_services().services,
         "icons": require_icons_services().services,
         "image": require_image_services().services,
+        "math": require_math_services().services,
         "pills": require_pills_services().services,
         "checks": require_checks_services().services,
         "video": require_video_services().services
@@ -43522,7 +43628,7 @@ ${css.slice(end)}`;
       }
       var CLIP_CELL_SELECTOR2 = ".cell-stage, .panel-left, .panel-right, .compare-right";
       var MARKER_CHROME_SELECTOR2 = [...BERTHS, RAIL_CLASS].map((c) => `.${c}[${BERTH_ATTR}]`).join(", ");
-      var IGNORED_CLIP_SELECTOR2 = `div.watermark, div.tile-watermark, div.split-feat-wm, div.split-feat-bleed, div.image-scrim, span.katex-mathml, span.lat-split-label, .chart-frame .chart-sr-only, div.lat-pane-head[data-hidden], span.lattice-paint-brush, ${MARKER_CHROME_SELECTOR2}`;
+      var IGNORED_CLIP_SELECTOR2 = `div.watermark, div.tile-watermark, div.split-feat-wm, div.split-feat-bleed, div.image-scrim, [data-lattice-inline] span:has(> math):not(:only-child), span.lat-split-label, .chart-frame .chart-sr-only, div.lat-pane-head[data-hidden], span.lattice-paint-brush, ${MARKER_CHROME_SELECTOR2}`;
       var IGNORED_BEARER_SELECTOR2 = IGNORED_CLIP_SELECTOR2;
       var FIGURE_TEXT_FLOOR_RATIO2 = 0.01;
       function probeSectionOverflow2(s3, clipSelector, TOL, ignoreSelector) {
@@ -60663,7 +60769,7 @@ ${body}
         var bare2;
         if (/^H[1-6]$/.test(tag)) return "heading";
         if (tag === "PRE" || tag === "CODE" || el.closest("pre, code")) return "code";
-        if (el.closest(".katex, mjx-container, .math-block")) return "math";
+        if (el.closest("[data-lattice-inline], mjx-container, .math-block")) return "math";
         if (tag === "CITE" || el.closest("cite")) return "citation";
         if (tag === "FOOTER" || el.closest("footer, .cell-footer")) return "footer";
         if (tag === "FIGCAPTION") return "caption";
@@ -60674,7 +60780,7 @@ ${body}
           if (bare2.length && bare2.length / text2.length > 0.4) return "value";
         }
         if (/^(\u00a7|art\.|sec\.|clause\s)/i.test(text2)) return "legal";
-        if (el.querySelector?.("code, kbd, samp, cite, .katex, mjx-container")) return "mixed";
+        if (el.querySelector?.("code, kbd, samp, cite, [data-lattice-inline], mjx-container")) return "mixed";
         if (/^\s*[\u2014\u2013]\s/.test(text2) && el.closest("blockquote, figure, .quote")) return "attribution";
         if (tag === "ASIDE" || el.closest("aside, .note")) return "note";
         if (tag === "LI") return "list-item";

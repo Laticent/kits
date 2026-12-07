@@ -11353,10 +11353,12 @@ var init_grammar_generated = __esm({
         embedded: false,
         optional: Object.freeze([]),
         degradesTo: "hidden",
+        output: "html",
+        limits: Object.freeze({}),
         diagnostics: Object.freeze({}),
         syntax: Object.freeze({}),
         fences: Object.freeze({
-          "anima": Object.freeze({ body: "json", aliases: Object.freeze([]) })
+          "anima": Object.freeze({ body: "json", aliases: Object.freeze([]), marker: false })
         }),
         hydrate: false,
         pass: false,
@@ -11369,6 +11371,8 @@ var init_grammar_generated = __esm({
         embedded: false,
         optional: Object.freeze([]),
         degradesTo: "source",
+        output: "html",
+        limits: Object.freeze({}),
         diagnostics: Object.freeze({}),
         syntax: Object.freeze({}),
         fences: Object.freeze({}),
@@ -11383,6 +11387,8 @@ var init_grammar_generated = __esm({
         embedded: false,
         optional: Object.freeze([]),
         degradesTo: "source",
+        output: "html",
+        limits: Object.freeze({}),
         diagnostics: Object.freeze({}),
         syntax: Object.freeze({}),
         fences: Object.freeze({}),
@@ -11397,6 +11403,8 @@ var init_grammar_generated = __esm({
         embedded: false,
         optional: Object.freeze([]),
         degradesTo: "source",
+        output: "html",
+        limits: Object.freeze({}),
         diagnostics: Object.freeze({}),
         syntax: Object.freeze({}),
         fences: Object.freeze({}),
@@ -11411,9 +11419,11 @@ var init_grammar_generated = __esm({
         embedded: false,
         optional: Object.freeze([]),
         degradesTo: "code-block",
+        output: "html",
+        limits: Object.freeze({}),
         diagnostics: Object.freeze({}),
         syntax: Object.freeze({
-          code_record: Object.freeze({ kind: "block", anchor: Object.freeze({ "before": "fence" }), triggers: Object.freeze(["`"]), opaque: true, run: guardedRule(codeRecordRule, "code", /* @__PURE__ */ new Set(["code_record"])) })
+          code_record: Object.freeze({ kind: "block", anchor: Object.freeze({ "before": "fence" }), triggers: Object.freeze(["`"]), opaque: true, atomic: false, marker: false, preview: null, run: guardedRule(codeRecordRule, "code", /* @__PURE__ */ new Set(["code_record"])) })
         }),
         fences: Object.freeze({}),
         hydrate: false,
@@ -11427,10 +11437,12 @@ var init_grammar_generated = __esm({
         embedded: false,
         optional: Object.freeze([]),
         degradesTo: "source",
+        output: "html",
+        limits: Object.freeze({}),
         diagnostics: Object.freeze({}),
         syntax: Object.freeze({}),
         fences: Object.freeze({
-          "functionplot": Object.freeze({ body: "json", aliases: Object.freeze([]) })
+          "functionplot": Object.freeze({ body: "json", aliases: Object.freeze([]), marker: false })
         }),
         hydrate: true,
         pass: false,
@@ -11443,6 +11455,8 @@ var init_grammar_generated = __esm({
         embedded: false,
         optional: Object.freeze([]),
         degradesTo: "source",
+        output: "html",
+        limits: Object.freeze({}),
         diagnostics: Object.freeze({}),
         syntax: Object.freeze({}),
         fences: Object.freeze({}),
@@ -11457,6 +11471,8 @@ var init_grammar_generated = __esm({
         embedded: false,
         optional: Object.freeze([]),
         degradesTo: "source",
+        output: "html",
+        limits: Object.freeze({}),
         diagnostics: Object.freeze({}),
         syntax: Object.freeze({}),
         fences: Object.freeze({}),
@@ -11471,6 +11487,8 @@ var init_grammar_generated = __esm({
         embedded: false,
         optional: Object.freeze([]),
         degradesTo: "source",
+        output: "html",
+        limits: Object.freeze({}),
         diagnostics: Object.freeze({}),
         syntax: Object.freeze({}),
         fences: Object.freeze({}),
@@ -11485,13 +11503,15 @@ var init_grammar_generated = __esm({
         embedded: false,
         optional: Object.freeze([]),
         degradesTo: "source",
+        output: "mathml",
+        limits: Object.freeze({ "maxSize": 20, "maxExpand": 500, "trust": false }),
         diagnostics: Object.freeze({}),
         syntax: Object.freeze({
-          math_inline: Object.freeze({ kind: "inline", anchor: Object.freeze({ "after": "escape" }), triggers: Object.freeze(["$"]), opaque: false, run: guardedRule(mathInlineRule, "math", /* @__PURE__ */ new Set(["math_inline", "math_block"])) }),
-          math_block: Object.freeze({ kind: "block", anchor: Object.freeze({ "before": "fence" }), triggers: Object.freeze(["$"]), opaque: true, run: guardedRule(mathBlockRule, "math", /* @__PURE__ */ new Set(["math_inline", "math_block"])) })
+          math_inline: Object.freeze({ kind: "inline", anchor: Object.freeze({ "after": "escape" }), triggers: Object.freeze(["$"]), opaque: false, atomic: true, marker: true, preview: "render", run: guardedRule(mathInlineRule, "math", /* @__PURE__ */ new Set(["math_inline", "math_block"])) }),
+          math_block: Object.freeze({ kind: "block", anchor: Object.freeze({ "before": "fence" }), triggers: Object.freeze(["$"]), opaque: true, atomic: true, marker: true, preview: null, run: guardedRule(mathBlockRule, "math", /* @__PURE__ */ new Set(["math_inline", "math_block"])) })
         }),
         fences: Object.freeze({
-          "math": Object.freeze({ body: "tex", aliases: Object.freeze([]) })
+          "math": Object.freeze({ body: "tex", aliases: Object.freeze([]), marker: true })
         }),
         hydrate: false,
         pass: false,
@@ -11504,10 +11524,12 @@ var init_grammar_generated = __esm({
         embedded: false,
         optional: Object.freeze([]),
         degradesTo: "code-block",
+        output: "html",
+        limits: Object.freeze({}),
         diagnostics: Object.freeze({}),
         syntax: Object.freeze({}),
         fences: Object.freeze({
-          "mermaid": Object.freeze({ body: "mermaid", as: "code", aliases: Object.freeze([]) })
+          "mermaid": Object.freeze({ body: "mermaid", as: "code", aliases: Object.freeze([]), marker: false })
         }),
         hydrate: true,
         pass: true,
@@ -11520,6 +11542,8 @@ var init_grammar_generated = __esm({
         embedded: true,
         optional: Object.freeze([]),
         degradesTo: "source",
+        output: "html",
+        limits: Object.freeze({}),
         diagnostics: Object.freeze({ "meta/url-scheme": "A URL-typed field (a background image, the deck logo) named a scheme outside the allowlist and was dropped.", "meta/record": "A slide-metadata record (`<!-- {\u2026} -->`) did not read, or set a field it may not (a deck-only key, an unknown field, a value of the wrong kind); the field, or the whole record, was dropped and nothing else changed.", "meta/forged": "A comment written in the engine's internal form (`lat-meta`, `lat-pane`, `lat-panes`) was ignored: only the engine writes those." }),
         syntax: Object.freeze({}),
         fences: Object.freeze({}),
@@ -11534,6 +11558,8 @@ var init_grammar_generated = __esm({
         embedded: true,
         optional: Object.freeze(["icons"]),
         degradesTo: "source",
+        output: "html",
+        limits: Object.freeze({}),
         diagnostics: Object.freeze({}),
         syntax: Object.freeze({}),
         fences: Object.freeze({}),
@@ -11548,6 +11574,8 @@ var init_grammar_generated = __esm({
         embedded: true,
         optional: Object.freeze([]),
         degradesTo: "source",
+        output: "html",
+        limits: Object.freeze({}),
         diagnostics: Object.freeze({}),
         syntax: Object.freeze({}),
         fences: Object.freeze({}),
@@ -11562,6 +11590,8 @@ var init_grammar_generated = __esm({
         embedded: false,
         optional: Object.freeze([]),
         degradesTo: "source",
+        output: "html",
+        limits: Object.freeze({}),
         diagnostics: Object.freeze({}),
         syntax: Object.freeze({}),
         fences: Object.freeze({}),
@@ -11576,6 +11606,8 @@ var init_grammar_generated = __esm({
         embedded: false,
         optional: Object.freeze([]),
         degradesTo: "source",
+        output: "html",
+        limits: Object.freeze({}),
         diagnostics: Object.freeze({}),
         syntax: Object.freeze({}),
         fences: Object.freeze({}),
@@ -13359,6 +13391,79 @@ var require_image_services = __commonJS({
   }
 });
 
+// lib/plugins/math/math.services.js
+var require_math_services = __commonJS({
+  "lib/plugins/math/math.services.js"(exports, module) {
+    var INVISIBLE = /[⁡-⁤​]/g;
+    var ERROR_INK = /mathcolor="(?:var\(--warn\)|#cc0000)"/;
+    var stripTags2 = (html) => {
+      let out = "";
+      let at = 0;
+      for (let lt = html.indexOf("<"); lt >= 0; lt = html.indexOf("<", at)) {
+        out += html.slice(at, lt);
+        const gt = html.indexOf(">", lt + 1);
+        if (gt < 0) return out;
+        at = gt + 1;
+      }
+      return out + html.slice(at);
+    };
+    var ENTITIES2 = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: "\xA0" };
+    var decode2 = (text3) => text3.replace(/&(?:#(\d{1,7})|#x([0-9a-f]{1,6})|([a-z]{2,5}));/gi, (m, d, h, n3) => {
+      if (n3) return Object.hasOwn(ENTITIES2, n3.toLowerCase()) ? ENTITIES2[n3.toLowerCase()] : m;
+      const cp = d ? Number(d) : Number.parseInt(h, 16);
+      return cp > 1114111 || cp >= 55296 && cp <= 57343 ? m : String.fromCodePoint(cp);
+    });
+    function tagEnd(html, at) {
+      for (let i3 = at + 1; i3 < html.length; i3++) {
+        const c = html[i3];
+        if (c === ">") return i3;
+        if ((c === '"' || c === "'") && html[i3 - 1] === "=") {
+          const close = html.indexOf(c, i3 + 1);
+          if (close < 0) return -1;
+          i3 = close;
+        }
+      }
+      return -1;
+    }
+    function* elements(html, name) {
+      for (let open = html.indexOf(`<${name}`); open >= 0; open = html.indexOf(`<${name}`, open + 1)) {
+        if (!/[\s>]/.test(html.charAt(open + name.length + 1))) continue;
+        const start = tagEnd(html, open);
+        const end = start < 0 ? -1 : html.indexOf(`</${name}>`, start);
+        if (end < 0) return;
+        yield { at: open, tag: html.slice(open, start + 1), start: start + 1, end, close: end + name.length + 3 };
+      }
+    }
+    var first = (html, name) => elements(html, name).next().value || null;
+    var isTexAnnotation = (tag) => /encoding=(["'])application\/x-tex\1/.test(tag);
+    function plainText2(html) {
+      const s3 = String(html ?? "");
+      if (s3.includes('class="katex-error"')) return null;
+      const math = first(s3, "math");
+      if (math) {
+        const body = s3.slice(math.start, math.end);
+        if (ERROR_INK.test(body)) return null;
+        let bare3 = "";
+        let cursor = 0;
+        let tex = "";
+        for (const ann of elements(body, "annotation")) {
+          if (!isTexAnnotation(ann.tag)) continue;
+          bare3 += body.slice(cursor, ann.at);
+          cursor = ann.close;
+          tex ||= decode2(body.slice(ann.start, ann.end)).trim();
+        }
+        bare3 += body.slice(cursor);
+        const chars = decode2(stripTags2(bare3)).replace(INVISIBLE, "").trim();
+        return chars || tex || null;
+      }
+      const visual = decode2(stripTags2(s3)).replace(INVISIBLE, "").replace(/\s+/g, " ").trim();
+      return visual || null;
+    }
+    var services = (_ctx) => Object.freeze({ plainText: plainText2 });
+    module.exports = { services };
+  }
+});
+
 // lib/plugins/pills/pills.inline.js
 var require_pills_inline = __commonJS({
   "lib/plugins/pills/pills.inline.js"(exports, module) {
@@ -13969,6 +14074,7 @@ var require_services_generated = __commonJS({
       "avatars": require_avatars_services().services,
       "icons": require_icons_services().services,
       "image": require_image_services().services,
+      "math": require_math_services().services,
       "pills": require_pills_services().services,
       "checks": require_checks_services().services,
       "video": require_video_services().services
@@ -31988,7 +32094,8 @@ var require_content_policy = __commonJS({
       for (let i3 = text3.indexOf("</"); i3 >= 0; i3 = text3.indexOf("</", i3 + 2)) if (styleEndAt(text3, i3)) return true;
       return false;
     }
-    module.exports = { FETCH_ATTRS, RENDER_FETCH_ATTRS, HREF_FETCH_TAGS, CLICK_FETCH_ATTRS, WEB_MEDIA, MEDIA_FETCH_ATTRS, URL_PAINT_ATTRS, SMIL, FORBID_TAGS, FORBID_ATTR, ACTIVE_STRIPPED_TAGS, isScriptUrl, VENDORED_SCRIPTS, isVendoredScript, isAddressString, isEventHandlerAttr, STYLE_SCRIPT_RE, styleEndAt, endsStyleEarly };
+    var PROFILE_SLIDE_TAGS = Object.freeze(["semantics", "annotation"]);
+    module.exports = { FETCH_ATTRS, RENDER_FETCH_ATTRS, HREF_FETCH_TAGS, CLICK_FETCH_ATTRS, WEB_MEDIA, MEDIA_FETCH_ATTRS, URL_PAINT_ATTRS, SMIL, FORBID_TAGS, FORBID_ATTR, ACTIVE_STRIPPED_TAGS, isScriptUrl, VENDORED_SCRIPTS, isVendoredScript, isAddressString, isEventHandlerAttr, STYLE_SCRIPT_RE, styleEndAt, endsStyleEarly, PROFILE_SLIDE_TAGS };
   }
 });
 
