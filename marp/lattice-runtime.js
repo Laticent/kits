@@ -6881,7 +6881,7 @@
       const e = entries[i3];
       if (e.name !== null && Object.hasOwn(RETIRED_NOTE_FIELDS, e.name)) continue;
       if (/--!?>/.test(e.value)) {
-        diagnostics.push({ code: "meta-comment-unsafe", message: `\`${e.name ?? e.value}\` holds \`-->\`, which would end the comment; only a note may (write it there, or drop the arrow)` });
+        diagnostics.push({ code: "meta-comment-unsafe", message: `\`${e.name ?? e.value}\` holds \`-->\`, which would end the comment; only an aside may (write it there, or drop the arrow)` });
         entries.splice(i3, 1);
       }
     }

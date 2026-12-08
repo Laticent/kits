@@ -14876,7 +14876,7 @@ function readRecordUncached(body) {
     const e = entries[i3];
     if (e.name !== null && Object.hasOwn(RETIRED_NOTE_FIELDS, e.name)) continue;
     if (/--!?>/.test(e.value)) {
-      diagnostics.push({ code: "meta-comment-unsafe", message: `\`${e.name ?? e.value}\` holds \`-->\`, which would end the comment; only a note may (write it there, or drop the arrow)` });
+      diagnostics.push({ code: "meta-comment-unsafe", message: `\`${e.name ?? e.value}\` holds \`-->\`, which would end the comment; only an aside may (write it there, or drop the arrow)` });
       entries.splice(i3, 1);
     }
   }
@@ -25131,7 +25131,7 @@ function readNote(raw) {
   return s3 && s3.kind === "note" ? { name: s3.name, text: s3.text } : null;
 }
 function writeNote(name, text3) {
-  if (!NAME_SET.has(name)) throw new TypeError(`writeNote: "${name}" is not a note name (${NOTE_NAMES.join(", ")})`);
+  if (!NAME_SET.has(name)) throw new TypeError(`writeNote: "${name}" is not an aside name (${NOTE_NAMES.join(", ")})`);
   const raw = String(text3 ?? "").trim();
   let body = balanced(raw) ? raw.replace(/\\/g, "\\\\") : raw.replace(/[\\{}]/g, "\\$&");
   body = body.replace(/--(!?)(\\*)>/g, (_, bang, slashes) => `--${bang}\\${slashes}>`);
@@ -39815,7 +39815,7 @@ var require_lint_core = __commonJS({
         // Studio's Fix, its Fix all and `lint:deck --fix` write what `lattice migrate notes` writes.
         autofixable: true,
         noteFix: "comment",
-        message: advisory ? "`note:` no longer makes a speaker note; this comment reaches nothing." : `\`${lower}:\` was removed; this comment now reaches nothing.`,
+        message: advisory ? "`note:` no longer makes a speaker note, so Lattice ignores this comment." : `\`${lower}:\` was removed, so Lattice ignores this comment.`,
         // `caption:` has been a plain speaker note since 2026-09-28, so its migration is `@note`; publishing it as `@say`
         // is the author's call, never the linter's.
         fix: lower === "caption" ? "Keep it as `<!-- @note{\u2026} -->` (what `lattice migrate notes` writes), or `<!-- @say{\u2026} -->` to speak it." : `Write it as \`<!-- @${name}{\u2026} -->\` (\`lattice migrate notes\` rewrites a deck).`
@@ -39889,7 +39889,7 @@ var require_lint_core = __commonJS({
         line: plain[0].line,
         autofixable: true,
         rewrite: "migrate-notes",
-        message: `${plain.length} plain comments and no named note: a plain comment is not a speaker note, so this deck exports none.`,
+        message: `${plain.length} plain comments and no aside: a plain comment is not a speaker note, so this deck exports none.`,
         fix: "Write `<!-- @note{\u2026} -->`. The fix (`lattice migrate notes`) turns each plain comment into one; check them, as a TODO becomes a note too."
       }];
     }
@@ -39903,15 +39903,15 @@ var require_lint_core = __commonJS({
         if (!shape || shape.kind === "note") return null;
         const lower = shape.name.toLowerCase();
         if (shape.kind === "unknown" && NOTE_NAMES2.includes(lower)) {
-          return { rule: "note-malformed", severity: "error", classToken: shape.name, autofixable: true, noteName: { from: `@${shape.name}{`, to: `@${lower}{` }, message: `\`@${shape.name}\` is not a note; the names are lowercase.`, fix: `Write \`@${lower}{\u2026}\`.` };
+          return { rule: "note-malformed", severity: "error", classToken: shape.name, autofixable: true, noteName: { from: `@${shape.name}{`, to: `@${lower}{` }, message: `\`@${shape.name}\` is not an aside: aside names are lowercase.`, fix: `Write \`@${lower}{\u2026}\`.` };
         }
         if (shape.kind === "unknown") {
-          return { rule: "note-malformed", severity: "warning", classToken: shape.name, message: `\`@${shape.name}\` is not a note, so this comment reaches nothing.`, fix: `If it is a note, use one of ${names2}.` };
+          return { rule: "note-malformed", severity: "warning", classToken: shape.name, message: `\`@${shape.name}\` is not an aside, so Lattice ignores this comment.`, fix: `If you meant an aside, use one of ${names2}.` };
         }
         if (shape.kind === "unbalanced") {
-          return { rule: "note-malformed", severity: "error", classToken: shape.name, message: `The braces of \`@${shape.name}{\u2026}\` never close, so it is not a note and reaches nothing.`, fix: "Close it with `}`. Write a literal brace as `\\{` or `\\}`, and `-->` as `--\\>`." };
+          return { rule: "note-malformed", severity: "error", classToken: shape.name, message: `The braces of \`@${shape.name}{\u2026}\` never close, so Lattice ignores this comment.`, fix: "Close it with `}`. Write a literal brace as `\\{` or `\\}`, and `-->` as `--\\>`." };
         }
-        return { rule: "note-malformed", severity: "error", classToken: shape.name, message: `Text follows the closing brace of \`@${shape.name}{\u2026}\`, so it is not a note and reaches nothing.`, fix: "Move the text inside the braces, or into its own comment." };
+        return { rule: "note-malformed", severity: "error", classToken: shape.name, message: `Text follows the closing brace of \`@${shape.name}{\u2026}\`, so Lattice ignores this comment.`, fix: "Move the text inside the braces, or into its own comment." };
       }
     }
     var PAGINATE_UNSUPPORTED_FM_RE = /^[ \t]*(pagination)[ \t]*:[ \t]*(skip|hold)\b.*$/im;
@@ -43447,7 +43447,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
               classToken: "collage",
               line: m[0],
               message: `${tails.length} photo${tails.length === 1 ? " has" : "s have"} text after the image that is not a clean hint span; a collage draws no per-photo text, and any hint on that line is ignored`,
-              fix: "Keep only a hint span after the photo (`- ![Alt](photo.jpg) `hero``). Say what the photos show once, in the description paragraph."
+              fix: "Keep only a hint span after the photo (``- ![Alt](photo.jpg) `hero` ``). Say what the photos show once, in the description paragraph."
             });
           }
           if (heroes > 1) {
