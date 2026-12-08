@@ -38640,6 +38640,98 @@ var require_lattice_line = __commonJS({
       while (q < max - p && a.charCodeAt(a.length - 1 - q) === b.charCodeAt(b.length - 1 - q)) q++;
       return { from: p, to: a.length - q, text: b.slice(p, b.length - q) };
     }
+    var MAX_HUNK_DIFF = 2e3;
+    function lineHunks(a, b) {
+      const n3 = a.length;
+      const m = b.length;
+      const max = Math.min(n3 + m, MAX_HUNK_DIFF);
+      const off = max + 1;
+      let v = new Int32Array(2 * max + 3);
+      const trace = [];
+      let found = -1;
+      for (let d = 0; d <= max && found < 0; d++) {
+        trace.push(v.slice());
+        for (let k = -d; k <= d; k += 2) {
+          let x2 = k === -d || k !== d && v[off + k - 1] < v[off + k + 1] ? v[off + k + 1] : v[off + k - 1] + 1;
+          let y2 = x2 - k;
+          while (x2 < n3 && y2 < m && a[x2] === b[y2]) {
+            x2++;
+            y2++;
+          }
+          v[off + k] = x2;
+          if (x2 >= n3 && y2 >= m) {
+            found = d;
+            break;
+          }
+        }
+      }
+      if (found < 0) return null;
+      const same = [];
+      let x = n3;
+      let y = m;
+      for (let d = found; d > 0; d--) {
+        v = trace[d];
+        const k = x - y;
+        const prevK = k === -d || k !== d && v[off + k - 1] < v[off + k + 1] ? k + 1 : k - 1;
+        const px = v[off + prevK];
+        const py = px - prevK;
+        while (x > px && y > py && x > 0 && y > 0 && a[x - 1] === b[y - 1]) {
+          x--;
+          y--;
+          same.push([x, y]);
+        }
+        x = px;
+        y = py;
+      }
+      while (x > 0 && y > 0) {
+        x--;
+        y--;
+        same.push([x, y]);
+      }
+      same.reverse();
+      const hunks = [];
+      let ai = 0;
+      let bi = 0;
+      for (const [sx, sy] of [...same, [n3, m]]) {
+        if (sx > ai || sy > bi) hunks.push([ai, sx, bi, sy]);
+        ai = sx + 1;
+        bi = sy + 1;
+      }
+      return hunks;
+    }
+    function hunkEdits(lines, after) {
+      const hunks = lineHunks(lines, after);
+      if (!hunks) return null;
+      const text3 = lines.join("\n");
+      const starts = [0];
+      for (let k = 0; k < lines.length; k++) starts.push(starts[k] + lines[k].length + 1);
+      const raw = hunks.map(([a0, a1, b0, b1]) => {
+        if (a0 === lines.length) return { from: text3.length, to: text3.length, text: after.slice(b0, b1).map((l) => `
+${l}`).join("") };
+        let from = starts[a0];
+        let to = starts[a1];
+        let neu = after.slice(b0, b1).map((l) => `${l}
+`).join("");
+        if (to > text3.length) {
+          to = text3.length;
+          if (neu) neu = neu.slice(0, -1);
+          else from = Math.max(0, from - 1);
+        }
+        return { from, to, text: neu };
+      });
+      const out = [];
+      for (const e of raw) {
+        const prev = out[out.length - 1];
+        if (prev && e.from <= prev.to) {
+          prev.text += text3.slice(prev.to, e.from) + e.text;
+          prev.to = Math.max(prev.to, e.to);
+        } else out.push({ ...e });
+      }
+      return out.map((e) => {
+        const t = trimEdit(text3.slice(e.from, e.to), e.text);
+        return { from: e.from + t.from, to: e.from + t.to, text: t.text };
+      });
+    }
     function latticeLineEngine(deps) {
       return {
         id: "lattice-line",
@@ -38648,29 +38740,19 @@ var require_lattice_line = __commonJS({
           const next = deps.applyFix(text3, fix2.payload);
           if (next == null || next === text3) return { skip: "stale", detail: "the line this fix names is gone, or no longer in the shape it rewrites" };
           const lines = text3.split("\n");
-          if (fix2.payload?.rewrite) {
-            const after = next.split("\n");
-            if (after.length === lines.length) {
-              const edits = [];
-              let at = 0;
-              for (let k = 0; k < lines.length; k++) {
-                if (lines[k] !== after[k]) {
-                  const e = trimEdit(lines[k], after[k]);
-                  edits.push({ from: at + e.from, to: at + e.to, text: e.text });
-                }
-                at += lines[k].length + 1;
-              }
-              return edits;
-            }
+          if (fix2.payload?.rewrite || fix2.payload?.noteFix === "say-map") {
+            const edits = hunkEdits(lines, next.split("\n"));
+            if (edits) return edits;
           }
           const i3 = deps.fixLineIndex(lines, deps.separatorLines(lines), deps.fmChunks(text3), fix2.payload);
           let anchor = 0;
           for (let k = 0; k < i3; k++) anchor += lines[k].length + 1;
-          return [trimEdit(text3, next, i3 < 0 ? void 0 : anchor)];
+          const sameLines = next.split("\n").length === lines.length;
+          return [trimEdit(text3, next, i3 < 0 || sameLines ? void 0 : anchor)];
         }
       };
     }
-    module.exports = { latticeLineEngine, trimEdit };
+    module.exports = { latticeLineEngine, trimEdit, lineHunks, hunkEdits };
   }
 });
 
@@ -38807,7 +38889,9 @@ var require_bridge = __commonJS({
 var notes_migrate_exports = {};
 __export(notes_migrate_exports, {
   makeNotesKit: () => makeNotesKit,
+  migrateNoteComment: () => migrateNoteComment,
   migrateNotesSource: () => migrateNotesSource,
+  moveSayMap: () => moveSayMap,
   unmigrateNotesSource: () => unmigrateNotesSource
 });
 function looksPrivate(text3) {
@@ -38931,7 +39015,7 @@ function migrateNotesSource(source, kit) {
     if (!n3) return false;
     converted++;
     if (n3.name === "note" && (looksPrivate(n3.text) || noteShape2(n3.text))) review2.push(n3.text.split("\n")[0].slice(0, 80));
-    return n3.text ? note(n3.name, notesCore.decodeNoteText(n3.text)) : true;
+    return newNote(n3, kit, note);
   });
   const kept = [];
   if (converted) {
@@ -38942,6 +39026,25 @@ function migrateNotesSource(source, kit) {
     });
   }
   out = oneSayPerSlide(out, madeSay, kept, kit);
+  const map = moveSayMap(out, kit);
+  out = map.source;
+  kept.push(...map.kept);
+  return { source: out, converted, moved: map.moved, kept, review: review2 };
+}
+function newNote(n3, kit, write = kit.grammar.writeNote) {
+  return n3.text ? write(n3.name, kit.notesCore.decodeNoteText(n3.text)) : true;
+}
+function migrateNoteComment(comment2, kit) {
+  const out = kit.notesCore.rewriteComments(String(comment2), (body) => {
+    const n3 = oldNote(body, kit);
+    return n3 ? newNote(n3, kit) : false;
+  });
+  return out === comment2 ? null : out;
+}
+function moveSayMap(source, kit) {
+  let out = String(source ?? "");
+  const kept = [];
+  const { grammar: { writeNote: writeNote2 } } = kit;
   const fm = kit.frontMatterBlockOf(out);
   const map = fm ? sayMap(fm) : /* @__PURE__ */ new Map();
   let moved = 0;
@@ -38961,7 +39064,7 @@ function migrateNotesSource(source, kit) {
         continue;
       }
       const slideText = lines.slice(range2[0], range2[1]).join("\n");
-      if (/<!--\s*@say\{/.test(slideText)) {
+      if (/<!--\s*(?:@say\{|say\s*:)/.test(slideText)) {
         kept.push({ slide: n3, why: "the slide speaks its own line, which won over the map" });
         continue;
       }
@@ -38974,7 +39077,7 @@ function migrateNotesSource(source, kit) {
     const rest = withoutSayMap(fm);
     out = rest + (rest ? lines.join("\n") : lines.join("\n").replace(/^\n+/, ""));
   }
-  return { source: out, converted, moved, kept, review: review2 };
+  return { source: out, moved, kept };
 }
 function unmigrateNotesSource(source, kit) {
   if (typeof kit?.slideBoundaries !== "function" || !kit.notesCore || !kit.grammar) throw new TypeError("unmigrateNotesSource: pass makeNotesKit(\u2026) as `kit`");
@@ -39660,6 +39763,9 @@ var require_lint_core = __commonJS({
         severity: off && paginates ? "error" : "suggestion",
         classToken: "autosplit",
         line: hit[0].trim(),
+        // Where the line is merely stale, deleting it changes nothing; where `off` is overridden, the author chooses what to
+        // do instead (a `stress-slide` marker, or accepting the split), so that case has no fix.
+        ...off && paginates ? {} : { autofixable: true, replaceLine: "" },
         // Family-aware: at a landscape size nothing splits, so neither message may claim it does.
         message: off && paginates ? "`autosplit: off` no longer works; slides that don't fit still split into more pages." : off ? "`autosplit: off` no longer does anything." : paginates ? "`autosplit:` no longer does anything; slides that don't fit split automatically." : "`autosplit:` no longer does anything.",
         fix: off && paginates ? "Delete the line. To keep one slide whole, add `<!-- stress-slide -->` to that slide." : "Delete the line."
@@ -39671,6 +39777,7 @@ var require_lint_core = __commonJS({
     function commentKeyFindings(text3, make) {
       const out = [];
       const fm = fmChunks(text3);
+      const seen = /* @__PURE__ */ new Map();
       splitTopLevel(text3).forEach((chunk, idx) => {
         if (idx < fm) return;
         const masked = withoutCodeCommentMarkers(chunk);
@@ -39678,11 +39785,41 @@ var require_lint_core = __commonJS({
           const f = make(c.body);
           if (!f) continue;
           const lines = masked.slice(c.index, c.end).split("\n");
-          const line = (lines.find((l) => /[\w-]\s*[:{]/.test(l)) || lines[0]).trim().slice(0, 80);
-          out.push({ slide: Math.max(1, idx - fm + 1), line, ...f });
+          const k = Math.max(0, lines.findIndex((l) => /[\w-]\s*[:{]/.test(l)));
+          let at = c.index;
+          for (let j = 0; j < k; j++) at += lines[j].length + 1;
+          const from = chunk.lastIndexOf("\n", at - 1) + 1;
+          const end = chunk.indexOf("\n", at);
+          const line = chunk.slice(from, end < 0 ? chunk.length : end).trim();
+          const key = `${idx}:${from}`;
+          const nth = seen.get(key) || 0;
+          seen.set(key, nth + 1);
+          out.push({ slide: Math.max(1, idx - fm + 1), line, ...nth ? { nth } : {}, ...f });
         }
       });
       return out;
+    }
+    function retiredNoteKeyOf(body) {
+      const key = RETIRED_NOTE_KEY.exec(body);
+      if (!key) return null;
+      const word = key[1];
+      const lower = word.toLowerCase();
+      if (word !== lower && (lower === "say" || lower === "reader" || lower === "note")) return null;
+      const name = RETIRED_NOTE_KEYS[lower];
+      const advisory = lower === "note";
+      return {
+        rule: "note-key-retired",
+        severity: advisory ? "warning" : "error",
+        classToken: lower,
+        // The fix is the notes migration's own rewrite of this one comment (notes-migrate.mjs `migrateNoteComment`), so the
+        // Studio's Fix, its Fix all and `lint:deck --fix` write what `lattice migrate notes` writes.
+        autofixable: true,
+        noteFix: "comment",
+        message: advisory ? "`note:` no longer makes a speaker note; this comment reaches nothing." : `\`${lower}:\` was removed; this comment now reaches nothing.`,
+        // `caption:` has been a plain speaker note since 2026-09-28, so its migration is `@note`; publishing it as `@say`
+        // is the author's call, never the linter's.
+        fix: lower === "caption" ? "Keep it as `<!-- @note{\u2026} -->` (what `lattice migrate notes` writes), or `<!-- @say{\u2026} -->` to speak it." : `Write it as \`<!-- @${name}{\u2026} -->\` (\`lattice migrate notes\` rewrites a deck).`
+      };
     }
     function findRetiredNoteKeys(source) {
       const text3 = String(source == null ? "" : source);
@@ -39693,27 +39830,47 @@ var require_lint_core = __commonJS({
         severity: "error",
         classToken: key[1],
         line: key[0].trim().slice(0, 80),
+        // The migration reads an LF deck; on a CRLF one it changes nothing, so the fix is offered only where it works (the
+        // checker on PR 3928), and `lattice migrate notes`, which keeps the file's own line endings, is the way there.
+        ...key[1] === "say" && !text3.includes("\r") ? { autofixable: true, noteFix: "say-map" } : {},
         message: `The front-matter \`${key[1]}:\` map was removed; these lines are ignored, so the slides speak generated narration.`,
         fix: "Put each line on its slide as `<!-- @say{\u2026} -->` (`lattice migrate notes` does it)."
       }] : [];
-      return findings.concat(commentKeyFindings(text3, (body) => {
-        const key2 = RETIRED_NOTE_KEY.exec(body);
-        if (!key2) return null;
-        const word = key2[1];
-        const lower = word.toLowerCase();
-        if (word !== lower && (lower === "say" || lower === "reader" || lower === "note")) return null;
-        const name = RETIRED_NOTE_KEYS[lower];
-        const advisory = lower === "note";
-        return {
-          rule: "note-key-retired",
-          severity: advisory ? "warning" : "error",
-          classToken: lower,
-          message: advisory ? "`note:` no longer makes a speaker note; this comment reaches nothing." : `\`${lower}:\` was removed; this comment now reaches nothing.`,
-          // `caption:` has been a plain speaker note since 2026-09-28, so its migration is `@note`; publishing it as `@say`
-          // is the author's call, never the linter's.
-          fix: lower === "caption" ? "Keep it as `<!-- @note{\u2026} -->` (what `lattice migrate notes` writes), or `<!-- @say{\u2026} -->` to speak it." : `Write it as \`<!-- @${name}{\u2026} -->\` (\`lattice migrate notes\` rewrites a deck).`
-        };
-      }));
+      return findings.concat(commentKeyFindings(text3, retiredNoteKeyOf));
+    }
+    function noteKeyFix(source, finding) {
+      const mod = notesMigration();
+      if (!mod) return null;
+      if (finding.noteFix === "say-map") {
+        const bom = source.charCodeAt(0) === 65279 ? source[0] : "";
+        const text3 = source.slice(bom.length);
+        const out = mod.moveSayMap(text3, notesKit()).source;
+        return out === text3 ? null : bom + out;
+      }
+      return commentFix(source, finding, retiredNoteKeyOf, (old) => mod.migrateNoteComment(old, notesKit()));
+    }
+    function commentFix(source, finding, flags, rewrite) {
+      const lines = source.split("\n");
+      const i3 = fixLineIndex(lines, separatorLines(lines), fmChunks(source), finding);
+      if (i3 < 0) return null;
+      let from = 0;
+      for (let k = 0; k < i3; k++) from += lines[k].length + 1;
+      const to = from + lines[i3].length;
+      let skip = finding.nth || 0;
+      for (const c of new CommentScan(withoutCodeCommentMarkers(source)).all()) {
+        if (c.end <= from || c.index >= to || !flags(c.body) || skip-- > 0) continue;
+        const old = source.slice(c.index, c.end);
+        const next = rewrite(old);
+        if (next == null) return null;
+        let a = c.index;
+        let b = c.end;
+        if (next === "" && lines[i3].trim() === old.trim()) {
+          a = from;
+          b = Math.min(source.length, to + 1);
+        } else if (next === "" && source[a - 1] === " " && /[ \t]/.test(source[b] || "")) a--;
+        return source.slice(0, a) + next + source.slice(b);
+      }
+      return null;
     }
     function findPlainCommentNotes(source) {
       let named2 = 0;
@@ -39722,7 +39879,7 @@ var require_lint_core = __commonJS({
           named2++;
           return null;
         }
-        return isPrivateComment(body) && !isRetiredDirectiveComment2(body) ? {} : null;
+        return isPrivateComment(body) && !isRetiredDirectiveComment2(body) && !retiredNoteKeyOf(body) ? {} : null;
       });
       if (named2 || plain.length < 2) return [];
       return [{
@@ -39737,13 +39894,16 @@ var require_lint_core = __commonJS({
       }];
     }
     function findMalformedNotes(source) {
+      return commentKeyFindings(String(source == null ? "" : source), malformedNoteOf);
+    }
+    function malformedNoteOf(body) {
       const names2 = NOTE_NAMES2.map((n3) => `@${n3}`).join(", ");
-      return commentKeyFindings(String(source == null ? "" : source), (body) => {
+      {
         const shape = noteShape2(body);
         if (!shape || shape.kind === "note") return null;
         const lower = shape.name.toLowerCase();
         if (shape.kind === "unknown" && NOTE_NAMES2.includes(lower)) {
-          return { rule: "note-malformed", severity: "error", classToken: shape.name, message: `\`@${shape.name}\` is not a note; the names are lowercase.`, fix: `Write \`@${lower}{\u2026}\`.` };
+          return { rule: "note-malformed", severity: "error", classToken: shape.name, autofixable: true, noteName: { from: `@${shape.name}{`, to: `@${lower}{` }, message: `\`@${shape.name}\` is not a note; the names are lowercase.`, fix: `Write \`@${lower}{\u2026}\`.` };
         }
         if (shape.kind === "unknown") {
           return { rule: "note-malformed", severity: "warning", classToken: shape.name, message: `\`@${shape.name}\` is not a note, so this comment reaches nothing.`, fix: `If it is a note, use one of ${names2}.` };
@@ -39752,9 +39912,9 @@ var require_lint_core = __commonJS({
           return { rule: "note-malformed", severity: "error", classToken: shape.name, message: `The braces of \`@${shape.name}{\u2026}\` never close, so it is not a note and reaches nothing.`, fix: "Close it with `}`. Write a literal brace as `\\{` or `\\}`, and `-->` as `--\\>`." };
         }
         return { rule: "note-malformed", severity: "error", classToken: shape.name, message: `Text follows the closing brace of \`@${shape.name}{\u2026}\`, so it is not a note and reaches nothing.`, fix: "Move the text inside the braces, or into its own comment." };
-      });
+      }
     }
-    var PAGINATE_UNSUPPORTED_FM_RE = /^[ \t]*(pagination)[ \t]*:[ \t]*(skip|hold)\b/im;
+    var PAGINATE_UNSUPPORTED_FM_RE = /^[ \t]*(pagination)[ \t]*:[ \t]*(skip|hold)\b.*$/im;
     function withoutCodeBlocks(text3) {
       return String(text3).replace(/^[ \t]*```[\s\S]*?^[ \t]*```/gm, "").replace(/^[ \t]*~~~[\s\S]*?^[ \t]*~~~/gm, "").replace(/^(?: {4}|\t)[^\n]*$/gm, "").replace(/`[^`\n]*`/g, " ");
     }
@@ -39798,6 +39958,10 @@ var require_lint_core = __commonJS({
           severity: "suggestion",
           classToken: "pagination",
           line: m[0].trim(),
+          // Lattice already reads both as `false`, so writing `false` changes nothing on the page: a mechanical fix.
+          // A top-level key only: an indented match sits inside another value (a `style: |` block), and a fix there would
+          // pull the line out of it (the checker on PR 3928).
+          .../^[ \t]/.test(m[0]) ? {} : { autofixable: true, replaceLine: m[0].trim().replace(/^(pagination[ \t]*:[ \t]*)(?:skip|hold)\b/i, "$1false") },
           message: value2 === "skip" ? "`pagination: skip` is Marp's value; Lattice reads it as `false` and numbers no slide." : "`pagination: hold` is Marp's value; Lattice reads it as `false` and numbers no slide.",
           fix: "Write `pagination: false` to number nothing, or leave it out: page numbers are on by default."
         });
@@ -41002,8 +41166,13 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
     function applyFix(source, finding, vocab) {
       if (!finding || finding.line == null) return null;
       if (finding.moveTerms) return movedTermsSource(source);
+      if (finding.noteFix) return noteKeyFix(String(source), finding);
+      if (finding.noteName) {
+        const { from, to } = finding.noteName;
+        return commentFix(String(source), finding, (body) => malformedNoteOf(body)?.noteName?.from === from, (old) => old.includes(from) ? old.replace(from, to) : null);
+      }
       if (finding.rewrite === "migrate-notes") {
-        const migrate = notesMigration();
+        const migrate = notesMigration()?.migrateNotesSource;
         const out = migrate ? migrate(String(source), notesKit()).source : source;
         return out === source ? null : out;
       }
@@ -41075,18 +41244,18 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
     var NOTES_MIGRATE_PATH = [".", "notes-migrate.mjs"].join("/");
     var META_MIGRATE_PATH = [".", "meta-migrate.mjs"].join("/");
     var fixDeck = null;
-    var migrateNotes = null;
+    var notesModule = null;
     var migrateMeta = null;
     async function loadFixDriver() {
       if (!fixDeck) {
         const m = await Promise.resolve().then(() => __toESM(require_bridge()));
         fixDeck = m.fixDeck || m.default.fixDeck;
       }
-      if (!migrateNotes) migrateNotes = (await Promise.resolve().then(() => (init_notes_migrate(), notes_migrate_exports))).migrateNotesSource;
+      if (!notesModule) notesModule = await Promise.resolve().then(() => (init_notes_migrate(), notes_migrate_exports));
       if (!migrateMeta) migrateMeta = (await Promise.resolve().then(() => (init_meta_migrate(), meta_migrate_exports))).migrateMetaDeck;
     }
     async function applyFixWhenReady(source, finding, vocab) {
-      if (finding?.rewrite) await loadFixDriver();
+      if (finding?.rewrite || finding?.noteFix) await loadFixDriver();
       return applyFix(source, finding, vocab);
     }
     var kit = null;
@@ -41098,11 +41267,9 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       return kit;
     }
     function notesMigration() {
-      if (migrateNotes) return migrateNotes;
-      if (typeof module !== "undefined" && typeof module.require === "function") {
-        migrateNotes = __require(NOTES_MIGRATE_PATH).migrateNotesSource;
-      }
-      return migrateNotes;
+      if (notesModule) return notesModule;
+      if (typeof module !== "undefined" && typeof module.require === "function") notesModule = __require(NOTES_MIGRATE_PATH);
+      return notesModule;
     }
     function metaMigration() {
       if (migrateMeta) return migrateMeta;
@@ -43910,9 +44077,11 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       findings.push(...findRetiredPaginateComments(source));
       findings.push(...findRetiredTokens(source, { css: vocab?.sourceKind === "css" }));
       findings.push(...findMetaCommentIssues(source, vocab));
-      findings.push(...findRetiredNoteKeys(source));
       findings.push(...findMalformedNotes(source));
-      findings.push(...findPlainCommentNotes(source));
+      const plainNotes = findPlainCommentNotes(source);
+      findings.push(...plainNotes);
+      const retired = findRetiredNoteKeys(source);
+      findings.push(...plainNotes.length ? retired.map((f) => f.autofixable ? (({ noteFix, ...rest }) => ({ ...rest, rewrite: "migrate-notes" }))(f) : f) : retired);
       findings.push(...findTypedShapeGlyphs(source));
       findings.push(...findUncoveredGlyphs(source));
       findings.push(...findCrowdedShapePills(source));
@@ -47629,13 +47798,17 @@ ${item[1]}  > ${prose}` });
       const src = String(source || "");
       const findings = [];
       const fmBlock = src.match(/^---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*\r?\n?/);
-      if (fmBlock && /^overflow-marker:/m.test(fmBlock[1])) {
+      const marker = fmBlock && /^overflow-marker:.*$(\r?\n[ \t]+\S)?/m.exec(fmBlock[1]);
+      if (marker) {
         findings.push({
           slide: 0,
           rule: "stray-overflow-marker",
           severity: "warning",
           classToken: "overflow-marker",
-          line: "overflow-marker:",
+          // The whole line, so the fix can find it; it deletes a one-line value (the line does nothing). A block value
+          // (indented lines under it) is left to the author.
+          line: marker[0].split(/\r?\n/)[0].trim(),
+          ...marker[1] ? {} : { autofixable: true, replaceLine: "" },
           message: "`overflow-marker:` is an export setting, not a deck setting, so this line does nothing.",
           fix: "Delete this line; choose the overflow marker when you export instead."
         });
