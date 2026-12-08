@@ -56398,10 +56398,60 @@ ${source.join("\n")}`;
         if (/\saria-label(?:ledby)?=/.test(text2.slice(0, text2.indexOf(">") + 1)) || /<title\b/.test(text2)) return text2;
         return text2.replace(/^(\s*<svg\b)/, `$1 aria-label="${escAttr(mermaidKindLabel(definition))}"`);
       }
-      function collapseSankeyText(svg) {
-        const text2 = String(svg);
+      var ATTR2 = /\s([\w:-]+)="([^"]*)"/g;
+      var attrsOf = (tag) => Object.fromEntries([...tag.matchAll(ATTR2)].map((m) => [m[1], m[2]]));
+      function* tagsNamed(text2, name, from = 0, until = text2.length) {
+        for (let at = text2.indexOf(`<${name}`, from); at !== -1 && at < until; at = text2.indexOf(`<${name}`, at + 1)) {
+          const end = text2.indexOf(">", at);
+          if (end === -1 || end > until) return;
+          yield [at, end + 1];
+        }
+      }
+      var SANKEY_GAP = 2;
+      var SANKEY_GAP_SHARE = 0.15;
+      function finishSankeySvg(svg) {
+        let text2 = String(svg);
         if (!text2.includes('<g class="links"')) return text2;
-        return text2.replace(/(<text\b[^>]*>)([\s\S]*?)(<\/text>)/g, (_m, open, inner, close) => `${open}${inner.replace(/\s*\n\s*/g, " ").trim()}${close}`);
+        text2 = text2.replace(/(<text\b[^>]*>)([\s\S]*?)(<\/text>)/g, (_m, open, inner, close) => `${open}${inner.replace(/\s*\n\s*/g, " ").trim()}${close}`);
+        const from = text2.indexOf('<g class="node-labels"');
+        const shut = text2.lastIndexOf("</svg>");
+        if (from !== -1 && from < text2.indexOf('<g class="links"')) {
+          const to = text2.indexOf("</g>", from) + 4;
+          text2 = text2.slice(0, from) + text2.slice(to, shut) + text2.slice(from, to) + text2.slice(shut);
+        }
+        text2 = text2.replaceAll('<g class="link" style="mix-blend-mode: multiply;">', '<g class="link">');
+        const bars = [];
+        for (const [at, end] of tagsNamed(text2, 'g class="node"')) {
+          const rect = tagsNamed(text2, "rect", end).next().value;
+          if (!rect) break;
+          const g = attrsOf(text2.slice(at, end));
+          const r = attrsOf(text2.slice(rect[0], rect[1]));
+          const top3 = Number(g.y);
+          bars.push({ right: Number(g.x) + Number(r.width), top: top3, bottom: top3 + Number(r.height), cat: bars.length < 10 ? bars.length % 8 + 1 : 0 });
+        }
+        let out = "";
+        let last = 0;
+        for (const [at, end] of tagsNamed(text2, 'g class="link"')) {
+          const path = tagsNamed(text2, "path", end).next().value;
+          const d = path ? String(attrsOf(text2.slice(path[0], path[1])).d) : "";
+          if (d[0] !== "M") continue;
+          const comma = d.indexOf(",");
+          const x = Number.parseFloat(d.slice(1, comma));
+          const y = Number.parseFloat(d.slice(comma + 1));
+          const bar = bars.find((b) => Math.abs(b.right - x) < 0.01 && y >= b.top - 0.01 && y <= b.bottom + 0.01);
+          if (bar?.cat) {
+            out += `${text2.slice(last, at)}<g class="link lattice-cat-${bar.cat}"`;
+            last = at + '<g class="link"'.length;
+          }
+          const w = Number(attrsOf(text2.slice(path[0], path[1]))["stroke-width"]);
+          const sw = text2.indexOf(' stroke-width="', path[0]);
+          if (w > 0 && sw !== -1 && sw < path[1]) {
+            out += text2.slice(last, sw);
+            out += ` stroke-width="${+(w - Math.min(SANKEY_GAP, w * SANKEY_GAP_SHARE)).toFixed(3)}"`;
+            last = text2.indexOf('"', sw + 15) + 1;
+          }
+        }
+        return (out + text2.slice(last)).replace('<g class="links"', '<g class="links lattice-sankey"');
       }
       var PIE_ROW = 22;
       var PIE_SWATCH = 18;
@@ -56444,7 +56494,7 @@ ${source.join("\n")}`;
       }
       var DIAGRAM_STAGE_WIDTH = 784;
       var STAGE_TEXT_RESET = "all:initial;direction:ltr;display:block;";
-      module.exports = { MERMAID_KINDS, mermaidKindLabel, labelDiagramSvg, collapseSankeyText, spacePieLegend, DIAGRAM_STAGE_WIDTH, STAGE_TEXT_RESET };
+      module.exports = { MERMAID_KINDS, mermaidKindLabel, labelDiagramSvg, finishSankeySvg, spacePieLegend, DIAGRAM_STAGE_WIDTH, STAGE_TEXT_RESET };
     }
   });
 
@@ -56569,7 +56619,7 @@ ${source.join("\n")}`;
       var { engineInitConfig } = require_init_directive();
       var { reorientMermaidForPortrait } = require_reorient();
       var { overlongLabelText, overlongMessage } = require_label_length();
-      var { labelDiagramSvg, collapseSankeyText, spacePieLegend, DIAGRAM_STAGE_WIDTH, STAGE_TEXT_RESET } = require_baked_figure();
+      var { labelDiagramSvg, finishSankeySvg, spacePieLegend, DIAGRAM_STAGE_WIDTH, STAGE_TEXT_RESET } = require_baked_figure();
       var { tagMermaidMotion } = require_motion_roles();
       var { tagNestedClusters } = require_nested_clusters();
       function createPass(ctx) {
@@ -57100,7 +57150,7 @@ ${source.join("\n")}`;
                 attachErrorSafely(preEl, target, new Error("Mermaid produced no SVG"));
                 return;
               }
-              const svg = labelDiagramSvg(spacePieLegend(collapseSankeyText(result.svg)), source);
+              const svg = labelDiagramSvg(spacePieLegend(finishSankeySvg(result.svg)), source);
               target.innerHTML = svg;
               tagDiagramMotion(target);
               rememberDrawnScope(target);
