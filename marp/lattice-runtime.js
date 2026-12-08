@@ -29687,11 +29687,11 @@ ${cr}` : "";
             const iy2 = (cy - r * Math.cos(endAngle)).toFixed(2);
             const d2 = `M ${x1} ${y1} A ${R} ${R} 0 ${largeArc} 1 ${x2} ${y2} L ${ix2} ${iy2} A ${r} ${r} 0 ${largeArc} 0 ${ix1} ${iy1} Z`;
             wedgeShapes[idx] = { d: d2, x: cx + rm * Math.sin(mid), y: cy - rm * Math.cos(mid) };
-            return `<path class="wedge" data-mark="${idx}" data-hue="${slot}" data-encodes="hue" data-paint="fill"${ident} data-anima-role="sector" style="fill:${wedgeFill}" d="${d2}"/>`;
+            return `<path class="wedge" data-mark="${idx}" data-hue="${slot}" data-encodes="hue" data-paint="fill"${ident} data-anima-role="sector" fill="${wedgeFill}" d="${d2}"/>`;
           }
           const d = `M ${cx} ${cy} L ${x1} ${y1} A ${R} ${R} 0 ${largeArc} 1 ${x2} ${y2} Z`;
           wedgeShapes[idx] = { d, x: cx + rm * Math.sin(mid), y: cy - rm * Math.cos(mid) };
-          return `<path class="wedge" data-mark="${idx}" data-hue="${slot}" data-encodes="hue" data-paint="fill"${ident} data-anima-role="sector" style="fill:${wedgeFill}" d="${d}"/>`;
+          return `<path class="wedge" data-mark="${idx}" data-hue="${slot}" data-encodes="hue" data-paint="fill"${ident} data-anima-role="sector" fill="${wedgeFill}" d="${d}"/>`;
         }).join("");
         const co = ctx.callouts ? { res: layer.resolve(ctx.callouts.legends, { off: ctx.callouts.off, find: wedgeTarget(parsed, wedgeShapes) }) } : null;
         if (co?.res.callouts.length) {
