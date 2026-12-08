@@ -7,7 +7,7 @@ variants, budgets, common mistakes, the data shape.
 
 1. Find your intent in the families below. Each entry says what it is **for**, what it
    is **not for**, and which component to use **instead** when yours is the wrong fit.
-2. Open `<name>.md` — median ~2.2k tokens.
+2. Open `<name>.md` — median ~2.3k tokens.
 3. Author the slide against that file, plus the rules in `../authoring/rules.md`.
 
 `_index.md` (~6.1k tokens) is the same catalog as a flat, greppable table —
