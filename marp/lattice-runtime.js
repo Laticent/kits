@@ -37421,6 +37421,7 @@ ${css.slice(end)}`;
       });
       var VOICE_TEXT = Object.freeze({
         label: "meta",
+        node: "body-compact",
         title: "body-compact",
         key: "body",
         value: "body"
@@ -55336,12 +55337,19 @@ ${source.join("\n")}`;
         //
         // THE TYPE COMES FROM THE VOICE (`ctx.voice`, lib/theme/voice.js; #3666 S5). The face is the voice's body face,
         // which the host reads by token (`--font-body`, as a font stack, never through the color probe). The size is a
-        // text ROLE, not a px literal: `label` is `--fs-meta`, so the diagram's labels print at the slide's own label size
-        // (15 px on a 1280 px laptop slide, where they were 14) on every shape, venue and `scale-*`
-        // do. Until 2026-12-05 Mermaid was "independent of the scale" (engineering/typography.md); the owner reversed that
+        // text ROLE, not a px literal: `node` is `--fs-body-compact`, the slide's compact body size (17.9 px on a 1280 px
+        // laptop slide), on every shape, venue and `scale-*`. It was `label` (`--fs-meta`, 15 px) until 2026-12-07, when the
+        // owner asked for bigger labels: a diagram shrinks to fit its box, so 15 px printed ER, class and ishikawa labels
+        // at 11.5-13.5 px. Until 2026-12-05 Mermaid was "independent of the scale" (engineering/typography.md); the owner reversed that
         // in the plan for #3666 (2026-11-29).
         fontFamily: { face: "body" },
-        fontSize: { size: "label" },
+        fontSize: { size: "node" },
+        // gitGraph's commit and tag labels read these THEME keys (Mermaid's theme defaults both to 10px) and size each label's
+        // backing box from them while drawing, so they are set here, not restyled after: a CSS size would outgrow its box.
+        // `fixedGeometry`: gitGraph spaces commits by constants of its own, so these keep the 1280 slide's ratio to its
+        // labels on every shape; a square deck's 34 px commit ids ran over the branch lines (2026-12-08).
+        commitLabelFontSize: { size: "label", fixedGeometry: true },
+        tagLabelFontSize: { size: "label", fixedGeometry: true },
         // Canvas
         background: { var: "bg" },
         // Primary/secondary/tertiary fills (pale band)
@@ -55805,11 +55813,16 @@ ${source.join("\n")}`;
           plotColorPalette: { joinVars: ["cat-1-pale", "cat-2-pale", "cat-3-pale", "cat-4-pale", "cat-5-pale", "cat-6-pale"] }
         } }
       };
+      var LAPTOP_NODE_PX = 17.9;
       function buildDiagramTheme(readToken, voice) {
         const resolve = (entry) => {
           if (entry.literal !== void 0) return entry.literal;
           if (entry.face !== void 0) return voice ? voice.face[entry.face] : void 0;
-          if (entry.size !== void 0) return voice ? `${voice.type[entry.size].px}px` : void 0;
+          if (entry.size !== void 0) {
+            if (!voice) return void 0;
+            const px = voice.type[entry.size].px;
+            return `${entry.fixedGeometry ? Math.round(px * LAPTOP_NODE_PX / voice.type.node.px * 10) / 10 : px}px`;
+          }
           if (entry.var !== void 0) return readToken(entry.var);
           if (entry.joinVars !== void 0) {
             const parts = entry.joinVars.map((name) => readToken(name));
@@ -55853,7 +55866,8 @@ ${source.join("\n")}`;
         MERMAID_VAR_MAP,
         textValueTokens,
         buildDiagramTheme,
-        diagramThemeTokens
+        diagramThemeTokens,
+        LAPTOP_NODE_PX
       };
     }
   });
@@ -56011,6 +56025,9 @@ ${source.join("\n")}`;
           usecase: { actorFontFamily: family, usecaseFontFamily: family }
         };
       }
+      var SLIDE_PLOT = 460;
+      var SLIDE_WIDE = 1152;
+      var LAPTOP_NODE_PX = 17.9;
       var C4_COLOR_KINDS = Object.freeze(["person", "system", "container", "component"]);
       function c4Colors(themeVars) {
         const out = {};
@@ -56027,6 +56044,9 @@ ${source.join("\n")}`;
         return out;
       }
       function engineInitConfig(themeVars, { look, omitPalette = false } = {}) {
+        const hostPx = Number.parseFloat(themeVars && themeVars.fontSize);
+        const labelPx = hostPx || 14;
+        const unit = (n3) => hostPx ? Math.round(n3 * hostPx / LAPTOP_NODE_PX) : n3;
         return {
           // THE PALETTE HALF, omitted when the author PINNED a Mermaid theme.
           //
@@ -56199,15 +56219,71 @@ ${source.join("\n")}`;
           // Preview-only until #1347, so an exported quadrant chart rendered its title,
           // axis and point labels at Mermaid's much smaller defaults while the preview
           // showed the tuned ones — the same deck, two type scales.
+          // A 460-unit square draws at about 1:1 on a slide (the radar's reasoning below), so the point labels print at the
+          // diagram label size; Mermaid's 500-unit default shrank them to 12.5 px on a 1280 px slide (audit, 2026-12-07).
           quadrantChart: {
-            titleFontSize: 24,
-            pointTextPadding: 20,
-            pointLabelFontSize: 14,
-            pointRadius: 6,
-            quadrantLabelFontSize: 18,
-            yAxisLabelFontSize: 22,
-            xAxisLabelFontSize: 22
+            chartWidth: unit(SLIDE_PLOT),
+            chartHeight: unit(SLIDE_PLOT),
+            titleFontSize: unit(24),
+            pointTextPadding: unit(20),
+            pointLabelFontSize: labelPx,
+            pointRadius: unit(6),
+            quadrantLabelFontSize: unit(18),
+            yAxisLabelFontSize: unit(22),
+            xAxisLabelFontSize: unit(22)
           },
+          // xychart, sized for the slide the same way: Mermaid draws it 700 × 500 and the slide shows it about 446 px tall,
+          // so its 14-unit axis labels printed at 12.5 px. 900 × 460 draws at about 1:1, the axis labels take the diagram
+          // label size, and the wider box suits a category axis (audit, 2026-12-07).
+          xyChart: {
+            width: unit(900),
+            height: unit(SLIDE_PLOT),
+            // Mermaid's 20-unit chart title, grown with the box: left fixed, it printed at 9.3 px on a square deck.
+            titleFontSize: unit(20),
+            xAxis: { labelFontSize: labelPx, titleFontSize: labelPx },
+            yAxis: { labelFontSize: labelPx, titleFontSize: labelPx }
+          },
+          // Gantt sizes its text from its OWN keys (`fontSize`, default 11), not `themeVariables.fontSize`, so the root size
+          // the slide's upscale cap is measured in did not describe its labels: a gantt drew at 11/17.9 of the label size.
+          // It also lays out across its container (the render worker's, narrower than the slide), so it takes the slide's
+          // width, and Mermaid's bar and padding defaults, in slide units: a square deck draws the 1280 slide's gantt, then
+          // fits it, rather than a thin strip of full-width bars. `axisFormat` defaults to `Jan 04`: Mermaid's `2026-01-04`
+          // ran weekly ticks into each other on a 1280 slide (main included). An author's own `axisFormat` line wins.
+          // Journey, kanban and architecture draw their boxes in fixed units (journey 150 x 50 tasks, kanban 200-unit columns,
+          // architecture 80-unit icons). At a hall venue the labels are 30.6 px in boxes still sized for 14-16 px: a journey task
+          // "Export PDF" wrapped to two lines and its box cut the second, a kanban card cut "Audit Mermaid", an architecture
+          // label broke "Database" mid-word (2026-12-09). The boxes that hold text grow with the label size (slide units); the
+          // gaps and margins between them stay at Mermaid's, so a hall deck keeps part of its larger type (owner, 2026-12-09:
+          // "text boxes grow"; growing every margin too printed hall labels at laptop size). At 1280 nothing moves (unit(n) = n
+          // there). Journey keeps its font families from perDiagramFonts.
+          journey: {
+            ...omitPalette ? {} : perDiagramFonts(themeVars.fontFamily).journey,
+            maxLabelWidth: unit(360),
+            width: unit(150),
+            height: unit(50)
+          },
+          kanban: { sectionWidth: unit(200) },
+          architecture: { iconSize: unit(80) },
+          // Packet draws rows and bits in fixed units (32 each, 5 padding); in slide units its field names fit their rows on
+          // a square deck too, where the 41.4 px labels overran 32-unit rows and met the bit numbers.
+          packet: { rowHeight: unit(32), bitWidth: unit(32), paddingX: unit(5), paddingY: unit(5) },
+          gantt: {
+            fontSize: labelPx,
+            sectionFontSize: labelPx,
+            useWidth: unit(SLIDE_WIDE),
+            barHeight: unit(20),
+            barGap: unit(4),
+            topPadding: unit(50),
+            leftPadding: unit(75),
+            rightPadding: unit(75),
+            gridLineStartPadding: unit(35),
+            titleTopMargin: unit(25),
+            axisFormat: "%b %d"
+          },
+          // Sequence copies the TOP-LEVEL config `fontSize` (Mermaid's default 16) over its actor, message and note sizes
+          // every time it draws (its `setConf(getConfig())`), so `sequence.actorFontSize` and its siblings never reach the
+          // page. The top-level key carries the label size instead, only when the host sent one.
+          ...hostPx ? { fontSize: hostPx } : {},
           // Radar, sized for the SLIDE. Mermaid draws it in a 700-unit box (600 + 50 margins) and the slide
           // shows it about 446 px tall, so every label shrank to 64%: the axis names landed near 10 px and the
           // legend near 8 px, under --fs-meta and the 11 px chart floor (the owner, 2026-12-07: "the labels and
@@ -56228,6 +56304,9 @@ ${source.join("\n")}`;
           c4: {
             ...omitPalette ? {} : perDiagramFonts(themeVars.fontFamily).c4,
             ...omitPalette ? {} : c4Colors(themeVars),
+            // Every C4 kind's type at the diagram label size: Mermaid's 14 (12 for a relationship) printed at 8-10 px once
+            // a two-row C4 diagram shrank to fit the slide (audit, 2026-12-07).
+            ...Object.fromEntries(C4_FONT_KINDS.map((kind) => [`${kind}FontSize`, labelPx])),
             c4ShapeInRow: 3,
             c4BoundaryInRow: 1
           }
@@ -56277,7 +56356,8 @@ ${source.join("\n")}`;
         DIVERGENT_CONFIG,
         readAuthorInit,
         authorPinsTheme,
-        engineInitConfig
+        engineInitConfig,
+        LAPTOP_NODE_PX
       };
     }
   });
@@ -56398,6 +56478,71 @@ ${source.join("\n")}`;
         if (/\saria-label(?:ledby)?=/.test(text2.slice(0, text2.indexOf(">") + 1)) || /<title\b/.test(text2)) return text2;
         return text2.replace(/^(\s*<svg\b)/, `$1 aria-label="${escAttr(mermaidKindLabel(definition))}"`);
       }
+      function stampNaturalSize(svg) {
+        const text2 = String(svg);
+        const end = text2.indexOf(">");
+        const open = text2.slice(0, end + 1);
+        if (!/^\s*<svg\b/.test(open) || open.includes("--mmd-labels-w")) return text2;
+        const vb = /\sviewBox="\s*[-+\d.e]+[\s,]+[-+\d.e]+[\s,]+([+\d.e]+)[\s,]+([+\d.e]+)\s*"/.exec(open);
+        const id2 = /\sid="([\w-]+)"/.exec(open);
+        const font = id2 ? new RegExp(`#${id2[1]}\\s*\\{[^}]*?font-size:\\s*([\\d.]+)px`).exec(text2) : null;
+        const w = vb ? Number(vb[1]) : 0;
+        const h = vb ? Number(vb[2]) : 0;
+        const px = font ? Number(font[1]) : 0;
+        if (!(w > 0 && h > 0 && px > 0)) return text2;
+        const vars = `--mmd-labels-w:${+(w / px).toFixed(3)};--mmd-labels-h:${+(h / px).toFixed(3)};`;
+        const stamped = /\sstyle="/.test(open) ? open.replace(/\sstyle="/, ` style="${vars}`) : open.replace(/^(\s*<svg\b)/, `$1 style="${vars}"`);
+        return stamped + text2.slice(end + 1);
+      }
+      var GANTT_CHAR_EM = 0.6;
+      function rootFontPx(text2) {
+        const idAt = text2.indexOf(' id="');
+        if (idAt < 0 || idAt > text2.indexOf(">")) return 0;
+        const id2 = text2.slice(idAt + 5, text2.indexOf('"', idAt + 5));
+        const rule = text2.indexOf(`#${id2}{`);
+        if (rule < 0) return 0;
+        const body = text2.slice(rule, text2.indexOf("}", rule));
+        const fs = body.indexOf("font-size:");
+        return fs < 0 ? 0 : Number.parseFloat(body.slice(fs + "font-size:".length));
+      }
+      function finishGanttAxis(svg) {
+        const text2 = String(svg);
+        const open = text2.slice(0, text2.indexOf(">") + 1);
+        if (!open.includes('aria-roledescription="gantt"')) return text2;
+        const px = rootFontPx(text2);
+        if (!(px > 0)) return text2;
+        const ticks = [];
+        for (let at = text2.indexOf('<g class="tick"'); at >= 0; at = text2.indexOf('<g class="tick"', at + 1)) {
+          const tag = text2.slice(at, text2.indexOf(">", at));
+          const tr = tag.indexOf("translate(");
+          const textOpen = text2.indexOf("<text", at);
+          const groupEnd = text2.indexOf("</g>", at);
+          if (tr < 0 || textOpen < 0 || textOpen > groupEnd) continue;
+          const start = text2.indexOf(">", textOpen) + 1;
+          const end = text2.indexOf("</text>", start);
+          ticks.push({ x: Number.parseFloat(tag.slice(tr + "translate(".length)), start, end, label: text2.slice(start, end) });
+        }
+        const blank = /* @__PURE__ */ new Set();
+        let prev = null;
+        let kept = null;
+        for (const t of ticks) {
+          if (prev && t.x < prev.x) kept = null;
+          const width = (t.label.length + 1) * GANTT_CHAR_EM * px;
+          if (!t.label || prev && t.label === prev.label) blank.add(t);
+          else if (kept && t.x - kept.x < (kept.width + width) / 2) blank.add(t);
+          else kept = { x: t.x, width };
+          prev = t;
+        }
+        if (!blank.size) return text2;
+        let out = "";
+        let from = 0;
+        for (const t of ticks) {
+          if (!blank.has(t)) continue;
+          out += text2.slice(from, t.start);
+          from = t.end;
+        }
+        return out + text2.slice(from);
+      }
       var ATTR2 = /\s([\w:-]+)="([^"]*)"/g;
       var attrsOf = (tag) => Object.fromEntries([...tag.matchAll(ATTR2)].map((m) => [m[1], m[2]]));
       function* tagsNamed(text2, name, from = 0, until = text2.length) {
@@ -56494,7 +56639,7 @@ ${source.join("\n")}`;
       }
       var DIAGRAM_STAGE_WIDTH = 784;
       var STAGE_TEXT_RESET = "all:initial;direction:ltr;display:block;";
-      module.exports = { MERMAID_KINDS, mermaidKindLabel, labelDiagramSvg, finishSankeySvg, spacePieLegend, DIAGRAM_STAGE_WIDTH, STAGE_TEXT_RESET };
+      module.exports = { MERMAID_KINDS, mermaidKindLabel, labelDiagramSvg, stampNaturalSize, finishSankeySvg, finishGanttAxis, spacePieLegend, DIAGRAM_STAGE_WIDTH, STAGE_TEXT_RESET };
     }
   });
 
@@ -56619,7 +56764,7 @@ ${source.join("\n")}`;
       var { engineInitConfig } = require_init_directive();
       var { reorientMermaidForPortrait } = require_reorient();
       var { overlongLabelText, overlongMessage } = require_label_length();
-      var { labelDiagramSvg, finishSankeySvg, spacePieLegend, DIAGRAM_STAGE_WIDTH, STAGE_TEXT_RESET } = require_baked_figure();
+      var { labelDiagramSvg, stampNaturalSize, finishSankeySvg, finishGanttAxis, spacePieLegend, DIAGRAM_STAGE_WIDTH, STAGE_TEXT_RESET } = require_baked_figure();
       var { tagMermaidMotion } = require_motion_roles();
       var { tagNestedClusters } = require_nested_clusters();
       function createPass(ctx) {
@@ -57150,7 +57295,7 @@ ${source.join("\n")}`;
                 attachErrorSafely(preEl, target, new Error("Mermaid produced no SVG"));
                 return;
               }
-              const svg = labelDiagramSvg(spacePieLegend(finishSankeySvg(result.svg)), source);
+              const svg = stampNaturalSize(labelDiagramSvg(finishGanttAxis(spacePieLegend(finishSankeySvg(result.svg))), source));
               target.innerHTML = svg;
               tagDiagramMotion(target);
               rememberDrawnScope(target);

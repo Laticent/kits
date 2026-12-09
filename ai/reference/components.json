@@ -1438,7 +1438,7 @@
       }
     ],
     "modifierUsage": {
-      "silent": 396,
+      "silent": 397,
       "trim-spectrum-mono": 2,
       "spectrum-left": 8,
       "spectrum-bottom": 4,
@@ -26218,7 +26218,7 @@
         "compact"
       ],
       "modifierUsage": {
-        "silent": 284,
+        "silent": 285,
         "finish-atrium": 2,
         "spectrum": 4,
         "cover-masthead": 2,
