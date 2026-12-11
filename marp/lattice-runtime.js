@@ -56490,8 +56490,8 @@ ${source.join("\n")}`;
         const h = vb ? Number(vb[2]) : 0;
         const px = font ? Number(font[1]) : 0;
         if (!(w > 0 && h > 0 && px > 0)) return text2;
-        const vars = `--mmd-labels-w:${+(w / px).toFixed(3)};--mmd-labels-h:${+(h / px).toFixed(3)};`;
-        const stamped = /\sstyle="/.test(open) ? open.replace(/\sstyle="/, ` style="${vars}`) : open.replace(/^(\s*<svg\b)/, `$1 style="${vars}"`);
+        const vars = `--mmd-labels-w: ${+(w / px).toFixed(3)}; --mmd-labels-h: ${+(h / px).toFixed(3)};`;
+        const stamped = /\sstyle="/.test(open) ? open.replace(/\sstyle="/, ` style="${vars} `).replace(` style="${vars} "`, ` style="${vars}"`) : open.replace(/^(\s*<svg\b)/, `$1 style="${vars}"`);
         return stamped + text2.slice(end + 1);
       }
       var GANTT_CHAR_EM = 0.6;
