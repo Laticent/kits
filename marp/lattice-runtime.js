@@ -56283,6 +56283,7 @@ ${source.join("\n")}`;
       function hydrate(el, ctx) {
         try {
           const cfg = JSON.parse(ctx.decodeConfig(el));
+          assertMathOnly(cfg);
           const rect = el.getBoundingClientRect();
           const PLOT_WIDTHS_PER_LABEL = 45;
           let k = 1;
@@ -56348,6 +56349,44 @@ ${source.join("\n")}`;
           el.textContent = `functionplot error: ${e.message}`;
           el.classList.add("functionplot-error");
           ctx.settle(el, "error");
+        }
+        function assertMathOnly(config) {
+          const NAMES = new Set(
+            "x y t theta r n abs acos acosh asin asinh atan atan2 atanh cbrt ceil cos cosh exp expm1 floor fround hypot log log10 log1p log2 max min pow round sign sin sinh sqrt tan tanh trunc E LN10 LN2 LOG10E LOG2E PI SQRT1_2 SQRT2 ln fmod mod nthRoot factorial".split(" ")
+          );
+          const inherited = (name) => name === "__proto__" || name in Object.prototype || name in Function.prototype;
+          const IDENT = /^[A-Za-z_][A-Za-z0-9_]*$/;
+          const FORMULA_KEYS = /* @__PURE__ */ new Set(["fn", "r", "x", "y"]);
+          const scopeNames = /* @__PURE__ */ new Set();
+          const walk = (node2, visit) => {
+            if (Array.isArray(node2)) for (const item of node2) walk(item, visit);
+            else if (node2 && typeof node2 === "object") {
+              for (const key of Object.keys(node2)) {
+                visit(key, node2[key], node2);
+                walk(node2[key], visit);
+              }
+            }
+          };
+          walk(config.data, (key, value2) => {
+            if (key !== "scope" || !value2 || typeof value2 !== "object" || Array.isArray(value2)) return;
+            for (const name of Object.keys(value2)) {
+              if (!IDENT.test(name) || inherited(name)) throw new Error(`the scope name "${name}" is not a variable name`);
+              if (typeof value2[name] !== "number") throw new Error(`the scope value of "${name}" is not a number`);
+              scopeNames.add(name);
+            }
+          });
+          walk(config.data, (key, value2) => {
+            if (!FORMULA_KEYS.has(key) || typeof value2 !== "string") return;
+            const names = [];
+            const rest = value2.replace(/([A-Za-z_$][A-Za-z0-9_$]*)|(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/gi, (_m, name) => {
+              if (name) names.push(name);
+              return " 0 ";
+            });
+            if (/[.;[\]{}'"`$\\]/.test(rest) || /(^|[^=!<>])=(?!=)/.test(rest)) throw new Error(`the formula "${value2}" is not math`);
+            for (const name of names) {
+              if (!(NAMES.has(name) || scopeNames.has(name)) || inherited(name)) throw new Error(`the formula "${value2}" uses "${name}", which is not a math function or variable`);
+            }
+          });
         }
       }
       module.exports = { hydrate };
