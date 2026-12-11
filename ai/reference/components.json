@@ -1438,7 +1438,7 @@
       }
     ],
     "modifierUsage": {
-      "silent": 398,
+      "silent": 399,
       "trim-spectrum-mono": 2,
       "spectrum-left": 8,
       "spectrum-bottom": 4,
@@ -1478,14 +1478,14 @@
       "motion-rise": 3,
       "motion-fast": 1,
       "no-motion": 4,
-      "mirror": 11,
+      "mirror": 12,
       "bracket": 2,
       "trail": 4,
       "scale-xl": 5,
       "scale-2xl": 3,
       "pyramid": 2,
       "register": 3,
-      "axis": 7,
+      "axis": 11,
       "horizons": 1,
       "pullquote": 22,
       "bench": 2,
@@ -1584,7 +1584,7 @@
       "ordered": 2,
       "fill": 1,
       "above": 1,
-      "vertical": 7,
+      "vertical": 8,
       "progress-2": 6,
       "progress-3": 1,
       "decision": 3,
@@ -6752,14 +6752,14 @@
       ],
       "excludedModifiers": [],
       "modifierUsage": {
-        "axis": 7,
+        "axis": 11,
         "transition": 6,
         "card-tag-inline": 1,
         "chosen": 8,
-        "vertical": 4,
+        "vertical": 5,
+        "mirror": 2,
         "scale-2xl": 1,
-        "decision": 3,
-        "mirror": 1
+        "decision": 3
       },
       "density": {
         "axis": "item",
@@ -26218,7 +26218,7 @@
         "compact"
       ],
       "modifierUsage": {
-        "silent": 286,
+        "silent": 287,
         "finish-atrium": 2,
         "spectrum": 4,
         "cover-masthead": 2,
