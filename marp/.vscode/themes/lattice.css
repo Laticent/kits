@@ -75,6 +75,7 @@ section .lat-media-pic{display:block}
 section .lat-media-caption{display:flex}
 section .lat-media-title{display:block}
 section .lat-media-desc{display:block}
+.picture-callout-n{display:grid}
 section .cell-coda{display:flex}
 section .lat-pane-head{display:flex}
 lat-pane>.cell-stage{min-height:0}

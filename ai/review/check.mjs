@@ -12572,6 +12572,22 @@ var require_segno_slots = __commonJS({
           col: { type: "text", named: true }
         }
       },
+      // A CALLOUT ON A PICTURE (engineering/decisions/2026-12-09-image-callouts.md § 3). Its own slot, not
+      // `legend-entry`'s: a picture's target is a spot (`for=C3`, `x=62, y=38`), and those words must stay
+      // errors on a chart. `x=` and `y=` are text because a region is a range (`x=48-99`); Cartiglio reads
+      // them (lib/core/picture-callouts.js). `spotlight` and `snap` are bare flags.
+      "picture-callout": {
+        label: "a callout on a picture",
+        positional: [{ name: "text", type: "text" }],
+        params: {
+          detail: { type: "text", named: true },
+          for: { type: "text", named: true },
+          x: { type: "text", named: true },
+          y: { type: "text", named: true },
+          spotlight: { type: "flag", word: "spotlight" },
+          snap: { type: "flag", word: "snap" }
+        }
+      },
       "legend-keyed": {
         label: "a keyed legend entry",
         positional: [{ name: "key", type: "text" }, { name: "text", type: "text" }],
@@ -22325,15 +22341,15 @@ var require_css_tokens = __commonJS({
     var cssParser = cssGrammar;
     var KIND4 = Object.fromEntries(cssGrammar.parse("", "sheet").tree.kinds.map((k, i3) => [k, i3]));
     var PUNCT = { 123: "{", 125: "}", 40: "(", 41: ")", 91: "[", 93: "]" };
-    var NAMED = [];
-    NAMED[KIND4.cmt] = "comment";
-    NAMED[KIND4.str] = "string";
-    NAMED[KIND4.ws] = "ws";
-    NAMED[KIND4.hash] = "hash";
-    NAMED[KIND4.at] = "at";
-    NAMED[KIND4.semi] = ";";
-    NAMED[KIND4.colon] = ":";
-    NAMED[KIND4.comma] = ",";
+    var NAMED2 = [];
+    NAMED2[KIND4.cmt] = "comment";
+    NAMED2[KIND4.str] = "string";
+    NAMED2[KIND4.ws] = "ws";
+    NAMED2[KIND4.hash] = "hash";
+    NAMED2[KIND4.at] = "at";
+    NAMED2[KIND4.semi] = ";";
+    NAMED2[KIND4.colon] = ":";
+    NAMED2[KIND4.comma] = ",";
     function parse4(s3, rule, from) {
       tokenWork.parses++;
       const r = cssGrammar.parse(s3, rule, from);
@@ -22376,9 +22392,9 @@ var require_css_tokens = __commonJS({
               gap = b + 1;
               k = next;
             } else emit("ident", a, b);
-          } else if (kind === KIND4.at || kind === KIND4.hash) emit(b - a > 1 ? NAMED[kind] : "other", a, b);
+          } else if (kind === KIND4.at || kind === KIND4.hash) emit(b - a > 1 ? NAMED2[kind] : "other", a, b);
           else if (kind === KIND4.cmt) emit(b - a > 1 ? "comment" : "other", a, b);
-          else emit(NAMED[kind], a, b);
+          else emit(NAMED2[kind], a, b);
         }
         if (urlAt < 0) {
           if (stoppedAt !== n3) throw new Error(`CSS tokenizer stopped at ${stoppedAt} of ${n3}`);
@@ -26419,6 +26435,1464 @@ var require_legend = __commonJS({
   }
 });
 
+// lib/core/code-paragraph.js
+var require_code_paragraph = __commonJS({
+  "lib/core/code-paragraph.js"(exports, module) {
+    function codeParagraphs(html, { tight = false, limit = Infinity } = {}) {
+      const src = String(html);
+      const at = codeParagraphAt(src, tight);
+      const out = [];
+      for (let pos = 0; out.length < limit; ) {
+        const lt = src.indexOf("<p", pos);
+        if (lt < 0) break;
+        const m = at(lt);
+        if (m === void 0) break;
+        pos = m ? m.end : lt + 1;
+        if (m) out.push(m);
+      }
+      return out;
+    }
+    function codeParagraphAt(html, tight = false) {
+      const src = String(html);
+      const runEnd = /* @__PURE__ */ new Map();
+      const skip = (i3) => {
+        let e = runEnd.get(i3);
+        if (e === void 0) {
+          for (e = i3; e < src.length && /\s/.test(src[e]); ) e++;
+          runEnd.set(i3, e);
+        }
+        return e;
+      };
+      const finder = (find) => {
+        let p = -1;
+        let none = false;
+        return (from) => {
+          if (none) return -1;
+          if (p < from) p = find(from);
+          none = p < 0;
+          return p;
+        };
+      };
+      const pGt = finder((f) => src.indexOf(">", f));
+      const codeGt = finder((f) => src.indexOf(">", f));
+      const closed = finder((f) => {
+        for (let k = f; ; k++) {
+          k = src.indexOf("</code>", k);
+          if (k < 0 || tight || src.startsWith("</p>", skip(k + 7))) return k;
+        }
+      });
+      return (lt) => {
+        if (tight && /\w/.test(src[lt + 2] || "")) return null;
+        const gt = pGt(lt + 2);
+        if (gt < 0) return void 0;
+        const c = skip(gt + 1);
+        if (!src.startsWith("<code", c)) return null;
+        const cgt = codeGt(c + 5);
+        const close = cgt < 0 ? -1 : closed(cgt + 1);
+        if (close < 0) return void 0;
+        const end = skip(close + 7);
+        return src.startsWith("</p>", end) ? { index: lt, end: end + 4, inner: src.slice(cgt + 1, close) } : null;
+      };
+    }
+    function trailingCodeParagraph(html) {
+      const src = String(html);
+      const a = src.trimEnd();
+      if (!a.endsWith("</p>")) return null;
+      const b = a.slice(0, -4).trimEnd();
+      if (!b.endsWith("</code>")) return null;
+      const close = b.length - 7;
+      const lt = b.lastIndexOf("<", close - 1);
+      if (lt < 0 || !b.startsWith("<code>", lt) || lt + 6 >= close) return null;
+      const pre = b.slice(0, lt).trimEnd();
+      if (!pre.endsWith(">")) return null;
+      const gt = pre.length - 1;
+      const p = src.indexOf("<p", src.lastIndexOf(">", gt - 1) + 1);
+      return p < 0 || p + 2 > gt ? null : { index: p, inner: b.slice(lt + 6, close) };
+    }
+    module.exports = { codeParagraphs, codeParagraphAt, trailingCodeParagraph };
+  }
+});
+
+// docs/src/lib/cartiglio/dist/address.mjs
+var address_exports = {};
+__export(address_exports, {
+  GRID: () => GRID,
+  NAMED_POINTS: () => NAMED_POINTS,
+  boundsOf: () => boundsOf,
+  cellName: () => cellName,
+  readAddress: () => readAddress,
+  readFor: () => readFor,
+  readXY: () => readXY
+});
+function readCell(word) {
+  const m = /^([a-h])([1-8])$/i.exec(word);
+  if (!m) return null;
+  return { col: COLUMNS.indexOf(m[1].toUpperCase()), row: Number(m[2]) - 1 };
+}
+function cellName(x, y) {
+  const col = Math.min(GRID - 1, Math.max(0, Math.floor(x * GRID)));
+  const row = Math.min(GRID - 1, Math.max(0, Math.floor(y * GRID)));
+  return `${COLUMNS[col]}${row + 1}`;
+}
+function readFor(value2) {
+  const word = value2.trim().replace(/\s+/g, " ").toLowerCase();
+  if (!word) return { ok: false, problem: "empty", detail: "for= is empty" };
+  const named2 = NAMED[word] ?? NAMED[SHORT[word] ?? ""];
+  if (named2) return { ok: true, spot: { kind: "point", x: named2[0], y: named2[1] } };
+  const cell = readCell(word);
+  if (cell) {
+    return { ok: true, spot: { kind: "point", x: (cell.col + 0.5) / GRID, y: (cell.row + 0.5) / GRID } };
+  }
+  const span2 = /^([a-h][1-8])\s*-\s*([a-h][1-8])$/i.exec(word);
+  if (span2) {
+    const a = readCell(span2[1]);
+    const b = readCell(span2[2]);
+    return {
+      ok: true,
+      spot: {
+        kind: "region",
+        x0: Math.min(a.col, b.col) / GRID,
+        y0: Math.min(a.row, b.row) / GRID,
+        x1: (Math.max(a.col, b.col) + 1) / GRID,
+        y1: (Math.max(a.row, b.row) + 1) / GRID
+      }
+    };
+  }
+  return {
+    ok: false,
+    problem: "unknown-spot",
+    detail: `for=${value2} is not a cell (A1\u2013H8), a span (C3-E4) or a named point (${NAMED_POINTS.join(", ")})`
+  };
+}
+function readAxis(name, value2) {
+  const m = AXIS.exec(value2.trim());
+  if (!m) {
+    return { ok: false, problem: "not-a-number", detail: `${name}=${value2} is not a percentage or a range of them` };
+  }
+  const a = Number(m[1]);
+  const b = m[2] === void 0 ? a : Number(m[2]);
+  const lo = Math.min(a, b);
+  const hi = Math.max(a, b);
+  if (hi > 100 || m[2] !== void 0 && hi - lo <= 0) {
+    return { ok: false, problem: "out-of-picture", detail: `${name}=${value2} is outside 0\u2013100 or an empty range` };
+  }
+  return { lo: lo / 100, hi: hi / 100, range: m[2] !== void 0 };
+}
+function isResult(v) {
+  return "ok" in v;
+}
+function readXY(x, y) {
+  const ax = readAxis("x", x);
+  if (isResult(ax)) return ax;
+  const ay = readAxis("y", y);
+  if (isResult(ay)) return ay;
+  if (ax.range !== ay.range) {
+    return {
+      ok: false,
+      problem: "mixed-axes",
+      detail: `x=${x}, y=${y}: write two numbers for a point or two ranges for a region`
+    };
+  }
+  if (!ax.range) return { ok: true, spot: { kind: "point", x: ax.lo, y: ay.lo } };
+  return { ok: true, spot: { kind: "region", x0: ax.lo, y0: ay.lo, x1: ax.hi, y1: ay.hi } };
+}
+function readAddress(words) {
+  const hasFor = words.for !== void 0;
+  const hasX = words.x !== void 0;
+  const hasY = words.y !== void 0;
+  if (hasFor && (hasX || hasY)) {
+    return { ok: false, problem: "two-addresses", detail: "write for= or x= and y=, not both" };
+  }
+  if (hasFor) return readFor(words.for);
+  if (hasX !== hasY) {
+    return { ok: false, problem: "missing-axis", detail: hasX ? "x= needs a y=" : "y= needs an x=" };
+  }
+  if (!hasX) return { ok: false, problem: "empty", detail: "no for=, x= or y=" };
+  return readXY(words.x, words.y);
+}
+function boundsOf(spots) {
+  if (!spots.length) return null;
+  let x0 = 1;
+  let y0 = 1;
+  let x1 = 0;
+  let y1 = 0;
+  for (const s3 of spots) {
+    const r = s3.kind === "point" ? { x0: s3.x, y0: s3.y, x1: s3.x, y1: s3.y } : s3;
+    x0 = Math.min(x0, r.x0);
+    y0 = Math.min(y0, r.y0);
+    x1 = Math.max(x1, r.x1);
+    y1 = Math.max(y1, r.y1);
+  }
+  return { kind: "region", x0, y0, x1, y1 };
+}
+var GRID, COLUMNS, THIRD, NAMED, SHORT, NAMED_POINTS, NUMBER, AXIS;
+var init_address = __esm({
+  "docs/src/lib/cartiglio/dist/address.mjs"() {
+    GRID = 8;
+    COLUMNS = "ABCDEFGH";
+    THIRD = 1 / 6;
+    NAMED = {
+      "top-left": [THIRD, THIRD],
+      top: [0.5, THIRD],
+      "top-right": [1 - THIRD, THIRD],
+      left: [THIRD, 0.5],
+      center: [0.5, 0.5],
+      right: [1 - THIRD, 0.5],
+      "bottom-left": [THIRD, 1 - THIRD],
+      bottom: [0.5, 1 - THIRD],
+      "bottom-right": [1 - THIRD, 1 - THIRD]
+    };
+    SHORT = {
+      tl: "top-left",
+      tc: "top",
+      tr: "top-right",
+      l: "left",
+      c: "center",
+      r: "right",
+      bl: "bottom-left",
+      bc: "bottom",
+      br: "bottom-right"
+    };
+    NAMED_POINTS = Object.keys(NAMED);
+    NUMBER = "(\\d+(?:\\.\\d+)?|\\.\\d+)";
+    AXIS = new RegExp(`^${NUMBER}(?:\\s*-\\s*${NUMBER})?$`);
+  }
+});
+
+// lib/core/fit-berth.js
+var require_fit_berth = __commonJS({
+  "lib/core/fit-berth.js"(exports, module) {
+    var { splitSections: splitSections2 } = (init_dist(), __toCommonJS(dist_exports));
+    var BERTHS = ["overflow-tab", "illegible-tab", "fixme-tab", "slide-edge"];
+    var RAIL_CLASS = "marker-rail";
+    var RAILED = ["overflow-tab", "illegible-tab"];
+    var BERTH_ATTR = "data-lattice-berth";
+    var tag = (c) => `<div class="${c}" ${BERTH_ATTR} aria-hidden="true"></div>`;
+    var BERTH_HTML = `<div class="${RAIL_CLASS}" ${BERTH_ATTR} aria-hidden="true">${RAILED.map(tag).join("")}</div>` + BERTHS.filter((c) => !RAILED.includes(c)).map(tag).join("");
+    function hasBerth(inner) {
+      return inner.endsWith(BERTH_HTML);
+    }
+    var PRE_EDGE_BERTH_HTML = BERTH_HTML.slice(0, BERTH_HTML.length - tag("slide-edge").length);
+    function applyToHtml(html) {
+      if (typeof html !== "string") return html;
+      const pieces = splitSections2(html);
+      if (!pieces.some((p) => p.type === "section")) return html;
+      return pieces.map((p) => {
+        if (p.type === "gap") return p.text;
+        const inner = hasBerth(p.inner) ? p.inner : p.inner.endsWith(PRE_EDGE_BERTH_HTML) ? p.inner + tag("slide-edge") : p.inner + BERTH_HTML;
+        return p.openTag + inner + "</section>";
+      }).join("");
+    }
+    function applyToDocHtml(docHtml) {
+      if (typeof docHtml !== "string") return docHtml;
+      const firstSlide = docHtml.search(/<section\b[^>]*\bdata-lattice-slide=/);
+      if (firstSlide < 0) return docHtml;
+      return docHtml.slice(0, firstSlide) + applyToHtml(docHtml.slice(firstSlide));
+    }
+    function applyToDom(doc) {
+      if (!doc || typeof doc.querySelectorAll !== "function") return;
+      for (const s3 of doc.querySelectorAll("section[data-lattice-slide]")) {
+        for (const cls of BERTHS) {
+          if (findBerth(s3, cls)) continue;
+          parentFor(s3, cls, doc).appendChild(mint(cls, doc));
+        }
+      }
+    }
+    function findBerth(section, cls) {
+      return section.querySelector(
+        `:scope > .${cls}[${BERTH_ATTR}], :scope > .${RAIL_CLASS}[${BERTH_ATTR}] > .${cls}[${BERTH_ATTR}]`
+      );
+    }
+    function mint(cls, doc) {
+      const el = doc.createElement("div");
+      el.className = cls;
+      el.setAttribute(BERTH_ATTR, "");
+      el.setAttribute("aria-hidden", "true");
+      return el;
+    }
+    function parentFor(section, cls, doc) {
+      if (!RAILED.includes(cls)) return section;
+      let rail = section.querySelector(`:scope > .${RAIL_CLASS}[${BERTH_ATTR}]`);
+      if (!rail) {
+        rail = mint(RAIL_CLASS, doc);
+        section.appendChild(rail);
+      }
+      return rail;
+    }
+    function berth(section, cls, doc) {
+      if (!section || typeof section.querySelector !== "function") return null;
+      const found = section.querySelector(
+        `:scope > .${cls}[data-lattice-berth], :scope > .marker-rail[data-lattice-berth] > .${cls}[data-lattice-berth]`
+      );
+      if (found) return found;
+      const d = doc || section.ownerDocument;
+      if (!d || typeof d.createElement !== "function") return null;
+      const el = d.createElement("div");
+      el.className = cls;
+      el.setAttribute("data-lattice-berth", "");
+      el.setAttribute("aria-hidden", "true");
+      let parent = section;
+      if (cls === "overflow-tab" || cls === "illegible-tab") {
+        let rail = section.querySelector(":scope > .marker-rail[data-lattice-berth]");
+        if (!rail) {
+          rail = d.createElement("div");
+          rail.className = "marker-rail";
+          rail.setAttribute("data-lattice-berth", "");
+          rail.setAttribute("aria-hidden", "true");
+          section.appendChild(rail);
+        }
+        parent = rail;
+      }
+      parent.appendChild(el);
+      return el;
+    }
+    module.exports = {
+      BERTHS,
+      RAIL_CLASS,
+      RAILED,
+      BERTH_ATTR,
+      BERTH_HTML,
+      applyToHtml,
+      applyToDocHtml,
+      applyToDom,
+      berth,
+      // Function source for verbatim injection into browser-string contexts — the
+      // emulator's inline watcher, which must reach the SAME berth this runtime does
+      // or a `--fluid` export ends up with two markers (HARD RULE #1). Pure and
+      // closure-free for exactly that reason, like overflow-probe.js's PROBE_SRC.
+      BERTH_SRC: berth.toString()
+    };
+  }
+});
+
+// lib/core/tag-scan.js
+var require_tag_scan = __commonJS({
+  "lib/core/tag-scan.js"(exports, module) {
+    var isWord = (c) => c >= 48 && c <= 57 || c >= 65 && c <= 90 || c >= 97 && c <= 122 || c === 95;
+    var isLetter2 = (c) => c >= 65 && c <= 90 || c >= 97 && c <= 122;
+    var isNameChar = (c) => isLetter2(c) || c >= 48 && c <= 57 || c === 45;
+    function scanTags2(html, from = 0) {
+      const src = String(html);
+      const out = [];
+      let pos = Math.max(0, from);
+      for (; ; ) {
+        const lt = src.indexOf("<", pos);
+        if (lt < 0) break;
+        pos = lt + 1;
+        const first = src.charCodeAt(lt + 1);
+        if (isLetter2(first)) {
+          let runEnd = lt + 2;
+          while (runEnd < src.length && isNameChar(src.charCodeAt(runEnd))) runEnd++;
+          let nameEnd = runEnd;
+          const boundaryAt = (k) => isWord(src.charCodeAt(k - 1)) !== (k < src.length && isWord(src.charCodeAt(k)));
+          while (nameEnd > lt + 1 && !boundaryAt(nameEnd)) nameEnd--;
+          if (nameEnd > lt + 1) {
+            const gt = src.indexOf(">", nameEnd);
+            if (gt < 0) break;
+            const selfClose = gt > nameEnd && src.charCodeAt(gt - 1) === 47 ? "/" : void 0;
+            const m = [src.slice(lt, gt + 1), src.slice(lt + 1, nameEnd), selfClose, void 0];
+            m.index = lt;
+            out.push(m);
+            pos = gt + 1;
+          }
+          continue;
+        }
+        if (first === 47 && isLetter2(src.charCodeAt(lt + 2))) {
+          let k = lt + 3;
+          while (k < src.length && isNameChar(src.charCodeAt(k))) k++;
+          if (src.charCodeAt(k) === 62) {
+            const m = [src.slice(lt, k + 1), void 0, void 0, src.slice(lt + 2, k)];
+            m.index = lt;
+            out.push(m);
+            pos = k + 1;
+          }
+        }
+      }
+      return out;
+    }
+    module.exports = { scanTags: scanTags2 };
+  }
+});
+
+// lib/core/below-note.js
+var require_below_note = __commonJS({
+  "lib/core/below-note.js"(exports, module) {
+    var { switchOn: switchOn2 } = require_switches();
+    var { scanTags: scanTags2 } = require_tag_scan();
+    function hasOptOut(cls = "") {
+      const tokens = Array.isArray(cls) ? cls : String(cls).split(/\s+/);
+      return !switchOn2("note", tokens);
+    }
+    var VOID_TAGS2 = /* @__PURE__ */ new Set([
+      "br",
+      "hr",
+      "img",
+      "input",
+      "meta",
+      "link",
+      "area",
+      "base",
+      "col",
+      "embed",
+      "source",
+      "track",
+      "wbr"
+    ]);
+    var STAGE_OPEN_RE = /^<([a-zA-Z][a-zA-Z0-9-]*)\s+class="cell-stage"(?:\s[^>]*)?>$/;
+    function findStageOpen(inner) {
+      let depth3 = 0;
+      for (const m of scanTags2(inner)) {
+        const [full, openName, selfClose, closeName] = m;
+        if (closeName) {
+          if (depth3 > 0) depth3--;
+          continue;
+        }
+        if (selfClose || VOID_TAGS2.has(openName.toLowerCase())) continue;
+        if (depth3 === 0) {
+          const stage = full.match(STAGE_OPEN_RE);
+          if (stage) return { index: m.index, tag: stage[1].toLowerCase(), openLen: full.length };
+        }
+        depth3++;
+      }
+      return null;
+    }
+    var FOREIGN_ROOTS2 = /* @__PURE__ */ new Set(["svg", "math"]);
+    function extractStage(inner) {
+      const open = findStageOpen(inner);
+      if (!open) return null;
+      const bodyStart = open.index + open.openLen;
+      let depth3 = 1;
+      for (const m of scanTags2(inner, bodyStart)) {
+        const [, openName, selfClose, closeName] = m;
+        if (closeName) {
+          if (closeName.toLowerCase() !== open.tag) continue;
+          if (--depth3 === 0) return { bodyStart, bodyEnd: m.index };
+          continue;
+        }
+        if (selfClose && FOREIGN_ROOTS2.has(openName.toLowerCase()) || openName.toLowerCase() !== open.tag) continue;
+        depth3++;
+      }
+      return null;
+    }
+    module.exports = {
+      hasOptOut,
+      extractStage
+    };
+  }
+});
+
+// lib/forms/cell/coda/coda-catalog.generated.js
+var require_coda_catalog_generated = __commonJS({
+  "lib/forms/cell/coda/coda-catalog.generated.js"(exports, module) {
+    module.exports = {
+      "actors": {
+        "dock": "column",
+        "claims": []
+      },
+      "agenda": {
+        "dock": "column",
+        "claims": []
+      },
+      "authority-chain": {
+        "dock": "column",
+        "claims": []
+      },
+      "bar": {
+        "dock": "column",
+        "claims": [],
+        "caption": true
+      },
+      "big-number": {
+        "dock": "column",
+        "claims": []
+      },
+      "bullet": {
+        "dock": "column",
+        "claims": [],
+        "caption": true
+      },
+      "cards-grid": {
+        "dock": "column",
+        "claims": []
+      },
+      "cards-stack": {
+        "dock": "column",
+        "claims": []
+      },
+      "checklist": {
+        "dock": "column",
+        "claims": []
+      },
+      "citation-card": {
+        "dock": "column",
+        "claims": [],
+        "anatomy": [
+          "blockquote"
+        ]
+      },
+      "closing": {
+        "dock": "column",
+        "claims": [
+          "blockquote",
+          "trailing-paragraph"
+        ]
+      },
+      "code": {
+        "dock": "column",
+        "claims": []
+      },
+      "collage": {
+        "dock": "column",
+        "claims": []
+      },
+      "columns": {
+        "dock": "column",
+        "claims": []
+      },
+      "compare-code": {
+        "dock": "column",
+        "claims": []
+      },
+      "compare-prose": {
+        "dock": "column",
+        "claims": []
+      },
+      "contact": {
+        "dock": "column",
+        "claims": [
+          "blockquote",
+          "trailing-paragraph"
+        ]
+      },
+      "content": {
+        "dock": "column",
+        "claims": []
+      },
+      "cycle": {
+        "dock": "column",
+        "claims": []
+      },
+      "decision": {
+        "dock": "column",
+        "claims": []
+      },
+      "diagram": {
+        "dock": "column",
+        "claims": [],
+        "caption": true
+      },
+      "divider": {
+        "dock": "column",
+        "claims": [
+          "blockquote",
+          "trailing-paragraph"
+        ]
+      },
+      "ep-curve": {
+        "dock": "column",
+        "claims": [],
+        "caption": true
+      },
+      "flowchart": {
+        "dock": "column",
+        "claims": [],
+        "caption": true
+      },
+      "funnel": {
+        "dock": "column",
+        "claims": [],
+        "caption": true
+      },
+      "gantt": {
+        "dock": "column",
+        "claims": [],
+        "caption": true
+      },
+      "gift-card": {
+        "dock": "column",
+        "claims": [
+          "blockquote",
+          "trailing-paragraph"
+        ]
+      },
+      "glossary": {
+        "dock": "column",
+        "claims": []
+      },
+      "heatmap": {
+        "dock": "column",
+        "claims": [],
+        "caption": true
+      },
+      "histogram": {
+        "dock": "column",
+        "claims": [],
+        "caption": true
+      },
+      "hub-spoke": {
+        "dock": "column",
+        "claims": [],
+        "caption": true
+      },
+      "image": {
+        "dock": "grid",
+        "claims": [
+          "trailing-paragraph"
+        ]
+      },
+      "inventory": {
+        "dock": "column",
+        "claims": [
+          "blockquote"
+        ]
+      },
+      "journey": {
+        "dock": "column",
+        "claims": [],
+        "caption": true
+      },
+      "kanban": {
+        "dock": "column",
+        "claims": [],
+        "caption": true
+      },
+      "kpi": {
+        "dock": "column",
+        "claims": []
+      },
+      "line": {
+        "dock": "column",
+        "claims": [],
+        "caption": true
+      },
+      "list": {
+        "dock": "column",
+        "claims": []
+      },
+      "list-steps": {
+        "dock": "column",
+        "claims": []
+      },
+      "list-tabular": {
+        "dock": "column",
+        "claims": []
+      },
+      "logo-wall": {
+        "dock": "column",
+        "claims": []
+      },
+      "map": {
+        "dock": "column",
+        "claims": [],
+        "caption": true
+      },
+      "math": {
+        "dock": "grid",
+        "claims": [
+          "blockquote",
+          "trailing-paragraph"
+        ]
+      },
+      "matrix-2x2": {
+        "dock": "column",
+        "claims": []
+      },
+      "matrix-grid": {
+        "dock": "column",
+        "claims": [],
+        "caption": true
+      },
+      "obligation-matrix": {
+        "dock": "column",
+        "claims": []
+      },
+      "piechart": {
+        "dock": "column",
+        "claims": [],
+        "caption": true
+      },
+      "policy-recommendation": {
+        "dock": "column",
+        "claims": [
+          "blockquote"
+        ]
+      },
+      "premise": {
+        "dock": "row",
+        "claims": []
+      },
+      "pricing": {
+        "dock": "column",
+        "claims": []
+      },
+      "progress": {
+        "dock": "column",
+        "claims": [],
+        "caption": true
+      },
+      "q-and-a": {
+        "dock": "column",
+        "claims": []
+      },
+      "quadrant": {
+        "dock": "column",
+        "claims": [],
+        "caption": true
+      },
+      "quote": {
+        "dock": "column",
+        "claims": [
+          "blockquote"
+        ],
+        "anatomy": [
+          "trailing-paragraph"
+        ]
+      },
+      "radar": {
+        "dock": "column",
+        "claims": [],
+        "caption": true
+      },
+      "redline": {
+        "dock": "column",
+        "claims": [
+          "blockquote"
+        ]
+      },
+      "regulatory-update": {
+        "dock": "column",
+        "claims": []
+      },
+      "risk-matrix": {
+        "dock": "column",
+        "claims": [],
+        "caption": true
+      },
+      "roadmap": {
+        "dock": "column",
+        "claims": [],
+        "caption": true
+      },
+      "rows": {
+        "dock": "column",
+        "claims": []
+      },
+      "scatter": {
+        "dock": "column",
+        "claims": [],
+        "caption": true
+      },
+      "scene": {
+        "dock": "column",
+        "claims": []
+      },
+      "slope": {
+        "dock": "column",
+        "claims": [],
+        "caption": true
+      },
+      "split-compare": {
+        "dock": "row",
+        "claims": [
+          "blockquote"
+        ],
+        "readsInsightLabel": true
+      },
+      "split-panel": {
+        "dock": "row",
+        "claims": [],
+        "variants": {
+          "pullquote": {
+            "anatomy": [
+              "blockquote",
+              "trailing-paragraph"
+            ]
+          }
+        }
+      },
+      "stacked-bar": {
+        "dock": "column",
+        "claims": [],
+        "caption": true
+      },
+      "state-chart": {
+        "dock": "column",
+        "claims": [],
+        "caption": true
+      },
+      "stats": {
+        "dock": "column",
+        "claims": []
+      },
+      "statute-stack": {
+        "dock": "column",
+        "claims": []
+      },
+      "table": {
+        "dock": "column",
+        "claims": []
+      },
+      "team-profile": {
+        "dock": "column",
+        "claims": []
+      },
+      "timeline-list": {
+        "dock": "column",
+        "claims": [],
+        "caption": true
+      },
+      "title": {
+        "dock": "column",
+        "claims": [
+          "blockquote",
+          "trailing-paragraph"
+        ]
+      },
+      "topic": {
+        "dock": "column",
+        "claims": [
+          "blockquote",
+          "trailing-paragraph"
+        ]
+      },
+      "tower": {
+        "dock": "column",
+        "claims": [],
+        "caption": true
+      },
+      "verdict-grid": {
+        "dock": "column",
+        "claims": []
+      },
+      "video": {
+        "dock": "column",
+        "claims": [],
+        "caption": true
+      },
+      "waterfall": {
+        "dock": "column",
+        "claims": [],
+        "caption": true
+      },
+      "wifi": {
+        "dock": "column",
+        "claims": [
+          "blockquote",
+          "trailing-paragraph"
+        ]
+      },
+      "word-cloud": {
+        "dock": "column",
+        "claims": [],
+        "caption": true
+      }
+    };
+  }
+});
+
+// lib/core/coda.js
+var require_coda = __commonJS({
+  "lib/core/coda.js"(exports, module) {
+    var { mapSections: mapSections2 } = (init_dist(), __toCommonJS(dist_exports));
+    var { hasOptOut } = require_below_note();
+    var { scanTags: scanTags2 } = require_tag_scan();
+    var CATALOG = require_coda_catalog_generated();
+    var CODA_CLASS = "cell-coda";
+    var CLASS_ATTR_RE = /\sclass="([^"]*)"/g;
+    function tagHasClass(tag, token) {
+      if (typeof tag !== "string") return false;
+      CLASS_ATTR_RE.lastIndex = 0;
+      let m;
+      while (m = CLASS_ATTR_RE.exec(tag)) {
+        if (m[1].split(/\s+/).includes(token)) return true;
+      }
+      return false;
+    }
+    function hasCodaClass(tag) {
+      return tagHasClass(tag, CODA_CLASS);
+    }
+    var BEATS = Object.freeze(["key-insight", "below-note"]);
+    var BEAT_ELEMENT = Object.freeze({ "key-insight": "blockquote", "below-note": "p" });
+    var BEAT_CLAIM = Object.freeze({ "key-insight": "blockquote", "below-note": "trailing-paragraph" });
+    var STRUCTURAL = /* @__PURE__ */ new Set(["DIV", "UL", "OL", "TABLE", "PRE", "BLOCKQUOTE"]);
+    var TAIL_CHROME = { has: (tag) => tag === "footer" || tag === "script" || tag === "style" || tag === "link" };
+    var PANE_HEAD_RE = /\bclass="lat-pane-head"/;
+    function isAnnotationHtml(html) {
+      const inner = String(html || "").replace(/^\s*<p\b[^>]*>/i, "").replace(/<\/p>\s*$/i, "");
+      return /^\s*<em>[\s\S]*<\/em>\s*$/i.test(inner) && !/<\/em>[\s\S]*<em>/i.test(inner);
+    }
+    function isAnnotationEl(el) {
+      if (!el || el.tagName !== "P") return false;
+      const kids = [...el.childNodes || []];
+      let em = null;
+      for (const n3 of kids) {
+        if (n3.nodeType === 3) {
+          if (n3.textContent.trim()) return false;
+          continue;
+        }
+        if (n3.nodeType !== 1) continue;
+        if (em || n3.tagName !== "EM") return false;
+        em = n3;
+      }
+      return Boolean(em);
+    }
+    var ANNOTATION_CLASS = "is-annotation";
+    function wrapBelowNote(html) {
+      const mark = isAnnotationHtml(html) ? ` ${ANNOTATION_CLASS}` : "";
+      return `<div class="below-note${mark}">${html}</div>`;
+    }
+    var VOID_TAGS2 = /* @__PURE__ */ new Set([
+      "br",
+      "hr",
+      "img",
+      "input",
+      "meta",
+      "link",
+      "area",
+      "base",
+      "col",
+      "embed",
+      "source",
+      "track",
+      "wbr"
+    ]);
+    function isFrameCell(el) {
+      if (!el?.classList) return false;
+      for (const c of el.classList) if (c === "cell-coda" || c.startsWith("cell-") || c === "slide-bar") return true;
+      return false;
+    }
+    function codaFor(cls) {
+      const tokens = Array.isArray(cls) ? cls : String(cls || "").trim().split(/\s+/);
+      for (const t of tokens) {
+        if (t.startsWith("layout-")) return { dock: "column", claims: ["blockquote", "trailing-paragraph"] };
+      }
+      for (const t of tokens) {
+        const row = CATALOG[t];
+        if (!row) continue;
+        const v = row.variants && tokens.find((x) => Object.hasOwn(row.variants, x));
+        return v ? { ...row, ...row.variants[v] } : row;
+      }
+      return { dock: "column", claims: [] };
+    }
+    function readsInsightLabel(cls) {
+      return Boolean(codaFor(cls).readsInsightLabel);
+    }
+    function rendersBeat(cls, beat) {
+      if (!BEATS.includes(beat)) return false;
+      if (beat === "below-note" && hasOptOut(cls)) return false;
+      return !codaFor(cls).claims.includes(BEAT_CLAIM[beat]);
+    }
+    function isOwnAnatomy(tagAt, i3, beat, anatomy) {
+      if (!anatomy || !anatomy.includes(BEAT_CLAIM[beat])) return false;
+      if (beat === "key-insight") {
+        for (let j = 0; j < i3; j++) if (tagAt(j) === "BLOCKQUOTE") return false;
+        return true;
+      }
+      if (anatomy.includes("blockquote")) {
+        for (let j = 0; j < i3; j++) if (tagAt(j) === "BLOCKQUOTE") return i3 === j + 1;
+        return false;
+      }
+      return !(i3 >= 2 && tagAt(i3 - 1) === "P" && STRUCTURAL.has(tagAt(i3 - 2)));
+    }
+    function notePromotable(tagAt, i3, anatomy, figureAt) {
+      const prev = i3 > 0 ? tagAt(i3 - 1) : null;
+      if (prev && STRUCTURAL.has(prev)) return true;
+      if ((prev === "P" || prev === "FIGURE") && figureAt?.(i3 - 1)) return true;
+      return Boolean(anatomy?.includes("trailing-paragraph") && prev === "P" && i3 >= 2 && STRUCTURAL.has(tagAt(i3 - 2)));
+    }
+    function isRecordParagraphText(inner) {
+      const t = String(inner || "").trim();
+      if (!t.startsWith("<code>@video{") || !t.endsWith("}</code>")) return false;
+      return t.indexOf("<code>", 1) === -1;
+    }
+    function topLevelElements2(body) {
+      const out = [];
+      let depth3 = 0;
+      let open = null;
+      for (const m of scanTags2(body)) {
+        const [full, openName, selfClose, closeName] = m;
+        if (closeName) {
+          if (depth3 > 0) depth3--;
+          if (depth3 === 0 && open && closeName.toLowerCase() === open.tag) {
+            out.push({ tag: open.tag, start: open.start, end: m.index + full.length });
+            open = null;
+          }
+          continue;
+        }
+        const name = openName.toLowerCase();
+        if (selfClose || VOID_TAGS2.has(name)) {
+          if (depth3 === 0) out.push({ tag: name, start: m.index, end: m.index + full.length });
+          continue;
+        }
+        if (depth3 === 0) open = { tag: name, start: m.index };
+        depth3++;
+      }
+      return out;
+    }
+    function hasOwnCodaCell(inner) {
+      if (!hasCodaClass(inner)) return false;
+      return topLevelElements2(inner).some((el) => {
+        const openTag = inner.slice(el.start, inner.indexOf(">", el.start) + 1);
+        return hasCodaClass(openTag);
+      });
+    }
+    function harvestBody(inner, cls) {
+      if (typeof inner !== "string" || !inner) return inner;
+      if (hasOwnCodaCell(inner)) return inner;
+      const els = topLevelElements2(inner);
+      if (els.length === 0) return inner;
+      let last = els.length - 1;
+      while (last >= 0 && TAIL_CHROME.has(els[last].tag)) last--;
+      if (last < 0) return inner;
+      const taken = [];
+      const { anatomy, caption } = codaFor(cls);
+      const tagAt = (j) => els[j].tag.toUpperCase();
+      const figureAt = caption ? (j) => els[j].tag === "figure" || isRecordParagraphText(inner.slice(inner.indexOf(">", els[j].start) + 1, inner.lastIndexOf("</p>", els[j].end))) : null;
+      let i3 = last;
+      for (const beat of [...BEATS].reverse()) {
+        if (i3 < 0) break;
+        const el = els[i3];
+        if (el.tag !== BEAT_ELEMENT[beat]) continue;
+        if (!rendersBeat(cls, beat)) {
+          i3--;
+          continue;
+        }
+        if (isOwnAnatomy(tagAt, i3, beat, anatomy)) {
+          i3--;
+          continue;
+        }
+        if (beat === "below-note") {
+          const prev = i3 > 0 ? els[i3 - 1] : null;
+          if (!notePromotable(tagAt, i3, anatomy, figureAt)) continue;
+          if (PANE_HEAD_RE.test(inner.slice(prev.start, inner.indexOf(">", prev.start) + 1))) continue;
+        }
+        taken.unshift({ beat, el });
+        i3--;
+      }
+      if (taken.length === 0) return inner;
+      const { dock } = codaFor(cls);
+      const body = taken.map(({ beat, el }) => {
+        const html = inner.slice(el.start, el.end);
+        if (beat !== "below-note") return html;
+        return wrapBelowNote(html);
+      }).join("");
+      let out = inner;
+      for (let k = taken.length - 1; k >= 0; k--) {
+        out = out.slice(0, taken[k].el.start) + out.slice(taken[k].el.end);
+      }
+      const at = (() => {
+        const tail = topLevelElements2(out);
+        let j = tail.length - 1;
+        while (j >= 0 && TAIL_CHROME.has(tail[j].tag)) j--;
+        if (j >= 0) return tail[j].end;
+        const firstChrome = tail.find((el) => TAIL_CHROME.has(el.tag));
+        return firstChrome ? firstChrome.start : out.length;
+      })();
+      return out.slice(0, at) + `<div class="${CODA_CLASS}" data-dock="${dock}">${body}</div>` + out.slice(at);
+    }
+    function peelCoda(inner) {
+      if (typeof inner !== "string" || !hasCodaClass(inner)) {
+        return { rest: inner, coda: "" };
+      }
+      for (const el of topLevelElements2(inner)) {
+        if (el.tag !== "div") continue;
+        const open = inner.slice(el.start, inner.indexOf(">", el.start) + 1);
+        if (!hasCodaClass(open)) continue;
+        return { rest: inner.slice(0, el.start) + inner.slice(el.end), coda: inner.slice(el.start, el.end) };
+      }
+      return { rest: inner, coda: "" };
+    }
+    function applyToHtml(html) {
+      if (typeof html !== "string" || html.indexOf("<section") === -1) return html;
+      return mapSections2(html, (_openTag, cls, inner) => harvestBody(inner, cls));
+    }
+    function applyToDom(root) {
+      const doc = root?.ownerDocument ? root.ownerDocument : root;
+      const scope = root && typeof root.querySelectorAll === "function" ? root : doc;
+      if (!scope || typeof scope.querySelectorAll !== "function") return;
+      for (const section of scope.querySelectorAll("section:not(section section)")) {
+        if (section.querySelector(`:scope > .${CODA_CLASS}`)) continue;
+        const cls = section.className || "";
+        const kids = [...section.children].filter((el) => !el.classList?.contains("slide-bar"));
+        let last = kids.length - 1;
+        while (last >= 0 && TAIL_CHROME.has(kids[last].tagName.toLowerCase())) last--;
+        if (last < 0) continue;
+        const taken = [];
+        const { anatomy, caption } = codaFor(cls);
+        const tagAt = (j) => kids[j].tagName;
+        const figureAt = caption ? (j) => kids[j].tagName === "FIGURE" || isRecordParagraphText(kids[j].innerHTML) : null;
+        let i3 = last;
+        for (const beat of [...BEATS].reverse()) {
+          if (i3 < 0) break;
+          const el = kids[i3];
+          if (el.tagName !== BEAT_ELEMENT[beat].toUpperCase()) continue;
+          if (!rendersBeat(cls, beat)) {
+            i3--;
+            continue;
+          }
+          if (isOwnAnatomy(tagAt, i3, beat, anatomy)) {
+            i3--;
+            continue;
+          }
+          if (beat === "below-note") {
+            const prev = i3 > 0 ? kids[i3 - 1] : null;
+            if (!notePromotable(tagAt, i3, anatomy, figureAt)) continue;
+            if (prev.classList?.contains("lat-pane-head")) continue;
+          }
+          taken.unshift({ beat, el });
+          i3--;
+        }
+        if (taken.length === 0) continue;
+        const cell = doc.createElement("div");
+        cell.className = CODA_CLASS;
+        cell.dataset.dock = codaFor(cls).dock;
+        kids[last].after(cell);
+        for (const { beat, el } of taken) {
+          if (beat === "below-note") {
+            const wrap = doc.createElement("div");
+            wrap.className = isAnnotationEl(el) ? `below-note ${ANNOTATION_CLASS}` : "below-note";
+            cell.appendChild(wrap);
+            wrap.appendChild(el);
+          } else {
+            cell.appendChild(el);
+          }
+        }
+      }
+    }
+    module.exports = {
+      ANNOTATION_CLASS,
+      wrapBelowNote,
+      tagHasClass,
+      isAnnotationHtml,
+      isAnnotationEl,
+      CODA_CLASS,
+      hasCodaClass,
+      BEATS,
+      BEAT_ELEMENT,
+      BEAT_CLAIM,
+      STRUCTURAL,
+      isFrameCell,
+      codaFor,
+      rendersBeat,
+      isOwnAnatomy,
+      readsInsightLabel,
+      topLevelElements: topLevelElements2,
+      harvestBody,
+      peelCoda,
+      applyToHtml,
+      applyToDom
+    };
+  }
+});
+
+// lib/core/bg-directive.js
+var require_bg_directive = __commonJS({
+  "lib/core/bg-directive.js"(exports, module) {
+    var BG_RE = /^!\[bg((?:[^\S\r\n](?:[^\S\r\n]|[\w:%.-])*)?)\]\(([^)]+)\)/gm;
+    module.exports = { BG_RE };
+  }
+});
+
+// lib/core/bg-image.js
+var require_bg_image = __commonJS({
+  "lib/core/bg-image.js"(exports, module) {
+    var { urlVerdict } = require_url_scheme();
+    var { readClassAttr: readClassAttr2, removeTags: removeTags2, scanTags: scanTags2 } = (init_dist(), __toCommonJS(dist_exports));
+    var { BERTHS, RAIL_CLASS } = require_fit_berth();
+    var { peelCoda } = require_coda();
+    var { BG_RE } = require_bg_directive();
+    var { sampleName, WEB_IMAGE_PLACEHOLDER } = require_media_sources();
+    var mediaSources = require_media_sources();
+    function bgSide(keywords = "") {
+      if (/\bright\b/.test(keywords)) return "right";
+      if (/\bleft\b/.test(keywords)) return "left";
+      return "full";
+    }
+    function resolveAssetUrl(url, baseUrl, samplesUrl, assetUrls) {
+      const row = mediaSources.classify(url);
+      if (!row || url == null) return url;
+      return row.resolve(url, { baseUrl, samplesUrl, assetUrls }) ?? WEB_IMAGE_PLACEHOLDER;
+    }
+    var IMG_SRC_RE = /(<img\b[^>]*?\ssrc=")([^"]*)(")/gi;
+    var SAMPLE_CSS_URL = new RegExp(`url\\(\\s*(['"]?)\\s*(${mediaSources.NAMED_SCHEMES}:[^'"()\\s]+)\\s*\\1\\s*\\)`, "gi");
+    var NAMED_REF = new RegExp(`${mediaSources.NAMED_SCHEMES}:`, "i");
+    var TAG = /<[a-z][^\s/>]*(?:"[^"]*"|'[^']*'|[^'">])*>/gi;
+    var STYLE_ATTR = /(\sstyle\s*=\s*)(["'])([\s\S]*?)\2/gi;
+    function resolveInlineImageSrcs(html, baseUrl, samplesUrl, assetUrls) {
+      if (!(baseUrl || samplesUrl || assetUrls) || typeof html !== "string") return html;
+      let out = html;
+      if (out.indexOf("<img") !== -1) {
+        out = out.replace(IMG_SRC_RE, (_whole, pre, src, post) => `${pre}${resolveAssetUrl(src, baseUrl, samplesUrl, assetUrls)}${post}`);
+      }
+      if ((samplesUrl || assetUrls) && NAMED_REF.test(out)) {
+        out = out.replace(TAG, (tag) => NAMED_REF.test(tag) ? tag.replace(STYLE_ATTR, (_attr, pre, quote2, value2) => `${pre}${quote2}${value2.replace(SAMPLE_CSS_URL, (whole, q, ref2) => {
+          const resolved = resolveAssetUrl(ref2, void 0, samplesUrl, assetUrls);
+          return resolved === ref2 ? whole : `url(${q}${resolved.replace(/['"<>]/g, (c) => URL_UNSAFE[c])}${q})`;
+        })}${quote2}`) : tag);
+      }
+      return out;
+    }
+    var URL_UNSAFE = { "'": "%27", '"': "%22", "<": "%3C", ">": "%3E" };
+    var MD_TITLE = /\s+(["'])(?:(?!\1).)*\1\s*$/;
+    function bgDiv(keywords, url, baseUrl, samplesUrl, assetUrls) {
+      const bare3 = String(url).trim().replace(MD_TITLE, "");
+      if (!urlVerdict(bare3).ok) return "";
+      return bgPanel(keywords, resolveAssetUrl(bare3, baseUrl, samplesUrl, assetUrls));
+    }
+    function bgPanel(keywords, resolved) {
+      return `<div class="lattice-bg lattice-bg-${bgSide(keywords)}" style="background-image:url('${String(resolved).replace(/['"<>]/g, (c) => URL_UNSAFE[c])}')"></div>`;
+    }
+    var VOID_TAGS2 = /* @__PURE__ */ new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"]);
+    function slidePanelSpans(inner) {
+      const spans = [];
+      const stack = [];
+      for (const t of scanTags2(inner)) {
+        if (t.kind !== "tag") continue;
+        if (t.isClose) {
+          const at = stack.map((e) => e.name).lastIndexOf(t.name);
+          if (at < 0) continue;
+          const [open] = stack.splice(at);
+          if (open.panelStart !== void 0) spans.push([open.panelStart, t.end]);
+          continue;
+        }
+        if (t.selfClose || VOID_TAGS2.has(t.name)) continue;
+        const tag = inner.slice(t.start, t.end);
+        const plugin = /\sdata-lattice-plugin[\s=>]/.test(tag) || stack.some((e) => e.plugin);
+        const isPanel = t.name === "div" && tag.startsWith('<div class="lattice-bg') && !stack.some((e) => e.panelStart !== void 0);
+        const own2 = isPanel && (stack.length === 0 || !plugin && /\sdata-lattice-media="image"/.test(tag));
+        stack.push({ name: t.name, panelStart: own2 ? t.start : void 0, plugin });
+      }
+      return spans.sort((x, y) => x[0] - y[0]);
+    }
+    function wrapImageText(sectionHtml) {
+      if (typeof sectionHtml !== "string") return sectionHtml;
+      const open = sectionHtml.match(/^<section\b[^>]*>/i);
+      if (!open) return sectionHtml;
+      if (!readClassAttr2(open[0]).split(/\s+/).includes("image")) return sectionHtml;
+      if (sectionHtml.indexOf('class="image-text"') !== -1) return sectionHtml;
+      const closeIdx = sectionHtml.lastIndexOf("</section>");
+      if (closeIdx === -1) return sectionHtml;
+      const inner = sectionHtml.slice(open[0].length, closeIdx);
+      const header = (inner.match(/<header[\s\S]*?<\/header>/) || [""])[0];
+      const bgSpans = slidePanelSpans(inner);
+      const bgs = bgSpans.map(([a, b]) => inner.slice(a, b));
+      const footer = (inner.match(/<footer[\s\S]*?<\/footer>/) || [""])[0];
+      const logo = (inner.match(/<img\b[^>]*\bclass="deck-logo[^"]*"[^>]*>/) || [""])[0];
+      const pageNo = (inner.match(/<span class="lat-pagination">[^<]*<\/span>/) || [""])[0];
+      const calloutsAt = inner.indexOf('<ol class="picture-callouts"');
+      const calloutsEnd = calloutsAt === -1 ? -1 : inner.indexOf("</ol>", calloutsAt);
+      const callouts = calloutsEnd === -1 ? "" : inner.slice(calloutsAt, calloutsEnd + "</ol>".length);
+      let body = inner;
+      for (const [a, b] of [...bgSpans].reverse()) body = body.slice(0, a) + body.slice(b);
+      for (const part2 of [logo, header, footer, pageNo, callouts]) if (part2) body = body.replace(part2, "");
+      const peeled = peelCoda(body);
+      body = peeled.rest.trim();
+      if (!body || !/[^\s]/.test(removeTags2(body))) return sectionHtml;
+      return `${open[0]}${logo}${header}${bgs.join("")}${callouts}<div class="image-text">${body}</div>${peeled.coda}${footer}${pageNo}</section>`;
+    }
+    var IMAGE_TEXT_KEEP_OUT = [
+      // `cell-coda` is the frame's own trailing band (lib/core/coda.js) — full-width
+      // beneath the composition, never prose folded into the panel. Named here beside
+      // the other section-level chrome so the DOM mirror agrees with the string pass.
+      // `lat-pagination` is the page number (#2206) — section-level, absolutely positioned,
+      // and the thing the retirement rule keys on (`section > .lat-pagination`), so folding
+      // it in draws a SECOND number from the pseudo it was retiring. It is also the only
+      // entry here that carries TEXT, which is why the string pass has to peel it before its
+      // "is there any prose?" guard rather than merely keep it out of the panel.
+      "lattice-bg",
+      "image-scrim",
+      "backdrop",
+      "deck-logo",
+      "cell-coda",
+      "lat-pagination",
+      // A picture's callout list and the marks the page draws beside it (lib/core/picture-callouts.js,
+      // lib/transformers/picture-callouts-place.js): both sit over the photo, never in the prose.
+      "picture-callouts",
+      "picture-callouts-art",
+      // The spectrum bar overlay on a full-bleed frame (lib/core/slide-bar.js): the runtime appends it at
+      // bootstrap, so this pass can find it before the panel is built and must not fold it into the prose.
+      "slide-bar",
+      // …and every marker berth, SPREAD from the list rather than re-typed, so a
+      // fourth register is kept out of the panel the day it is added.
+      ...BERTHS,
+      // AND THE CAPSULE THAT NOW HOLDS TWO OF THEM. `RAIL_CLASS` is deliberately NOT in
+      // `BERTHS` — it is the container, not a register — so the spread above stopped covering
+      // the element that actually sits at section level once the clip and type-floor markers
+      // were railed together. The spread's own promise ("a fourth register is kept out the day
+      // it is added") held; what arrived was not a fourth register but a new PARENT for two
+      // existing ones, and the list had no way to see it.
+      //
+      // Measured before the fix, on a real `image` slide booted with the real runtime: the
+      // rail was folded into `.image-text`, `applyToDom` then found no `:scope > .marker-rail`
+      // and minted a SECOND one, and the slide carried 7 `[data-lattice-berth]` elements
+      // against a contract of 4 — with a `position: static` engine box in flow inside the very
+      // cell the probes measure. That is the defect the note above this list records as fixed
+      // once already, re-entered one element up. (HARD RULE #18.)
+      RAIL_CLASS
+    ];
+    var IMAGE_TEXT_KEEP_OUT_TAGS = ["header", "footer", "script", "style", "template"];
+    var IMAGE_TEXT_DONE = "data-lattice-image-text";
+    function wrapImageTextToDom(root) {
+      const doc = root?.ownerDocument ? root.ownerDocument : root;
+      const scope = root && typeof root.querySelectorAll === "function" ? root : doc;
+      if (!scope || typeof scope.querySelectorAll !== "function") return;
+      for (const section of scope.querySelectorAll("section.image:not(section section)")) {
+        if (section.hasAttribute(IMAGE_TEXT_DONE)) continue;
+        section.setAttribute(IMAGE_TEXT_DONE, "");
+        if (section.querySelector(":scope > .image-text")) continue;
+        const fold = [];
+        for (const node2 of [...section.childNodes]) {
+          if (node2.nodeType === 1) {
+            if (IMAGE_TEXT_KEEP_OUT_TAGS.includes(node2.tagName.toLowerCase())) continue;
+            if (IMAGE_TEXT_KEEP_OUT.some((c) => node2.classList.contains(c))) continue;
+          } else if (node2.nodeType !== 3) {
+            continue;
+          }
+          fold.push(node2);
+        }
+        if (!fold.map((n3) => n3.textContent || "").join("").trim()) continue;
+        const panel = doc.createElement("div");
+        panel.className = "image-text";
+        section.insertBefore(panel, fold[0]);
+        for (const node2 of fold) panel.appendChild(node2);
+      }
+    }
+    module.exports = { BG_RE, bgSide, bgDiv, resolveAssetUrl, sampleName, resolveInlineImageSrcs, slidePanelSpans, wrapImageText, wrapImageTextToDom };
+  }
+});
+
+// lib/core/picture-callouts.js
+var require_picture_callouts = __commonJS({
+  "lib/core/picture-callouts.js"(exports, module) {
+    var { parse: segnoParse } = (init_read(), __toCommonJS(read_exports));
+    var { plainText: plainText2 } = (init_dist(), __toCommonJS(dist_exports));
+    var { coreSlot } = require_segno_slots();
+    var { legendBody, spanKind } = require_legend();
+    var { codeParagraphs } = require_code_paragraph();
+    var { readAddress: readAddress2, cellName: cellName2 } = (init_address(), __toCommonJS(address_exports));
+    var { slidePanelSpans } = require_bg_image();
+    var STYLES2 = Object.freeze(["leader", "chip", "pin"]);
+    var LIST_CLASS = "picture-callouts";
+    var MODEL_ATTR = "data-cartiglio";
+    var escHtml = (s3) => String(s3).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+    var escAttr = (s3) => String(s3).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    function diag(code3, args = {}) {
+      return { code: code3, severity: "warning", args };
+    }
+    var r4 = (n3) => Math.round(n3 * 1e4) / 1e4;
+    function spotModel(spot) {
+      return spot.kind === "point" ? { kind: "point", x: r4(spot.x), y: r4(spot.y) } : { kind: "region", x0: r4(spot.x0), y0: r4(spot.y0), x1: r4(spot.x1), y1: r4(spot.y1) };
+    }
+    function placeWords(spot) {
+      const x = spot.kind === "point" ? spot.x : (spot.x0 + spot.x1) / 2;
+      const y = spot.kind === "point" ? spot.y : (spot.y0 + spot.y1) / 2;
+      const v = y < 1 / 3 ? "upper" : y > 2 / 3 ? "lower" : "";
+      const h = x < 1 / 3 ? "left" : x > 2 / 3 ? "right" : "";
+      return [v, h].filter(Boolean).join(" ") || "center";
+    }
+    function readPictureCallouts(text3) {
+      const diagnostics = [];
+      if (spanKind(text3) !== "callout") return { ok: false, style: null, callouts: [], diagnostics };
+      const body = legendBody(text3);
+      const p = body === null ? { ok: false } : segnoParse(body);
+      if (!p.ok || p.item.name !== null || p.item.tag || p.item.value.kind !== "record") {
+        return { ok: false, style: null, callouts: [], diagnostics: [diag("picture-callout/syntax")] };
+      }
+      let style = null;
+      const callouts = [];
+      for (const it of p.item.value.items) {
+        const v = it.value;
+        if (it.name === "style") {
+          if (v.kind === "scalar" && STYLES2.includes(String(v.text).toLowerCase())) style = String(v.text).toLowerCase();
+          else diagnostics.push(diag("picture-callout/style", { word: v.text ?? "" }));
+          continue;
+        }
+        const records = it.name === null && v.kind === "list" ? v.items.filter(Boolean) : it.name === null && v.kind === "record" ? [v] : null;
+        if (!records) {
+          diagnostics.push(diag("picture-callout/item", { item: body.slice(it.from, it.to) }));
+          continue;
+        }
+        for (const r of records) {
+          const read = coreSlot("picture-callout").read(body.slice(r.from, r.to));
+          if (!read.ok) {
+            diagnostics.push(diag("picture-callout/entry", { reason: read.diagnostics.map((d) => d.message).join("; ") }));
+            continue;
+          }
+          const e = read.value;
+          const words = {};
+          if (e.for !== void 0) words.for = String(e.for);
+          if (e.x !== void 0) words.x = String(e.x);
+          if (e.y !== void 0) words.y = String(e.y);
+          const at = readAddress2(words);
+          const callout = { text: String(e.text ?? ""), n: callouts.length + 1 };
+          if (e.detail) callout.detail = String(e.detail);
+          if (e.spotlight) callout.spotlight = true;
+          if (e.snap) callout.snap = true;
+          if (at.ok) callout.spot = at.spot;
+          else {
+            callout.problem = at.problem;
+            diagnostics.push(diag("picture-callout/address", { text: callout.text, problem: at.problem, detail: at.detail }));
+          }
+          callouts.push(callout);
+        }
+      }
+      if (!callouts.length) {
+        diagnostics.push(diag("picture-callout/empty"));
+        return { ok: false, style, callouts, diagnostics };
+      }
+      const lit2 = callouts.filter((c) => c.spotlight);
+      for (const c of lit2.slice(1)) {
+        delete c.spotlight;
+        diagnostics.push(diag("picture-callout/spotlight-twice", { text: c.text }));
+      }
+      for (const c of callouts) {
+        if (c.snap && c.spot && c.spot.kind !== "region") {
+          delete c.snap;
+          diagnostics.push(diag("picture-callout/snap-point", { text: c.text }));
+        }
+      }
+      return { ok: true, style, callouts, diagnostics };
+    }
+    function listHtml(read) {
+      const drawn = read.callouts.filter((c) => c.spot);
+      if (!drawn.length) return "";
+      const model = { v: 1, callouts: drawn.map((c, i3) => ({ n: i3 + 1, spot: spotModel(c.spot), ...c.spotlight ? { spotlight: true } : {}, ...c.snap ? { snap: true } : {} })) };
+      if (read.style) model.style = read.style;
+      const items = drawn.map((c, i3) => {
+        const where = `Callout ${i3 + 1}, ${placeWords(c.spot)}`;
+        const tip = c.detail ? ` title="${escAttr(c.detail)}"` : "";
+        const detail = c.detail ? `<span class="picture-callout-detail">${escHtml(c.detail)}</span>` : "";
+        return `<li class="picture-callout" data-n="${i3 + 1}" aria-label="${escAttr(`${where}: ${c.text}`)}"${tip}><span class="picture-callout-n" aria-hidden="true">${i3 + 1}</span><span class="picture-callout-text">${escHtml(c.text)}</span>${detail}</li>`;
+      });
+      return `<ol class="${LIST_CLASS}" ${MODEL_ATTR}="${escAttr(JSON.stringify(model))}" aria-label="Callouts">${items.join("")}</ol>`;
+    }
+    function applyPictureCallouts(sectionHtml) {
+      if (typeof sectionHtml !== "string" || sectionHtml.indexOf("@callout") === -1) return sectionHtml;
+      if (sectionHtml.indexOf(`class="${LIST_CLASS}"`) !== -1) return sectionHtml;
+      if (panelEnd(sectionHtml) === -1) return sectionHtml;
+      for (const m of codeParagraphs(sectionHtml, { tight: true })) {
+        const text3 = plainText2(m.inner);
+        if (legendBody(text3) === null || spanKind(text3) !== "callout") continue;
+        const read = readPictureCallouts(text3);
+        const list4 = read.ok ? listHtml(read) : "";
+        if (!list4) continue;
+        const html = sectionHtml.slice(0, m.index) + sectionHtml.slice(m.end);
+        const at = panelEnd(html);
+        if (at === -1) return sectionHtml;
+        return html.slice(0, at) + list4 + html.slice(at);
+      }
+      return sectionHtml;
+    }
+    function panelEnd(sectionHtml) {
+      const open = /^\s*<section\b[^>]*>/i.exec(sectionHtml);
+      if (!open) return -1;
+      const [first] = slidePanelSpans(sectionHtml.slice(open[0].length));
+      return first ? open[0].length + first[1] : -1;
+    }
+    module.exports = { applyPictureCallouts, readPictureCallouts, listHtml, placeWords, cellName: cellName2, LIST_CLASS, MODEL_ATTR, STYLES: STYLES2 };
+  }
+});
+
 // lib/authoring/legend-messages.js
 var require_legend_messages = __commonJS({
   "lib/authoring/legend-messages.js"(exports, module) {
@@ -28268,415 +29742,6 @@ var init_hidden_slides = __esm({
 var require_hidden_slides = __commonJS({
   "lib/core/hidden-slides.js"(exports, module) {
     module.exports = (init_hidden_slides(), __toCommonJS(hidden_slides_exports));
-  }
-});
-
-// lib/forms/cell/coda/coda-catalog.generated.js
-var require_coda_catalog_generated = __commonJS({
-  "lib/forms/cell/coda/coda-catalog.generated.js"(exports, module) {
-    module.exports = {
-      "actors": {
-        "dock": "column",
-        "claims": []
-      },
-      "agenda": {
-        "dock": "column",
-        "claims": []
-      },
-      "authority-chain": {
-        "dock": "column",
-        "claims": []
-      },
-      "bar": {
-        "dock": "column",
-        "claims": [],
-        "caption": true
-      },
-      "big-number": {
-        "dock": "column",
-        "claims": []
-      },
-      "bullet": {
-        "dock": "column",
-        "claims": [],
-        "caption": true
-      },
-      "cards-grid": {
-        "dock": "column",
-        "claims": []
-      },
-      "cards-stack": {
-        "dock": "column",
-        "claims": []
-      },
-      "checklist": {
-        "dock": "column",
-        "claims": []
-      },
-      "citation-card": {
-        "dock": "column",
-        "claims": [],
-        "anatomy": [
-          "blockquote"
-        ]
-      },
-      "closing": {
-        "dock": "column",
-        "claims": [
-          "blockquote",
-          "trailing-paragraph"
-        ]
-      },
-      "code": {
-        "dock": "column",
-        "claims": []
-      },
-      "collage": {
-        "dock": "column",
-        "claims": []
-      },
-      "columns": {
-        "dock": "column",
-        "claims": []
-      },
-      "compare-code": {
-        "dock": "column",
-        "claims": []
-      },
-      "compare-prose": {
-        "dock": "column",
-        "claims": []
-      },
-      "contact": {
-        "dock": "column",
-        "claims": [
-          "blockquote",
-          "trailing-paragraph"
-        ]
-      },
-      "content": {
-        "dock": "column",
-        "claims": []
-      },
-      "cycle": {
-        "dock": "column",
-        "claims": []
-      },
-      "decision": {
-        "dock": "column",
-        "claims": []
-      },
-      "diagram": {
-        "dock": "column",
-        "claims": [],
-        "caption": true
-      },
-      "divider": {
-        "dock": "column",
-        "claims": [
-          "blockquote",
-          "trailing-paragraph"
-        ]
-      },
-      "ep-curve": {
-        "dock": "column",
-        "claims": [],
-        "caption": true
-      },
-      "flowchart": {
-        "dock": "column",
-        "claims": [],
-        "caption": true
-      },
-      "funnel": {
-        "dock": "column",
-        "claims": [],
-        "caption": true
-      },
-      "gantt": {
-        "dock": "column",
-        "claims": [],
-        "caption": true
-      },
-      "gift-card": {
-        "dock": "column",
-        "claims": [
-          "blockquote",
-          "trailing-paragraph"
-        ]
-      },
-      "glossary": {
-        "dock": "column",
-        "claims": []
-      },
-      "heatmap": {
-        "dock": "column",
-        "claims": [],
-        "caption": true
-      },
-      "histogram": {
-        "dock": "column",
-        "claims": [],
-        "caption": true
-      },
-      "hub-spoke": {
-        "dock": "column",
-        "claims": [],
-        "caption": true
-      },
-      "image": {
-        "dock": "grid",
-        "claims": [
-          "trailing-paragraph"
-        ]
-      },
-      "inventory": {
-        "dock": "column",
-        "claims": [
-          "blockquote"
-        ]
-      },
-      "journey": {
-        "dock": "column",
-        "claims": [],
-        "caption": true
-      },
-      "kanban": {
-        "dock": "column",
-        "claims": [],
-        "caption": true
-      },
-      "kpi": {
-        "dock": "column",
-        "claims": []
-      },
-      "line": {
-        "dock": "column",
-        "claims": [],
-        "caption": true
-      },
-      "list": {
-        "dock": "column",
-        "claims": []
-      },
-      "list-steps": {
-        "dock": "column",
-        "claims": []
-      },
-      "list-tabular": {
-        "dock": "column",
-        "claims": []
-      },
-      "logo-wall": {
-        "dock": "column",
-        "claims": []
-      },
-      "map": {
-        "dock": "column",
-        "claims": [],
-        "caption": true
-      },
-      "math": {
-        "dock": "grid",
-        "claims": [
-          "blockquote",
-          "trailing-paragraph"
-        ]
-      },
-      "matrix-2x2": {
-        "dock": "column",
-        "claims": []
-      },
-      "matrix-grid": {
-        "dock": "column",
-        "claims": [],
-        "caption": true
-      },
-      "obligation-matrix": {
-        "dock": "column",
-        "claims": []
-      },
-      "piechart": {
-        "dock": "column",
-        "claims": [],
-        "caption": true
-      },
-      "policy-recommendation": {
-        "dock": "column",
-        "claims": [
-          "blockquote"
-        ]
-      },
-      "premise": {
-        "dock": "row",
-        "claims": []
-      },
-      "pricing": {
-        "dock": "column",
-        "claims": []
-      },
-      "progress": {
-        "dock": "column",
-        "claims": [],
-        "caption": true
-      },
-      "q-and-a": {
-        "dock": "column",
-        "claims": []
-      },
-      "quadrant": {
-        "dock": "column",
-        "claims": [],
-        "caption": true
-      },
-      "quote": {
-        "dock": "column",
-        "claims": [
-          "blockquote"
-        ],
-        "anatomy": [
-          "trailing-paragraph"
-        ]
-      },
-      "radar": {
-        "dock": "column",
-        "claims": [],
-        "caption": true
-      },
-      "redline": {
-        "dock": "column",
-        "claims": [
-          "blockquote"
-        ]
-      },
-      "regulatory-update": {
-        "dock": "column",
-        "claims": []
-      },
-      "risk-matrix": {
-        "dock": "column",
-        "claims": [],
-        "caption": true
-      },
-      "roadmap": {
-        "dock": "column",
-        "claims": [],
-        "caption": true
-      },
-      "rows": {
-        "dock": "column",
-        "claims": []
-      },
-      "scatter": {
-        "dock": "column",
-        "claims": [],
-        "caption": true
-      },
-      "scene": {
-        "dock": "column",
-        "claims": []
-      },
-      "slope": {
-        "dock": "column",
-        "claims": [],
-        "caption": true
-      },
-      "split-compare": {
-        "dock": "row",
-        "claims": [
-          "blockquote"
-        ],
-        "readsInsightLabel": true
-      },
-      "split-panel": {
-        "dock": "row",
-        "claims": [],
-        "variants": {
-          "pullquote": {
-            "anatomy": [
-              "blockquote",
-              "trailing-paragraph"
-            ]
-          }
-        }
-      },
-      "stacked-bar": {
-        "dock": "column",
-        "claims": [],
-        "caption": true
-      },
-      "state-chart": {
-        "dock": "column",
-        "claims": [],
-        "caption": true
-      },
-      "stats": {
-        "dock": "column",
-        "claims": []
-      },
-      "statute-stack": {
-        "dock": "column",
-        "claims": []
-      },
-      "table": {
-        "dock": "column",
-        "claims": []
-      },
-      "team-profile": {
-        "dock": "column",
-        "claims": []
-      },
-      "timeline-list": {
-        "dock": "column",
-        "claims": [],
-        "caption": true
-      },
-      "title": {
-        "dock": "column",
-        "claims": [
-          "blockquote",
-          "trailing-paragraph"
-        ]
-      },
-      "topic": {
-        "dock": "column",
-        "claims": [
-          "blockquote",
-          "trailing-paragraph"
-        ]
-      },
-      "tower": {
-        "dock": "column",
-        "claims": [],
-        "caption": true
-      },
-      "verdict-grid": {
-        "dock": "column",
-        "claims": []
-      },
-      "video": {
-        "dock": "column",
-        "claims": [],
-        "caption": true
-      },
-      "waterfall": {
-        "dock": "column",
-        "claims": [],
-        "caption": true
-      },
-      "wifi": {
-        "dock": "column",
-        "claims": [
-          "blockquote",
-          "trailing-paragraph"
-        ]
-      },
-      "word-cloud": {
-        "dock": "column",
-        "claims": [],
-        "caption": true
-      }
-    };
   }
 });
 
@@ -32877,417 +33942,6 @@ var require_chart_sites = __commonJS({
   }
 });
 
-// lib/core/tag-scan.js
-var require_tag_scan = __commonJS({
-  "lib/core/tag-scan.js"(exports, module) {
-    var isWord = (c) => c >= 48 && c <= 57 || c >= 65 && c <= 90 || c >= 97 && c <= 122 || c === 95;
-    var isLetter2 = (c) => c >= 65 && c <= 90 || c >= 97 && c <= 122;
-    var isNameChar = (c) => isLetter2(c) || c >= 48 && c <= 57 || c === 45;
-    function scanTags2(html, from = 0) {
-      const src = String(html);
-      const out = [];
-      let pos = Math.max(0, from);
-      for (; ; ) {
-        const lt = src.indexOf("<", pos);
-        if (lt < 0) break;
-        pos = lt + 1;
-        const first = src.charCodeAt(lt + 1);
-        if (isLetter2(first)) {
-          let runEnd = lt + 2;
-          while (runEnd < src.length && isNameChar(src.charCodeAt(runEnd))) runEnd++;
-          let nameEnd = runEnd;
-          const boundaryAt = (k) => isWord(src.charCodeAt(k - 1)) !== (k < src.length && isWord(src.charCodeAt(k)));
-          while (nameEnd > lt + 1 && !boundaryAt(nameEnd)) nameEnd--;
-          if (nameEnd > lt + 1) {
-            const gt = src.indexOf(">", nameEnd);
-            if (gt < 0) break;
-            const selfClose = gt > nameEnd && src.charCodeAt(gt - 1) === 47 ? "/" : void 0;
-            const m = [src.slice(lt, gt + 1), src.slice(lt + 1, nameEnd), selfClose, void 0];
-            m.index = lt;
-            out.push(m);
-            pos = gt + 1;
-          }
-          continue;
-        }
-        if (first === 47 && isLetter2(src.charCodeAt(lt + 2))) {
-          let k = lt + 3;
-          while (k < src.length && isNameChar(src.charCodeAt(k))) k++;
-          if (src.charCodeAt(k) === 62) {
-            const m = [src.slice(lt, k + 1), void 0, void 0, src.slice(lt + 2, k)];
-            m.index = lt;
-            out.push(m);
-            pos = k + 1;
-          }
-        }
-      }
-      return out;
-    }
-    module.exports = { scanTags: scanTags2 };
-  }
-});
-
-// lib/core/below-note.js
-var require_below_note = __commonJS({
-  "lib/core/below-note.js"(exports, module) {
-    var { switchOn: switchOn2 } = require_switches();
-    var { scanTags: scanTags2 } = require_tag_scan();
-    function hasOptOut(cls = "") {
-      const tokens = Array.isArray(cls) ? cls : String(cls).split(/\s+/);
-      return !switchOn2("note", tokens);
-    }
-    var VOID_TAGS2 = /* @__PURE__ */ new Set([
-      "br",
-      "hr",
-      "img",
-      "input",
-      "meta",
-      "link",
-      "area",
-      "base",
-      "col",
-      "embed",
-      "source",
-      "track",
-      "wbr"
-    ]);
-    var STAGE_OPEN_RE = /^<([a-zA-Z][a-zA-Z0-9-]*)\s+class="cell-stage"(?:\s[^>]*)?>$/;
-    function findStageOpen(inner) {
-      let depth3 = 0;
-      for (const m of scanTags2(inner)) {
-        const [full, openName, selfClose, closeName] = m;
-        if (closeName) {
-          if (depth3 > 0) depth3--;
-          continue;
-        }
-        if (selfClose || VOID_TAGS2.has(openName.toLowerCase())) continue;
-        if (depth3 === 0) {
-          const stage = full.match(STAGE_OPEN_RE);
-          if (stage) return { index: m.index, tag: stage[1].toLowerCase(), openLen: full.length };
-        }
-        depth3++;
-      }
-      return null;
-    }
-    var FOREIGN_ROOTS2 = /* @__PURE__ */ new Set(["svg", "math"]);
-    function extractStage(inner) {
-      const open = findStageOpen(inner);
-      if (!open) return null;
-      const bodyStart = open.index + open.openLen;
-      let depth3 = 1;
-      for (const m of scanTags2(inner, bodyStart)) {
-        const [, openName, selfClose, closeName] = m;
-        if (closeName) {
-          if (closeName.toLowerCase() !== open.tag) continue;
-          if (--depth3 === 0) return { bodyStart, bodyEnd: m.index };
-          continue;
-        }
-        if (selfClose && FOREIGN_ROOTS2.has(openName.toLowerCase()) || openName.toLowerCase() !== open.tag) continue;
-        depth3++;
-      }
-      return null;
-    }
-    module.exports = {
-      hasOptOut,
-      extractStage
-    };
-  }
-});
-
-// lib/core/coda.js
-var require_coda = __commonJS({
-  "lib/core/coda.js"(exports, module) {
-    var { mapSections: mapSections2 } = (init_dist(), __toCommonJS(dist_exports));
-    var { hasOptOut } = require_below_note();
-    var { scanTags: scanTags2 } = require_tag_scan();
-    var CATALOG = require_coda_catalog_generated();
-    var CODA_CLASS = "cell-coda";
-    var CLASS_ATTR_RE = /\sclass="([^"]*)"/g;
-    function tagHasClass(tag, token) {
-      if (typeof tag !== "string") return false;
-      CLASS_ATTR_RE.lastIndex = 0;
-      let m;
-      while (m = CLASS_ATTR_RE.exec(tag)) {
-        if (m[1].split(/\s+/).includes(token)) return true;
-      }
-      return false;
-    }
-    function hasCodaClass(tag) {
-      return tagHasClass(tag, CODA_CLASS);
-    }
-    var BEATS = Object.freeze(["key-insight", "below-note"]);
-    var BEAT_ELEMENT = Object.freeze({ "key-insight": "blockquote", "below-note": "p" });
-    var BEAT_CLAIM = Object.freeze({ "key-insight": "blockquote", "below-note": "trailing-paragraph" });
-    var STRUCTURAL = /* @__PURE__ */ new Set(["DIV", "UL", "OL", "TABLE", "PRE", "BLOCKQUOTE"]);
-    var TAIL_CHROME = { has: (tag) => tag === "footer" || tag === "script" || tag === "style" || tag === "link" };
-    var PANE_HEAD_RE = /\bclass="lat-pane-head"/;
-    function isAnnotationHtml(html) {
-      const inner = String(html || "").replace(/^\s*<p\b[^>]*>/i, "").replace(/<\/p>\s*$/i, "");
-      return /^\s*<em>[\s\S]*<\/em>\s*$/i.test(inner) && !/<\/em>[\s\S]*<em>/i.test(inner);
-    }
-    function isAnnotationEl(el) {
-      if (!el || el.tagName !== "P") return false;
-      const kids = [...el.childNodes || []];
-      let em = null;
-      for (const n3 of kids) {
-        if (n3.nodeType === 3) {
-          if (n3.textContent.trim()) return false;
-          continue;
-        }
-        if (n3.nodeType !== 1) continue;
-        if (em || n3.tagName !== "EM") return false;
-        em = n3;
-      }
-      return Boolean(em);
-    }
-    var ANNOTATION_CLASS = "is-annotation";
-    function wrapBelowNote(html) {
-      const mark = isAnnotationHtml(html) ? ` ${ANNOTATION_CLASS}` : "";
-      return `<div class="below-note${mark}">${html}</div>`;
-    }
-    var VOID_TAGS2 = /* @__PURE__ */ new Set([
-      "br",
-      "hr",
-      "img",
-      "input",
-      "meta",
-      "link",
-      "area",
-      "base",
-      "col",
-      "embed",
-      "source",
-      "track",
-      "wbr"
-    ]);
-    function isFrameCell(el) {
-      if (!el?.classList) return false;
-      for (const c of el.classList) if (c === "cell-coda" || c.startsWith("cell-") || c === "slide-bar") return true;
-      return false;
-    }
-    function codaFor(cls) {
-      const tokens = Array.isArray(cls) ? cls : String(cls || "").trim().split(/\s+/);
-      for (const t of tokens) {
-        if (t.startsWith("layout-")) return { dock: "column", claims: ["blockquote", "trailing-paragraph"] };
-      }
-      for (const t of tokens) {
-        const row = CATALOG[t];
-        if (!row) continue;
-        const v = row.variants && tokens.find((x) => Object.hasOwn(row.variants, x));
-        return v ? { ...row, ...row.variants[v] } : row;
-      }
-      return { dock: "column", claims: [] };
-    }
-    function readsInsightLabel(cls) {
-      return Boolean(codaFor(cls).readsInsightLabel);
-    }
-    function rendersBeat(cls, beat) {
-      if (!BEATS.includes(beat)) return false;
-      if (beat === "below-note" && hasOptOut(cls)) return false;
-      return !codaFor(cls).claims.includes(BEAT_CLAIM[beat]);
-    }
-    function isOwnAnatomy(tagAt, i3, beat, anatomy) {
-      if (!anatomy || !anatomy.includes(BEAT_CLAIM[beat])) return false;
-      if (beat === "key-insight") {
-        for (let j = 0; j < i3; j++) if (tagAt(j) === "BLOCKQUOTE") return false;
-        return true;
-      }
-      if (anatomy.includes("blockquote")) {
-        for (let j = 0; j < i3; j++) if (tagAt(j) === "BLOCKQUOTE") return i3 === j + 1;
-        return false;
-      }
-      return !(i3 >= 2 && tagAt(i3 - 1) === "P" && STRUCTURAL.has(tagAt(i3 - 2)));
-    }
-    function notePromotable(tagAt, i3, anatomy, figureAt) {
-      const prev = i3 > 0 ? tagAt(i3 - 1) : null;
-      if (prev && STRUCTURAL.has(prev)) return true;
-      if ((prev === "P" || prev === "FIGURE") && figureAt?.(i3 - 1)) return true;
-      return Boolean(anatomy?.includes("trailing-paragraph") && prev === "P" && i3 >= 2 && STRUCTURAL.has(tagAt(i3 - 2)));
-    }
-    function isRecordParagraphText(inner) {
-      const t = String(inner || "").trim();
-      if (!t.startsWith("<code>@video{") || !t.endsWith("}</code>")) return false;
-      return t.indexOf("<code>", 1) === -1;
-    }
-    function topLevelElements2(body) {
-      const out = [];
-      let depth3 = 0;
-      let open = null;
-      for (const m of scanTags2(body)) {
-        const [full, openName, selfClose, closeName] = m;
-        if (closeName) {
-          if (depth3 > 0) depth3--;
-          if (depth3 === 0 && open && closeName.toLowerCase() === open.tag) {
-            out.push({ tag: open.tag, start: open.start, end: m.index + full.length });
-            open = null;
-          }
-          continue;
-        }
-        const name = openName.toLowerCase();
-        if (selfClose || VOID_TAGS2.has(name)) {
-          if (depth3 === 0) out.push({ tag: name, start: m.index, end: m.index + full.length });
-          continue;
-        }
-        if (depth3 === 0) open = { tag: name, start: m.index };
-        depth3++;
-      }
-      return out;
-    }
-    function hasOwnCodaCell(inner) {
-      if (!hasCodaClass(inner)) return false;
-      return topLevelElements2(inner).some((el) => {
-        const openTag = inner.slice(el.start, inner.indexOf(">", el.start) + 1);
-        return hasCodaClass(openTag);
-      });
-    }
-    function harvestBody(inner, cls) {
-      if (typeof inner !== "string" || !inner) return inner;
-      if (hasOwnCodaCell(inner)) return inner;
-      const els = topLevelElements2(inner);
-      if (els.length === 0) return inner;
-      let last = els.length - 1;
-      while (last >= 0 && TAIL_CHROME.has(els[last].tag)) last--;
-      if (last < 0) return inner;
-      const taken = [];
-      const { anatomy, caption } = codaFor(cls);
-      const tagAt = (j) => els[j].tag.toUpperCase();
-      const figureAt = caption ? (j) => els[j].tag === "figure" || isRecordParagraphText(inner.slice(inner.indexOf(">", els[j].start) + 1, inner.lastIndexOf("</p>", els[j].end))) : null;
-      let i3 = last;
-      for (const beat of [...BEATS].reverse()) {
-        if (i3 < 0) break;
-        const el = els[i3];
-        if (el.tag !== BEAT_ELEMENT[beat]) continue;
-        if (!rendersBeat(cls, beat)) {
-          i3--;
-          continue;
-        }
-        if (isOwnAnatomy(tagAt, i3, beat, anatomy)) {
-          i3--;
-          continue;
-        }
-        if (beat === "below-note") {
-          const prev = i3 > 0 ? els[i3 - 1] : null;
-          if (!notePromotable(tagAt, i3, anatomy, figureAt)) continue;
-          if (PANE_HEAD_RE.test(inner.slice(prev.start, inner.indexOf(">", prev.start) + 1))) continue;
-        }
-        taken.unshift({ beat, el });
-        i3--;
-      }
-      if (taken.length === 0) return inner;
-      const { dock } = codaFor(cls);
-      const body = taken.map(({ beat, el }) => {
-        const html = inner.slice(el.start, el.end);
-        if (beat !== "below-note") return html;
-        return wrapBelowNote(html);
-      }).join("");
-      let out = inner;
-      for (let k = taken.length - 1; k >= 0; k--) {
-        out = out.slice(0, taken[k].el.start) + out.slice(taken[k].el.end);
-      }
-      const at = (() => {
-        const tail = topLevelElements2(out);
-        let j = tail.length - 1;
-        while (j >= 0 && TAIL_CHROME.has(tail[j].tag)) j--;
-        if (j >= 0) return tail[j].end;
-        const firstChrome = tail.find((el) => TAIL_CHROME.has(el.tag));
-        return firstChrome ? firstChrome.start : out.length;
-      })();
-      return out.slice(0, at) + `<div class="${CODA_CLASS}" data-dock="${dock}">${body}</div>` + out.slice(at);
-    }
-    function peelCoda(inner) {
-      if (typeof inner !== "string" || !hasCodaClass(inner)) {
-        return { rest: inner, coda: "" };
-      }
-      for (const el of topLevelElements2(inner)) {
-        if (el.tag !== "div") continue;
-        const open = inner.slice(el.start, inner.indexOf(">", el.start) + 1);
-        if (!hasCodaClass(open)) continue;
-        return { rest: inner.slice(0, el.start) + inner.slice(el.end), coda: inner.slice(el.start, el.end) };
-      }
-      return { rest: inner, coda: "" };
-    }
-    function applyToHtml(html) {
-      if (typeof html !== "string" || html.indexOf("<section") === -1) return html;
-      return mapSections2(html, (_openTag, cls, inner) => harvestBody(inner, cls));
-    }
-    function applyToDom(root) {
-      const doc = root?.ownerDocument ? root.ownerDocument : root;
-      const scope = root && typeof root.querySelectorAll === "function" ? root : doc;
-      if (!scope || typeof scope.querySelectorAll !== "function") return;
-      for (const section of scope.querySelectorAll("section:not(section section)")) {
-        if (section.querySelector(`:scope > .${CODA_CLASS}`)) continue;
-        const cls = section.className || "";
-        const kids = [...section.children].filter((el) => !el.classList?.contains("slide-bar"));
-        let last = kids.length - 1;
-        while (last >= 0 && TAIL_CHROME.has(kids[last].tagName.toLowerCase())) last--;
-        if (last < 0) continue;
-        const taken = [];
-        const { anatomy, caption } = codaFor(cls);
-        const tagAt = (j) => kids[j].tagName;
-        const figureAt = caption ? (j) => kids[j].tagName === "FIGURE" || isRecordParagraphText(kids[j].innerHTML) : null;
-        let i3 = last;
-        for (const beat of [...BEATS].reverse()) {
-          if (i3 < 0) break;
-          const el = kids[i3];
-          if (el.tagName !== BEAT_ELEMENT[beat].toUpperCase()) continue;
-          if (!rendersBeat(cls, beat)) {
-            i3--;
-            continue;
-          }
-          if (isOwnAnatomy(tagAt, i3, beat, anatomy)) {
-            i3--;
-            continue;
-          }
-          if (beat === "below-note") {
-            const prev = i3 > 0 ? kids[i3 - 1] : null;
-            if (!notePromotable(tagAt, i3, anatomy, figureAt)) continue;
-            if (prev.classList?.contains("lat-pane-head")) continue;
-          }
-          taken.unshift({ beat, el });
-          i3--;
-        }
-        if (taken.length === 0) continue;
-        const cell = doc.createElement("div");
-        cell.className = CODA_CLASS;
-        cell.dataset.dock = codaFor(cls).dock;
-        kids[last].after(cell);
-        for (const { beat, el } of taken) {
-          if (beat === "below-note") {
-            const wrap = doc.createElement("div");
-            wrap.className = isAnnotationEl(el) ? `below-note ${ANNOTATION_CLASS}` : "below-note";
-            cell.appendChild(wrap);
-            wrap.appendChild(el);
-          } else {
-            cell.appendChild(el);
-          }
-        }
-      }
-    }
-    module.exports = {
-      ANNOTATION_CLASS,
-      wrapBelowNote,
-      tagHasClass,
-      isAnnotationHtml,
-      isAnnotationEl,
-      CODA_CLASS,
-      hasCodaClass,
-      BEATS,
-      BEAT_ELEMENT,
-      BEAT_CLAIM,
-      STRUCTURAL,
-      isFrameCell,
-      codaFor,
-      rendersBeat,
-      isOwnAnatomy,
-      readsInsightLabel,
-      topLevelElements: topLevelElements2,
-      harvestBody,
-      peelCoda,
-      applyToHtml,
-      applyToDom
-    };
-  }
-});
-
 // lib/core/authoring-blocks.js
 var require_authoring_blocks = __commonJS({
   "lib/core/authoring-blocks.js"(exports, module) {
@@ -36974,7 +37628,7 @@ var require_axis_member = __commonJS({
   "lib/core/axis-member.js"(exports, module) {
     var { range: range2, number: number2 } = (init_read(), __toCommonJS(read_exports));
     var RANGE = range2(number2());
-    var NUMBER = number2();
+    var NUMBER2 = number2();
     function named2(p) {
       const m = /^([a-z][a-z0-9-]*)\s*=\s*(.+)$/i.exec(p);
       return m ? [m[1].toLowerCase(), m[2].trim()] : null;
@@ -36990,7 +37644,7 @@ var require_axis_member = __commonJS({
         }
         const kv = named2(p);
         if (kv && kv[0] === "target") {
-          const t = NUMBER.read(kv[1], false);
+          const t = NUMBER2.read(kv[1], false);
           if (out.threshold === null && t) {
             out.threshold = t.value;
             continue;
@@ -37007,7 +37661,7 @@ var require_axis_member = __commonJS({
             continue;
           }
         } else if (!kv && out.threshold === null) {
-          const t = NUMBER.read(p, false);
+          const t = NUMBER2.read(p, false);
           if (t && Number.isFinite(t.value)) {
             out.threshold = t.value;
             continue;
@@ -37041,7 +37695,7 @@ var require_histogram_model = __commonJS({
   "lib/core/histogram-model.js"(exports, module) {
     var { range: range2, number: number2 } = (init_read(), __toCommonJS(read_exports));
     var RANGE = range2(number2());
-    var NUMBER = number2();
+    var NUMBER2 = number2();
     function readBand(pill) {
       const text3 = String(pill ?? "").trim();
       const r = RANGE.read(text3, false);
@@ -37055,7 +37709,7 @@ var require_histogram_model = __commonJS({
     function readValue2(pill) {
       const text3 = String(pill ?? "").trim();
       if (text3.includes("..")) return null;
-      const n3 = NUMBER.read(text3, false);
+      const n3 = NUMBER2.read(text3, false);
       return n3 && Number.isFinite(n3.value) ? { value: n3.value, raw: text3 } : null;
     }
     function readRow(pills) {
@@ -37459,7 +38113,7 @@ var require_code_pane_columns = __commonJS({
     var SPOTS = ["", "scale-l", "scale-xl", "scale-2xl"];
     var KEYS = STAGES.flatMap((st) => VENUES.flatMap((ve) => SPOTS.map((sp) => `${st}|${ve}|${sp}`)));
     var rows = (text3) => Object.freeze(Object.fromEntries(text3.trim().split(/\s+/).map((word, i3) => [KEYS[i3], word.split(",").map((v) => v === "-" ? null : Number(v))])));
-    var COLUMNS = Object.freeze({
+    var COLUMNS2 = Object.freeze({
       pane: rows(`
     102,102,102,58,37,36,36 89,89,89,50,32,32,31 79,79,79,44,28,28,28 68,68,68,38,24,24,24 89,89,89,50,33,33,33 89,89,89,50,32,32,31 79,79,79,44,28,28,28 68,68,68,38,24,24,24 68,68,68,38,27,27,27 77,77,77,44,28,27,27 68,68,68,38,24,24,24 59,59,59,33,21,21,21 60,60,60,34,26,26,26 78,78,78,44,28,28,28 69,69,69,39,25,24,24 60,60,60,34,21,21,21
     109,109,109,61,39,39,39 94,94,94,53,34,34,34 83,83,83,47,30,30,30 72,72,72,41,26,26,26 94,94,94,53,36,35,35 94,94,94,53,34,34,34 83,83,83,47,30,30,30 72,72,72,41,26,26,26 72,72,73,41,29,29,29 82,82,82,46,30,29,29 72,72,73,41,26,26,26 63,63,63,35,23,22,22 63,63,63,36,28,28,28 83,83,83,47,30,29,29 73,73,73,41,26,26,26 63,63,63,36,23,22,22
@@ -37506,7 +38160,7 @@ var require_code_pane_columns = __commonJS({
         "scale-2xl": [[120, 105, 120, 84, 82, 38, 37], [119, 103, 119, 84, 82, 38, 37], [121, 105, 121, 84, 82, 38, 37], [121, 105, 121, 85, 83, 45, 44], [104, 90, 104, 75, 74, 33, 32], [106, 92, 106, 75, 74, 32, 32], [106, 92, 106, 75, 74, 32, 31]]
       })
     });
-    module.exports = { CANVASES, FAMILY, COLUMNS, BAR_FIELDS, BAR };
+    module.exports = { CANVASES, FAMILY, COLUMNS: COLUMNS2, BAR_FIELDS, BAR };
   }
 });
 
@@ -39359,6 +40013,7 @@ var require_lint_core = __commonJS({
     var { NOTE_NAMES: NOTE_NAMES2, noteShape: noteShape2 } = (init_note_grammar(), __toCommonJS(note_grammar_exports));
     var { CommentScan, isPrivateComment, noteOf } = require_notes_core();
     var { readLegend, legendBody, spanKind, gridTarget, targetText, calloutsOff, CALLOUT_READERS, MAX_ANCHORED, LAYOUTS: LEGEND_LAYOUTS } = require_legend();
+    var { readPictureCallouts } = require_picture_callouts();
     var { legendMessage } = require_legend_messages();
     var { deckClassRefusalsFromFrontMatter, deckClassTokensFromFrontMatter } = require_deck_class_register();
     var { fitClassFromFrontMatter, fitLevel, isFitToken } = require_resolve_fit();
@@ -42258,6 +42913,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       const calloutLine = (line, spans) => [...spans].sort((x, y) => y.start - x.start).reduce((out, sp) => `${out.slice(0, sp.start)}${sp.raw.replace("@legend{", "@callout{")}${out.slice(sp.start + sp.raw.length)}`, line);
       return found.flatMap(({ slide, classToken, tokens, line, lineIdx, span: span2, payload: read }) => {
         const at = { slide, rule: "legend-span", severity: "warning", classToken, line: line.trim(), span: span2.raw, col: span2.start };
+        if (spanKind(span2.text) === "callout" && slideHasPicture(source, slide, tokens || [classToken])) return pictureCalloutFindings(span2.text, at);
         if (!read.ok) {
           return [{ ...at, message: `\`${span2.text}\` renders as code: ${read.diagnostics[0] ? legendMessage(read.diagnostics[0]) : "it is not a callout or a legend"}`, fix: "Write each callout in braces, `@callout{{Label, row=\u2026, col=\u2026}}`, or a key as a list, `@legend{[{A, c1}, {B, c2}], key}`." }];
         }
@@ -42325,6 +42981,36 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       if (!table3) return [];
       return legend.entries.filter((e) => e.for !== void 0 && !(typeof e.for === "object" && (e.for.row === void 0 || e.for.col === void 0))).filter((e) => gridTarget(e.for, table3.rows, table3.cols) < 0).map((e) => ({ ...at, message: `"${e.text}" is not drawn: \`${targetText(e.for)}\` names no cell. The rows are ${table3.rows.join(", ")}; the columns are ${table3.cols.join(", ")}.`, fix: 'Name the cell by its labels, `row="Feb 2026", col=M2`, or by its index counted row by row from 0, `for=14`.' }));
     }
+    function slideHasPicture(source, slide, words) {
+      if (words.includes("image")) return true;
+      const chunk = normalizeSource2(splitTopLevel(source)[slide - 1 + fmChunks(source)] || "");
+      if (chunk.includes("@image{")) return true;
+      return chunk.split("\n").some((l) => l.trimStart().startsWith("![") && l.trimEnd().endsWith(")"));
+    }
+    var PICTURE_CALLOUT_HELP = "Name a cell (`for=C3`), a span of cells (`for=C3-E4`), one of nine points (`for=top-left`), or percentages (`x=62, y=38`; a range draws a region, `x=48-99, y=28-74`).";
+    function pictureCalloutFindings(text3, at) {
+      const read = readPictureCallouts(text3);
+      const out = [];
+      if (!read.ok) {
+        const d = read.diagnostics.find((x) => x.code === "picture-callout/entry") || read.diagnostics[0];
+        return [{ ...at, message: `\`${text3}\` renders as code: ${d?.code === "picture-callout/entry" ? `an entry does not read (${d.args.reason})` : "it holds no callout that reads"}.`, fix: `Write each callout in braces with its text first: \`@callout{[{Present, for=G1}, {"Text, with a comma", x=62, y=38}]}\`. ${PICTURE_CALLOUT_HELP}` }];
+      }
+      for (const d of read.diagnostics) {
+        const a = d.args || {};
+        if (d.code === "picture-callout/address") out.push({ ...at, rule: "callout-address", message: `"${a.text}" points at no spot on the picture, so it is not drawn: ${a.detail}`, fix: PICTURE_CALLOUT_HELP });
+        else if (d.code === "picture-callout/entry") out.push({ ...at, message: `A callout does not read, so it is not drawn: ${a.reason}`, fix: 'Quote a label that holds a comma: `{"Our surveyor, for scale", x=22, y=40}`.' });
+        else if (d.code === "picture-callout/style") out.push({ ...at, message: `\`style=${a.word}\` is not a callout style, so the composition picks one.`, fix: "Write `style=leader`, `style=chip` or `style=pin`, or leave it out." });
+        else if (d.code === "picture-callout/spotlight-twice") out.push({ ...at, message: `Only the first \`spotlight\` on a slide draws; "${a.text}" is drawn without one.`, fix: "Keep `spotlight` on one callout." });
+        else if (d.code === "picture-callout/snap-point") out.push({ ...at, message: `\`snap\` fits a ring to a region; "${a.text}" points at a spot, so it does nothing.`, fix: "Give it a span (`for=C3-E4`) or a range (`x=48-99, y=28-74`), or delete `snap`." });
+        else out.push({ ...at, message: `A callout entry was skipped (${d.code}).`, fix: PICTURE_CALLOUT_HELP });
+      }
+      const drawn = read.callouts.filter((c) => c.spot).length;
+      if (drawn > MAX_PICTURE_LABELS && read.style !== "pin") {
+        out.push({ ...at, rule: "callout-crowded", severity: "info", message: `${drawn} callouts are more than a picture can label (${MAX_PICTURE_LABELS}), so it takes numbered pins and a key.`, fix: "Keep the five that matter, or write `style=pin` to say so." });
+      }
+      return out;
+    }
+    var MAX_PICTURE_LABELS = 5;
     function liftedAlone(source, slide, lineIdx, line) {
       if (!/^\s*`@(?:legend|callout)\{[^`]*\}`\s*$/.test(line)) return false;
       const chunk = splitTopLevel(source)[slide - 1 + fmChunks(source)];
