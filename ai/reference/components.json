@@ -1567,7 +1567,7 @@
       "table-fill": 32,
       "world": 12,
       "highlight": 12,
-      "ratio-55-45": 6,
+      "ratio-55-45": 7,
       "cohort": 3,
       "weighted": 3,
       "tiered": 5,
@@ -1719,7 +1719,7 @@
       "stamp-shape-flag": 1,
       "draft": 6,
       "ratio-60-40": 2,
-      "ratio-40-60": 2,
+      "ratio-40-60": 3,
       "ratio-75-25": 2,
       "ratio-50-50": 6,
       "ratio-25-75": 1,
@@ -3202,7 +3202,7 @@
           "below-note"
         ]
       },
-      "skeleton": "<!-- @meta{big-number} -->\n\n`Optional eyebrow`\n\n- 92%\n  - of the audience remembers a single number from a deck.\n",
+      "skeleton": "<!-- @meta{big-number, title=The number that matters} -->\n\n`Optional eyebrow`\n\n- 92%\n  - of the audience remembers a single number from a deck.\n",
       "searchTerms": [
         "number",
         "headline number",
@@ -6175,12 +6175,12 @@
       ],
       "excludedModifiers": [],
       "modifierUsage": {
-        "ratio-55-45": 5,
+        "ratio-55-45": 6,
         "ratio-45-55": 3,
         "no-spine": 11,
         "bleed": 3,
         "ratio-60-40": 1,
-        "ratio-40-60": 2,
+        "ratio-40-60": 3,
         "dark": 2,
         "ratio-75-25": 2,
         "ratio-50-50": 6,
@@ -19823,7 +19823,7 @@
           "below-note"
         ]
       },
-      "skeleton": "<!-- @meta{quote} -->\n\n> The quoted sentence sits here, kept short enough to read in one breath.\n\n— Person, Role\n",
+      "skeleton": "<!-- @meta{quote, title=Customer voice} -->\n\n> The quoted sentence sits here, kept short enough to read in one breath.\n\n— Person, Role\n",
       "searchTerms": [
         "quote",
         "quotes",

@@ -25,7 +25,7 @@ One migration window replaces four years of manual reconciliation.
 
 ---
 
-<!-- @meta{big-number} -->
+<!-- @meta{big-number, title=Cost of the status quo} -->
 
 `Cost of the status quo`
 
@@ -63,7 +63,7 @@ One migration window replaces four years of manual reconciliation.
 
 ---
 
-<!-- @meta{quote} -->
+<!-- @meta{quote, title=Closing on time} -->
 
 > We stopped arguing about whose number was right and started closing on time.
 

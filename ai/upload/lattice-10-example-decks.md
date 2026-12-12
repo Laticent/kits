@@ -37,7 +37,7 @@ One migration window replaces four years of manual reconciliation.
 
 ---
 
-<!-- @meta{big-number} -->
+<!-- @meta{big-number, title=Cost of the status quo} -->
 
 `Cost of the status quo`
 
@@ -75,7 +75,7 @@ One migration window replaces four years of manual reconciliation.
 
 ---
 
-<!-- @meta{quote} -->
+<!-- @meta{quote, title=Closing on time} -->
 
 > We stopped arguing about whose number was right and started closing on time.
 
@@ -173,7 +173,7 @@ A $200M manufacturer processes 40,000 invoices a year across email, EDI, and pap
 
 ---
 
-<!-- @meta{layout=big-number} -->
+<!-- @meta{layout=big-number, title=The cost of manual AP} -->
 <!-- tier: short -->
 
 `The cost of manual AP`
@@ -240,7 +240,7 @@ Saffron connects to the ERP a manufacturer already runs, learns its approval pol
 
 ---
 
-<!-- @meta{layout=big-number} -->
+<!-- @meta{layout=big-number, title="$18B market · growing 12% a year"} -->
 <!-- tier: standard -->
 
 `$18B market · growing 12% a year`
@@ -267,7 +267,7 @@ Saffron connects to the ERP a manufacturer already runs, learns its approval pol
 
 ---
 
-<!-- @meta{layout=quote} -->
+<!-- @meta{layout=quote, title="Controller, Atlas Precision Components"} -->
 <!-- tier: standard -->
 
 > We cut invoice processing time by 80% and moved two full-time clerks to higher-value work. Saffron paid for itself in the first quarter.
@@ -573,7 +573,7 @@ A $214M capital request to clear the backlog that is driving service failures ac
 
 ---
 
-<!-- @meta{layout=big-number} -->
+<!-- @meta{layout=big-number, title=The repair backlog} -->
 <!-- tier: short -->
 
 `The repair backlog`
@@ -843,7 +843,7 @@ A shelter running this full has no slack for a cold snap or a family arriving at
 
 ---
 
-<!-- @meta{layout=big-number} -->
+<!-- @meta{layout=big-number, title=The gap we are carrying} -->
 <!-- tier: standard -->
 
 `The gap we are carrying`
@@ -853,7 +853,7 @@ A shelter running this full has no slack for a cold snap or a family arriving at
 
 ---
 
-<!-- @meta{layout=quote} -->
+<!-- @meta{layout=quote, title="Renata D., guest referred during an April waitlist"} -->
 <!-- tier: standard -->
 
 > They had no bed, but someone sat with me, made the calls, and found me a couch for the night. That call kept me going.

@@ -809,7 +809,7 @@ Use to make one metric land. The number should be the headline — supporting te
 #### Authoring
 
 ```markdown
-<!-- @meta{big-number} -->
+<!-- @meta{big-number, title=The number that matters} -->
 
 `Optional eyebrow`
 
@@ -1072,7 +1072,7 @@ Use to land a phrase verbatim — customer voice, expert claim, mission statemen
 #### Authoring
 
 ```markdown
-<!-- @meta{quote} -->
+<!-- @meta{quote, title=Customer voice} -->
 
 > The quoted sentence sits here, kept short enough to read in one breath.
 
@@ -1101,7 +1101,7 @@ Use to land a phrase verbatim — customer voice, expert claim, mission statemen
 No card, no quotation marks — a plain display-scale line.
 
 ```markdown
-<!-- @meta{quote, class=bare} -->
+<!-- @meta{quote, class=bare, title="The difference between a senior engineer…"} -->
 
 > The difference between a senior engineer and a staff engineer isn't what they ship — it's how they think about what to ship.
 
@@ -1249,7 +1249,7 @@ Words per item — the budget this layout holds its supporting column to.
 Half the slide to one quotation.
 
 ```markdown
-<!-- @meta{split-panel, class=pullquote} -->
+<!-- @meta{split-panel, class=pullquote, title="split-panel pullquote · the layout, quoted"} -->
 
 > pullquote gives half the slide to one voice, and the other half to what it means.
 

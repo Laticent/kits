@@ -14518,7 +14518,7 @@ var init_layout_names = __esm({
 var META_FIELDS, META_MARKERS, META_COMMENTS, META_NOTES, META_REGISTERS, META_HOST_REGISTERS;
 var init_meta_generated = __esm({
   "lib/plugins/meta.generated.mjs"() {
-    META_FIELDS = /* @__PURE__ */ Object.freeze({ "theme": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "deck", "applied": true }), "pagination": /* @__PURE__ */ Object.freeze({ "type": "enum", "values": /* @__PURE__ */ Object.freeze(["true", "false", "skip", "hold"]), "local": true, "applied": true }), "header": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "slide", "local": true, "applied": true, "complete": true }), "footer": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "slide", "local": true, "applied": true, "complete": true }), "hide": /* @__PURE__ */ Object.freeze({ "type": "text", "bare": true, "scope": "slide", "complete": true }), "class": /* @__PURE__ */ Object.freeze({ "type": "classes", "local": true, "applied": true, "complete": true }), "backgroundColor": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true, "complete": true }), "backgroundImage": /* @__PURE__ */ Object.freeze({ "type": "url", "local": true, "applied": true }), "backgroundPosition": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true }), "backgroundRepeat": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true }), "backgroundSize": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true }), "color": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true, "complete": true }), "size": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "deck" }), "style": /* @__PURE__ */ Object.freeze({ "type": "css" }), "lang": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "deck", "applied": true }), "marp": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "deck" }), "logo": /* @__PURE__ */ Object.freeze({ "type": "url" }), "focus": /* @__PURE__ */ Object.freeze({ "type": "text", "applied": true, "complete": true }), "focusStyle": /* @__PURE__ */ Object.freeze({ "type": "enum", "values": /* @__PURE__ */ Object.freeze(["spotlight", "blur", "ring", "list-fill", "highlight"]), "applied": true, "complete": true }), "focusSteps": /* @__PURE__ */ Object.freeze({ "type": "steps", "scope": "slide", "applied": true, "customProp": false, "complete": true }), "build": /* @__PURE__ */ Object.freeze({ "type": "text", "bare": true, "applied": true, "customProp": false }), "debug": /* @__PURE__ */ Object.freeze({ "type": "text", "bare": true, "applied": true, "customProp": false }), "lens": /* @__PURE__ */ Object.freeze({ "type": "words", "bare": true }), "track": /* @__PURE__ */ Object.freeze({ "type": "text", "applied": true, "customProp": false }) });
+    META_FIELDS = /* @__PURE__ */ Object.freeze({ "theme": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "deck", "applied": true }), "pagination": /* @__PURE__ */ Object.freeze({ "type": "enum", "values": /* @__PURE__ */ Object.freeze(["true", "false", "skip", "hold"]), "local": true, "applied": true }), "header": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "slide", "local": true, "applied": true, "complete": true }), "footer": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "slide", "local": true, "applied": true, "complete": true }), "hide": /* @__PURE__ */ Object.freeze({ "type": "text", "bare": true, "scope": "slide", "complete": true }), "class": /* @__PURE__ */ Object.freeze({ "type": "classes", "local": true, "applied": true, "complete": true }), "backgroundColor": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true, "complete": true }), "backgroundImage": /* @__PURE__ */ Object.freeze({ "type": "url", "local": true, "applied": true }), "backgroundPosition": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true }), "backgroundRepeat": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true }), "backgroundSize": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true }), "color": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true, "complete": true }), "size": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "deck" }), "style": /* @__PURE__ */ Object.freeze({ "type": "css" }), "lang": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "deck", "applied": true }), "marp": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "deck" }), "logo": /* @__PURE__ */ Object.freeze({ "type": "url" }), "focus": /* @__PURE__ */ Object.freeze({ "type": "text", "applied": true, "complete": true }), "focusStyle": /* @__PURE__ */ Object.freeze({ "type": "enum", "values": /* @__PURE__ */ Object.freeze(["spotlight", "blur", "ring", "list-fill", "highlight"]), "applied": true, "complete": true }), "focusSteps": /* @__PURE__ */ Object.freeze({ "type": "steps", "scope": "slide", "applied": true, "customProp": false, "complete": true }), "build": /* @__PURE__ */ Object.freeze({ "type": "text", "bare": true, "applied": true, "customProp": false }), "debug": /* @__PURE__ */ Object.freeze({ "type": "text", "bare": true, "applied": true, "customProp": false }), "lens": /* @__PURE__ */ Object.freeze({ "type": "words", "bare": true }), "title": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "slide" }), "track": /* @__PURE__ */ Object.freeze({ "type": "text", "applied": true, "customProp": false }) });
     META_MARKERS = /* @__PURE__ */ Object.freeze(["stress-slide"]);
     META_COMMENTS = /* @__PURE__ */ Object.freeze({ "pane": /* @__PURE__ */ Object.freeze({ "kind": "structure" }), "panes": /* @__PURE__ */ Object.freeze({ "kind": "structure" }) });
     META_NOTES = /* @__PURE__ */ Object.freeze(["note", "say", "alt", "handout"]);
@@ -17816,7 +17816,10 @@ __export(slide_boundaries_exports, {
   boundaryParseCount: () => boundaryParseCount,
   chunkBoundaryLines: () => chunkBoundaryLines,
   chunkCutCount: () => chunkCutCount,
+  deckBody: () => deckBody,
+  deckFrontMatter: () => deckFrontMatter,
   dropLeadingEmpty: () => dropLeadingEmpty,
+  fmChunks: () => fmChunks,
   frontMatterBlockOf: () => frontMatterBlockOf,
   normalizeSourceText: () => normalizeSourceText,
   parseSlideBoundaries: () => parseSlideBoundaries,
@@ -17825,7 +17828,8 @@ __export(slide_boundaries_exports, {
   setBoundaryDeriver: () => setBoundaryDeriver,
   slideBoundaries: () => slideBoundaries,
   slideBoundaryModel: () => slideBoundaryModel,
-  splitSlideChunks: () => splitSlideChunks
+  splitSlideChunks: () => splitSlideChunks,
+  splitTopLevel: () => splitTopLevel
 });
 function normalizeSourceText(text3) {
   return normalizeSource(typeof text3 === "string" ? text3 : "");
@@ -17909,6 +17913,26 @@ function chunkCutCount() {
 function dropLeadingEmpty(chunks, leadingEmpty) {
   return chunks.length > 1 && leadingEmpty ? chunks.slice(1) : chunks;
 }
+function deckFrontMatter(source) {
+  const text3 = String(source ?? "");
+  const bom = text3.charCodeAt(0) === 65279 ? 1 : 0;
+  const f = frontMatterFence(bom ? text3.slice(1) : text3);
+  return f ? { end: bom + f.end, yaml: text3.slice(bom + f.yamlFrom, bom + f.yamlTo) } : null;
+}
+function fmChunks(source) {
+  return deckFrontMatter(source) ? 2 : 0;
+}
+function deckBody(source) {
+  const text3 = String(source ?? "");
+  const fm = deckFrontMatter(text3);
+  return fm ? text3.slice(fm.end) : text3;
+}
+function splitTopLevel(source) {
+  const src = String(source ?? "");
+  const fm = deckFrontMatter(src);
+  if (!fm) return splitSlideChunks(src).chunks;
+  return ["", fm.yaml, ...splitSlideChunks(src.slice(fm.end)).chunks];
+}
 function chunkBoundaryLines(source) {
   const text3 = normalizeSourceText(String(source ?? ""));
   const fm = frontMatterBlockOf(text3);
@@ -17955,8 +17979,7 @@ var init_slide_boundaries = __esm({
 // lib/authoring/slide-split.js
 var require_slide_split = __commonJS({
   "lib/authoring/slide-split.js"(exports, module) {
-    var { chunkBoundaryLines: chunkBoundaryLines2, splitSlideChunks: splitSlideChunks2 } = (init_slide_boundaries(), __toCommonJS(slide_boundaries_exports));
-    var FRONT_MATTER2 = /^---\r?\n[\s\S]*?\r?\n---[ \t]*(\r?\n|$)/;
+    var { chunkBoundaryLines: chunkBoundaryLines2, splitTopLevel: splitTopLevel2 } = (init_slide_boundaries(), __toCommonJS(slide_boundaries_exports));
     function fenceOpen(text3) {
       let marker = null;
       let len = 0;
@@ -17974,17 +17997,10 @@ var require_slide_split = __commonJS({
       }
       return marker !== null;
     }
-    function splitTopLevel(source) {
-      const src = String(source || "");
-      const fm = FRONT_MATTER2.exec(src);
-      if (!fm) return splitSlideChunks2(src).chunks;
-      const yaml = fm[0].replace(/^---\r?\n/, "").replace(/\r?\n---[ \t]*(\r?\n|$)/, "");
-      return ["", yaml, ...splitSlideChunks2(src.slice(fm[0].length)).chunks];
-    }
     function separatorLines(lines) {
       return new Set(chunkBoundaryLines2((Array.isArray(lines) ? lines : []).join("\n")));
     }
-    module.exports = { splitTopLevel, fenceOpen, separatorLines };
+    module.exports = { splitTopLevel: splitTopLevel2, fenceOpen, separatorLines };
   }
 });
 
@@ -19132,7 +19148,7 @@ var require_pane_spec = __commonJS({
     function layoutComment(l) {
       return `<!-- lat-panes: ${l.direction === "stack" ? "stack " : ""}${l.a}/${l.b}${l.rule ? "" : " no-spine"}${l.heads ? " heads" : ""} -->`;
     }
-    function mayHavePanes(text3) {
+    function mayHavePanes2(text3) {
       const s3 = String(text3 || "");
       if (s3.includes("pane:") || /\bpanes?\s*=|"panes?"/.test(s3)) return true;
       return (s3.includes("class") || s3.includes("layout") || s3.includes("@meta{")) && /\b(?:columns|rows)\b/.test(s3);
@@ -19481,22 +19497,22 @@ var require_pane_spec = __commonJS({
       }
       return starts;
     }
-    function splitPaneMarkdown(slide, specs = null) {
+    function splitPaneMarkdown2(slide, specs = null) {
       return scanPanes(slide, specs).split;
     }
     function paneVocab(ms) {
-      const paneSpec = {};
+      const paneSpec2 = {};
       const paneBudget = {};
       for (const m of ms) {
         if (!m.pane) continue;
         const h3 = Object.values(m.slots || {}).some((s3) => /(?:^|[\s>+~,(])h3\b/.test(String(s3?.selector || "")));
-        paneSpec[m.name] = { side: m.pane.side, stack: m.pane.stack, ...h3 ? { h3: true } : {}, ...m.hosts ? { host: true } : {} };
+        paneSpec2[m.name] = { side: m.pane.side, stack: m.pane.stack, ...h3 ? { h3: true } : {}, ...m.hosts ? { host: true } : {} };
         if (m.pane.budget) {
           const { axis, min, at, side, stack } = m.pane.budget;
           paneBudget[m.name] = { axis, ...min ? { min } : {}, ...at ? { at } : {}, ...side ? { side: { ...side } } : {}, ...stack ? { stack: { ...stack } } : {} };
         }
       }
-      return { paneSpec, paneBudget };
+      return { paneSpec: paneSpec2, paneBudget };
     }
     function paneInsights(markdown) {
       const body = (paneHeadText(markdown)?.body ?? markdown).split(/\r?\n/);
@@ -19546,7 +19562,7 @@ var require_pane_spec = __commonJS({
       classLayout,
       classOf,
       layoutComment,
-      mayHavePanes,
+      mayHavePanes: mayHavePanes2,
       paneHeadText,
       headedBudget,
       chromeBudget,
@@ -19561,7 +19577,7 @@ var require_pane_spec = __commonJS({
       fits,
       arrangePanes,
       paneBudgetLimit,
-      splitPaneMarkdown,
+      splitPaneMarkdown: splitPaneMarkdown2,
       scanPanes,
       paneVocab,
       paneInsights
@@ -19584,11 +19600,12 @@ var require_review_core = __commonJS({
     var { imageLineRanges } = require_image_line_payloads();
     var { boundaryParser: boundaryParser2, FRONT_MATTER: BOUNDARY_FRONT_MATTER } = require_boundary_parser();
     var { elementWordEntries, universalProseOverages, stripClassComments } = require_prose_budgets();
-    var { splitTopLevel } = require_slide_split();
+    var { splitTopLevel: splitTopLevel2 } = require_slide_split();
+    var { fmChunks: fmChunks2 } = (init_slide_boundaries(), __toCommonJS(slide_boundaries_exports));
     var { resolveProfile } = require_deck_profiles();
     var { slideClassDirectives: slideClassDirectives2 } = (init_class_directive_scan(), __toCommonJS(class_directive_scan_exports));
     var { RESERVED_MARKERS } = require_pills_inline();
-    var { splitPaneMarkdown, mayHavePanes } = require_pane_spec();
+    var { splitPaneMarkdown: splitPaneMarkdown2, mayHavePanes: mayHavePanes2 } = require_pane_spec();
     var PANE_LINT = require_pane_lint_generated();
     var LABEL_WORDS = /* @__PURE__ */ new Set([
       "overview",
@@ -19631,13 +19648,8 @@ var require_review_core = __commonJS({
     var HEADING_ONLY_OK = /* @__PURE__ */ new Set(["title", "closing", "divider", "topic", "agenda", "quote", "section"]);
     var REFERENT_RE = /\b(vs\.?|versus|from|up|down|grew|fell|rose|dropped|increased?|decreased?|than|prior|baseline|target|yoy|qoq|mom|compared|over|under|above|below|year[-\s]?over[-\s]?year)\b|[%×]|\bpp\b|\b\d+x\b/i;
     var PLACEHOLDER_RE = /^(title|untitled|deck title|presentation title|your title(\s+here)?|subtitle|your subtitle(\s+here)?|tagline|lorem ipsum|tbd|todo)$/i;
-    function splitSlides(source) {
-      return splitTopLevel(source);
-    }
-    var FRONT_MATTER2 = /^---\r?\n[\s\S]*?\r?\n---[ \t]*(\r?\n|$)/;
-    function firstSlideIndex(source) {
-      return FRONT_MATTER2.test(String(source || "")) ? 2 : 0;
-    }
+    var splitSlides = splitTopLevel2;
+    var firstSlideIndex = fmChunks2;
     function classTokens(payload) {
       return String(payload || "").trim().split(/\s+/).filter(Boolean);
     }
@@ -19663,8 +19675,8 @@ var require_review_core = __commonJS({
     function excerpt(text3, max = 72) {
       const first = String(text3 || "").split("\n").map((l) => l.trim()).find(Boolean);
       if (!first) return void 0;
-      const clean = first.replace(/^([-*]|\d+\.)\s+/, "").trim();
-      return clean.length > max ? `${clean.slice(0, max - 1)}\u2026` : clean;
+      const clean2 = first.replace(/^([-*]|\d+\.)\s+/, "").trim();
+      return clean2.length > max ? `${clean2.slice(0, max - 1)}\u2026` : clean2;
     }
     function proseWordCount(slide) {
       return stripAllComments(stripClassComments(slide)).replace(/^##?\s.*$/gm, "").replace(/[#>*`_[\]()|-]/g, " ").split(/\s+/).filter(Boolean).length;
@@ -19758,7 +19770,7 @@ var require_review_core = __commonJS({
             });
           }
         }
-        const panes = mayHavePanes(slide) ? splitPaneMarkdown(slide, PANE_LINT.spec) : null;
+        const panes = mayHavePanes2(slide) ? splitPaneMarkdown2(slide, PANE_LINT.spec) : null;
         const lead = panes ? slide.split("\n").slice(0, panes.panes[0].line).join("\n") : "";
         const graph = comp === "flowchart" || comp === "state-chart";
         const bullets = graph ? 0 : panes ? Math.max(topBulletCount(lead), ...panes.panes.map((p) => topBulletCount(p.markdown))) : topBulletCount(slide);
@@ -29627,6 +29639,350 @@ var require_closed_comments = __commonJS({
       }
     }
     module.exports = { commentCloser, replaceClosedComments, closedComments };
+  }
+});
+
+// lib/core/slide-title.mjs
+var slide_title_exports = {};
+__export(slide_title_exports, {
+  atxHeading: () => atxHeading,
+  blankCommentsAndFences: () => blankCommentsAndFences,
+  clean: () => clean,
+  commentsOf: () => commentsOf2,
+  headingText: () => headingText,
+  mastheadOf: () => mastheadOf,
+  paneMarker: () => paneMarker,
+  paneTitle: () => paneTitle,
+  recordTitle: () => recordTitle,
+  slideTitles: () => slideTitles,
+  unlink: () => unlink,
+  untag: () => untag
+});
+function mastheadOf(chunk, split) {
+  return split ? chunk.split("\n").slice(0, split.panes[0].line).join("\n") : chunk;
+}
+function paneMarker(chunkLines, p) {
+  if (p.heading) return null;
+  const text3 = chunkLines.slice(p.line).join("\n");
+  const open = text3.indexOf("<!--");
+  if (open !== 0 && text3.slice(0, open).trim()) return null;
+  const close = text3.indexOf("-->", open);
+  if (open < 0 || close < 0) return null;
+  const comment2 = text3.slice(open, close + 3);
+  return { comment: comment2, lines: comment2.split("\n").length };
+}
+function blankCommentsAndFences(text3) {
+  const lines = String(text3 || "").split("\n");
+  let fence3 = null;
+  let comment2 = false;
+  return lines.map((raw) => {
+    if (fence3) {
+      const close = raw.trim().match(/^(`{3,}|~{3,})\s*$/);
+      if (close && close[1][0] === fence3[0] && close[1].length >= fence3.length) fence3 = null;
+      return "";
+    }
+    let line = raw;
+    let out = "";
+    for (; ; ) {
+      if (comment2) {
+        const end = line.indexOf("-->");
+        if (end < 0) return out;
+        comment2 = false;
+        line = line.slice(end + 3);
+        continue;
+      }
+      const start = line.indexOf("<!--");
+      if (start < 0) {
+        out += line;
+        break;
+      }
+      out += line.slice(0, start);
+      comment2 = true;
+      line = line.slice(start + 4);
+    }
+    const open = !out.trim() ? null : out.match(/^ {0,3}(`{3,}|~{3,})/);
+    if (open) {
+      fence3 = open[1];
+      return "";
+    }
+    return out;
+  });
+}
+function atxHeading(line) {
+  let i3 = 0;
+  while (i3 < 3 && line[i3] === " ") i3++;
+  let n3 = 0;
+  while (line[i3 + n3] === "#") n3++;
+  if (n3 < 1 || n3 > 6) return null;
+  const rest = line.slice(i3 + n3);
+  if (rest && rest[0] !== " " && rest[0] !== "	") return null;
+  let text3 = rest.trim();
+  let end = text3.length;
+  while (end > 0 && text3[end - 1] === "#") end--;
+  if (end === 0) return "";
+  if (end < text3.length && (text3[end - 1] === " " || text3[end - 1] === "	")) text3 = text3.slice(0, end).trim();
+  return text3;
+}
+function unlink(s3) {
+  let out = "";
+  let at = 0;
+  for (; ; ) {
+    const open = s3.indexOf("[", at);
+    if (open < 0) break;
+    const close = s3.indexOf("](", open + 1);
+    const nested = s3.indexOf("[", open + 1);
+    if (close < 0) break;
+    if (nested >= 0 && nested < close) {
+      out += s3.slice(at, nested);
+      at = nested;
+      continue;
+    }
+    const end = s3.indexOf(")", close + 2);
+    if (end < 0) break;
+    const bang = open > 0 && s3[open - 1] === "!";
+    out += s3.slice(at, bang ? open - 1 : open) + s3.slice(open + 1, close);
+    at = end + 1;
+  }
+  return out + s3.slice(at);
+}
+function untag(s3) {
+  let out = "";
+  let at = 0;
+  for (let open = s3.indexOf("<"); open >= 0; open = s3.indexOf("<", at)) {
+    const close = s3.indexOf(">", open + 1);
+    if (close < 0) break;
+    out += `${s3.slice(at, open)} `;
+    at = close + 1;
+  }
+  return out + s3.slice(at);
+}
+function headingText(text3) {
+  for (const line of blankCommentsAndFences(text3)) {
+    const h = atxHeading(line);
+    if (h !== null) return clean(h);
+  }
+  return null;
+}
+function clean(s3) {
+  return untag(unlink(String(s3 || ""))).replace(/`+([^`]*)`+/g, "$1").replace(/(\*\*|__|\*|~~)/g, "").replace(/\\([\\`*_{}[\]()#+\-.!|>])/g, "$1").replace(/\|/g, " ").replace(/\s+/g, " ").trim();
+}
+function commentsOf2(text3) {
+  const out = [];
+  let fence3 = null;
+  let open = null;
+  for (const raw of String(text3 || "").split("\n")) {
+    if (open !== null) {
+      open += `
+${raw}`;
+      if (raw.includes("-->")) {
+        out.push(open.slice(0, open.lastIndexOf("-->") + 3));
+        open = null;
+      }
+      continue;
+    }
+    if (fence3) {
+      const close = raw.trim().match(/^(`{3,}|~{3,})\s*$/);
+      if (close && close[1][0] === fence3[0] && close[1].length >= fence3.length) fence3 = null;
+      continue;
+    }
+    const f = raw.match(/^ {0,3}(`{3,}|~{3,})/);
+    if (f) {
+      fence3 = f[1];
+      continue;
+    }
+    for (let at = raw.indexOf("<!--"); at >= 0; at = raw.indexOf("<!--", at + 4)) {
+      const end = raw.indexOf("-->", at + 4);
+      if (end < 0) {
+        open = raw.slice(at);
+        break;
+      }
+      out.push(raw.slice(at, end + 3));
+    }
+  }
+  return out;
+}
+function slideTitles(chunk, specs = null) {
+  const text3 = String(chunk ?? "");
+  const split = mayHavePanes(text3) ? splitPaneMarkdown(text3, specs) : null;
+  const title = headingText(text3) || recordTitle(mastheadOf(text3, split));
+  if (!split) return { title, panes: [] };
+  const lines = text3.split("\n");
+  return { title, panes: split.panes.map((p) => paneTitle(lines, p)) };
+}
+function paneTitle(chunkLines, p) {
+  const marker = paneMarker(chunkLines, p);
+  const head = p.title != null ? headingText(chunkLines[p.title]) : null;
+  return head || (marker ? recordTitle(marker.comment) : null);
+}
+var import_pane_spec, splitPaneMarkdown, mayHavePanes, TITLE_KEY, recordTitle;
+var init_slide_title = __esm({
+  "lib/core/slide-title.mjs"() {
+    init_comment_directive();
+    init_meta_door();
+    import_pane_spec = __toESM(require_pane_spec(), 1);
+    ({ splitPaneMarkdown, mayHavePanes } = import_pane_spec.default);
+    TITLE_KEY = /* @__PURE__ */ new Set(["title"]);
+    recordTitle = (text3) => {
+      let title = null;
+      for (const c of commentsOf2(text3)) {
+        if (!isRecordOpener(c.slice(4, -3))) continue;
+        const e = readDirectiveComment(c, { known: TITLE_KEY });
+        if (e) title = String(e.value ?? "").trim() ? clean(e.value) : null;
+      }
+      return title;
+    };
+  }
+});
+
+// lib/authoring/slide-titles.js
+var require_slide_titles = __commonJS({
+  "lib/authoring/slide-titles.js"(exports, module) {
+    var { splitTopLevel: splitTopLevel2 } = require_slide_split();
+    var { splitPaneMarkdown: splitPaneMarkdown2, mayHavePanes: mayHavePanes2, isPillLine, pillText } = require_pane_spec();
+    var { blankCommentsAndFences: blankCommentsAndFences2, headingText: headingText2, clean: clean2, mastheadOf: mastheadOf2, paneMarker: paneMarker2, paneTitle: paneTitle2, recordTitle: recordTitle2 } = (init_slide_title(), __toCommonJS(slide_title_exports));
+    var { fmChunks: fmChunks2 } = (init_slide_boundaries(), __toCommonJS(slide_boundaries_exports));
+    var RULE = "title-missing";
+    var MAX_WORDS = 8;
+    var OPENING_WORDS = 6;
+    var wordsOf = (s3) => String(s3 || "").split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w));
+    var contentLines = (text3) => blankCommentsAndFences2(text3).filter((l) => l.trim());
+    var itemText = (line) => {
+      const t = String(line).trimStart();
+      let i3 = 0;
+      if (t[0] === "-" || t[0] === "*" || t[0] === "+") i3 = 1;
+      else {
+        while (i3 < 9 && t[i3] >= "0" && t[i3] <= "9") i3++;
+        if (i3 === 0 || t[i3] !== "." && t[i3] !== ")") return null;
+        i3++;
+      }
+      if (t[i3] !== " " && t[i3] !== "	") return null;
+      return t.slice(i3).trim();
+    };
+    function layoutLabel(lines, layout) {
+      if (layout === "contact") {
+        for (const l of lines) {
+          const item = itemText(l)?.trimEnd();
+          if (item?.endsWith("`name`") && item.length > 6) return clean2(item.slice(0, -6));
+        }
+      }
+      if (layout === "big-number") {
+        const at = lines.findIndex((l) => itemText(l) !== null && !/^\s/.test(l));
+        if (at >= 0) {
+          const figure = clean2(itemText(lines[at]));
+          const nested = lines[at + 1] && /^\s+/.test(lines[at + 1]) ? itemText(lines[at + 1]) : null;
+          const caption = nested ? clean2(nested) : "";
+          if (figure && caption && wordsOf(`${figure} ${caption}`).length <= MAX_WORDS) return `${figure} \xB7 ${caption}`;
+          if (figure) return figure;
+        }
+      }
+      const quoted = lines.findIndex((l) => /^\s*>/.test(l));
+      if (quoted < 0) return null;
+      for (let n3 = quoted + 1; n3 < lines.length; n3++) {
+        if (/^\s*>/.test(lines[n3])) continue;
+        const t = lines[n3].trim();
+        const lead = t.startsWith("\u2014") || t.startsWith("\u2013") ? 1 : t.startsWith("--") ? 2 : 0;
+        if (lead && t.slice(lead).trim()) return clean2(t.slice(lead));
+        if (isPillLine(lines[n3])) return clean2(pillText(lines[n3]));
+      }
+      return null;
+    }
+    var isTableRule = (l) => {
+      const t = String(l).trim();
+      return t.includes("-") && [...t].every((c) => c === "|" || c === ":" || c === "-" || c === " " || c === "	");
+    };
+    function openingWords(lines) {
+      for (const l of lines) {
+        if (isPillLine(l) || isTableRule(l)) continue;
+        const words = clean2(itemText(l) ?? l.replace(/^\s*(?:>\s*)+/, "")).split(/\s+/).filter(Boolean);
+        if (!wordsOf(words.join(" ")).length) continue;
+        return words.length > OPENING_WORDS ? `${words.slice(0, OPENING_WORDS).join(" ")}\u2026` : words.join(" ");
+      }
+      return null;
+    }
+    function titleGuess(text3, { layout = "", taken = /* @__PURE__ */ new Set() } = {}) {
+      const lines = contentLines(text3);
+      const first = lines[0];
+      const candidates = [
+        first && isPillLine(first) ? clean2(pillText(first)) : null,
+        layoutLabel(lines, layout),
+        openingWords(lines)
+      ];
+      const good = (c) => {
+        const n3 = c ? wordsOf(c).length : 0;
+        return n3 >= 1 && n3 <= MAX_WORDS && !taken.has(c.toLowerCase());
+      };
+      return candidates.find(good) ?? null;
+    }
+    function titleCensus(source, { specs = null, layoutOf = () => "" } = {}) {
+      const text3 = String(source || "");
+      const fm = fmChunks2(text3);
+      const out = [];
+      splitTopLevel2(text3).forEach((chunk, idx) => {
+        if (idx < fm || !chunk.trim()) return;
+        const split = mayHavePanes2(chunk) ? splitPaneMarkdown2(chunk, specs) : null;
+        const masthead = mastheadOf2(chunk, split);
+        const slide = { idx, slide: idx - fm + 1, chunk, masthead, layout: layoutOf(idx) || "", title: headingText2(chunk) || recordTitle2(masthead), panes: [] };
+        if (split) {
+          const chunkLines = chunk.split("\n");
+          split.panes.forEach((p, n3) => {
+            slide.panes.push({ n: n3, cls: p.cls, line: p.line, marker: paneMarker2(chunkLines, p), markdown: p.markdown, title: paneTitle2(chunkLines, p) });
+          });
+        }
+        out.push(slide);
+      });
+      return out;
+    }
+    function slideAnchor(chunk) {
+      const lines = chunk.split("\n");
+      const record2 = lines.find((l) => /^\s*<!--\s*@meta\{/.test(l));
+      return (record2 || lines.find((l) => l.trim()) || "").trim();
+    }
+    var guessed = (guess, fix2) => guess ? `${fix2} A guess from its own words: \`title=${guess}\`.` : fix2;
+    function findTitleMissing(source, o = {}) {
+      const census = titleCensus(source, o);
+      const taken = /* @__PURE__ */ new Set();
+      for (const s3 of census) {
+        if (s3.title) taken.add(s3.title.toLowerCase());
+        for (const p of s3.panes) if (p.title) taken.add(p.title.toLowerCase());
+      }
+      const out = [];
+      for (const s3 of census) {
+        if (s3.chunk.lastIndexOf("<!--") > s3.chunk.lastIndexOf("-->")) continue;
+        if (!s3.title) {
+          const guess = titleGuess(s3.masthead, { layout: s3.layout, taken }) ?? (s3.panes.length ? titleGuess(s3.chunk, { layout: s3.layout, taken }) : null);
+          out.push({
+            slide: s3.slide,
+            rule: "title-missing",
+            severity: "warning",
+            classToken: s3.layout || "title",
+            line: slideAnchor(s3.chunk),
+            input: "title",
+            guess,
+            message: "This slide has no title: no heading, and no `title` in its record. The outline, a lens and the chat name a slide by its title.",
+            fix: guessed(guess, "Write a title into its record (`<!-- @meta{\u2026, title=\u2026} -->`). It names the slide and is never drawn.")
+          });
+        }
+        for (const p of s3.panes) {
+          if (p.title || !p.marker) continue;
+          const guess = titleGuess(p.markdown, { layout: p.cls, taken });
+          out.push({
+            slide: s3.slide,
+            rule: "title-missing",
+            severity: "warning",
+            classToken: p.cls,
+            line: p.marker.comment.split("\n")[0].trim(),
+            chunkLine: p.line,
+            input: "title",
+            pane: p.n,
+            guess,
+            message: `This \`${p.cls}\` pane has no title: no \`###\`, and no \`title\` in its record. A title says what the pane holds to someone who was not in the room.`,
+            fix: guessed(guess, "Write a `###` at the top of the pane, or a title into its record (`<!-- @meta{pane=\u2026, title=\u2026} -->`), which is never drawn.")
+          });
+        }
+      }
+      return out;
+    }
+    module.exports = { RULE, findTitleMissing, titleGuess, titleCensus, headingText: headingText2 };
   }
 });
 
@@ -39519,7 +39875,6 @@ var require_bridge = __commonJS({
     var { latticeLineEngine } = require_lattice_line();
     var { fenceOpenerLines } = require_fence_opener();
     var LANGUAGE = "lattice-deck-bridge";
-    var FRONT_MATTER2 = /^---\r?\n[\s\S]*?\r?\n---[ \t]*(\r?\n|$)/;
     var MAX_PASSES = 500;
     function lineStarts(text3) {
       const starts = [0];
@@ -39527,15 +39882,15 @@ var require_bridge = __commonJS({
       return starts;
     }
     function deckLanguage(deps) {
-      const { splitTopLevel, fencedLines } = deps;
+      const { splitTopLevel: splitTopLevel2, fencedLines, deckFrontMatter: deckFrontMatter2 } = deps;
       return {
         id: LANGUAGE,
         version: "1",
         kinds: ["deck", "front-matter", "fence"],
         parse(source) {
           const text3 = source.text;
-          const fm = FRONT_MATTER2.exec(text3);
-          const header = fm ? { from: 0, to: fm[0].length } : null;
+          const fm = deckFrontMatter2(text3);
+          const header = fm ? { from: 0, to: fm.end } : null;
           const fences = [];
           const lines = text3.split("\n");
           const fenced = fencedLines(text3);
@@ -39559,7 +39914,7 @@ var require_bridge = __commonJS({
           return tree.fences.map((f) => ({ from: f.from, to: f.to }));
         },
         shape(tree, source) {
-          const chunks = splitTopLevel(source.text).length;
+          const chunks = splitTopLevel2(source.text).length;
           return { units: chunks - (tree.header ? 2 : 0), header: tree.header, inert: tree.fences.map((f) => source.text.slice(f.from, f.to)) };
         }
       };
@@ -39576,7 +39931,7 @@ var require_bridge = __commonJS({
           const seps = deps.separatorLines(lines);
           const fm = deps.fmChunks(text3);
           const fenced = deps.fencedLines(text3);
-          const header = FRONT_MATTER2.exec(text3);
+          const header = deps.deckFrontMatter(text3);
           const out = [];
           const located = findings.map((f) => f.line == null ? -1 : deps.fixLineIndex(lines, seps, fm, f, fenced));
           const lineFixLeft = holdMigration && findings.some((f, k) => f.autofixable && !f.rewrite && located[k] >= 0);
@@ -39589,7 +39944,7 @@ var require_bridge = __commonJS({
               span2 = { from, to: from + body };
             }
             const fixable = f.autofixable && i3 >= 0 && !(lineFixLeft && f.rewrite === "migrate-meta");
-            const inHeader = !!header && i3 >= 0 && starts[i3] < header[0].length;
+            const inHeader = !!header && i3 >= 0 && starts[i3] < header.end;
             out.push({
               rule: f.rule,
               legacy: f.rule,
@@ -40081,7 +40436,8 @@ var init_meta_migrate = __esm({
 // lib/authoring/lint-core.js
 var require_lint_core = __commonJS({
   "lib/authoring/lint-core.js"(exports, module) {
-    var { splitTopLevel, separatorLines } = require_slide_split();
+    var { splitTopLevel: splitTopLevel2, separatorLines } = require_slide_split();
+    var { deckFrontMatter: deckFrontMatter2, fmChunks: fmChunks2 } = (init_slide_boundaries(), __toCommonJS(slide_boundaries_exports));
     var { elidePayloads, readStats } = require_payload_elision();
     var { restoreFindings } = require_elided_findings();
     var { imageLineRanges } = require_image_line_payloads();
@@ -40202,12 +40558,13 @@ var require_lint_core = __commonJS({
     }
     var { readDirectiveComment: readDirectiveComment2, readSettingEntries: readSettingEntries2, isLegacySetting: isLegacySetting2, commentBodies: commentBodies2 } = (init_comment_directive(), __toCommonJS(comment_directive_exports));
     var MARKS_TONE_VOCAB = { known: /* @__PURE__ */ new Set(["class"]) };
-    var { readRecord: readRecord2, isRecordOpener: isRecordOpener2 } = (init_meta_door(), __toCommonJS(meta_door_exports));
+    var { readRecord: readRecord2, isRecordOpener: isRecordOpener2, hasPaneMarker: hasPaneMarker2 } = (init_meta_door(), __toCommonJS(meta_door_exports));
     var { isLayoutWord: isLayoutWord2, LAYOUT_NAMES: LAYOUT_NAMES2 } = (init_layout_names(), __toCommonJS(layout_names_exports));
     var { termsIssues: termsIssues2, termEntries: termEntries2 } = (init_resolve_narration(), __toCommonJS(resolve_narration_exports));
     var { replaceClosedComments } = require_closed_comments();
-    var { splitPaneMarkdown, scanPanes, parseLayout, specOf, arrangePanes, paneBudgetLimit, classLayout, mayHavePanes, paneHeadText, paneInsights, headedBudget, chromeBudget, isPillLine, ownsHeadings, LABEL_SEP, RATIO_WORD_RE, LAYOUTS: PANE_LAYOUTS } = require_pane_spec();
+    var { splitPaneMarkdown: splitPaneMarkdown2, scanPanes, parseLayout, specOf, arrangePanes, paneBudgetLimit, classLayout, mayHavePanes: mayHavePanes2, paneHeadText, paneInsights, headedBudget, chromeBudget, isPillLine, ownsHeadings, LABEL_SEP, RATIO_WORD_RE, LAYOUTS: PANE_LAYOUTS } = require_pane_spec();
     var PANE_LINT = require_pane_lint_generated();
+    var { findTitleMissing, titleGuess } = require_slide_titles();
     var { slideShape, slotProblems, unpackContract, word: contractWord } = require_slot_contract();
     var ownersMemo = /* @__PURE__ */ new WeakMap();
     function variantOwners(table3) {
@@ -40475,8 +40832,9 @@ var require_lint_core = __commonJS({
     }
     var { sizeFor, SIZES } = require_sizes();
     function deckSizeName(source) {
-      const fm = source.match(/^---\r?\n[\s\S]*?\r?\n---/)?.[0];
-      if (!fm) return void 0;
+      const head = deckFrontMatter2(source);
+      if (!head) return void 0;
+      const fm = source.slice(0, head.end);
       const all = [...fm.matchAll(/^size[ \t]*:[ \t]*["']?([\w:/.-]+)/gm)];
       return all.length ? all[all.length - 1][1] : void 0;
     }
@@ -40506,9 +40864,10 @@ var require_lint_core = __commonJS({
     }
     var AUTOSPLIT_DIRECTIVE = /^\s*autosplit:\s*(\S+)\s*$/im;
     function findRetiredAutosplitDirective(source) {
-      const fmMatch = String(source || "").match(/^---\r?\n[\s\S]*?\r?\n---/);
-      if (!fmMatch) return [];
-      const hit = fmMatch[0].match(AUTOSPLIT_DIRECTIVE);
+      const text3 = String(source || "");
+      const head = deckFrontMatter2(text3);
+      if (!head) return [];
+      const hit = text3.slice(0, head.end).match(AUTOSPLIT_DIRECTIVE);
       if (!hit) return [];
       const off = /^(off|false|no)$/i.test(hit[1]);
       const paginates = deckFamily(source) !== "wide";
@@ -40533,9 +40892,9 @@ var require_lint_core = __commonJS({
     var RETIRED_SAY_MAP_KEY = /^(say|captions)[ \t]*:.*$/m;
     function commentKeyFindings(text3, make) {
       const out = [];
-      const fm = fmChunks(text3);
+      const fm = fmChunks2(text3);
       const seen = /* @__PURE__ */ new Map();
-      splitTopLevel(text3).forEach((chunk, idx) => {
+      splitTopLevel2(text3).forEach((chunk, idx) => {
         if (idx < fm) return;
         const masked = withoutCodeCommentMarkers(chunk);
         for (const c of new CommentScan(masked).all()) {
@@ -40608,7 +40967,7 @@ var require_lint_core = __commonJS({
     }
     function commentFix(source, finding, flags, rewrite) {
       const lines = source.split("\n");
-      const i3 = fixLineIndex(lines, separatorLines(lines), fmChunks(source), finding);
+      const i3 = fixLineIndex(lines, separatorLines(lines), fmChunks2(source), finding);
       if (i3 < 0) return null;
       let from = 0;
       for (let k = 0; k < i3; k++) from += lines[k].length + 1;
@@ -40678,10 +41037,10 @@ var require_lint_core = __commonJS({
     function findEmptySections(source) {
       const text3 = String(source || "");
       const out = [];
-      const fm = fmChunks(text3);
+      const fm = fmChunks2(text3);
       const directives = slideClassDirectives2(text3);
       let prevDivider = false;
-      splitTopLevel(text3).forEach((chunk, idx) => {
+      splitTopLevel2(text3).forEach((chunk, idx) => {
         if (idx < fm || !chunk.trim()) return;
         const tokens = (directives[idx]?.payload || "").split(/\s+/).filter(Boolean);
         const isDivider = tokens.includes("divider");
@@ -40703,8 +41062,8 @@ var require_lint_core = __commonJS({
     function findUnsupportedPaginateValues(source) {
       const text3 = String(source || "");
       const out = [];
-      const fm = fmChunks(text3);
-      splitTopLevel(text3).forEach((chunk, idx) => {
+      const fm = fmChunks2(text3);
+      splitTopLevel2(text3).forEach((chunk, idx) => {
         if (idx >= fm) return;
         const m = withoutCodeBlocks(chunk).match(PAGINATE_UNSUPPORTED_FM_RE);
         if (!m) return;
@@ -40728,12 +41087,12 @@ var require_lint_core = __commonJS({
     function findRetiredPaginateComments(source) {
       const text3 = String(source || "");
       const out = [];
-      const fm = fmChunks(text3);
+      const fm = fmChunks2(text3);
       const fmBlock = text3.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
       const deckOn = paginateOn2(fmBlock ? topLevelFrontMatterValue(fmBlock[1], "pagination") : "");
       const classes = slideClassDirectives2(text3);
       const deckTokens = fmBlock ? deckClassTokensFromFrontMatter(fmBlock[1]) : [];
-      splitTopLevel(text3).forEach((chunk, idx) => {
+      splitTopLevel2(text3).forEach((chunk, idx) => {
         if (idx < fm) return;
         const toks = [...deckTokens, ...(classes[idx]?.payload || "").split(/\s+/).filter(Boolean)];
         const shows = slidePaginates(toks, deckOn);
@@ -40795,7 +41154,7 @@ var require_lint_core = __commonJS({
       const out = [];
       const memo2 = metaScan(source);
       const lines = normalizeSource2(memo2.source).split("\n");
-      const fm = fmChunks(memo2.source);
+      const fm = fmChunks2(memo2.source);
       const readLines = /* @__PURE__ */ new Set();
       if (vocab?.names) metaComponents = vocab.names;
       memo2.scan.slides.forEach(({ comments }, idx) => {
@@ -40817,6 +41176,7 @@ var require_lint_core = __commonJS({
         const firstSet = /* @__PURE__ */ new Map();
         for (const c of comments) {
           if (c.kind !== "directive" || !c.record || c.key === "class" || c.folded || c.prefixed || c.nested) continue;
+          if (c.key === "title" && hasPaneMarker2(String(c.raw))) continue;
           const first = firstSet.get(c.key);
           if (first === void 0) firstSet.set(c.key, c.line);
           else if (first !== c.line) {
@@ -40987,8 +41347,8 @@ var require_lint_core = __commonJS({
     function findUnterminatedComment(source) {
       const findings = [];
       const text3 = String(source == null ? "" : source);
-      const fm = fmChunks(text3);
-      splitTopLevel(text3).forEach((chunk, idx) => {
+      const fm = fmChunks2(text3);
+      splitTopLevel2(text3).forEach((chunk, idx) => {
         const body = withoutCodeCommentMarkers(chunk);
         const at = firstUnterminatedComment(body);
         if (at < 0) return;
@@ -41944,7 +42304,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
         return out === source ? null : out;
       }
       const lines = source.split("\n");
-      let i3 = fixLineIndex(lines, separatorLines(lines), fmChunks(source), finding);
+      let i3 = fixLineIndex(lines, separatorLines(lines), fmChunks2(source), finding);
       if (i3 < 0 && !finding.replace) return null;
       let repl = i3 < 0 ? null : fixReplacement(finding, lines[i3]);
       const at = repl == null && finding.replace ? settingsBlockAt(source) : null;
@@ -41963,7 +42323,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       const folded = foldSettingsBlock(text3);
       if (folded !== text3) {
         const fl = folded.split("\n");
-        return fixLineIndex(fl, separatorLines(fl), fmChunks(folded), finding, fenced);
+        return fixLineIndex(fl, separatorLines(fl), fmChunks2(folded), finding, fenced);
       }
       const target = finding.line.trim();
       const targetChunk = finding.slide + fm - 1;
@@ -41995,7 +42355,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
     }
     function fixAllDetailed(source, vocab, pause, only) {
       const lint = Array.isArray(only) && only.length ? (t, v) => lintTextWith2(t, v).filter((f) => only.includes(f.rule)) : lintTextWith2;
-      return fixDriver()(String(source || ""), { vocab, lintTextWith: lint, applyFix, fixLineIndex, fmChunks, separatorLines, splitTopLevel, fencedLines }, pause);
+      return fixDriver()(String(source || ""), { vocab, lintTextWith: lint, applyFix, fixLineIndex, fmChunks: fmChunks2, separatorLines, splitTopLevel: splitTopLevel2, fencedLines, deckFrontMatter: deckFrontMatter2 }, pause);
     }
     var FIX_DRIVER_PATH = [".", "squadra", "bridge.js"].join("/");
     var NOTES_MIGRATE_PATH = [".", "notes-migrate.mjs"].join("/");
@@ -42076,21 +42436,17 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       }
       return bestD <= max ? best : null;
     }
-    var FRONT_MATTER2 = /^---\r?\n[\s\S]*?\r?\n---[ \t]*(\r?\n|$)/;
-    function fmChunks(source) {
-      return FRONT_MATTER2.test(String(source || "")) ? 2 : 0;
-    }
     function paneSplitLine(slide, source) {
-      if (!mayHavePanes(slide)) return -1;
-      const split = splitPaneMarkdown(slide, PANE_LINT.spec);
+      if (!mayHavePanes2(slide)) return -1;
+      const split = splitPaneMarkdown2(slide, PANE_LINT.spec);
       if (!split) return -1;
       if (deckFamily(source) !== "wide") return split.panes[1].line;
       const arranged = arrangePanes(PANE_LINT.spec, split.panes.map((p) => p.cls), split.layout);
       return arranged.as === "split" ? split.panes[1].line : -1;
     }
     function paneStarts(slide) {
-      if (!mayHavePanes(slide)) return [];
-      const split = splitPaneMarkdown(slide, PANE_LINT.spec);
+      if (!mayHavePanes2(slide)) return [];
+      const split = splitPaneMarkdown2(slide, PANE_LINT.spec);
       return split ? split.panes.map((p) => p.line) : [];
     }
     var layoutWords = (l) => `${l.direction === "stack" ? "rows" : "columns"}${l.a === 50 ? "" : ` ratio-${l.a}-${l.b}`}${l.rule ? "" : " no-spine"}`;
@@ -42130,8 +42486,8 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       const paneBudgets = has3(vocab.paneBudget) ? vocab.paneBudget : PANE_LINT.budget;
       const wide = deckFamily(source) === "wide";
       const findings = [];
-      const slides = splitTopLevel(source);
-      const fm = fmChunks(source);
+      const slides = splitTopLevel2(source);
+      const fm = fmChunks2(source);
       const deckClass = lastFrontMatterMatch((String(source).match(/^\uFEFF?---[ \t]*\r?\n([\s\S]*?)\r?\n---/) || [])[1] || "", /^class:[ \t]*(.+)$/m)?.[1] || "";
       const deckLayout = deckClass.split(/\s+/).find((w) => Object.hasOwn(PANE_LAYOUTS, w));
       if (deckLayout) {
@@ -42163,7 +42519,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
         }
       });
       slides.forEach((slide, idx) => {
-        if (runSlides.has(idx) || !mayHavePanes(slide)) return;
+        if (runSlides.has(idx) || !mayHavePanes2(slide)) return;
         const lines = slide.split(/\r?\n/);
         const at = { slide: idx - fm + 1 };
         const scan = scanPanes(slide, paneSpecs);
@@ -42357,10 +42713,10 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
         }
         const chrome = paneSlideChrome(lines, split);
         split.panes.forEach((p, i3) => {
-          const paneSpec = specOf(paneSpecs, p.cls);
+          const paneSpec2 = specOf(paneSpecs, p.cls);
           const line = paneLine(p);
           const budget = Object.hasOwn(paneBudgets, p.cls) ? paneBudgets[p.cls] : null;
-          const base = paneBudgetLimit(budget, paneSpec, arranged.layout, i3);
+          const base = paneBudgetLimit(budget, paneSpec2, arranged.layout, i3);
           if (!base) return;
           const head = split.layout.heads ? paneHeadText(p.markdown) : null;
           const titled = head && !p.mods?.includes("no-title");
@@ -42401,9 +42757,9 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       if (!mapVocab) return [];
       const findings = [];
       const norm = (s3) => String(s3).toLowerCase().replace(/[.’']/g, "").replace(/\s+/g, " ").trim();
-      const slides = splitTopLevel(source);
+      const slides = splitTopLevel2(source);
       const directives = slideClassDirectives2(source);
-      const fm = fmChunks(source);
+      const fm = fmChunks2(source);
       slides.forEach((slide, idx) => {
         const tokens = (directives[idx]?.payload || "").split(/\s+/).filter(Boolean);
         if (!tokens.includes("map")) return;
@@ -42452,9 +42808,9 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
     var TABLE_ROW = /^\s*\|/;
     function findTypedShapeGlyphs(source) {
       const findings = [];
-      const slides = splitTopLevel(source);
+      const slides = splitTopLevel2(source);
       const directives = slideClassDirectives2(source);
-      const fm = fmChunks(source);
+      const fm = fmChunks2(source);
       slides.forEach((slide, idx) => {
         const tokens = new Set((directives[idx]?.payload || "").split(/\s+/).filter(Boolean));
         const classToken = [...tokens][0] || null;
@@ -42542,8 +42898,8 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
     }
     function findUncoveredGlyphs(source) {
       const findings = [];
-      const fm = fmChunks(source);
-      splitTopLevel(source).forEach((chunk, idx) => {
+      const fm = fmChunks2(source);
+      splitTopLevel2(source).forEach((chunk, idx) => {
         const text3 = idx < fm ? (String(chunk).match(RENDERED_FM_LINE) || []).join("\n") : glyphScanSource(chunk);
         const cjk = /* @__PURE__ */ new Map();
         const letters = /* @__PURE__ */ new Map();
@@ -42711,9 +43067,9 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       const deckLiteral = inlineCode && inlineCode.trim().toLowerCase() === "literal" || deckClass.split(/\s+/).includes(INLINE_CODE_LITERAL_CLASS);
       if (deckLiteral) return [];
       const out = [];
-      const slides = splitTopLevel(source);
+      const slides = splitTopLevel2(source);
       const directives = slideClassDirectives2(source);
-      const fm = fmChunks(source);
+      const fm = fmChunks2(source);
       slides.forEach((slide, idx) => {
         const inFrontMatter = idx < fm;
         const tokens = (directives[idx]?.payload || "").split(/\s+/).filter(Boolean);
@@ -43085,7 +43441,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
     }
     function slideHasPicture(source, slide, words) {
       if (words.includes("image")) return true;
-      const chunk = normalizeSource2(splitTopLevel(source)[slide - 1 + fmChunks(source)] || "");
+      const chunk = normalizeSource2(splitTopLevel2(source)[slide - 1 + fmChunks2(source)] || "");
       if (chunk.includes("@image{")) return true;
       return chunk.split("\n").some((l) => l.trimStart().startsWith("![") && l.trimEnd().endsWith(")"));
     }
@@ -43120,7 +43476,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
     var MAX_PICTURE_LABELS = 5;
     function liftedAlone(source, slide, lineIdx, line) {
       if (!/^\s*`@(?:legend|callout)\{[^`]*\}`\s*$/.test(line)) return false;
-      const chunk = splitTopLevel(source)[slide - 1 + fmChunks(source)];
+      const chunk = splitTopLevel2(source)[slide - 1 + fmChunks2(source)];
       const lines = normalizeSource2(chunk || "").split("\n");
       return !lines[lineIdx - 1]?.trim() && !lines[lineIdx + 1]?.trim();
     }
@@ -43155,7 +43511,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
     }
     function slideMarkNames(source, slide, reader) {
       if (reader === "ep-curve") return null;
-      const text3 = splitTopLevel(source)[slide - 1 + fmChunks(source)];
+      const text3 = splitTopLevel2(source)[slide - 1 + fmChunks2(source)];
       if (!text3) return null;
       if (reader === "flowchart" || reader === "state-chart") {
         const body = text3.replace(/^[\s\S]*?\n##[^\n]*\n/, "");
@@ -43193,8 +43549,8 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       return legend.entries.filter((e) => e.for !== void 0 && !(typeof e.for === "object" && (e.for.row === void 0 || e.for.col === void 0))).filter((e) => !namesMark(e.for, names2)).map((e) => ({ ...at, message: `"${e.text}" is not drawn: \`${targetText(e.for)}\` names no mark. The marks are ${names2.join(", ")}.`, fix: "Name the mark by its label, `for=Q2`, or by its index counted from 0, `for=1`." }));
     }
     function slideTable(source, slide) {
-      const fm = fmChunks(source);
-      const text3 = splitTopLevel(source)[slide - 1 + fm];
+      const fm = fmChunks2(source);
+      const text3 = splitTopLevel2(source)[slide - 1 + fm];
       if (!text3) return null;
       const lines = text3.split("\n");
       const cells = (l) => l.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.replace(/`[^`]*`/g, "").trim());
@@ -43383,9 +43739,9 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       ].filter(Boolean);
       const venue = fmBlock ? venueClassFromFrontMatter(fmBlock[1]) : null;
       const findings = [];
-      const slides = splitTopLevel(source);
+      const slides = splitTopLevel2(source);
       const directives = slideClassDirectives2(source);
-      const fm = fmChunks(source);
+      const fm = fmChunks2(source);
       slides.forEach((slide, idx) => {
         if (idx < fm) return;
         const own2 = (directives[idx]?.payload || "").split(/\s+/).filter(Boolean);
@@ -43474,9 +43830,9 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       const venue = fmBlock ? venueClassFromFrontMatter(fmBlock[1]) : null;
       const wide = deckFamily(source) === "wide";
       const findings = [];
-      const slides = splitTopLevel(source);
+      const slides = splitTopLevel2(source);
       const directives = slideClassDirectives2(source);
-      const fm = fmChunks(source);
+      const fm = fmChunks2(source);
       const words = (t) => t.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
       slides.forEach((slide, idx) => {
         if (idx < fm) return;
@@ -43601,9 +43957,9 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       return Object.freeze({
         get slides() {
           if (!slides) {
-            const chunks = splitTopLevel(source);
+            const chunks = splitTopLevel2(source);
             const directives = slideClassDirectives2(source);
-            const fm = fmChunks(source);
+            const fm = fmChunks2(source);
             slides = Object.freeze(chunks.flatMap((chunk, idx) => {
               if (idx < fm) return [];
               const text3 = normalizeSource2(chunk);
@@ -43638,9 +43994,9 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       const deckTokens = fmBlock ? deckClassTokensFromFrontMatter(fmBlock[1]) : [];
       const deckTag = fmBlock ? cardTagClassesFromFrontMatter(fmBlock[1]) : [];
       const findings = [];
-      const slides = splitTopLevel(source);
+      const slides = splitTopLevel2(source);
       const directives = slideClassDirectives2(source);
-      const fm = fmChunks(source);
+      const fm = fmChunks2(source);
       slides.forEach((slide, idx) => {
         if (idx < fm) return;
         const own2 = (directives[idx]?.payload || "").split(/\s+/).filter(Boolean);
@@ -43708,9 +44064,9 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
     var GRAMMAR_OWNED_KEYS = /* @__PURE__ */ new Set(["flowchart", "state-chart"]);
     function findLabelSetIssues(source, vocab) {
       const findings = [];
-      const slides = splitTopLevel(source);
+      const slides = splitTopLevel2(source);
       const directives = slideClassDirectives2(source);
-      const fm = fmChunks(source);
+      const fm = fmChunks2(source);
       slides.forEach((slide, idx) => {
         const tokens = (directives[idx]?.payload || "").split(/\s+/).filter(Boolean);
         const component = tokens.find((t) => vocab?.names?.has(t)) || null;
@@ -43820,8 +44176,8 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       const splitSlot = new Set(SPLIT_SLOT_LAYOUTS);
       const numberSlot = new Set(NUMBER_SLOT_LAYOUTS);
       const isH2AnchoredSplit = (tokens) => tokens.includes("split-panel") && !tokens.includes("pullquote") || tokens.includes("split-compare");
-      const slides = splitTopLevel(source);
-      const fm = fmChunks(source);
+      const slides = splitTopLevel2(source);
+      const fm = fmChunks2(source);
       const family = deckFamily(source);
       const codeCanvas = (() => {
         const { width, height } = sizeFor(deckSizeName(source) || "hd");
@@ -44840,6 +45196,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       findings.push(...findLegacyTermKeys(source));
       findings.push(...findIgnoredTerms(source));
       findings.push(...findEmptySections(source));
+      findings.push(...findTitleMissing(source, { specs: PANE_LINT.spec, layoutOf: (idx) => (slideClassDirectives2(source)[idx]?.payload || "").split(/\s+/)[0] }));
       findings.push(...findRetiredFormKey(source));
       findings.push(...findRetiredFormTokens(source));
       findings.push(...findStrayOverflowMarker(source));
@@ -44907,7 +45264,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       if (!splitsOnHeadings(src)) return null;
       const lines = src.split("\n");
       const seps = separatorLines(lines);
-      const fm = fmChunks(src);
+      const fm = fmChunks2(src);
       const chunks = [];
       let start = 0;
       for (let i3 = 0; i3 <= lines.length; i3++) {
@@ -44916,7 +45273,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
           start = i3 + 1;
         }
       }
-      if (chunks.length !== splitTopLevel(src).length) return null;
+      if (chunks.length !== splitTopLevel2(src).length) return null;
       const map = [];
       const inserts = [];
       chunks.forEach(([a, b], idx) => {
@@ -44948,7 +45305,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       const fenced = fencedLines(source);
       if (!fenced.some(Boolean)) return findings;
       const seps = separatorLines(lines);
-      const fm = fmChunks(source);
+      const fm = fmChunks2(source);
       const open = lines.map(() => false);
       return findings.map((f) => {
         if (!f.autofixable || f.line == null) return f;
@@ -45102,7 +45459,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
           });
         }
       };
-      const split = mayHavePanes(slide) ? splitPaneMarkdown(slide, PANE_LINT.spec) : null;
+      const split = mayHavePanes2(slide) ? splitPaneMarkdown2(slide, PANE_LINT.spec) : null;
       if (split) for (const pane of split.panes) check(pane.markdown, [pane.cls, ...pane.mods || []]);
       else check(slide, tokens);
       return out;
@@ -45163,9 +45520,9 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
     }
     function findQuadrantAxisIssues(source) {
       const findings = [];
-      const slides = splitTopLevel(source);
+      const slides = splitTopLevel2(source);
       const directives = slideClassDirectives2(source);
-      const fm = fmChunks(source);
+      const fm = fmChunks2(source);
       slides.forEach((slide, idx) => {
         const tokens = (directives[idx]?.payload || "").split(/\s+/).filter(Boolean);
         if (!tokens.includes("quadrant") || tokens.includes("radar")) return;
@@ -45226,9 +45583,9 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
     }
     function classSlides(source, cls) {
       const directives = slideClassDirectives2(source);
-      const fm = fmChunks(source);
+      const fm = fmChunks2(source);
       const out = [];
-      splitTopLevel(source).forEach((slide, idx) => {
+      splitTopLevel2(source).forEach((slide, idx) => {
         if (!(directives[idx]?.payload || "").split(/\s+/).includes(cls)) return;
         out.push({ slideNo: Math.max(1, idx - fm + 1), lines: blankCommentSpans(stripFencedCode(slide)).split("\n") });
       });
@@ -45334,9 +45691,9 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
     }
     function findFlowchartIssues(source) {
       const findings = [];
-      const slides = splitTopLevel(source);
+      const slides = splitTopLevel2(source);
       const directives = slideClassDirectives2(source);
-      const fm = fmChunks(source);
+      const fm = fmChunks2(source);
       slides.forEach((slide, idx) => {
         const tokens = (directives[idx]?.payload || "").split(/\s+/).filter(Boolean);
         const chart = tokens.includes("flowchart") ? "flowchart" : tokens.includes("state-chart") ? "state-chart" : null;
@@ -45456,9 +45813,9 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
     var quoteLinesOf = (lines, map) => lines.slice(map[0], map[1]).filter((l) => /^\s*>/.test(l));
     function findChartListQuoteSplits(source) {
       const findings = [];
-      const slides = splitTopLevel(source);
+      const slides = splitTopLevel2(source);
       const directives = slideClassDirectives2(source);
-      const fm = fmChunks(source);
+      const fm = fmChunks2(source);
       slides.forEach((slide, idx) => {
         const scan = chartListScan(slide, directives[idx]);
         if (!scan) return;
@@ -45492,9 +45849,9 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
     }
     function findChartRowQuotes(source) {
       const findings = [];
-      const slides = splitTopLevel(source);
+      const slides = splitTopLevel2(source);
       const directives = slideClassDirectives2(source);
-      const fm = fmChunks(source);
+      const fm = fmChunks2(source);
       slides.forEach((slide, idx) => {
         const scan = chartListScan(slide, directives[idx]);
         if (!scan) return;
@@ -45552,9 +45909,9 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
     ]);
     function findChartMalformedValues(source) {
       const findings = [];
-      const slides = splitTopLevel(source);
+      const slides = splitTopLevel2(source);
       const directives = slideClassDirectives2(source);
-      const fm = fmChunks(source);
+      const fm = fmChunks2(source);
       slides.forEach((slide, idx) => {
         const words = (directives[idx]?.payload || "").split(/\s+/);
         const chart = words.find((t) => VALUE_CHARTS.includes(t));
@@ -45611,9 +45968,9 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
     function findChartUnescapedPipes(rawSource) {
       const source = String(rawSource).replace(/^\uFEFF/, "");
       const findings = [];
-      const slides = splitTopLevel(source);
+      const slides = splitTopLevel2(source);
       const directives = slideClassDirectives2(source);
-      const fm = fmChunks(source);
+      const fm = fmChunks2(source);
       slides.forEach((slide, idx) => {
         const words = (directives[idx]?.payload || "").split(/\s+/);
         const chart = CHART_ROWS.recordChart(words);
@@ -45649,9 +46006,9 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
     function findChartDescriptionPlace(rawSource) {
       const source = String(rawSource).replace(/^﻿/, "");
       const findings = [];
-      const slides = splitTopLevel(source);
+      const slides = splitTopLevel2(source);
       const directives = slideClassDirectives2(source);
-      const fm = fmChunks(source);
+      const fm = fmChunks2(source);
       const ITEM = /^(\s*)(?:[-*+]|\d+[.)])\s+/;
       const SPAN = /`(\{>(?:\\[\s\S]|[^}\\`])*\})`/g;
       slides.forEach((slide, idx) => {
@@ -45733,9 +46090,9 @@ ${item[1]}  > ${prose}` });
     function findChartSeriesNameDrift(rawSource) {
       const source = String(rawSource).replace(/^﻿/, "");
       const findings = [];
-      const slides = splitTopLevel(source);
+      const slides = splitTopLevel2(source);
       const directives = slideClassDirectives2(source);
-      const fm = fmChunks(source);
+      const fm = fmChunks2(source);
       const ITEM = /^(\s*)(?:[-*+]|\d+[.)])\s+(.*)$/;
       const FENCE = /^\s*(`{3,}|~{3,})/;
       slides.forEach((slide, idx) => {
@@ -45843,9 +46200,9 @@ ${item[1]}  > ${prose}` });
     function findChartRowRecords(rawSource) {
       const source = String(rawSource).replace(/^\uFEFF/, "");
       const findings = [];
-      const slides = splitTopLevel(source);
+      const slides = splitTopLevel2(source);
       const directives = slideClassDirectives2(source);
-      const fm = fmChunks(source);
+      const fm = fmChunks2(source);
       slides.forEach((slide, idx) => {
         const words = (directives[idx]?.payload || "").split(/\s+/);
         const chart = CHART_ROWS.recordChart(words);
@@ -46013,9 +46370,9 @@ ${item[1]}  > ${prose}` });
     }
     function findHubSpokeIssues(source) {
       const findings = [];
-      const slides = splitTopLevel(source);
+      const slides = splitTopLevel2(source);
       const directives = slideClassDirectives2(source);
-      const fm = fmChunks(source);
+      const fm = fmChunks2(source);
       const fmBlock = source.match(/^---\r?\n([\s\S]*?)\r?\n---/);
       const deckTokens = [
         ...drawingClassesFromSource(source).split(/\s+/),
@@ -46047,9 +46404,9 @@ ${item[1]}  > ${prose}` });
     }
     function findJourneyActorShortcuts(source) {
       const findings = [];
-      const slides = splitTopLevel(source);
+      const slides = splitTopLevel2(source);
       const directives = slideClassDirectives2(source);
-      const fm = fmChunks(source);
+      const fm = fmChunks2(source);
       slides.forEach((slide, idx) => {
         if (!(directives[idx]?.payload || "").split(/\s+/).filter(Boolean).includes("journey")) return;
         let fence3 = null;
@@ -46079,9 +46436,9 @@ ${item[1]}  > ${prose}` });
     }
     function findGanttIssues(source) {
       const findings = [];
-      const slides = splitTopLevel(source);
+      const slides = splitTopLevel2(source);
       const directives = slideClassDirectives2(source);
-      const fm = fmChunks(source);
+      const fm = fmChunks2(source);
       slides.forEach((slide, idx) => {
         const dir = directives[idx];
         if (!(dir?.payload || "").split(/\s+/).filter(Boolean).includes("gantt")) return;
@@ -46257,7 +46614,7 @@ ${item[1]}  > ${prose}` });
       if (!text3.includes("![")) return [];
       const lines = text3.split("\n");
       const seps = separatorLines(lines);
-      const fm = fmChunks(text3);
+      const fm = fmChunks2(text3);
       const chunkOf = new Int32Array(lines.length);
       const chunkStart = [0];
       for (let i3 = 0, c = 0; i3 < lines.length; i3++) {
@@ -46334,7 +46691,7 @@ ${item[1]}  > ${prose}` });
       const { scanHtml, cssRefSpans, decodeEntities, fenceRemoteRefs, refreshTarget } = WEB_READERS;
       const lines = text3.split("\n");
       const seps = separatorLines(lines);
-      const fm = fmChunks(text3);
+      const fm = fmChunks2(text3);
       const chunkOf = new Int32Array(lines.length);
       const chunkStart = [0];
       for (let i3 = 0, c = 0; i3 < lines.length; i3++) {
@@ -46503,8 +46860,8 @@ ${item[1]}  > ${prose}` });
     }
     function findLatticeplotFences(source) {
       const findings = [];
-      const fm = fmChunks(source);
-      splitTopLevel(source).forEach((slide, idx) => {
+      const fm = fmChunks2(source);
+      splitTopLevel2(source).forEach((slide, idx) => {
         let open = null;
         for (const raw of slide.split("\n")) {
           const line = raw.endsWith("\r") ? raw.slice(0, -1) : raw;
@@ -46537,8 +46894,8 @@ ${item[1]}  > ${prose}` });
     }
     function findShellFenceTags(source) {
       const findings = [];
-      const slides = splitTopLevel(source);
-      const fm = fmChunks(source);
+      const slides = splitTopLevel2(source);
+      const fm = fmChunks2(source);
       slides.forEach((slide, idx) => {
         for (const fence3 of shellFenceFindings(slide)) {
           findings.push({
@@ -46573,8 +46930,8 @@ ${item[1]}  > ${prose}` });
     }
     function findCodeRecords(source) {
       const findings = [];
-      const slides = splitTopLevel(source);
-      const fm = fmChunks(source);
+      const slides = splitTopLevel2(source);
+      const fm = fmChunks2(source);
       const lineCount = (f) => f.body.split("\n").length;
       slides.forEach((slide, idx) => {
         const slideNo = idx - fm + 1;
@@ -46681,8 +47038,8 @@ ${item[1]}  > ${prose}` });
     var AGENDA_MIN_SECTIONS = 2;
     function agendaLintPlan(source) {
       const src = String(source || "");
-      const chunks = splitTopLevel(src);
-      const fm = fmChunks(src);
+      const chunks = splitTopLevel2(src);
+      const fm = fmChunks2(src);
       const { slides } = scanMetaSource2(src);
       const out = [];
       let sections = 0;
@@ -46784,7 +47141,7 @@ ${item[1]}  > ${prose}` });
         });
       }
       const { slides } = scanMetaSource2(source);
-      const fmCount = fmChunks(source);
+      const fmCount = fmChunks2(source);
       slides.forEach(({ resolved }, idx) => {
         const cls = resolved.get("class");
         if (!cls || idx < fmCount) return;
@@ -46832,8 +47189,8 @@ ${item[1]}  > ${prose}` });
       const names2 = new Set(deckPluginList2(source).filter((n3) => Object.hasOwn(owned, n3)).map((n3) => owned[n3]));
       if (!names2.size) return [];
       const findings = [];
-      const slides = splitTopLevel(source);
-      const fm = fmChunks(source);
+      const slides = splitTopLevel2(source);
+      const fm = fmChunks2(source);
       slides.forEach((slide, idx) => {
         for (const fence3 of scanFences(slide)) {
           if (!names2.has(fence3.lang)) continue;
@@ -47388,13 +47745,13 @@ ${item[1]}  > ${prose}` });
       const fm = String(source || "").match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
       if (!fm) return [];
       const lines = fm[1].split(/\r?\n/);
-      const clean = (raw) => raw.replace(/(^|[ \t])#.*$/, "").trim().replace(/^["']|["']$/g, "");
+      const clean2 = (raw) => raw.replace(/(^|[ \t])#.*$/, "").trim().replace(/^["']|["']$/g, "");
       const retired = [];
       const target = {};
       for (const line of lines) {
         const m = line.match(/^([a-z-]+) *:(.*)$/);
         if (!m) continue;
-        if (Object.hasOwn(RETIRED_SPECTRUM_KEYS2, m[1])) retired.push({ line, key: m[1], raw: clean(m[2]).toLowerCase() });
+        if (Object.hasOwn(RETIRED_SPECTRUM_KEYS2, m[1])) retired.push({ line, key: m[1], raw: clean2(m[2]).toLowerCase() });
         else if (Object.hasOwn(axesByKey, m[1])) target[m[1]] = line;
       }
       const out = [];
@@ -47405,7 +47762,7 @@ ${item[1]}  > ${prose}` });
         const renames = RETIRED_SPECTRUM_VALUES2.spectrum || {};
         const styleOf = (value2) => String(value2 || "").toLowerCase().split(/[\s,[\]]+/).map((w) => Object.hasOwn(renames, w) ? renames[w] : w).find((w) => styles.includes(w));
         const preset = topLevelFrontMatterValue(fm[1], "preset");
-        const word = styleOf(target.spectrum ? clean(target.spectrum.replace(/^[^:]*:/, "")) : "") || (preset ? styleOf(presetValue(preset, "spectrum")) : "");
+        const word = styleOf(target.spectrum ? clean2(target.spectrum.replace(/^[^:]*:/, "")) : "") || (preset ? styleOf(presetValue(preset, "spectrum")) : "");
         return word && word !== "off" ? word : "rainbow";
       })();
       for (const key of Object.keys(axesByKey)) {
@@ -47414,7 +47771,7 @@ ${item[1]}  > ${prose}` });
         const renames = RETIRED_SPECTRUM_VALUES2[key] || {};
         const have = {};
         let renamedWord = "";
-        for (const w0 of (line ? clean(line.replace(/^[^:]*:/, "")) : "").toLowerCase().split(/[\s,[\]]+/).filter(Boolean)) {
+        for (const w0 of (line ? clean2(line.replace(/^[^:]*:/, "")) : "").toLowerCase().split(/[\s,[\]]+/).filter(Boolean)) {
           const w = Object.hasOwn(renames, w0) ? renames[w0] : w0;
           if (w !== w0) renamedWord = w0;
           const axis = Object.keys(axes).find((k) => axes[k].includes(w));
@@ -47514,9 +47871,9 @@ ${item[1]}  > ${prose}` });
     function findSpotScale(source) {
       const fmBlock = source.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
       const deck = new Set(fmBlock ? [...deckClassTokensFromFrontMatter(fmBlock[1]), venueClassFromFrontMatter(fmBlock[1])].filter(Boolean) : []);
-      const slides = splitTopLevel(source);
+      const slides = splitTopLevel2(source);
       const directives = slideClassDirectives2(source);
-      const fm = fmChunks(source);
+      const fm = fmChunks2(source);
       const findings = [];
       slides.forEach((_, idx) => {
         const own2 = (directives[idx]?.payload || "").split(/\s+/).filter((t) => FONT_SCALE_KEYS[t] && !deck.has(t));
@@ -48473,7 +48830,7 @@ ${item[1]}  > ${prose}` });
         p += lines[i3].length + 1;
       }
       const seps = separatorLines(lines);
-      const fm = css ? 0 : fmChunks(text3);
+      const fm = css ? 0 : fmChunks2(text3);
       const where = [];
       for (let i3 = 0, chunk = 0, inChunk = 0; i3 < lines.length; i3++) {
         if (seps.has(i3)) {
@@ -48566,8 +48923,8 @@ ${item[1]}  > ${prose}` });
           });
         }
       }
-      const slides = splitTopLevel(src);
-      const fm = fmChunks(src);
+      const slides = splitTopLevel2(src);
+      const fm = fmChunks2(src);
       slides.forEach((_slide, idx) => {
         for (const c of slideMetaComments(src, idx)) {
           if (c.kind !== "directive" || c.key !== "class") continue;
@@ -48649,8 +49006,8 @@ ${item[1]}  > ${prose}` });
     function findAuthorScriptDefers(source) {
       const text3 = String(source || "");
       const findings = [];
-      const fm = fmChunks(text3);
-      splitTopLevel(text3).forEach((chunk, idx) => {
+      const fm = fmChunks2(text3);
+      splitTopLevel2(text3).forEach((chunk, idx) => {
         const body = replaceClosedComments(withoutCodeBlocks(chunk), () => " ");
         AUTHOR_SCRIPT_OPEN_RE.lastIndex = 0;
         for (let m = AUTHOR_SCRIPT_OPEN_RE.exec(body); m; m = AUTHOR_SCRIPT_OPEN_RE.exec(body)) {
@@ -48947,7 +49304,7 @@ ${strip(lines[c])}`;
       findStrayBracketAfterQuote,
       findLiteralSparks,
       findLiteralPills,
-      fmChunks,
+      fmChunks: fmChunks2,
       blankHiddenComments,
       linesWithoutInlineMarkdown,
       findLiteralPluginKinds,
@@ -48972,6 +49329,11 @@ ${strip(lines[c])}`;
       findRetiredTokens,
       findUnsupportedPaginateValues,
       findEmptySections,
+      findTitleMissing,
+      titleGuess,
+      /** The pane catalog the lint reads, for the writer a confirmed title goes through (docs/src/components/studio/slide-title-edit.mjs,
+       *  which the Studio loads on Done rather than carrying it in the lint core). */
+      PANE_SPEC: PANE_LINT.spec,
       findMetaCommentIssues,
       findUnknownFinish,
       findUnknownPace,

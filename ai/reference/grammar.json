@@ -598,7 +598,7 @@
       "classToken": "big-number",
       "bucket": "statement",
       "substance": "prose",
-      "skeleton": "<!-- @meta{big-number} -->\n\n`Optional eyebrow`\n\n- 92%\n  - of the audience remembers a single number from a deck.\n",
+      "skeleton": "<!-- @meta{big-number, title=The number that matters} -->\n\n`Optional eyebrow`\n\n- 92%\n  - of the audience remembers a single number from a deck.\n",
       "slots": {
         "eyebrow": {
           "selector": "p > code",
@@ -7010,7 +7010,7 @@
       "classToken": "quote",
       "bucket": "statement",
       "substance": "prose",
-      "skeleton": "<!-- @meta{quote} -->\n\n> The quoted sentence sits here, kept short enough to read in one breath.\n\n— Person, Role\n",
+      "skeleton": "<!-- @meta{quote, title=Customer voice} -->\n\n> The quoted sentence sits here, kept short enough to read in one breath.\n\n— Person, Role\n",
       "slots": {
         "quotation": {
           "selector": "blockquote > p",

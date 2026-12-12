@@ -24,7 +24,7 @@ you never have to chase a link mid-task. Each opens with front matter (`name`,
 | Use when editing or restructuring a deck that already exists: find its argument, reorder, split or merge slides, keep the author's voice and change only what was asked. (≈3.4k tokens) | [`edit-deck.md`](./edit-deck.md) |
 | Use when a deck's numbers, names, dates and claims must hold up in the room: list every checkable claim, check each against its source, and mark it confirmed, wrong or unverifiable. (≈1.4k tokens) | [`fact-check.md`](./fact-check.md) |
 | Use when creating or choosing a finish: backdrop — the layered, palette-blind atmosphere painted behind slide content. (≈4.0k tokens) | [`finish.md`](./finish.md) |
-| Use when turning lint, Coach or overflow findings into fixes: reading `lattice lint` output, the common rule ids and their fixes, and fitting a slide without shrinking type. (≈3.8k tokens) | [`fix-findings.md`](./fix-findings.md) |
+| Use when turning lint, Coach or overflow findings into fixes: reading `lattice lint` output, the common rule ids and their fixes, and fitting a slide without shrinking type. (≈3.9k tokens) | [`fix-findings.md`](./fix-findings.md) |
 | Use when bringing outside content into Lattice: pasted Markdown, a Marp deck, a PowerPoint or PDF, then cleaning the result into the house deck shape. (≈3.7k tokens) | [`import.md`](./import.md) |
 | Use when defining a reader lens (Lente): an approved subset of a deck's slides, projected for another audience without editing it. (≈4.9k tokens) | [`lens.md`](./lens.md) |
 | Use when a slide carries math: inline $x$ or a display equation, the math layout and its variants, legends for symbols, and when prose beats an equation. (≈2.8k tokens) | [`math.md`](./math.md) |

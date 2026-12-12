@@ -116,7 +116,7 @@ Fourteen months blended, against a nine-month plan.
 - `number`: First list item: the giant number.
 - `caption` (optional): One-line caption below the number (nested bullet).
 ````
-<!-- @meta{big-number} -->
+<!-- @meta{big-number, title=The number that matters} -->
 
 `Optional eyebrow`
 
@@ -167,7 +167,7 @@ Variants: bare (add to `class=`, e.g. `@meta{quote, class=bare}`).
 - `quotation`: The quoted text.
 - `attribution` (optional): Attribution line below the quote.
 ````
-<!-- @meta{quote} -->
+<!-- @meta{quote, title=Customer voice} -->
 
 > The quoted sentence sits here, kept short enough to read in one breath.
 

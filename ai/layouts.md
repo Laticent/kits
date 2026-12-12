@@ -425,7 +425,7 @@ The explanatory paragraph that develops the heading goes here. Keep the slide un
 ### big-number
 
 ```
-<!-- @meta{big-number} -->
+<!-- @meta{big-number, title=The number that matters} -->
 
 `Optional eyebrow`
 
@@ -436,7 +436,7 @@ The explanatory paragraph that develops the heading goes here. Keep the slide un
 ### quote
 
 ```
-<!-- @meta{quote} -->
+<!-- @meta{quote, title=Customer voice} -->
 
 > The quoted sentence sits here, kept short enough to read in one breath.
 
