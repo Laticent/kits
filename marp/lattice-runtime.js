@@ -2672,7 +2672,7 @@
       var T102 = new Uint8Array([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]);
       var R03 = /[\u0000-\u0008\u000e-\u001f\u0021-\u009f\u00a1-\u167f\u1681-\u1fff\u200b-\u2027\u202a-\u202e\u2030-\u205e\u2060-\u2fff\u3001-\ufefe\uff00-\uffff]/g;
       var R13 = /[\u000a\u000d\u2028-\u2029]/g;
-      var R2 = /[^\s\S]/g;
+      var R22 = /[^\s\S]/g;
       var KINDS3 = ["mark", "rest", "tag", "item", "open", "shut", "rb"];
       var s3 = "";
       var n3 = 0;
@@ -3177,8 +3177,8 @@
                   c22++;
                 }
               } else {
-                R2.lastIndex = c22;
-                c22 = R2.test(c24) ? R2.lastIndex - 1 : c23;
+                R22.lastIndex = c22;
+                c22 = R22.test(c24) ? R22.lastIndex - 1 : c23;
               }
             }
             i3 = c22;
@@ -9595,7 +9595,9 @@ ${decodeNumericRefs(text2)}` : text2;
         // A CALLOUT ON A PICTURE (engineering/decisions/2026-12-09-image-callouts.md § 3). Its own slot, not
         // `legend-entry`'s: a picture's target is a spot (`for=C3`, `x=62, y=38`), and those words must stay
         // errors on a chart. `x=` and `y=` are text because a region is a range (`x=48-99`); Cartiglio reads
-        // them (lib/core/picture-callouts.js). `spotlight` and `snap` are bare flags.
+        // them (lib/core/picture-callouts.js). `spotlight` and `snap` are bare flags. `mark=`, `opacity=`, `color=`,
+        // `weight=` and `label=` are text too, so a word outside their sets reads, and lint names it rather than dropping
+        // the callout.
         "picture-callout": {
           label: "a callout on a picture",
           positional: [{ name: "text", type: "text" }],
@@ -9605,7 +9607,12 @@ ${decodeNumericRefs(text2)}` : text2;
             x: { type: "text", named: true },
             y: { type: "text", named: true },
             spotlight: { type: "flag", word: "spotlight" },
-            snap: { type: "flag", word: "snap" }
+            snap: { type: "flag", word: "snap" },
+            mark: { type: "text", named: true },
+            opacity: { type: "text", named: true },
+            color: { type: "text", named: true },
+            weight: { type: "text", named: true },
+            label: { type: "text", named: true }
           }
         },
         "legend-keyed": {
@@ -12815,7 +12822,7 @@ ${decodeNumericRefs(text2)}` : text2;
         const T122 = new Uint8Array([1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1]);
         const R03 = /[\u2028-\u2029]/g;
         const R13 = /[^\s\S]/g;
-        const R2 = /[\u0000-\u0008\u000a-\u001f\u0021-\uffff]/g;
+        const R22 = /[\u0000-\u0008\u000a-\u001f\u0021-\uffff]/g;
         const KINDS3 = ["indent", "name", "wide", "gap", "colon", "lead", "ind", "comment", "junk"];
         let s3 = "";
         let n3 = 0;
@@ -13146,8 +13153,8 @@ ${decodeNumericRefs(text2)}` : text2;
                   c46++;
                 }
               } else {
-                R2.lastIndex = c46;
-                c46 = R2.test(c48) ? R2.lastIndex - 1 : c47;
+                R22.lastIndex = c46;
+                c46 = R22.test(c48) ? R22.lastIndex - 1 : c47;
               }
             }
             i3 = c46;
@@ -13174,8 +13181,8 @@ ${decodeNumericRefs(text2)}` : text2;
                   c52++;
                 }
               } else {
-                R2.lastIndex = c52;
-                c52 = R2.test(c54) ? R2.lastIndex - 1 : c53;
+                R22.lastIndex = c52;
+                c52 = R22.test(c54) ? R22.lastIndex - 1 : c53;
               }
             }
             i3 = c52;
@@ -16909,9 +16916,9 @@ ${text2}`;
         const hair = fit.hair?.[t.hair];
         const top3 = Math.min(face.top, hair ? hair.top : face.top) - fit.margin.top;
         const half = Math.max(face.half, hair ? hair.half : face.half) + fit.margin.side;
-        const clamp = (v) => Math.min(1.6, Math.max(0.3, v));
-        const sy = clamp((fit.anchor - top3) / (fit.anchor - hat.top));
-        const sx = clamp(half / hat.half);
+        const clamp2 = (v) => Math.min(1.6, Math.max(0.3, v));
+        const sy = clamp2((fit.anchor - top3) / (fit.anchor - hat.top));
+        const sx = clamp2(half / hat.half);
         const r = (v) => +v.toFixed(3);
         return `matrix(${r(sx)} 0 0 ${r(sy)} ${r(50 * (1 - sx))} ${r(fit.anchor * (1 - sy))})`;
       }
@@ -23682,7 +23689,7 @@ ${cr}` : "";
         const lanesTop = axisRuleY + 4;
         let lanesSvg = '<g class="gantt-lanes">';
         let barsSvg = "";
-        const clamp = (v) => Math.max(0, Math.min(100, v));
+        const clamp2 = (v) => Math.max(0, Math.min(100, v));
         const gut = ganttGutter(G);
         const laid = lanes.map((lane) => lane.tasks.map((t) => {
           const valid = t.pts.length && !t.pts.some((p) => !p);
@@ -23692,7 +23699,7 @@ ${cr}` : "";
             return { t, label, kind: "unscaled", x0: plotX0, x1: plotX1, left: plotX0, right: plotX1 };
           }
           if (isMilestone) {
-            const x = xOfPct(clamp(pct(ganttPointSpan(t.pts[0], mode, baseYear)[0])));
+            const x = xOfPct(clamp2(pct(ganttPointSpan(t.pts[0], mode, baseYear)[0])));
             const r = G.barH * 0.42;
             const wide = measureLabel(label, { width: 1e4, fontSize: G.fsBar, maxLines: 1 }).lines[0].length * G.fsBar * GANTT_FIT_ADVANCE;
             return {
@@ -23708,8 +23715,8 @@ ${cr}` : "";
               right: x + r + G.fsBar * 0.35 + wide
             };
           }
-          const p0 = clamp(pct(ganttPointSpan(t.pts[0], mode, baseYear)[0]));
-          const p1 = clamp(pct(ganttPointSpan(t.pts[1], mode, baseYear)[1]));
+          const p0 = clamp2(pct(ganttPointSpan(t.pts[0], mode, baseYear)[0]));
+          const p1 = clamp2(pct(ganttPointSpan(t.pts[1], mode, baseYear)[1]));
           const x0 = xOfPct(p0) + gut;
           const x1 = Math.max(x0 + 2, xOfPct(p1) - gut);
           const est = label.length * G.fsBar * GANTT_FIT_ADVANCE;
@@ -33657,7 +33664,7 @@ ${html.slice(h)}`;
           labels[i3].dy = shifts[k];
         });
         const LABEL_INSET = 1.5;
-        const clamp = () => {
+        const clamp2 = () => {
           for (const l of labels) {
             const top3 = l.top + l.dy;
             const bottom = l.bottom + l.dy;
@@ -33665,7 +33672,7 @@ ${html.slice(h)}`;
             else if (bottom > view.h - LABEL_INSET) l.dy -= bottom - (view.h - LABEL_INSET);
           }
         };
-        clamp();
+        clamp2();
         const MIN_GAP = 1.2;
         for (const side of [0, 1]) {
           const mine = labels.filter((l) => l.side === side).sort((a, b) => a.anchorY - b.anchorY);
@@ -33703,7 +33710,7 @@ ${html.slice(h)}`;
             });
           }
         }
-        clamp();
+        clamp2();
         const leaders2 = labels.filter((l) => Math.abs(l.dy) >= 1).map((l) => `<line class="slope-leader" x1="${cart.round2(l.stem)}" y1="${cart.round2(l.anchorY)}" x2="${cart.round2(l.inner)}" y2="${cart.round2(l.anchorY + l.dy)}"/>`).join("");
         const body = labels.map((l) => l.dy ? `<g transform="translate(0 ${cart.round2(l.dy)})">${l.svg}</g>` : l.svg).join("");
         return leaders2 + marks.join("") + heads.join("") + interiorSvg + body;
@@ -35162,13 +35169,13 @@ ${html.slice(h)}`;
         const top3 = Math.max(...layers.map((l) => l.top));
         const fmt = cart.markFormatter({ ticks: [top3], step: top3 / 10, affix });
         const noteOf = (l) => l.retention ? l.limitRaw : `${l.limitRaw} xs ${l.attachRaw}`;
-        const clamp = (v, { min, max }) => Math.min(max, Math.max(min, v));
+        const clamp2 = (v, { min, max }) => Math.min(max, Math.max(min, v));
         const edgeVals = [...new Set(layers.flatMap((l) => [l.attach, l.top]).filter((v) => v > 0))];
-        const edgeW0 = clamp(Math.max(...edgeVals.map((v) => fmt(v).length)) * FS.edge * ADVANCE + 8, EDGE_W);
+        const edgeW0 = clamp2(Math.max(...edgeVals.map((v) => fmt(v).length)) * FS.edge * ADVANCE + 8, EDGE_W);
         const stackW = view.w - edgeW0 - 2;
         const stackedHeadH = layers.every((l) => (l.label.length * FS.name + noteOf(l).length * FS.note) * ADVANCE + 6 <= stackW) ? FS.name * 1.5 : FS.name * 1.4 + FS.note * 1.3;
         const stacked = cart.fluidNarrow(ctx.paneView) && (view.h - 2 * PAD_Y - (n3 - 1) * GAP2 - n3 * stackedHeadH) / n3 >= FS.share * 1.6;
-        const nameW = stacked ? 0 : clamp(Math.max(...layers.map((l) => Math.max(
+        const nameW = stacked ? 0 : clamp2(Math.max(...layers.map((l) => Math.max(
           noteOf(l).length * FS.note,
           l.label.length * FS.name
         ) * ADVANCE)) + 6, NAME_W);
@@ -38186,7 +38193,7 @@ ${css.slice(end)}`;
       var T26 = new Uint8Array([1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1]);
       var R03 = /[\u0000-\u002f\u003a-\uffff]/g;
       var R13 = /[\u0022-\u0023\u0027-\u0029\u002d\u002f-\u0039\u003c\u0040-\u005d\u005f\u0061-\u007b\u007d\u0080-\uffff]/g;
-      var R2 = /[\u0000-\u0008\u000b\u000e-\u001f\u0021-\uffff]/g;
+      var R22 = /[\u0000-\u0008\u000b\u000e-\u001f\u0021-\uffff]/g;
       var R3 = /[\u0009-\u000a\u000c-\u000d\u0020\u0022-\u0023\u0027-\u0029\u002c-\u002d\u002f-\u003c\u0040-\u005d\u005f\u0061-\u007b\u007d\u0080-\uffff]/g;
       var KINDS3 = ["str", "url", "at", "open", "close", "body", "rparen", "unq", "cmt", "ws", "hash", "ident", "semi", "colon", "comma"];
       var s3 = "";
@@ -38578,8 +38585,8 @@ ${css.slice(end)}`;
                   c90++;
                 }
               } else {
-                R2.lastIndex = c90;
-                c90 = R2.test(c92) ? R2.lastIndex - 1 : c91;
+                R22.lastIndex = c90;
+                c90 = R22.test(c92) ? R22.lastIndex - 1 : c91;
               }
             }
             i3 = c90;
@@ -38613,8 +38620,8 @@ ${css.slice(end)}`;
                       c98++;
                     }
                   } else {
-                    R2.lastIndex = c98;
-                    c98 = R2.test(c100) ? R2.lastIndex - 1 : c99;
+                    R22.lastIndex = c98;
+                    c98 = R22.test(c100) ? R22.lastIndex - 1 : c99;
                   }
                 }
                 i3 = c98;
@@ -38767,8 +38774,8 @@ ${css.slice(end)}`;
                       c149++;
                     }
                   } else {
-                    R2.lastIndex = c149;
-                    c149 = R2.test(c151) ? R2.lastIndex - 1 : c150;
+                    R22.lastIndex = c149;
+                    c149 = R22.test(c151) ? R22.lastIndex - 1 : c150;
                   }
                 }
                 i3 = c149;
@@ -46544,12 +46551,12 @@ ${css.slice(end)}`;
     const frame = { x: pad.left, y: pad.top, w: iw, h: choice.height * iw };
     const placed = choice.rects.map((r) => ({ x: pad.left + r.x * iw, y: pad.top + r.y * iw, w: r.w * iw, h: r.h * iw }));
     const areas = choice.rects.map((r) => r.w * r.h);
-    const inked = areas.reduce((s3, a) => s3 + a, 0);
+    const inked2 = areas.reduce((s3, a) => s3 + a, 0);
     return {
       ok: true,
       rects: choice.rects,
       aspect: 1 / choice.height,
-      empty: 1 - inked / choice.height,
+      empty: 1 - inked2 / choice.height,
       crop: 0,
       ratio: Math.min(...areas) / Math.max(...areas),
       score: 0,
@@ -48849,18 +48856,26 @@ ${css.slice(end)}`;
   var dist_exports3 = {};
   __export(dist_exports3, {
     CARTIGLIO_CSS: () => CARTIGLIO_CSS,
+    FLAT: () => FLAT,
     GRID: () => GRID,
+    MARK_STYLES: () => MARK_STYLES,
     MAX_DRAWN_LABELS: () => MAX_DRAWN_LABELS,
     MAX_LEADER_RUN: () => MAX_LEADER_RUN,
+    MIN_OPACITY: () => MIN_OPACITY,
     NAMED_POINTS: () => NAMED_POINTS,
     POINT_CLEARANCE: () => POINT_CLEARANCE,
     RING_SAMPLE: () => RING_SAMPLE,
+    TEXTURE_MAX: () => TEXTURE_MAX,
     boundsOf: () => boundsOf,
+    busyness: () => busyness,
     cellName: () => cellName,
     contrast: () => contrast2,
+    crosses: () => crosses,
+    edgeNearest: () => edgeNearest,
     gridSvg: () => gridSvg,
     layout: () => layout2,
     lumaOf: () => lumaOf,
+    markBounds: () => markBounds,
     overlaySvg: () => overlaySvg,
     pickInk: () => pickInk,
     pickStyle: () => pickStyle,
@@ -48871,7 +48886,9 @@ ${css.slice(end)}`;
     sampler: () => sampler,
     snap: () => snap,
     steer: () => steer,
+    textureOf: () => textureOf,
     toBox: () => toBox,
+    toneOf: () => toneOf,
     visibility: () => visibility
   });
   function readCell(word) {
@@ -49088,6 +49105,56 @@ ${css.slice(end)}`;
     const right = sample(x1 - bx, y0, x1, y1) * (y1 - y0);
     return (top3 + bottom + left + right) / (2 * (x1 - x0) + 2 * (y1 - y0));
   }
+  function textureOf(luma, cols = 32) {
+    const { w, h, data } = luma;
+    const c = Math.max(1, Math.min(cols, w, TEXTURE_MAX));
+    const rows = Math.max(1, Math.min(h, TEXTURE_MAX, Math.round(c * h / w)));
+    const cells = [];
+    for (let r = 0; r < rows; r++) {
+      const y0 = Math.floor(r * h / rows);
+      const y1 = Math.max(y0 + 1, Math.floor((r + 1) * h / rows));
+      for (let k = 0; k < c; k++) {
+        const x0 = Math.floor(k * w / c);
+        const x1 = Math.max(x0 + 1, Math.floor((k + 1) * w / c));
+        let s3 = 0;
+        let s22 = 0;
+        let n3 = 0;
+        for (let y = y0; y < y1; y++) {
+          for (let x = x0; x < x1; x++) {
+            const v = Math.sqrt(data[y * w + x]);
+            s3 += v;
+            s22 += v * v;
+            n3++;
+          }
+        }
+        const sd = Math.sqrt(Math.max(0, s22 / n3 - (s3 / n3) ** 2));
+        cells.push(Math.min(9, Math.round(sd * 30)));
+      }
+    }
+    return { cols: c, rows, cells };
+  }
+  function weightOf(v) {
+    return typeof v === "number" && Number.isFinite(v) ? Math.min(2, Math.max(0.5, v)) : 1;
+  }
+  function toneOf(v) {
+    return typeof v === "string" && /^[a-z][a-z0-9-]{0,23}$/.test(v) ? v : void 0;
+  }
+  function busyness(t, p, r) {
+    const { drawn } = p;
+    const c0 = Math.max(0, Math.floor((r.x - drawn.x) / drawn.w * t.cols));
+    const c1 = Math.min(t.cols - 1, Math.floor((r.x + r.w - drawn.x) / drawn.w * t.cols));
+    const r0 = Math.max(0, Math.floor((r.y - drawn.y) / drawn.h * t.rows));
+    const r1 = Math.min(t.rows - 1, Math.floor((r.y + r.h - drawn.y) / drawn.h * t.rows));
+    let s3 = 0;
+    let n3 = 0;
+    for (let y = r0; y <= r1; y++) {
+      for (let x = c0; x <= c1; x++) {
+        s3 += t.cells[y * t.cols + x] ?? 0;
+        n3++;
+      }
+    }
+    return n3 ? s3 / n3 : 0;
+  }
   function pickStyle(composition, count, hasLanes) {
     if (count > MAX_DRAWN_LABELS) return "pin";
     if (composition === "full-bleed" || composition === "statement") return "chip";
@@ -49115,12 +49182,15 @@ ${css.slice(end)}`;
     }
     const picked = pickStyle(input.composition, drawn.length, lanes.length > 0);
     const wanted = input.style ?? picked;
-    const spotlight = spotlightOf(drawn, marks, ring);
-    const base = { marks, dropped, clipped, spotlight };
+    const spotlights = spotlightsOf(drawn, marks, ring);
+    const base = { marks, dropped, clipped, spotlights };
+    const frame = input.bounds ? intersect(box2, input.bounds) : box2;
+    const safe = input.safe ? intersect(frame, input.safe) : frame;
     if (wanted !== "pin") {
-      if (drawn.length > MAX_DRAWN_LABELS) return pin(base, drawn, ring, { from: wanted, reason: "crowded" });
-      const tried = wanted === "leader" ? leaders(drawn, marks, box2, lanes) : chips(drawn, marks, box2, obstacles, ring);
-      if ("reason" in tried) return pin(base, drawn, ring, { from: wanted, reason: tried.reason });
+      if (drawn.length > MAX_DRAWN_LABELS) return pin(base, drawn, ring, { from: wanted, reason: "crowded" }, safe, frame);
+      const busy = input.texture ? (r) => busyness(input.texture, placement, r) : null;
+      const tried = wanted === "leader" ? leaders(drawn, marks, box2, lanes, obstacles, input.bounds ?? null, input.router ?? null) : chipsWithin(safe, frame, (f2) => chips(drawn, marks, f2, obstacles, ring, busy));
+      if ("reason" in tried) return pin(base, drawn, ring, { from: wanted, reason: tried.reason }, safe, frame);
       return {
         ...base,
         style: wanted,
@@ -49129,53 +49199,272 @@ ${css.slice(end)}`;
         leaders: tried.leaders,
         labels: tried.labels,
         chips: tried.chips,
-        fallback: null
+        fallback: null,
+        ..."routing" in tried && tried.routing ? { routing: tried.routing } : {},
+        ..."routed" in tried && tried.routed ? { routed: true } : {}
       };
     }
-    return pin(base, drawn, ring, null);
+    return pin(base, drawn, ring, null, safe, frame);
   }
-  function pin(base, drawn, ring, fallback) {
+  function pin(base, drawn, ring, fallback, safe, frame) {
     const r = Math.max(9, ring * 0.62);
-    const badges = base.marks.map(
-      (m) => m.shape === "ring" ? { id: m.id, n: m.n, x: m.cx + m.r * Math.SQRT1_2, y: m.cy - m.r * Math.SQRT1_2, r } : { id: m.id, n: m.n, x: m.x + m.w, y: m.y, r }
-    );
+    const room = r + 4;
+    const within = (v, lo, len) => len > 2 * room ? clamp(v, lo + room, lo + len - room) : null;
+    const badges = base.marks.map((m) => {
+      const [bx, by] = badgeAt(m, r);
+      const x = within(bx, safe.x, safe.w) ?? within(bx, frame.x, frame.w) ?? bx;
+      const y = within(by, safe.y, safe.h) ?? within(by, frame.y, frame.h) ?? by;
+      return { id: m.id, n: m.n, x, y, r, ...m.tone ? { tone: m.tone } : {} };
+    });
     const key = drawn.slice().sort((a, b) => a.n - b.n).map((c) => c.id);
     return { ...base, style: "pin", badges, key, leaders: [], labels: [], chips: [], fallback };
   }
-  function markOf(c, p, ring) {
-    if (c.spot.kind === "point") {
-      const [cx, cy] = toBox(p, c.spot.x, c.spot.y);
-      return { shape: "ring", id: c.id, n: c.n, ink: c.ink, cx, cy, r: ring };
+  function badgeAt(m, r) {
+    switch (m.shape) {
+      case "ring":
+        return [m.cx + m.rx * Math.SQRT1_2, m.cy - m.ry * Math.SQRT1_2];
+      case "underline":
+        return [m.x1, m.y];
+      case "dot": {
+        const d = (m.r + r + 2) * Math.SQRT1_2;
+        return [m.cx + d, m.cy - d];
+      }
+      default:
+        return [m.x + m.w, m.y];
     }
-    const [x0, y0] = toBox(p, c.spot.x0, c.spot.y0);
-    const [x1, y1] = toBox(p, c.spot.x1, c.spot.y1);
-    const b = p.box;
-    const cx0 = Math.max(x0, b.x);
-    const cy0 = Math.max(y0, b.y);
-    const cx1 = Math.min(x1, b.x + b.w);
-    const cy1 = Math.min(y1, b.y + b.h);
-    const w = cx1 - cx0;
-    const h = cy1 - cy0;
-    return { shape: "box", id: c.id, n: c.n, ink: c.ink, x: cx0, y: cy0, w, h, radius: Math.min(ring * 0.45, w / 4, h / 4) };
   }
-  function spotlightOf(drawn, marks, ring) {
-    const i3 = drawn.findIndex((c) => c.spotlight);
-    if (i3 < 0) return null;
-    const m = marks[i3];
-    if (m.shape === "box") return { id: m.id, shape: "box", x: m.x, y: m.y, w: m.w, h: m.h, radius: m.radius };
+  function chipsWithin(safe, frame, run) {
+    const first = run(safe);
+    return "reason" in first && (safe.w !== frame.w || safe.h !== frame.h) ? run(frame) : first;
+  }
+  function intersect(a, b) {
+    const x = Math.max(a.x, b.x);
+    const y = Math.max(a.y, b.y);
+    return { x, y, w: Math.max(0, Math.min(a.x + a.w, b.x + b.w) - x), h: Math.max(0, Math.min(a.y + a.h, b.y + b.h) - y) };
+  }
+  function markOf(c, p, ring) {
+    const b = p.box;
+    let target;
+    if (c.spot.kind === "point") {
+      const [cx2, cy2] = toBox(p, c.spot.x, c.spot.y);
+      target = { x: cx2 - ring, y: cy2 - ring, w: 2 * ring, h: 2 * ring };
+    } else {
+      const [x0, y0] = toBox(p, c.spot.x0, c.spot.y0);
+      const [x1, y1] = toBox(p, c.spot.x1, c.spot.y1);
+      const cx0 = Math.max(x0, b.x);
+      const cy0 = Math.max(y0, b.y);
+      target = { x: cx0, y: cy0, w: Math.min(x1, b.x + b.w) - cx0, h: Math.min(y1, b.y + b.h) - cy0 };
+    }
+    const on = c.spot.kind;
+    const shape = c.mark ?? (on === "point" ? "ring" : "box");
+    const opacity = clamp(Number.isFinite(c.opacity) ? c.opacity : 1, MIN_OPACITY, 1);
+    const tone = toneOf(c.tone);
+    const weight = weightOf(c.weight);
+    const common = { id: c.id, n: c.n, ink: c.ink, opacity, on, target, ...tone ? { tone } : {}, ...weight !== 1 ? { weight } : {} };
+    const { x, y, w, h } = target;
+    const cx = x + w / 2;
+    const cy = y + h / 2;
+    switch (shape) {
+      case "ring":
+        return { ...common, shape, cx, cy, rx: w / 2, ry: h / 2 };
+      case "brackets":
+        return { ...common, shape, x, y, w, h, arm: clamp(Math.min(w, h) * 0.22, 6, 40) };
+      case "underline":
+        return { ...common, shape, x0: x, x1: x + w, y: Math.min(y + h + UNDER_GAP, b.y + b.h - 2) };
+      case "dot": {
+        const r = Math.max(4, ring * 0.3);
+        return { ...common, shape, cx, cy, r };
+      }
+      default:
+        return { ...common, shape: "box", x, y, w, h, radius: Math.min(ring * 0.45, w / 4, h / 4) };
+    }
+  }
+  function armOf(m) {
+    return Math.max(0, Math.min(m.arm, (m.w - 3) / 2, (m.h - 3) / 2));
+  }
+  function ontoArm(m, p) {
+    const a = armOf(m);
+    const along = (v, lo, hi) => {
+      const near = v - lo <= hi - v ? lo : hi;
+      return near === lo ? Math.min(Math.max(v, lo + 1.5), lo + 1.5 + Math.max(1, a - 1)) : Math.max(Math.min(v, hi - 1.5), hi - 1.5 - Math.max(1, a - 1));
+    };
+    const onSide = Math.abs(p[0] - m.x) < 0.01 || Math.abs(p[0] - (m.x + m.w)) < 0.01;
+    return onSide ? [p[0], along(p[1], m.y, m.y + m.h)] : [along(p[0], m.x, m.x + m.w), p[1]];
+  }
+  function markBounds(m) {
+    switch (m.shape) {
+      case "ring":
+        return { x: m.cx - m.rx, y: m.cy - m.ry, w: 2 * m.rx, h: 2 * m.ry };
+      case "dot":
+        return { x: m.cx - m.r, y: m.cy - m.r, w: 2 * m.r, h: 2 * m.r };
+      case "underline":
+        return { x: m.x0, y: m.y - 2, w: m.x1 - m.x0, h: 4 };
+      default:
+        return { x: m.x, y: m.y, w: m.w, h: m.h };
+    }
+  }
+  function markRect(m) {
+    const a = markBounds(m);
+    const t = m.target;
+    const x = Math.min(a.x, t.x);
+    const y = Math.min(a.y, t.y);
+    return { x, y, w: Math.max(a.x + a.w, t.x + t.w) - x, h: Math.max(a.y + a.h, t.y + t.h) - y };
+  }
+  function edgeNearest(m, to) {
+    if (m.shape === "ring" || m.shape === "dot") {
+      const rx = m.shape === "ring" ? m.rx : m.r;
+      const ry = m.shape === "ring" ? m.ry : m.r;
+      const a = Math.atan2((to[1] - m.cy) / (ry || 1), (to[0] - m.cx) / (rx || 1));
+      return [m.cx + rx * Math.cos(a), m.cy + ry * Math.sin(a)];
+    }
+    if (m.shape === "underline") return [clamp(to[0], m.x0, m.x1), m.y];
+    const px = clamp(to[0], m.x, m.x + m.w);
+    const py = clamp(to[1], m.y, m.y + m.h);
+    let edge;
+    if (px !== to[0] || py !== to[1]) {
+      edge = [px, py];
+    } else {
+      const d = [px - m.x, m.x + m.w - px, py - m.y, m.y + m.h - py];
+      const i3 = d.indexOf(Math.min(...d));
+      edge = i3 === 0 ? [m.x, py] : i3 === 1 ? [m.x + m.w, py] : i3 === 2 ? [px, m.y] : [px, m.y + m.h];
+    }
+    return m.shape === "brackets" ? ontoArm(m, edge) : edge;
+  }
+  function spotlightsOf(drawn, marks, ring) {
+    return drawn.flatMap((c, i3) => c.spotlight ? [spotlightOf(marks[i3], ring)] : []);
+  }
+  function spotlightOf(m, ring) {
+    const t = m.target;
+    if (m.on === "region") {
+      const radius = m.shape === "box" ? m.radius : Math.min(ring * 0.45, t.w / 4, t.h / 4);
+      return { id: m.id, shape: "box", x: t.x, y: t.y, w: t.w, h: t.h, radius };
+    }
     const r = ring * 3;
-    return { id: m.id, shape: "ring", x: m.cx - r, y: m.cy - r, w: 2 * r, h: 2 * r, radius: r };
+    const cx = t.x + t.w / 2;
+    const cy = t.y + t.h / 2;
+    return { id: m.id, shape: "ring", x: cx - r, y: cy - r, w: 2 * r, h: 2 * r, radius: r };
   }
   function edgeToward(m, side, y) {
-    if (m.shape === "ring") return [side === "right" ? m.cx + m.r : m.cx - m.r, m.cy];
-    const inset = Math.min(m.radius + 4, m.h / 2);
-    const yy = Math.min(m.y + m.h - inset, Math.max(m.y + inset, y));
-    return [side === "right" ? m.x + m.w : m.x, yy];
+    const right = side === "right";
+    switch (m.shape) {
+      case "ring":
+        return [right ? m.cx + m.rx : m.cx - m.rx, m.cy];
+      case "dot":
+        return [right ? m.cx + m.r : m.cx - m.r, m.cy];
+      case "underline":
+        return [right ? m.x1 : m.x0, m.y];
+      case "brackets":
+        return ontoArm(m, [right ? m.x + m.w : m.x, clamp(y, m.y, m.y + m.h)]);
+      default: {
+        const inset = Math.min(m.radius + 4, m.h / 2);
+        const yy = Math.min(m.y + m.h - inset, Math.max(m.y + inset, y));
+        return [right ? m.x + m.w : m.x, yy];
+      }
+    }
   }
-  function leaders(drawn, marks, box2, lanes) {
+  function shortExit(m, box2, sideRun, side, bounds) {
+    const t = m.target;
+    const cx = m.shape === "brackets" ? side === "right" ? m.x + m.w - armOf(m) / 2 : m.x + armOf(m) / 2 : t.x + t.w / 2;
+    const top3 = m.shape === "underline" ? null : m.shape === "ring" ? [m.cx, m.cy - m.ry] : m.shape === "dot" ? [m.cx, m.cy - m.r] : [cx, m.y];
+    const bottom = m.shape === "underline" ? [cx, m.y] : m.shape === "ring" ? [m.cx, m.cy + m.ry] : m.shape === "dot" ? [m.cx, m.cy + m.r] : [cx, m.y + m.h];
+    const roomUp = bounds ? box2.y - bounds.y : Infinity;
+    const roomDown = bounds ? bounds.y + bounds.h - (box2.y + box2.h) : Infinity;
+    const up = top3 && roomUp >= TURN_ROOM ? top3[1] - box2.y : Infinity;
+    const down = roomDown >= TURN_ROOM ? box2.y + box2.h - bottom[1] : Infinity;
+    const run = Math.min(up, down);
+    if (!(run <= sideRun / 2 && run <= box2.h * 0.12 && sideRun >= box2.w * 0.08 && sideRun <= box2.w * 0.35)) return null;
+    return up <= down ? { start: top3, edgeY: box2.y, run, room: roomUp } : { start: bottom, edgeY: box2.y + box2.h, run, room: roomDown };
+  }
+  function templateLines(drawn, marks, labels, sides, box2, bounds) {
+    const out = [];
+    for (const side of ["left", "right"]) {
+      const order = marks.map((_, i3) => i3).filter((i3) => sides[i3] === side);
+      if (!order.length) continue;
+      const right = side === "right";
+      const dir = right ? 1 : -1;
+      const edgeX = right ? box2.x + box2.w : box2.x;
+      const middle = (i3) => marks[i3].target.y + marks[i3].target.h / 2;
+      const exits = /* @__PURE__ */ new Map();
+      for (const i3 of order) {
+        const level = edgeToward(marks[i3], side, middle(i3));
+        exits.set(i3, shortExit(marks[i3], box2, Math.abs(edgeX - level[0]), side, bounds));
+      }
+      const rank = /* @__PURE__ */ new Map();
+      const across = /* @__PURE__ */ new Map();
+      for (const edge of [box2.y, box2.y + box2.h]) {
+        const on = order.filter((i3) => exits.get(i3)?.edgeY === edge);
+        const room = on.length ? exits.get(on[0]).room : Infinity;
+        if (on.length && (room - 3) / on.length < 3) return null;
+        for (const i3 of on) across.set(i3, on.length);
+        on.sort((a, b) => Math.abs(edgeX - exits.get(a).start[0]) - Math.abs(edgeX - exits.get(b).start[0])).forEach((i3, r) => {
+          rank.set(i3, r);
+        });
+      }
+      for (const i3 of order) {
+        const l = labels[i3];
+        const cy = l.y + l.h / 2;
+        const endX = right ? l.x : l.x + l.w;
+        const short = exits.get(i3);
+        if (short) {
+          const { start, edgeY, room } = short;
+          const sign = edgeY === box2.y ? -1 : 1;
+          const r = rank.get(i3) ?? 0;
+          const n3 = across.get(i3) ?? 1;
+          const band = edgeY + sign * Math.min(10 + 7 * r, (room - 3) * (r + 1) / n3);
+          const elbowX = edgeX + dir * (20 + 7 * r);
+          out[i3] = {
+            onPicture: Math.abs(edgeY - start[1]) > 1 ? [start, [start[0], edgeY]] : [],
+            offPicture: [[start[0], edgeY], [start[0], band], [elbowX, band], [elbowX + dir * 14, cy], [endX, cy]]
+          };
+        } else {
+          const start = edgeToward(marks[i3], side, cy);
+          const elbow = [edgeX + dir * 20, start[1]];
+          out[i3] = {
+            onPicture: Math.abs(edgeX - start[0]) > 1 ? [start, [edgeX, start[1]]] : [],
+            offPicture: Math.abs(cy - start[1]) < 2 ? [[edgeX, start[1]], [endX, start[1]]] : [[edgeX, start[1]], elbow, [elbow[0] + dir * 14, cy], [endX, cy]]
+          };
+        }
+      }
+    }
+    return out;
+  }
+  function tangled(lines, marks, labels) {
+    const segs = lines.map((l) => {
+      const pts = [...l.onPicture, ...l.offPicture];
+      const out = [];
+      for (let j = 1; j < pts.length; j++) if (pts[j][0] !== pts[j - 1][0] || pts[j][1] !== pts[j - 1][1]) out.push([pts[j - 1], pts[j]]);
+      return out;
+    });
+    const boxes = marks.map(routeBox);
+    for (let i3 = 0; i3 < segs.length; i3++) {
+      for (const [a, b] of segs[i3]) {
+        for (let k = 0; k < marks.length; k++) if (k !== i3 && (crosses(a, b, boxes[k]) || crosses(a, b, labels[k]))) return true;
+        for (let k = i3 + 1; k < segs.length; k++) for (const [c, d] of segs[k]) if (meet(a, b, c, d)) return true;
+      }
+    }
+    return false;
+  }
+  function meet(a, b, c, d) {
+    const o = (p, q, r) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
+    const d1 = o(c, d, a);
+    const d2 = o(c, d, b);
+    const d3 = o(a, b, c);
+    const d4 = o(a, b, d);
+    if ((d1 > 1e-6 && d2 < -1e-6 || d1 < -1e-6 && d2 > 1e-6) && (d3 > 1e-6 && d4 < -1e-6 || d3 < -1e-6 && d4 > 1e-6)) return true;
+    const ux = b[0] - a[0];
+    const uy = b[1] - a[1];
+    const len = Math.hypot(ux, uy);
+    if (len < 1e-6 || Math.abs(ux * (d[1] - c[1]) - uy * (d[0] - c[0])) > 1e-6 * len * Math.hypot(d[0] - c[0], d[1] - c[1]) + 1e-9) return false;
+    if (Math.abs(d1) / len > 2) return false;
+    const t = (p) => ((p[0] - a[0]) * ux + (p[1] - a[1]) * uy) / len;
+    const lo = Math.max(0, Math.min(t(c), t(d)));
+    const hi = Math.min(len, Math.max(t(c), t(d)));
+    return hi - lo > 1;
+  }
+  function leaders(drawn, marks, box2, lanes, obstacles = [], bounds = null, router = null) {
     if (!lanes.length) return { reason: "no-lane" };
-    const center = (m) => m.shape === "ring" ? m.cx : m.x + m.w / 2;
-    const middle = (m) => m.shape === "ring" ? m.cy : m.y + m.h / 2;
+    const center = (m) => m.target.x + m.target.w / 2;
+    const middle = (m) => m.target.y + m.target.h / 2;
     const laneOf = (m) => {
       const c = center(m);
       let best = lanes[0];
@@ -49186,16 +49475,20 @@ ${css.slice(end)}`;
       return best;
     };
     const byLane = /* @__PURE__ */ new Map();
+    const exits = [];
     for (let i3 = 0; i3 < marks.length; i3++) {
       const m = marks[i3];
       const l = laneOf(m);
       const edgeX = l.side === "right" ? box2.x + box2.w : box2.x;
-      if (Math.abs(edgeX - edgeToward(m, l.side, middle(m))[0]) > MAX_LEADER_RUN * box2.w) return { reason: "long-leader" };
+      const sideRun = Math.abs(edgeX - edgeToward(m, l.side, middle(m))[0]);
+      const short = shortExit(m, box2, sideRun, l.side, bounds);
+      exits[i3] = short ? short.edgeY === box2.y ? "T" : "B" : null;
+      if (sideRun > MAX_LEADER_RUN * box2.w && !short) return { reason: "long-leader" };
       if (drawn[i3].label.w > l.w - 2 * GAP) return { reason: "no-room" };
       byLane.set(l, [...byLane.get(l) ?? [], i3]);
     }
-    const labels = [];
-    const out = [];
+    const labelAt = [];
+    const sideAt = [];
     for (const [lane, idx] of byLane) {
       const order = idx.slice().sort((a, b) => middle(marks[a]) - middle(marks[b]));
       const ys = order.map((i3) => middle(marks[i3]) - drawn[i3].label.h / 2);
@@ -49210,28 +49503,193 @@ ${css.slice(end)}`;
       }
       if (ys[0] < lane.y - 0.5) return { reason: "no-room" };
       const right = lane.side === "right";
-      const dir = right ? 1 : -1;
-      const edgeX = right ? box2.x + box2.w : box2.x;
+      const widest = Math.max(...order.map((i3) => drawn[i3].label.w));
+      const inset = Math.max(GAP + 6, Math.min(bounds ? bounds.w * BREATHE : 0, lane.w / 2, lane.w - widest - GAP));
       order.forEach((i3, k) => {
         const c = drawn[i3];
-        const lx = right ? lane.x + GAP + 6 : lane.x + lane.w - GAP - 6 - c.label.w;
-        const ly = ys[k];
-        const cy = ly + c.label.h / 2;
-        labels.push({ id: c.id, n: c.n, x: lx, y: ly, w: c.label.w, h: c.label.h, align: right ? "start" : "end" });
-        const start = edgeToward(marks[i3], lane.side, cy);
-        const onPicture = Math.abs(edgeX - start[0]) > 1 ? [start, [edgeX, start[1]]] : [];
-        const elbow = [edgeX + dir * 20, start[1]];
-        const endX = right ? lx - 6 : lx + c.label.w + 6;
-        const offPicture = Math.abs(cy - start[1]) < 2 ? [[edgeX, start[1]], [endX, start[1]]] : [[edgeX, start[1]], elbow, [elbow[0] + dir * 14, cy], [endX, cy]];
-        out.push({ id: c.id, ink: c.ink, onPicture, offPicture });
+        const lx = right ? lane.x + inset : lane.x + lane.w - inset - c.label.w;
+        labelAt[i3] = { id: c.id, n: c.n, x: lx, y: ys[k], w: c.label.w, h: c.label.h, align: right ? "start" : "end" };
+        sideAt[i3] = lane.side;
       });
     }
-    return { leaders: out, labels, chips: [] };
+    if (labelAt.some((label) => obstacles.some((o) => overlaps(label, o, 4)))) return { reason: "no-room" };
+    const labels = [];
+    for (const [, idx] of byLane) for (const i3 of idx.slice().sort((a, b) => labelAt[a].y - labelAt[b].y)) labels.push(labelAt[i3]);
+    const leadersOf = (lines) => labels.map((l) => drawn.findIndex((c) => c.id === l.id)).map((i3) => {
+      const c = drawn[i3];
+      const tone = marks[i3].tone;
+      return { id: c.id, ink: c.ink, opacity: marks[i3].opacity, ...tone ? { tone } : {}, ...lines[i3] };
+    });
+    const drafted = templateLines(drawn, marks, labelAt, sideAt, box2, bounds);
+    if (drafted && !tangled(drafted, marks, labelAt)) return { leaders: leadersOf(drafted), labels, chips: [] };
+    if (!router) return { reason: "no-route" };
+    const tries = exits.some(Boolean) ? [exits, exits.map(() => null)] : [exits];
+    for (const attempt of tries) {
+      const req = routeRequest(marks, labelAt, sideAt, attempt, box2, obstacles, bounds);
+      let geo;
+      try {
+        geo = router.route(...req.args);
+      } catch {
+        geo = null;
+      }
+      if (geo === void 0) {
+        const standIn = drafted ?? labelAt.map((l, i3) => ({ onPicture: [], offPicture: [[sideAt[i3] === "right" ? l.x : l.x + l.w, l.y + l.h / 2]] }));
+        return { leaders: leadersOf(standIn), labels, chips: [], routing: req.args };
+      }
+      const lines = readRoute(geo, req, marks, labelAt, sideAt, box2, bounds);
+      if (lines) return { leaders: leadersOf(lines), labels, chips: [], routed: true };
+    }
+    return { reason: "no-route" };
   }
-  function markRect(m) {
-    return m.shape === "ring" ? { x: m.cx - m.r, y: m.cy - m.r, w: 2 * m.r, h: 2 * m.r } : m;
+  function routeBox(m) {
+    return m.shape === "dot" ? markBounds(m) : markRect(m);
   }
-  function chips(drawn, marks, box2, obstacles, ring) {
+  function markPorts(m, side, exit) {
+    const b = routeBox(m);
+    const mid = [[0, 0]];
+    let ports;
+    switch (m.shape) {
+      case "ring":
+      case "dot":
+        ports = { L: mid, R: mid, T: mid, B: mid };
+        break;
+      case "underline": {
+        const y = R2(m.y - (b.y + b.h / 2));
+        const half = Math.max(0, (m.x1 - m.x0) / 2 - 1);
+        ports = { L: [[y, y]], R: [[y, y]], B: [[-half, half]] };
+        break;
+      }
+      case "brackets": {
+        const a = Math.max(1, armOf(m) - 1);
+        const arms = (len) => [
+          [R2(-len / 2 + 1.5), R2(-len / 2 + 1.5 + a)],
+          [R2(len / 2 - 1.5 - a), R2(len / 2 - 1.5)]
+        ];
+        const near = arms(m.w)[side === "right" ? 1 : 0];
+        ports = { L: arms(m.h), R: arms(m.h), T: [near], B: [near] };
+        break;
+      }
+      default: {
+        const along = (len) => {
+          const half = R2(len / 2 - m.radius - 2);
+          return half > 0 ? [[-half, half]] : mid;
+        };
+        ports = { L: along(b.h), R: along(b.h), T: along(b.w), B: along(b.w) };
+      }
+    }
+    if (exit) return { [exit]: ports[exit] };
+    delete ports[side === "right" ? "L" : "R"];
+    return ports;
+  }
+  function startOn(m, q) {
+    const b = routeBox(m);
+    const d = [Math.abs(q[0] - b.x), Math.abs(q[0] - b.x - b.w), Math.abs(q[1] - b.y), Math.abs(q[1] - b.y - b.h)];
+    const side = d.indexOf(Math.min(...d));
+    if (d[side] > 1) return null;
+    const level = side < 2;
+    switch (m.shape) {
+      case "ring":
+      case "dot": {
+        const rx = m.shape === "ring" ? m.rx : m.r;
+        const ry = m.shape === "ring" ? m.ry : m.r;
+        const at = [[m.cx - rx, m.cx + rx, m.cx, m.cx][side], [m.cy, m.cy, m.cy - ry, m.cy + ry][side]];
+        return Math.abs(at[0] - q[0]) + Math.abs(at[1] - q[1]) > 1.5 ? null : { at, level };
+      }
+      case "underline":
+        if (side === 2) return null;
+        return { at: side === 3 ? [clamp(q[0], m.x0, m.x1), m.y] : [side === 0 ? m.x0 : m.x1, m.y], level };
+      default: {
+        const edge = level ? [side === 0 ? m.x : m.x + m.w, clamp(q[1], m.y, m.y + m.h)] : [clamp(q[0], m.x, m.x + m.w), side === 2 ? m.y : m.y + m.h];
+        return { at: m.shape === "brackets" ? ontoArm(m, edge) : edge, level };
+      }
+    }
+  }
+  function routeRequest(marks, labels, sides, exits, box2, obstacles, bounds) {
+    const shapes = [];
+    const rects = /* @__PURE__ */ new Map();
+    const add = (id2, r, ports) => {
+      shapes.push({ id: id2, ports });
+      rects.set(id2, r);
+    };
+    marks.forEach((m, i3) => {
+      add(`m${i3}`, routeBox(m), markPorts(m, sides[i3], exits[i3]));
+    });
+    labels.forEach((l, i3) => {
+      const badge = [[-BADGE_SLACK, BADGE_SLACK]];
+      add(`l${i3}`, l, sides[i3] === "right" ? { L: badge } : { R: badge });
+    });
+    const placed = [...rects.values()];
+    obstacles.forEach((o, k) => {
+      if (!placed.some((r) => overlaps(r, o))) add(`o${k}`, o, {});
+    });
+    const sizes2 = {};
+    const positions = {};
+    for (const [id2, r] of rects) {
+      sizes2[id2] = { w: r.w, h: r.h };
+      positions[id2] = { x: r.x + r.w / 2, y: r.y + r.h / 2 };
+    }
+    const edges = marks.map((_, i3) => ({ from: `m${i3}`, to: `l${i3}` }));
+    const opts = { ...bounds ? { bounds } : {}, fields: [box2], jog: LEADER_JOG };
+    return { args: [{ shapes, edges }, sizes2, positions, opts], rects };
+  }
+  function readRoute(geo, req, marks, labels, sides, box2, bounds) {
+    if (!geo) return null;
+    const q = geo.quality;
+    if (q.linesThroughShapes || q.linesThroughEnds || q.sharedRuns || q.endsOffBox) return null;
+    const n0 = geo.nodes.m0;
+    const p0 = req.args[2].m0;
+    if (!n0 || !p0) return null;
+    const dx = p0.x - n0.cx;
+    const dy = p0.y - n0.cy;
+    const out = [];
+    for (let i3 = 0; i3 < marks.length; i3++) {
+      const r = geo.routes.find((x) => x.index === i3);
+      if (!r || r.points.length < 2) return null;
+      const pts = r.points.map((p) => [p.x + dx, p.y + dy]);
+      const last = pts.length - 1;
+      const start = startOn(marks[i3], pts[0]);
+      if (!start) return null;
+      pts[0] = [start.at[0], start.at[1]];
+      if (start.level) pts[1][1] = start.at[1];
+      else pts[1][0] = start.at[0];
+      const l = labels[i3];
+      const cy = l.y + l.h / 2;
+      const endX = sides[i3] === "right" ? l.x : l.x + l.w;
+      if (Math.abs(pts[last][0] - endX) > 1 || Math.abs(pts[last][1] - cy) > BADGE_SLACK + 0.5) return null;
+      const endY = last === 1 ? pts[0][1] : cy;
+      pts[last] = [endX, endY];
+      pts[last - 1][1] = endY;
+      for (let j = 1; j <= last; j++) {
+        const [a, b] = [pts[j - 1], pts[j]];
+        if (Math.abs(a[0] - b[0]) > 0.01 && Math.abs(a[1] - b[1]) > 0.01) return null;
+        for (const [id2, rect] of req.rects) if (id2 !== `m${i3}` && id2 !== `l${i3}` && crosses(a, b, rect)) return null;
+        if (marks[i3].shape !== "dot" && crosses(a, b, marks[i3].target)) return null;
+        if (crosses(a, b, l)) return null;
+      }
+      if (bounds && pts.some(([x, y]) => x < bounds.x - 0.5 || x > bounds.x + bounds.w + 0.5 || y < bounds.y - 0.5 || y > bounds.y + bounds.h + 0.5)) return null;
+      const split = offThePicture(pts, box2);
+      if (!split) return null;
+      out.push(split);
+    }
+    return out;
+  }
+  function offThePicture(pts, box2) {
+    const inside = (p) => p[0] > box2.x + 0.5 && p[0] < box2.x + box2.w - 0.5 && p[1] > box2.y + 0.5 && p[1] < box2.y + box2.h - 0.5;
+    let j = 0;
+    while (j < pts.length && inside(pts[j])) j++;
+    if (j === pts.length) return null;
+    let onPicture = [];
+    let rest = pts.slice(j);
+    if (j > 0) {
+      const [a, b] = [pts[j - 1], pts[j]];
+      const edge = a[1] === b[1] ? [clamp(b[0] > a[0] ? box2.x + box2.w : box2.x, Math.min(a[0], b[0]), Math.max(a[0], b[0])), a[1]] : [a[0], clamp(b[1] > a[1] ? box2.y + box2.h : box2.y, Math.min(a[1], b[1]), Math.max(a[1], b[1]))];
+      onPicture = [...pts.slice(0, j), edge];
+      rest = [edge, ...rest];
+    }
+    for (let k = 1; k < rest.length; k++) if (crosses(rest[k - 1], rest[k], box2)) return null;
+    return { onPicture, offPicture: rest };
+  }
+  function chips(drawn, marks, box2, obstacles, ring, busy = null) {
     const inset = 12;
     const tie = ring * 2.4;
     const taken = [...obstacles, ...marks.map(markRect)];
@@ -49241,27 +49699,94 @@ ${css.slice(end)}`;
       const m = marks[i3];
       const r = markRect(m);
       const { w, h } = c.label;
-      const d = m.shape === "ring" ? tie * Math.SQRT1_2 : 0;
-      const cands = m.shape === "ring" ? [
-        chipAt(m.cx + m.r * Math.SQRT1_2, m.cy - m.r * Math.SQRT1_2, d, -d, w, h, "right"),
-        chipAt(m.cx - m.r * Math.SQRT1_2, m.cy - m.r * Math.SQRT1_2, -d, -d, w, h, "left"),
-        chipAt(m.cx + m.r * Math.SQRT1_2, m.cy + m.r * Math.SQRT1_2, d, d, w, h, "right"),
-        chipAt(m.cx - m.r * Math.SQRT1_2, m.cy + m.r * Math.SQRT1_2, -d, d, w, h, "left")
-      ] : [
-        { rect: { x: r.x, y: r.y + r.h + GAP + 4, w, h }, from: [r.x + 16, r.y + r.h], to: [r.x + 16, r.y + r.h + GAP + 4] },
-        { rect: { x: r.x, y: r.y - GAP - 4 - h, w, h }, from: [r.x + 16, r.y], to: [r.x + 16, r.y - GAP - 4] },
-        { rect: { x: r.x + r.w - w, y: r.y + r.h + GAP + 4, w, h }, from: [r.x + r.w - 16, r.y + r.h], to: [r.x + r.w - 16, r.y + r.h + GAP + 4] },
-        { rect: { x: r.x + 12, y: r.y + 12, w, h }, from: [r.x + 12, r.y + 12], to: [r.x + 12, r.y + 12] }
-      ];
+      const round = m.on === "point" && (m.shape === "dot" || m.shape === "ring");
+      const cands = [];
+      if (round) {
+        const rr = m.shape === "dot" ? m.r : m.rx;
+        const d = tie * Math.SQRT1_2;
+        const e = rr * Math.SQRT1_2;
+        cands.push(
+          chipAt(m.cx + e, m.cy - e, d, -d, w, h, "right"),
+          chipAt(m.cx - e, m.cy - e, -d, -d, w, h, "left"),
+          chipAt(m.cx + e, m.cy + e, d, d, w, h, "right"),
+          chipAt(m.cx - e, m.cy + e, -d, d, w, h, "left")
+        );
+      } else {
+        const tied = (rect, to) => ({ rect, from: edgeNearest(m, to), to });
+        const left = m.shape === "ring" ? m.cx - 16 : r.x;
+        const right = m.shape === "ring" ? m.cx + 16 : r.x + r.w;
+        const below = r.y + r.h + GAP + 4;
+        const above = r.y - GAP - 4;
+        cands.push(
+          tied({ x: left, y: below, w, h }, [left + 16, below]),
+          tied({ x: left, y: above - h, w, h }, [left + 16, above]),
+          tied({ x: right - w, y: below, w, h }, [right - 16, below])
+        );
+        if (busy) {
+          const top3 = r.y + Math.min(12, r.h / 4);
+          cands.push(
+            tied({ x: r.x + r.w + GAP + 4, y: top3, w, h }, [r.x + r.w + GAP + 4, top3 + h / 2]),
+            tied({ x: r.x - GAP - 4 - w, y: top3, w, h }, [r.x - GAP - 4, top3 + h / 2])
+          );
+          const t = m.target;
+          const step = Math.max(h, 24);
+          for (let y = t.y + inset; y + h <= t.y + t.h - inset; y += step) {
+            for (let x = t.x + inset; x + w <= t.x + t.w - inset; x += step) {
+              const at = [x, y];
+              cands.push({ rect: { x, y, w, h }, from: at, to: at, within: true });
+            }
+          }
+        }
+      }
       const inside = (q) => q.x >= box2.x + inset && q.y >= box2.y + inset && q.x + q.w <= box2.x + box2.w - inset && q.y + q.h <= box2.y + box2.h - inset;
-      const own2 = markRect(m);
-      const fit = cands.find(
-        (k) => inside(k.rect) && !taken.some((t) => t !== own2 && overlaps(k.rect, t, 6)) && !placed.some((p) => overlaps(k.rect, p, 8))
-      );
+      const ownAt = obstacles.length + i3;
+      const ok = (k) => inside(k.rect) && // A round mark's tie runs straight out from its center, so it cannot; a frame's might, from an underline. A dot
+      // marks the middle of what it names, so its tie starts inside it.
+      (round || m.shape === "dot" || k.within || !crosses(k.from, k.to, m.target)) && !taken.some((t, j) => !(k.within && j === ownAt) && overlaps(k.rect, t, 6)) && !placed.some((p) => overlaps(k.rect, p, 8)) && (!k.within || busy !== null && busy(k.rect) <= FLAT);
+      let fit;
+      if (busy) {
+        let best = Infinity;
+        cands.forEach((k, j) => {
+          if (!ok(k)) return;
+          const score = busy(k.rect) + (k.within ? 0.5 : 0) + 0.05 * j;
+          if (score < best) {
+            best = score;
+            fit = k;
+          }
+        });
+      } else fit = cands.find(ok);
       if (!fit) return { reason: "no-room" };
-      placed.push({ id: c.id, n: c.n, ink: c.ink, ...fit.rect, tie: [fit.from, fit.to] });
+      placed.push({ id: c.id, n: c.n, ink: c.ink, opacity: m.opacity, ...m.tone ? { tone: m.tone } : {}, ...fit.rect, tie: [fit.from, fit.to] });
     }
     return { leaders: [], labels: [], chips: placed };
+  }
+  function crosses(a, b, r) {
+    const x0 = r.x + 1;
+    const y0 = r.y + 1;
+    const x1 = r.x + r.w - 1;
+    const y1 = r.y + r.h - 1;
+    if (x1 <= x0 || y1 <= y0) return false;
+    let t0 = 0;
+    let t1 = 1;
+    const dx = b[0] - a[0];
+    const dy = b[1] - a[1];
+    const sides = [
+      [-dx, a[0] - x0],
+      [dx, x1 - a[0]],
+      [-dy, a[1] - y0],
+      [dy, y1 - a[1]]
+    ];
+    for (const [p, q] of sides) {
+      if (p === 0) {
+        if (q < 0) return false;
+        continue;
+      }
+      const t = q / p;
+      if (p < 0) t0 = Math.max(t0, t);
+      else t1 = Math.min(t1, t);
+      if (t0 > t1) return false;
+    }
+    return t1 - t0 > 1e-9;
   }
   function chipAt(sx, sy, dx, dy, w, h, side) {
     const ex = sx + dx;
@@ -49331,49 +49856,83 @@ ${css.slice(end)}`;
     return s3.length % 2 ? s3[m] : (s3[m - 1] + s3[m]) / 2;
   }
   function markSvg(m) {
-    const ink = `cartiglio-ink cartiglio-ink--${m.ink}`;
-    const halo = `cartiglio-halo cartiglio-halo--${m.ink}`;
-    if (m.shape === "ring") {
-      const c = `cx="${f(m.cx)}" cy="${f(m.cy)}"`;
-      return `<circle class="${halo}" ${c} r="${f(m.r)}"/><circle class="${ink}" ${c} r="${f(m.r)}"/><circle class="cartiglio-dot cartiglio-dot--${m.ink}" ${c} r="${f(Math.max(3, m.r * 0.2))}"/>`;
+    switch (m.shape) {
+      case "ring": {
+        const inset = m.on === "region" ? IN : 0;
+        const rx = Math.max(0, m.rx - inset);
+        const ry = Math.max(0, m.ry - inset);
+        const c = `cx="${f(m.cx)}" cy="${f(m.cy)}"`;
+        return inked(
+          m.ink,
+          (cls) => Math.abs(rx - ry) < 0.01 ? `<circle class="${cls}" ${c} r="${f(rx)}"/>` : `<ellipse class="${cls}" ${c} rx="${f(rx)}" ry="${f(ry)}"/>`
+        );
+      }
+      case "brackets": {
+        const x0 = m.x + IN;
+        const y0 = m.y + IN;
+        const x1 = m.x + m.w - IN;
+        const y1 = m.y + m.h - IN;
+        const a = Math.min(m.arm, (x1 - x0) / 2, (y1 - y0) / 2);
+        const d = `M${f(x0)} ${f(y0 + a)}V${f(y0)}H${f(x0 + a)}M${f(x1 - a)} ${f(y0)}H${f(x1)}V${f(y0 + a)}M${f(x1)} ${f(y1 - a)}V${f(y1)}H${f(x1 - a)}M${f(x0 + a)} ${f(y1)}H${f(x0)}V${f(y1 - a)}`;
+        return inked(m.ink, (cls) => `<path class="${cls}" d="${d}"/>`);
+      }
+      case "underline": {
+        const d = `M${f(m.x0)} ${f(m.y)}H${f(m.x1)}`;
+        return inked(m.ink, (cls) => `<path class="${cls}" d="${d}"/>`);
+      }
+      case "dot":
+        return `<circle class="cartiglio-dot cartiglio-dot--${m.ink}" cx="${f(m.cx)}" cy="${f(m.cy)}" r="${f(m.r)}"/>`;
+      default: {
+        const r = `x="${f(m.x + IN)}" y="${f(m.y + IN)}" width="${f(Math.max(0, m.w - 2 * IN))}" height="${f(Math.max(0, m.h - 2 * IN))}" rx="${f(m.radius)}"`;
+        return inked(m.ink, (cls) => `<rect class="${cls}" ${r}/>`);
+      }
     }
-    const r = `x="${f(m.x + 1.5)}" y="${f(m.y + 1.5)}" width="${f(Math.max(0, m.w - 3))}" height="${f(Math.max(0, m.h - 3))}" rx="${f(m.radius)}"`;
-    return `<rect class="${halo}" ${r}/><rect class="${ink}" ${r}/>`;
   }
   function overlaySvg(layout22, options) {
     const { width, height } = options;
     const id2 = `${options.idPrefix ?? "cartiglio"}-spot`;
     const parts = [];
-    const s3 = layout22.spotlight;
-    if (s3) {
-      const hole = s3.shape === "ring" ? `<circle cx="${f(s3.x + s3.w / 2)}" cy="${f(s3.y + s3.h / 2)}" r="${f(s3.w / 2)}" fill="black"/>` : `<rect x="${f(s3.x)}" y="${f(s3.y)}" width="${f(s3.w)}" height="${f(s3.h)}" rx="${f(s3.radius)}" fill="black"/>`;
+    if (layout22.spotlights.length) {
+      const hole = layout22.spotlights.map(
+        (s3) => s3.shape === "ring" ? `<circle cx="${f(s3.x + s3.w / 2)}" cy="${f(s3.y + s3.h / 2)}" r="${f(s3.w / 2)}" fill="black"/>` : `<rect x="${f(s3.x)}" y="${f(s3.y)}" width="${f(s3.w)}" height="${f(s3.h)}" rx="${f(s3.radius)}" fill="black"/>`
+      ).join("");
       parts.push(
         `<defs><mask id="${id2}"><rect width="${f(width)}" height="${f(height)}" fill="white"/>${hole}</mask></defs>`,
         `<rect class="cartiglio-dim" width="${f(width)}" height="${f(height)}" mask="url(#${id2})"/>`
       );
     }
+    const heavy = new Map(layout22.marks.map((m) => [m.id, m.weight ?? 1]));
     for (const l of layout22.leaders) {
+      let line = "";
       if (l.onPicture.length) {
         const d = path(l.onPicture);
-        parts.push(`<path class="cartiglio-halo cartiglio-halo--${l.ink} cartiglio-line" d="${d}"/>`);
-        parts.push(`<path class="cartiglio-ink cartiglio-ink--${l.ink} cartiglio-line" d="${d}"/>`);
+        line += `<path class="cartiglio-edge cartiglio-edge--${l.ink} cartiglio-line" d="${d}"/>`;
+        line += `<path class="cartiglio-ink cartiglio-ink--${l.ink} cartiglio-line" d="${d}"/>`;
       }
-      parts.push(`<path class="cartiglio-leader" d="${path(l.offPicture)}"/>`);
-      const end = l.offPicture[l.offPicture.length - 1];
-      parts.push(`<circle class="cartiglio-leader-end" cx="${f(end[0])}" cy="${f(end[1])}" r="3"/>`);
+      line += `<path class="cartiglio-leader" d="${path(l.offPicture)}"/>`;
+      parts.push(faded(l.opacity ?? 1, line, l.tone, heavy.get(l.id)));
     }
     for (const c of layout22.chips) {
+      if (c.tie[0][0] === c.tie[1][0] && c.tie[0][1] === c.tie[1][1]) continue;
       const d = path(c.tie);
-      parts.push(`<path class="cartiglio-halo cartiglio-halo--${c.ink} cartiglio-line" d="${d}"/>`);
-      parts.push(`<path class="cartiglio-ink cartiglio-ink--${c.ink} cartiglio-line" d="${d}"/>`);
+      parts.push(
+        faded(
+          c.opacity ?? 1,
+          `<path class="cartiglio-edge cartiglio-edge--${c.ink} cartiglio-line" d="${d}"/><path class="cartiglio-ink cartiglio-ink--${c.ink} cartiglio-line" d="${d}"/>`,
+          c.tone,
+          heavy.get(c.id)
+        )
+      );
     }
-    for (const m of layout22.marks) parts.push(markSvg(m));
+    for (const m of layout22.marks) parts.push(faded(m.opacity ?? 1, markSvg(m), m.tone, m.weight));
     for (const b of layout22.badges) {
       const c = `cx="${f(b.x)}" cy="${f(b.y)}"`;
       parts.push(
-        `<circle class="cartiglio-badge-rim" ${c} r="${f(b.r + 2.5)}"/>`,
-        `<circle class="cartiglio-badge" ${c} r="${f(b.r)}"/>`,
-        `<text class="cartiglio-badge-n" x="${f(b.x)}" y="${f(b.y)}" font-size="${f(b.r * 1.15)}" text-anchor="middle" dominant-baseline="central">${b.n | 0}</text>`
+        faded(
+          1,
+          `<circle class="cartiglio-number-rim" ${c} r="${f(b.r + 1.5)}"/><circle class="cartiglio-number" ${c} r="${f(b.r)}"/><text class="cartiglio-number-digit" x="${f(b.x)}" y="${f(b.y)}" font-size="${f(b.r * 1.15)}" text-anchor="middle" dominant-baseline="central">${b.n | 0}</text>`,
+          b.tone
+        )
       );
     }
     const hidden = options.ariaHidden === false ? "" : ' aria-hidden="true"';
@@ -49419,9 +49978,9 @@ ${css.slice(end)}`;
       if (Number.isNaN(r.y)) continue;
       names.push(`<text class="cartiglio-grid-name" x="${f(box2.x + inset)}" y="${f(r.y)}" dominant-baseline="central">${r.name}</text>`);
     }
-    return `<svg class="cartiglio cartiglio-grid" xmlns="http://www.w3.org/2000/svg" width="${f(options.width)}" height="${f(options.height)}" viewBox="0 0 ${f(options.width)} ${f(options.height)}" style="--cartiglio-grid-cap:${f(cell * 0.4)}px" aria-hidden="true"><defs><clipPath id="${id2}"><rect x="${f(box2.x)}" y="${f(box2.y)}" width="${f(box2.w)}" height="${f(box2.h)}"/></clipPath></defs><g clip-path="url(#${id2})"><path class="cartiglio-halo cartiglio-halo--light cartiglio-line" d="${d}"/><path class="cartiglio-ink cartiglio-ink--light cartiglio-grid-line" d="${d}"/>` + names.join("") + `</g></svg>`;
+    return `<svg class="cartiglio cartiglio-grid" xmlns="http://www.w3.org/2000/svg" width="${f(options.width)}" height="${f(options.height)}" viewBox="0 0 ${f(options.width)} ${f(options.height)}" style="--cartiglio-grid-cap:${f(cell * 0.4)}px" aria-hidden="true"><defs><clipPath id="${id2}"><rect x="${f(box2.x)}" y="${f(box2.y)}" width="${f(box2.w)}" height="${f(box2.h)}"/></clipPath></defs><g clip-path="url(#${id2})"><path class="cartiglio-edge cartiglio-edge--light cartiglio-line" d="${d}"/><path class="cartiglio-ink cartiglio-ink--light cartiglio-grid-line" d="${d}"/>` + names.join("") + `</g></svg>`;
   }
-  var GRID, COLUMNS, THIRD, NAMED, SHORT, NAMED_POINTS, NUMBER, AXIS, clamp01, POINT_CLEARANCE, RING_SAMPLE, toLinear2, MAX_DRAWN_LABELS, MAX_LEADER_RUN, GAP, overlaps, SNAP_THRESHOLD, SNAP_LINE_SHARE, SNAP_PAD, SNAP_MIN_AREA, SNAP_MAX_AREA, CARTIGLIO_CSS, f, path, COLUMN_NAMES;
+  var GRID, COLUMNS, THIRD, NAMED, SHORT, NAMED_POINTS, NUMBER, AXIS, clamp01, POINT_CLEARANCE, RING_SAMPLE, toLinear2, TEXTURE_MAX, MARK_STYLES, MIN_OPACITY, MAX_DRAWN_LABELS, MAX_LEADER_RUN, FLAT, GAP, BREATHE, clamp, UNDER_GAP, TURN_ROOM, R2, BADGE_SLACK, LEADER_JOG, overlaps, SNAP_THRESHOLD, SNAP_LINE_SHARE, SNAP_PAD, SNAP_MIN_AREA, SNAP_MAX_AREA, CARTIGLIO_CSS, f, path, IN, faded, inked, COLUMN_NAMES;
   var init_dist3 = __esm({
     "docs/src/lib/cartiglio/dist/index.mjs"() {
       GRID = 8;
@@ -49459,9 +50018,20 @@ ${css.slice(end)}`;
         const s3 = c / 255;
         return s3 <= 0.04045 ? s3 / 12.92 : ((s3 + 0.055) / 1.055) ** 2.4;
       };
+      TEXTURE_MAX = 64;
+      MARK_STYLES = ["box", "ring", "brackets", "underline", "dot"];
+      MIN_OPACITY = 0.1;
       MAX_DRAWN_LABELS = 5;
       MAX_LEADER_RUN = 0.25;
+      FLAT = 1;
       GAP = 10;
+      BREATHE = 0.03;
+      clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+      UNDER_GAP = 5;
+      TURN_ROOM = 8;
+      R2 = (v) => Math.round(v * 100) / 100;
+      BADGE_SLACK = 3;
+      LEADER_JOG = 3;
       overlaps = (a, b, pad = 0) => a.x < b.x + b.w + pad && b.x < a.x + a.w + pad && a.y < b.y + b.h + pad && b.y < a.y + a.h + pad;
       SNAP_THRESHOLD = 0.06;
       SNAP_LINE_SHARE = 0.04;
@@ -49470,485 +50040,52 @@ ${css.slice(end)}`;
       SNAP_MAX_AREA = 0.9;
       CARTIGLIO_CSS = `
 :where(:root,:host){--cartiglio-ink-light:rgb(255 255 255);--cartiglio-ink-dark:rgb(17 17 17);
---cartiglio-halo-light:rgb(0 0 0/.45);--cartiglio-halo-dark:rgb(255 255 255/.7);
---cartiglio-ink-width:2.5px;--cartiglio-halo-width:6px;--cartiglio-line-width:1.6px;--cartiglio-line-halo-width:4.5px;
+--cartiglio-edge-light:rgb(0 0 0/.45);--cartiglio-edge-dark:rgb(255 255 255/.7);
+--cartiglio-ink-width:1.75px;--cartiglio-edge-width:3.5px;--cartiglio-leader-width:1.25px;--cartiglio-leader-edge-width:3px;--cartiglio-weight:1;
 --cartiglio-leader:GrayText;--cartiglio-accent:Highlight;--cartiglio-on-accent:HighlightText;
---cartiglio-badge-rim:rgb(255 255 255/.9);--cartiglio-dim:rgb(10 14 18/.58);--cartiglio-grid-size:13px;--cartiglio-grid-line-width:1px}
+--cartiglio-number-rim:rgb(255 255 255/.9);--cartiglio-tone:var(--cartiglio-accent);--cartiglio-tone-edge:rgb(255 255 255/.85);--cartiglio-on-tone:var(--cartiglio-on-accent);--cartiglio-dim:rgb(10 14 18/.58);--cartiglio-grid-size:13px;--cartiglio-grid-line-width:1px;
+--cartiglio-font:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;--cartiglio-number-font:var(--cartiglio-font)}
 :where(svg.cartiglio){position:absolute;inset:0;overflow:visible;pointer-events:none}
-:where(.cartiglio .cartiglio-halo,.cartiglio .cartiglio-ink){fill:none;stroke-linejoin:round;stroke-linecap:round}
-:where(.cartiglio .cartiglio-halo){stroke-width:var(--cartiglio-halo-width)}
-:where(.cartiglio .cartiglio-ink){stroke-width:var(--cartiglio-ink-width)}
-:where(.cartiglio .cartiglio-halo.cartiglio-line){stroke-width:var(--cartiglio-line-halo-width)}
-:where(.cartiglio .cartiglio-ink.cartiglio-line){stroke-width:var(--cartiglio-line-width)}
+:where(.cartiglio .cartiglio-edge,.cartiglio .cartiglio-ink){fill:none;stroke-linejoin:round;stroke-linecap:round}
+:where(.cartiglio .cartiglio-edge){stroke-width:calc(var(--cartiglio-edge-width) * var(--cartiglio-weight))}
+:where(.cartiglio .cartiglio-ink){stroke-width:calc(var(--cartiglio-ink-width) * var(--cartiglio-weight))}
+:where(.cartiglio .cartiglio-edge.cartiglio-line){stroke-width:calc(var(--cartiglio-leader-edge-width) * var(--cartiglio-weight))}
+:where(.cartiglio .cartiglio-ink.cartiglio-line){stroke-width:calc(var(--cartiglio-leader-width) * var(--cartiglio-weight))}
 :where(.cartiglio .cartiglio-ink--light){stroke:var(--cartiglio-ink-light)}
 :where(.cartiglio .cartiglio-ink--dark){stroke:var(--cartiglio-ink-dark)}
-:where(.cartiglio .cartiglio-halo--light){stroke:var(--cartiglio-halo-light)}
-:where(.cartiglio .cartiglio-halo--dark){stroke:var(--cartiglio-halo-dark)}
-:where(.cartiglio .cartiglio-dot--light){fill:var(--cartiglio-ink-light);stroke:var(--cartiglio-halo-light);stroke-width:2px}
-:where(.cartiglio .cartiglio-dot--dark){fill:var(--cartiglio-ink-dark);stroke:var(--cartiglio-halo-dark);stroke-width:2px}
-:where(.cartiglio .cartiglio-leader){fill:none;stroke:var(--cartiglio-leader);stroke-width:var(--cartiglio-line-width)}
-:where(.cartiglio .cartiglio-leader-end){fill:var(--cartiglio-leader)}
-:where(.cartiglio .cartiglio-badge-rim){fill:var(--cartiglio-badge-rim)}
-:where(.cartiglio .cartiglio-badge){fill:var(--cartiglio-accent)}
-:where(.cartiglio .cartiglio-badge-n){fill:var(--cartiglio-on-accent);font-weight:700;font-family:inherit}
+:where(.cartiglio .cartiglio-edge--light){stroke:var(--cartiglio-edge-light)}
+:where(.cartiglio .cartiglio-edge--dark){stroke:var(--cartiglio-edge-dark)}
+:where(.cartiglio .cartiglio-dot){stroke-width:calc(var(--cartiglio-edge-width) / 3 * var(--cartiglio-weight))}
+:where(.cartiglio .cartiglio-dot--light){fill:var(--cartiglio-ink-light);stroke:var(--cartiglio-edge-light)}
+:where(.cartiglio .cartiglio-dot--dark){fill:var(--cartiglio-ink-dark);stroke:var(--cartiglio-edge-dark)}
+:where(.cartiglio .cartiglio-leader){fill:none;stroke:var(--cartiglio-leader);stroke-width:calc(var(--cartiglio-leader-width) * var(--cartiglio-weight))}
+
+:where(.cartiglio .cartiglio-number-rim){fill:var(--cartiglio-number-rim)}
+:where(.cartiglio .cartiglio-number){fill:var(--cartiglio-accent)}
+:where(.cartiglio .cartiglio-number-digit){fill:var(--cartiglio-on-accent);font-weight:700;font-family:var(--cartiglio-number-font);font-variant-numeric:tabular-nums lining-nums}
 :where(.cartiglio .cartiglio-dim){fill:var(--cartiglio-dim)}
+:where(.cartiglio .cartiglio-tone .cartiglio-ink,.cartiglio .cartiglio-tone .cartiglio-leader){stroke:var(--cartiglio-tone)}
+:where(.cartiglio .cartiglio-tone .cartiglio-edge){stroke:var(--cartiglio-tone-edge)}
+:where(.cartiglio .cartiglio-tone .cartiglio-dot){fill:var(--cartiglio-tone);stroke:var(--cartiglio-tone-edge)}
+:where(.cartiglio .cartiglio-tone .cartiglio-number){fill:var(--cartiglio-tone)}
+:where(.cartiglio .cartiglio-tone .cartiglio-number-digit){fill:var(--cartiglio-on-tone)}
 :where(.cartiglio .cartiglio-grid-line){stroke-width:var(--cartiglio-grid-line-width);opacity:.85}
-:where(.cartiglio .cartiglio-grid-name){fill:var(--cartiglio-ink-light);stroke:var(--cartiglio-halo-light);stroke-width:.22em;paint-order:stroke;font-weight:700;font-size:min(var(--cartiglio-grid-size),var(--cartiglio-grid-cap,999px));font-family:inherit}
+:where(.cartiglio .cartiglio-grid-name){fill:var(--cartiglio-ink-light);stroke:var(--cartiglio-edge-light);stroke-width:.22em;paint-order:stroke;font-weight:700;font-size:min(var(--cartiglio-grid-size),var(--cartiglio-grid-cap,999px));font-family:var(--cartiglio-font)}
 `;
       f = (n3) => (Math.round(n3 * 100) / 100).toString();
       path = (pts) => `M${pts.map((p) => `${f(p[0])} ${f(p[1])}`).join("L")}`;
+      IN = 1.5;
+      faded = (opacity, markup, tone, weight = 1) => {
+        const t = toneOf(tone);
+        const w = weightOf(weight);
+        if (opacity >= 1 && !t && w === 1) return markup;
+        const cls = t ? ` class="cartiglio-tone cartiglio-tone--${t}"` : "";
+        const op = opacity < 1 ? ` opacity="${f(opacity)}"` : "";
+        const st = w !== 1 ? ` style="--cartiglio-weight:${f(w)}"` : "";
+        return `<g${cls}${op}${st}>${markup}</g>`;
+      };
+      inked = (ink, el) => el(`cartiglio-edge cartiglio-edge--${ink}`) + el(`cartiglio-ink cartiglio-ink--${ink}`);
       COLUMN_NAMES = "ABCDEFGH";
-    }
-  });
-
-  // lib/transformers/picture-callouts-place.js
-  var require_picture_callouts_place = __commonJS({
-    "lib/transformers/picture-callouts-place.js"(exports, module) {
-      var { firstCssUrl } = require_css_url();
-      var { CARTIGLIO_CSS: CARTIGLIO_CSS2, gridSvg: gridSvg2, layout: layout3, overlaySvg: overlaySvg2, pickInk: pickInk2, pickStyle: pickStyle2, place: place3, sampler: sampler2, snap: snap2, steer: steer2 } = (init_dist3(), __toCommonJS(dist_exports3));
-      var LIST = "ol.picture-callouts[data-cartiglio]";
-      var ART_CLASS = "picture-callouts-art";
-      var GRID_CLASS = "picture-callouts-grid";
-      var STYLE_ID = "cartiglio-css";
-      var MAX_CALLOUTS = 12;
-      var STYLES = ["leader", "chip", "pin"];
-      var COMPOSITIONS = ["clean", "split", "full-bleed", "gallery", "statement"];
-      var LANE_GAP = 16;
-      var KEY_INSET = 12;
-      var frac = (v) => typeof v === "number" && Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : null;
-      var pick = (v, set2) => set2.includes(v) ? v : void 0;
-      function sanitizeSpot(s3) {
-        if (!s3 || typeof s3 !== "object") return null;
-        if (s3.kind === "point") {
-          const x = frac(s3.x);
-          const y = frac(s3.y);
-          return x === null || y === null ? null : { kind: "point", x, y };
-        }
-        if (s3.kind === "region") {
-          const [x0, y0, x1, y1] = [frac(s3.x0), frac(s3.y0), frac(s3.x1), frac(s3.y1)];
-          if ([x0, y0, x1, y1].includes(null) || x1 <= x0 || y1 <= y0) return null;
-          return { kind: "region", x0, y0, x1, y1 };
-        }
-        return null;
-      }
-      function sanitizeModel(text2) {
-        let raw;
-        try {
-          raw = JSON.parse(String(text2));
-        } catch {
-          return null;
-        }
-        if (raw?.v !== 1 || !Array.isArray(raw.callouts)) return null;
-        const callouts = [];
-        for (const c of raw.callouts.slice(0, MAX_CALLOUTS)) {
-          const spot = c && sanitizeSpot(c.spot);
-          if (!spot || !Number.isInteger(c.n) || c.n < 1 || c.n > MAX_CALLOUTS) continue;
-          const out = { n: c.n, spot };
-          if (c.spotlight === true) out.spotlight = true;
-          if (c.snap === true && spot.kind === "region") out.snap = true;
-          const ink = pick(c.ink, ["light", "dark"]);
-          if (ink) out.ink = ink;
-          const snapped = sanitizeSpot(c.snapped);
-          if (snapped && snapped.kind === "region") out.snapped = snapped;
-          callouts.push(out);
-        }
-        if (!callouts.length) return null;
-        const model = { callouts };
-        const style = pick(raw.style, STYLES);
-        if (style) model.style = style;
-        const n3 = raw.natural;
-        if (n3 && Number.isFinite(n3.w) && Number.isFinite(n3.h) && n3.w > 0 && n3.h > 0 && n3.w <= 1e5 && n3.h <= 1e5) model.natural = { w: n3.w, h: n3.h };
-        return model;
-      }
-      function readPixels(model, luma) {
-        const sample = sampler2(luma);
-        for (const c of model.callouts) {
-          if (c.snap && !c.snapped) {
-            const s3 = snap2(luma, c.spot);
-            if (s3.ok) c.snapped = s3.region;
-            else c.snapMissed = s3.reason;
-          }
-          if (!c.ink) c.ink = pickInk2(sample, c.snapped || c.spot);
-        }
-        return model;
-      }
-      function axisFraction(word) {
-        const w = String(word || "").trim();
-        if (w.endsWith("%")) return frac(parseFloat(w) / 100) ?? 0.5;
-        if (/^-?[\d.]+px$/.test(w)) return 0;
-        return { left: 0, top: 0, center: 0.5, right: 1, bottom: 1 }[w] ?? 0.5;
-      }
-      function compositionOf2(section, panel) {
-        const c = section.getAttribute("data-img-composition");
-        if (COMPOSITIONS.includes(c)) return c;
-        return panel.classList.contains("lattice-bg-left") ? "split" : "full-bleed";
-      }
-      function localRect(el, origin, k) {
-        const r = el.getBoundingClientRect();
-        return { x: (r.left - origin.left) / k, y: (r.top - origin.top) / k, w: r.width / k, h: r.height / k };
-      }
-      function ensureStyle(doc) {
-        if (doc.getElementById(STYLE_ID)) return;
-        const style = doc.createElement("style");
-        style.id = STYLE_ID;
-        style.textContent = CARTIGLIO_CSS2;
-        (doc.head || doc.documentElement).appendChild(style);
-      }
-      function begin(list2, given, index) {
-        const section = list2.closest("section");
-        const panel = section?.querySelector(":scope > .lattice-bg");
-        const model = sanitizeModel(list2.getAttribute("data-cartiglio"));
-        const doc = list2.ownerDocument;
-        const art = section?.querySelector(`:scope > .${ART_CLASS}`) || null;
-        if (!section || !panel || !model) {
-          art?.remove();
-          return null;
-        }
-        const natural = given.natural || model.natural;
-        if (!natural) {
-          art?.remove();
-          return null;
-        }
-        if (given.luma) readPixels(model, given.luma);
-        ensureStyle(doc);
-        const priorStyle = list2.getAttribute("data-style");
-        list2.setAttribute("data-placing", "");
-        list2.removeAttribute("data-style");
-        const items = [...list2.children].filter((li) => li.classList.contains("picture-callout"));
-        const prior = items.map((li) => ["style", "data-align", "data-drawn"].map((a) => li.getAttribute(a)));
-        for (const li of items) {
-          li.removeAttribute("style");
-          li.removeAttribute("data-align");
-          li.removeAttribute("data-drawn");
-        }
-        return { list: list2, section, panel, model, natural, doc, items, index, priorStyle, prior, art };
-      }
-      function panelGeometry(section, panel) {
-        const view = section.ownerDocument.defaultView;
-        const origin = section.getBoundingClientRect();
-        const k = section.offsetWidth ? origin.width / section.offsetWidth : 1;
-        const css = view.getComputedStyle(panel);
-        const edge = (side) => (parseFloat(css[`border${side}Width`]) || 0) + (parseFloat(css[`padding${side}`]) || 0);
-        const outer = localRect(panel, origin, k);
-        const box2 = { x: outer.x + edge("Left"), y: outer.y + edge("Top"), w: outer.w - edge("Left") - edge("Right"), h: outer.h - edge("Top") - edge("Bottom") };
-        const mode = /contain/.test(css.backgroundSize) ? "contain" : "cover";
-        const [fx, fy] = String(css.backgroundPosition).split(/\s+/).map(axisFraction);
-        return { view, origin, k, outer, box: box2, mode, fx, fy };
-      }
-      function measure(job) {
-        const { section, panel, model, natural, items } = job;
-        const g = panelGeometry(section, panel);
-        const { view, origin, k, outer, box: box2, mode } = g;
-        if (box2.w < 1 || box2.h < 1) return false;
-        const spots = model.callouts.map((c) => c.snapped || c.spot);
-        let { fx, fy } = g;
-        if (mode === "cover" && !panel.hasAttribute("data-focus")) {
-          const s3 = steer2(natural, box2, spots);
-          fx = s3.focusX;
-          fy = s3.focusY;
-          job.backgroundPosition = `${(fx * 100).toFixed(2)}% ${(fy * 100).toFixed(2)}%`;
-        }
-        const placement = place3(natural, box2, { mode, focusX: fx ?? 0.5, focusY: fy ?? 0.5 });
-        const byN = new Map(items.map((li) => [Number(li.getAttribute("data-n")), li]));
-        const sizes2 = new Map(items.map((li) => [li, { w: li.offsetWidth, h: li.offsetHeight }]));
-        const sectionCss = view.getComputedStyle(section);
-        const pad = (side) => parseFloat(sectionCss[`padding${side}`]) || 0;
-        const widest = Math.max(...[...sizes2.values()].map((s3) => s3.w), 0);
-        const lanes = [];
-        const leftW = box2.x - LANE_GAP - pad("Left");
-        if (leftW >= widest) lanes.push({ side: "left", x: pad("Left"), y: box2.y, w: leftW, h: box2.h });
-        const rightX = box2.x + box2.w + LANE_GAP;
-        const rightW = section.offsetWidth - pad("Right") - rightX;
-        if (rightW >= widest) lanes.push({ side: "right", x: rightX, y: box2.y, w: rightW, h: box2.h });
-        const obstacles = [...section.children].filter((el) => el.matches(".image-text, header, footer, .lat-media-caption, .cell-coda") && el.offsetWidth).map((el) => localRect(el, origin, k));
-        const size = { w: section.offsetWidth, h: section.offsetHeight };
-        const slide = { x: pad("Left"), y: pad("Top"), w: size.w - pad("Left") - pad("Right"), h: size.h - pad("Top") - pad("Bottom") };
-        const callouts = model.callouts.filter((c) => byN.has(c.n)).map((c) => ({ id: String(c.n), n: c.n, spot: c.snapped || c.spot, ink: c.ink || "light", label: sizes2.get(byN.get(c.n)), spotlight: c.spotlight }));
-        const composition = compositionOf2(section, panel);
-        const style = model.style || pickStyle2(composition, callouts.length, lanes.length > 0);
-        const scene = { placement, composition, callouts, lanes, obstacles };
-        Object.assign(job, { outer, box: box2, byN, scene, size, slide, out: layout3({ ...scene, style }) });
-        return true;
-      }
-      function remeasureChips(job) {
-        if (job.out.style !== "chip") return true;
-        for (const c of job.scene.callouts) {
-          const li = job.byN.get(c.n);
-          c.label = { w: li.offsetWidth, h: li.offsetHeight };
-        }
-        job.out = layout3({ ...job.scene, style: "chip" });
-        return true;
-      }
-      function setLabels(job) {
-        const { list: list2, panel, items, byN, out } = job;
-        if (job.backgroundPosition) panel.style.backgroundPosition = job.backgroundPosition;
-        list2.removeAttribute("data-placing");
-        list2.setAttribute("data-style", out.style);
-        const set2 = (el, r) => {
-          el.style.left = `${r.x.toFixed(1)}px`;
-          el.style.top = `${r.y.toFixed(1)}px`;
-          el.style.width = `${r.w.toFixed(1)}px`;
-        };
-        for (const li of items) {
-          li.setAttribute("data-drawn", out.dropped.some((d) => d.id === li.getAttribute("data-n")) ? "false" : "true");
-        }
-        for (const r of out.style === "chip" ? out.chips : out.style === "leader" ? out.labels : []) {
-          const li = byN.get(r.n);
-          if (!li) continue;
-          set2(li, r);
-          if (r.align) li.setAttribute("data-align", r.align);
-        }
-      }
-      function pickKeyCorner(job) {
-        if (job.out.style !== "pin") return;
-        const { list: list2, outer, box: box2, out, slide } = job;
-        const kw = list2.offsetWidth;
-        const kh = list2.offsetHeight;
-        const inset = KEY_INSET;
-        const gap = LANE_GAP;
-        const corners = [
-          { x: outer.x + outer.w + gap, y: box2.y + box2.h - kh, outside: true },
-          { x: outer.x - gap - kw, y: box2.y + box2.h - kh, outside: true },
-          { x: box2.x, y: outer.y + outer.h + gap, outside: true },
-          { x: box2.x + inset, y: box2.y + box2.h - kh - inset },
-          { x: box2.x + box2.w - kw - inset, y: box2.y + box2.h - kh - inset },
-          { x: box2.x + inset, y: box2.y + inset },
-          { x: box2.x + box2.w - kw - inset, y: box2.y + inset }
-        ];
-        const hits = (r, s3) => r.x < s3.x + s3.w && s3.x < r.x + r.w && r.y < s3.y + s3.h && s3.y < r.y + r.h;
-        const marks = out.marks.map((m) => m.shape === "ring" ? { x: m.cx - m.r, y: m.cy - m.r, w: 2 * m.r, h: 2 * m.r } : m);
-        const obstacles = job.scene.obstacles;
-        const inside = (r) => r.x >= slide.x && r.y >= slide.y && r.x + r.w <= slide.x + slide.w && r.y + r.h <= slide.y + slide.h;
-        const cost = (c) => {
-          const r = { x: c.x, y: c.y, w: kw, h: kh };
-          if (!inside(r)) return Infinity;
-          return marks.filter((m) => hits(r, m)).length * 10 + obstacles.filter((o) => hits(r, o)).length * 100 + (c.outside ? 0 : 1);
-        };
-        job.key = corners.reduce((a, c) => cost(c) < cost(a) ? c : a);
-      }
-      function finish(job) {
-        const { list: list2, doc, out, size, index, model } = job;
-        if (job.key) {
-          list2.style.setProperty("--picture-callouts-key-x", `${job.key.x.toFixed(1)}px`);
-          list2.style.setProperty("--picture-callouts-key-y", `${job.key.y.toFixed(1)}px`);
-        } else {
-          list2.style.removeProperty("--picture-callouts-key-x");
-          list2.style.removeProperty("--picture-callouts-key-y");
-        }
-        setOverlay(job.art, list2, ART_CLASS, overlaySvg2(out, { width: size.w, height: size.h, idPrefix: `pc${index}`, ariaHidden: true }));
-        list2.setAttribute("data-placed", out.style);
-        return { style: out.style, dropped: out.dropped, clipped: out.clipped, fallback: out.fallback, snapMissed: model.callouts.filter((c) => c.snapMissed).map((c) => c.n) };
-      }
-      function setOverlay(existing, anchor, className, markup, style) {
-        if (existing && existing.__latticeOverlay === markup && existing.isConnected) return existing;
-        existing?.remove();
-        const el = anchor.ownerDocument.createElement("div");
-        el.className = className;
-        el.setAttribute("aria-hidden", "true");
-        if (style) el.setAttribute("style", style);
-        el.innerHTML = markup;
-        el.__latticeOverlay = markup;
-        anchor.after(el);
-        return el;
-      }
-      function abandon(job) {
-        job.art?.remove();
-        job.list.removeAttribute("data-placing");
-        if (job.priorStyle !== null) job.list.setAttribute("data-style", job.priorStyle);
-        for (const [i3, li] of job.items.entries()) {
-          for (const [j, a] of ["style", "data-align", "data-drawn"].entries()) {
-            const v = job.prior[i3][j];
-            if (v === null) li.removeAttribute(a);
-            else li.setAttribute(a, v);
-          }
-        }
-      }
-      function placeLists(entries) {
-        const all = entries.length ? [...entries[0][0].ownerDocument.querySelectorAll(LIST)] : [];
-        const jobs = entries.map(([list2, given]) => begin(list2, given || {}, all.indexOf(list2)));
-        const live = jobs.filter(Boolean);
-        let failure = null;
-        const guard = (fn) => (job) => {
-          try {
-            return fn(job);
-          } catch (err4) {
-            failure ??= err4;
-            return false;
-          }
-        };
-        let measured = live.filter(guard(measure));
-        for (const job of measured) if (job.out.style === "chip") job.list.setAttribute("data-style", "chip");
-        measured = measured.filter(guard(remeasureChips));
-        measured = measured.filter(guard((job) => setLabels(job) ?? true));
-        measured = measured.filter(guard((job) => pickKeyCorner(job) ?? true));
-        const results = /* @__PURE__ */ new Map();
-        measured = measured.filter(guard((job) => results.set(job, finish(job))));
-        for (const job of live) if (!measured.includes(job)) abandon(job);
-        if (failure) throw failure;
-        return jobs.map((job) => job && results.get(job) || null);
-      }
-      function placeList(list2, given = {}) {
-        return placeLists([[list2, given]])[0];
-      }
-      function placeAll(root, sizeOf) {
-        const lists = [...root.querySelectorAll(LIST)];
-        return placeLists(lists.map((list2) => [list2, sizeOf ? sizeOf(list2) : void 0])).filter(Boolean).length;
-      }
-      var naturalByUrl = /* @__PURE__ */ new Map();
-      function naturalOf(doc, url) {
-        if (!naturalByUrl.has(url)) {
-          naturalByUrl.set(
-            url,
-            new Promise((resolve) => {
-              const img = new doc.defaultView.Image();
-              img.onload = () => resolve(img.naturalWidth && img.naturalHeight ? { w: img.naturalWidth, h: img.naturalHeight } : null);
-              img.onerror = () => resolve(null);
-              img.src = url;
-            })
-          );
-        }
-        return naturalByUrl.get(url);
-      }
-      function clearGrids(root) {
-        for (const g of root.querySelectorAll(`section > .${GRID_CLASS}`)) g.remove();
-      }
-      async function drawGrids(root, sizeOf) {
-        const doc = root.ownerDocument || root;
-        const panels = [...root.querySelectorAll("section > .lattice-bg")];
-        const urls = panels.map((panel) => firstCssUrl(panel.getAttribute("style") || ""));
-        const naturals = await Promise.all(urls.map((u) => !u ? null : sizeOf ? sizeOf(u) : naturalOf(doc, u)));
-        const jobs = [];
-        panels.forEach((panel, i3) => {
-          const section = panel.parentElement;
-          if (!naturals[i3] || !section) return;
-          const g = panelGeometry(section, panel);
-          if (g.box.w < 1 || g.box.h < 1) return;
-          const placement = place3(naturals[i3], g.box, { mode: g.mode, focusX: g.fx ?? 0.5, focusY: g.fy ?? 0.5 });
-          jobs.push({ panel, placement, size: { w: section.offsetWidth, h: section.offsetHeight }, i: i3 });
-        });
-        if (jobs.length) ensureStyle(doc);
-        const drawn = /* @__PURE__ */ new Set();
-        for (const { panel, placement, size, i: i3 } of jobs) {
-          const section = panel.parentElement;
-          const el = setOverlay(
-            section.querySelector(`:scope > .${GRID_CLASS}`),
-            section.querySelector(`:scope > .${ART_CLASS}`) || panel,
-            GRID_CLASS,
-            gridSvg2(placement, { width: size.w, height: size.h, idPrefix: `pg${i3}` }),
-            "position:absolute;inset:0;pointer-events:none;z-index:var(--z-content)"
-          );
-          drawn.add(el);
-        }
-        for (const g of root.querySelectorAll(`section > .${GRID_CLASS}`)) if (!drawn.has(g)) g.remove();
-        return jobs.length;
-      }
-      module.exports = { placeAll, placeList, placeLists, drawGrids, clearGrids, readPixels, sanitizeModel, axisFraction, LIST, ART_CLASS, GRID_CLASS };
-    }
-  });
-
-  // lib/transformers/picture-callouts.js
-  var require_picture_callouts = __commonJS({
-    "lib/transformers/picture-callouts.js"(exports, module) {
-      var { lumaOf: lumaOf2 } = (init_dist3(), __toCommonJS(dist_exports3));
-      var { placeList, drawGrids, clearGrids, LIST } = require_picture_callouts_place();
-      var { firstCssUrl } = require_css_url();
-      var SAMPLE_PX = 256;
-      var PENDING = "data-picture-callouts-pending";
-      var readByUrl = /* @__PURE__ */ new Map();
-      function readPicture(doc, url) {
-        if (readByUrl.has(url)) return readByUrl.get(url);
-        const read = new Promise((resolve) => {
-          const img = new doc.defaultView.Image();
-          img.crossOrigin = "anonymous";
-          img.onload = () => {
-            const natural = { w: img.naturalWidth, h: img.naturalHeight };
-            if (!natural.w || !natural.h) return resolve(null);
-            let luma = null;
-            try {
-              const s3 = Math.min(1, SAMPLE_PX / Math.max(natural.w, natural.h));
-              const w = Math.max(1, Math.round(natural.w * s3));
-              const h = Math.max(1, Math.round(natural.h * s3));
-              const canvas = doc.createElement("canvas");
-              canvas.width = w;
-              canvas.height = h;
-              const ctx = canvas.getContext("2d");
-              ctx.drawImage(img, 0, 0, w, h);
-              luma = lumaOf2(ctx.getImageData(0, 0, w, h).data, w, h);
-            } catch {
-              luma = null;
-            }
-            resolve({ natural, luma });
-          };
-          img.onerror = () => resolve(null);
-          img.src = url;
-        });
-        readByUrl.set(url, read);
-        return read;
-      }
-      function panelUrl(list2) {
-        const panel = list2.closest("section")?.querySelector(":scope > .lattice-bg");
-        return panel ? firstCssUrl(panel.getAttribute("style") || "") : null;
-      }
-      async function applyToDom(root) {
-        const doc = root.ownerDocument || root;
-        const placed = await placeLists(doc, root);
-        const gridOn = () => !!doc.documentElement?.hasAttribute(GRID_ATTR);
-        if (gridOn()) await drawGrids(root, async (url) => (await readPicture(doc, url))?.natural ?? null);
-        if (!gridOn()) clearGrids(root);
-        return placed;
-      }
-      var GRID_ATTR = "data-callout-grid";
-      async function placeLists(doc, root) {
-        const lists = [...root.querySelectorAll(LIST)].filter((l) => !l.hasAttribute(PENDING));
-        if (!lists.length) return 0;
-        await doc.fonts?.ready;
-        let placed = 0;
-        await Promise.all(
-          lists.map(async (list2) => {
-            const url = panelUrl(list2);
-            if (!url) return;
-            list2.setAttribute(PENDING, "");
-            try {
-              const read = await readPicture(doc, url);
-              if (read && list2.isConnected && placeList(list2, { natural: read.natural, luma: read.luma || void 0 })) placed++;
-            } finally {
-              list2.removeAttribute(PENDING);
-            }
-          })
-        );
-        return placed;
-      }
-      module.exports = { applyToDom, GRID_ATTR, name: "picture-callouts" };
-    }
-  });
-
-  // lib/core/icon-bind.js
-  var require_icon_bind = __commonJS({
-    "lib/core/icon-bind.js"(exports, module) {
-      module.exports = {
-        BIND_CLASS: "lat-icon-bind",
-        /** One space (or no-break space) and the word after it, at the start of the text that follows an icon. */
-        BIND_WORD: /^[  ]\S+/
-      };
-    }
-  });
-
-  // lib/runtime/icon-bind.js
-  var require_icon_bind2 = __commonJS({
-    "lib/runtime/icon-bind.js"(exports, module) {
-      var { BIND_CLASS, BIND_WORD } = require_icon_bind();
-      module.exports = function bindIconWord2(icon) {
-        const next = icon.nextSibling;
-        const m = next?.nodeType === 3 && !icon.parentNode.classList?.contains(BIND_CLASS) && BIND_WORD.exec(next.data);
-        if (!m) return null;
-        const span2 = icon.ownerDocument.createElement("span");
-        span2.className = BIND_CLASS;
-        icon.replaceWith(span2);
-        span2.append(icon, m[0]);
-        next.data = next.data.slice(m[0].length);
-        if (!next.data) next.remove();
-        return span2;
-      };
     }
   });
 
@@ -49957,7 +50094,8 @@ ${css.slice(end)}`;
   __export(dist_exports4, {
     graphLayoutKernel: () => graphLayoutKernel,
     installGraphPass: () => installGraphPass,
-    radialLayoutKernel: () => radialLayoutKernel2
+    radialLayoutKernel: () => radialLayoutKernel2,
+    routeWorker: () => routeWorker
   });
   function graphLayoutKernel() {
     const Q = (v) => Math.round(v * 2) / 2;
@@ -50365,7 +50503,7 @@ ${css.slice(end)}`;
       }
       stats.routed++;
       for (const r of routes) r.points = simplify2(r.points.map((p) => ({ x: R13(p.x), y: R13(p.y) })));
-      solveRoutes(routes, { nodes, gboxes, lineageOf, groups, lr, tips: new Set(shapes.filter((x) => x.shape === "diamond").map((x) => x.id)), titleSizes: opts.groupTitleSizes || {}, titleInset: sp.titleInset != null ? sp.titleInset : 10 });
+      solveRoutes(routes, { nodes, gboxes, lineageOf, groups, lr, tips: new Set(shapes.filter((x) => x.shape === "diamond").map((x) => x.id)), titleSizes: opts.groupTitleSizes || {}, titleInset: sp.titleInset != null ? sp.titleInset : 10, ports: Object.fromEntries(shapes.filter((x) => x.ports).map((x) => [x.id, x.ports])), bounds: opts.positions && opts.bounds || null, fields: opts.positions && opts.fields || [], jog: opts.positions && opts.jog || 12 });
       let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
       const grow3 = (x0, y0, x1, y1) => {
         minX = Math.min(minX, x0);
@@ -50538,7 +50676,7 @@ ${css.slice(end)}`;
     function solveRoutes(rs, ctx) {
       const { nodes, gboxes, lineageOf, groups } = ctx;
       const STUB = 14, SLOT = 14, HALO = 6, NEAR = 6;
-      const W = { cross: 1e3, label: 1e3, thru: 300, foreign: 400, band: 2500, arrive: 120, load: 20, bend: 40, kink: 300, cramped: 300, offMid: 2, sym: 120, inside: 100, hug: 40, out: 6, tipOff: 20, tipLoad: 600 };
+      const W = { cross: 1e3, label: 1e3, thru: 300, foreign: 400, band: 2500, arrive: 120, load: 20, bend: 40, kink: 300, cramped: 300, offMid: 2, sym: 120, inside: 100, hug: 40, out: 6, tipOff: 20, tipLoad: 600, field: 10 };
       const lr = ctx.lr;
       const aLo = (b) => lr ? b.x : b.y, aHi = (b) => lr ? b.x + b.w : b.y + b.h, aMid = (b) => lr ? b.cx : b.cy;
       const facing = (S2, T) => aMid(S2) < aLo(T) ? lr ? "L" : "T" : aMid(S2) > aHi(T) ? lr ? "R" : "B" : null;
@@ -50556,6 +50694,51 @@ ${css.slice(end)}`;
       const sideOf = (q, b) => {
         const d = { L: Math.abs(q.x - b.x), R: Math.abs(q.x - b.x - b.w), T: Math.abs(q.y - b.y), B: Math.abs(q.y - b.y - b.h) };
         return Object.keys(d).reduce((m, k) => d[k] < d[m] ? k : m);
+      };
+      const { bounds, fields } = ctx;
+      const portOk = (id2, q) => {
+        const spans = ctx.ports[id2];
+        if (!spans) return true;
+        const b = boxFor(id2), side = sideOf(q, b), on = spans[side];
+        if (!on) return false;
+        const gap = side === "L" ? q.x - b.x : side === "R" ? q.x - b.x - b.w : side === "T" ? q.y - b.y : q.y - b.y - b.h;
+        if (Math.abs(gap) > 0.5) return false;
+        const off = onVertical(side) ? q.y - b.cy : q.x - b.cx;
+        return on.some(([lo, hi]) => off >= lo - 0.5 && off <= hi + 0.5);
+      };
+      const home = (id2, side, want) => {
+        const spans = ctx.ports[id2];
+        if (!spans) return want;
+        const on = spans[side];
+        if (!on?.length) return null;
+        let best = Infinity;
+        for (const [lo, hi] of on) {
+          const v = Math.min(Math.max(want, lo), hi);
+          if (Math.abs(v - want) < Math.abs(best - want)) best = v;
+        }
+        return R13(best);
+      };
+      const fieldTurns = (pts) => {
+        let n3 = 0;
+        for (const f2 of fields) for (let j = 1; j < pts.length - 1; j++) if (pts[j].x > f2.x + 0.5 && pts[j].x < f2.x + f2.w - 0.5 && pts[j].y > f2.y + 0.5 && pts[j].y < f2.y + f2.h - 0.5) n3++;
+        return n3;
+      };
+      const FIELD_REACH = 48;
+      const outOfField = (q, n3) => {
+        for (const f2 of fields) {
+          if (!(q.x > f2.x + 0.5 && q.x < f2.x + f2.w - 0.5 && q.y > f2.y + 0.5 && q.y < f2.y + f2.h - 0.5)) continue;
+          const v = n3.x ? n3.x > 0 ? f2.x + f2.w + HALO + 8 : f2.x - HALO - 8 : n3.y > 0 ? f2.y + f2.h + HALO + 8 : f2.y - HALO - 8;
+          if ((n3.x ? (v - q.x) * n3.x : (v - q.y) * n3.y) > FIELD_REACH) return null;
+          return n3.x ? { x: R13(v), y: q.y } : { x: q.x, y: R13(v) };
+        }
+        return null;
+      };
+      const allowed = (pts, r) => {
+        if (!portOk(r.from, pts[0]) || !portOk(r.to, pts[pts.length - 1])) return false;
+        if (bounds) {
+          for (const q of pts) if (q.x < bounds.x - 0.05 || q.x > bounds.x + bounds.w + 0.05 || q.y < bounds.y - 0.05 || q.y > bounds.y + bounds.h + 0.05) return false;
+        }
+        return true;
       };
       const len = (pts) => pts.slice(1).reduce((a, q, j) => a + Math.abs(q.x - pts[j].x) + Math.abs(q.y - pts[j].y), 0);
       const grown = (b, m) => ({ x: b.x - m, y: b.y - m, w: b.w + 2 * m, h: b.h + 2 * m });
@@ -50601,7 +50784,7 @@ ${css.slice(end)}`;
         const u = [...new Set(out.map((v) => Math.round(v * 2) / 2))].sort((a, b) => a - b);
         return u.filter((v, i3) => i3 === 0 || v - u[i3 - 1] >= 3);
       };
-      const allBoxes = [...Object.values(nodes), ...Object.values(gboxes)];
+      const allBoxes = [...Object.values(nodes), ...Object.values(gboxes), ...ctx.fields];
       const xs = allBoxes.flatMap((b) => [b.x, b.x + b.w]), ys = allBoxes.flatMap((b) => [b.y, b.y + b.h]);
       const LX = lanes(xs, Math.min(...xs), Math.max(...xs)), LY = lanes(ys, Math.min(...ys), Math.max(...ys));
       const work = rs.filter((r) => r.from !== r.to && boxOf2(r.from) && boxOf2(r.to));
@@ -50713,8 +50896,10 @@ ${css.slice(end)}`;
       let env = null;
       const cap = (b, side) => Math.max(1, Math.floor((sideLen(b, side) - 16) / 10) + 1);
       const cheap = (pts, r, sS, sT, offS, offT) => {
+        if (!allowed(pts, r)) return Infinity;
         const S2 = boxFor(r.from), T = boxFor(r.to);
         let c = 0;
+        c += W.field * fieldTurns(pts);
         const face = facing(S2, T);
         if (face && sT !== face) c += W.arrive;
         loadPair(r);
@@ -50735,7 +50920,7 @@ ${css.slice(end)}`;
           c += W.out * (Math.max(0, env.x0 - x0) + Math.max(0, x1 - env.x1) + Math.max(0, env.y0 - y0) + Math.max(0, y1 - env.y1));
         }
         c += W.bend * (pts.length - 2) + len(pts);
-        for (let j = 2; j < pts.length - 1; j++) if (Math.abs(pts[j].x - pts[j - 1].x) + Math.abs(pts[j].y - pts[j - 1].y) < 12) c += W.kink;
+        for (let j = 2; j < pts.length - 1; j++) if (Math.abs(pts[j].x - pts[j - 1].x) + Math.abs(pts[j].y - pts[j - 1].y) < ctx.jog) c += W.kink;
         if (r.labelSize) {
           const need = Math.max(r.labelSize.w, r.labelSize.h) + 12;
           if (!pts.slice(1).some((q, j) => Math.abs(q.x - pts[j].x) + Math.abs(q.y - pts[j].y) >= need)) c += W.cramped;
@@ -50833,6 +51018,7 @@ ${css.slice(end)}`;
           const a = pts[j - 1], b = pts[j];
           if (Math.abs(a.x - b.x) > 0.05 && Math.abs(a.y - b.y) > 0.05) return Infinity;
         }
+        if (!allowed(pts, r)) return Infinity;
         const pb = bboxRaw(pts);
         for (const [id2, nb, halo] of nodeEntries) {
           if (!bboxMeets(pb, halo)) continue;
@@ -50952,6 +51138,7 @@ ${css.slice(end)}`;
         const face = facing(S2, T);
         const pairs = [];
         for (const sS of sides) for (const sT of sides) {
+          if (home(r.from, sS, 0) == null || home(r.to, sT, 0) == null) continue;
           const a = portAt(S2, sS, 0), b = portAt(T, sT, 0);
           const turns = sS === sT || (onVertical(sS) !== onVertical(sT) ? 1 : 0);
           const bound2 = Math.abs(a.x - b.x) + Math.abs(a.y - b.y) + (face && sT !== face ? W.arrive : 0) + W.load * ((load.get(`${r.from}|${sS}`) || 0) + (load.get(`${r.to}|${sT}`) || 0)) + W.bend * turns;
@@ -50963,8 +51150,8 @@ ${css.slice(end)}`;
         for (const { sS, sT, bound: bound2 } of pairs) {
           if (bound2 >= bestCost) break;
           if (held2 && (sS !== held2.start.side || sT !== held2.end.side)) continue;
-          const offS = fixed && fixed.start.side === sS ? fixed.start.off : 0;
-          const offT = fixed && fixed.end.side === sT ? fixed.end.off : 0;
+          const offS = fixed && fixed.start.side === sS ? fixed.start.off : home(r.from, sS, 0);
+          const offT = fixed && fixed.end.side === sT ? fixed.end.off : home(r.to, sT, 0);
           const pS = portAt(S2, sS, offS), pT = portAt(T, sT, offT);
           const nS = NORMAL[sS], nT = NORMAL[sT];
           const qS = { x: pS.x + nS.x * STUB, y: pS.y + nS.y * STUB }, qT = { x: pT.x + nT.x * STUB, y: pT.y + nT.y * STUB };
@@ -50982,6 +51169,7 @@ ${css.slice(end)}`;
               const mids = [];
               if (freeS && freeT) {
                 if (lo <= hi) for (const v of [(center(S2, hS) + center(T, hT)) / 2, center(S2, hS), center(T, hT)]) mids.push(Math.min(Math.max(v, lo), hi));
+                if (ctx.ports[r.from] || ctx.ports[r.to]) mids.push(hS ? pS.y : pS.x, hT ? pT.y : pT.x);
               } else if (freeT) {
                 const v = hS ? pS.y : pS.x;
                 if (inT(v)) mids.push(v);
@@ -51029,8 +51217,12 @@ ${css.slice(end)}`;
           const ahead = (v, q, n3, axis2) => n3[axis2] === 0 || (v - q[axis2]) * n3[axis2] >= -0.05;
           const zBase = bound2;
           const detour = (v, a, b) => Math.abs(a - v) + Math.abs(v - b) - Math.abs(a - b);
-          for (const x of pick(lx1, qS.x, qT.x)) if (ahead(x, qS, nS, "x") && ahead(x, qT, nT, "x") && zBase + detour(x, qS.x, qT.x) < bestCost) tryOne(build(pS, nS, pT, nT, [qS, { x, y: qS.y }, { x, y: qT.y }, qT]), sS, sT, offS, offT);
-          for (const y of pick(ly1, qS.y, qT.y)) if (ahead(y, qS, nS, "y") && ahead(y, qT, nT, "y") && zBase + detour(y, qS.y, qT.y) < bestCost) tryOne(build(pS, nS, pT, nT, [qS, { x: qS.x, y }, { x: qT.x, y }, qT]), sS, sT, offS, offT);
+          const stubsS = [qS, outOfField(qS, nS)].filter((q) => !!q), stubsT = [qT, outOfField(qT, nT)].filter((q) => !!q);
+          for (const aS of stubsS) for (const aT of stubsT) {
+            if (aS !== qS || aT !== qT) tryOne(build(pS, nS, pT, nT, [aS, aT]), sS, sT, offS, offT);
+            for (const x of pick(lx1, aS.x, aT.x)) if (ahead(x, aS, nS, "x") && ahead(x, aT, nT, "x") && zBase + detour(x, aS.x, aT.x) < bestCost) tryOne(build(pS, nS, pT, nT, [aS, { x, y: aS.y }, { x, y: aT.y }, aT]), sS, sT, offS, offT);
+            for (const y of pick(ly1, aS.y, aT.y)) if (ahead(y, aS, nS, "y") && ahead(y, aT, nT, "y") && zBase + detour(y, aS.y, aT.y) < bestCost) tryOne(build(pS, nS, pT, nT, [aS, { x: aS.x, y }, { x: aT.x, y }, aT]), sS, sT, offS, offT);
+          }
           settle();
         }
         if (bestCost >= W.cross && !over()) {
@@ -51041,8 +51233,8 @@ ${css.slice(end)}`;
           for (const { sS, sT, bound: bound2 } of hold || wide ? pairs : pairs.slice(0, 6)) {
             if (bound2 >= bestCost) break;
             if (held2 && (sS !== held2.start.side || sT !== held2.end.side)) continue;
-            const offS = fixed && fixed.start.side === sS ? fixed.start.off : 0;
-            const offT = fixed && fixed.end.side === sT ? fixed.end.off : 0;
+            const offS = fixed && fixed.start.side === sS ? fixed.start.off : home(r.from, sS, 0);
+            const offT = fixed && fixed.end.side === sT ? fixed.end.off : home(r.to, sT, 0);
             const pS = portAt(S2, sS, offS), pT = portAt(T, sT, offT);
             const nS = NORMAL[sS], nT = NORMAL[sT];
             const qS = { x: pS.x + nS.x * STUB, y: pS.y + nS.y * STUB }, qT = { x: pT.x + nT.x * STUB, y: pT.y + nT.y * STUB };
@@ -51361,7 +51553,7 @@ ${css.slice(end)}`;
         const jogs = [];
         for (let j = 2; j < pts.length - 1; j++) {
           const l = Math.abs(pts[j].x - pts[j - 1].x) + Math.abs(pts[j].y - pts[j - 1].y);
-          if (l < 12) jogs.push({ d: pts[j].x - pts[j - 1].x + pts[j].y - pts[j - 1].y, vert: Math.abs(pts[j].x - pts[j - 1].x) < 0.05 });
+          if (l < ctx.jog) jogs.push({ d: pts[j].x - pts[j - 1].x + pts[j].y - pts[j - 1].y, vert: Math.abs(pts[j].x - pts[j - 1].x) < 0.05 });
         }
         if (!jogs.length) continue;
         const c0 = evalFull(pts, r, had.start.side, had.end.side, had.start.off, had.end.off);
@@ -53473,8 +53665,676 @@ ${css.slice(end)}`;
       twoRings
     };
   }
+  function routeWorker(win, kernelFactory, opts) {
+    try {
+      if (!win || typeof win.Worker !== "function" || typeof win.Blob !== "function" || !win.URL?.createObjectURL) return null;
+      const src = `var K=(${kernelFactory.toString()})();onmessage=function(e){var d=e.data,geo=null;try{geo=K.route(d.args[0],d.args[1],d.args[2],d.args[3])}catch(_x){}postMessage({id:d.id,geo:geo})};`;
+      const url = win.URL.createObjectURL(new win.Blob([src], { type: "text/javascript" }));
+      const deadline = opts?.deadline ?? 3e3;
+      const queue = [];
+      let current = null;
+      let timer = 0;
+      let id2 = 0;
+      let strikes = 0;
+      let dead = false;
+      let worker = null;
+      const spawn = () => {
+        const w = new win.Worker(url);
+        w.onmessage = (e) => {
+          if (w !== worker || !current || e.data?.id !== current.n) return;
+          strikes = 0;
+          finish(e.data.geo ?? null);
+        };
+        w.onerror = () => {
+          if (w === worker) fail4();
+        };
+        worker = w;
+      };
+      const finish = (geo) => {
+        win.clearTimeout(timer);
+        const job = current;
+        current = null;
+        job?.done(geo);
+        pump();
+      };
+      const stop = () => {
+        if (dead) return;
+        dead = true;
+        win.clearTimeout(timer);
+        try {
+          worker?.terminate();
+        } catch (_e) {
+        }
+        worker = null;
+        try {
+          win.URL.revokeObjectURL(url);
+        } catch (_e) {
+        }
+        const left = current ? [current, ...queue] : [...queue];
+        current = null;
+        queue.length = 0;
+        for (const job of left) job.done(null);
+      };
+      const fail4 = () => {
+        try {
+          worker?.terminate();
+        } catch (_e) {
+        }
+        worker = null;
+        if (++strikes >= 3) return stop();
+        try {
+          spawn();
+        } catch (_e) {
+          return stop();
+        }
+        finish(null);
+      };
+      const pump = () => {
+        if (dead || current || !queue.length || !worker) return;
+        current = queue.shift();
+        const job = current;
+        timer = win.setTimeout(() => {
+          if (current === job) fail4();
+        }, deadline);
+        worker.postMessage({ id: job.n, args: job.args });
+      };
+      spawn();
+      return {
+        get dead() {
+          return dead;
+        },
+        route(args) {
+          if (dead) return Promise.resolve(null);
+          return new Promise((resolve) => {
+            queue.push({ n: ++id2, args, done: resolve });
+            pump();
+          });
+        },
+        dispose: stop
+      };
+    } catch (_e) {
+      return null;
+    }
+  }
   var init_dist4 = __esm({
     "docs/src/lib/trama/dist/index.mjs"() {
+    }
+  });
+
+  // lib/transformers/picture-callouts-place.js
+  var require_picture_callouts_place = __commonJS({
+    "lib/transformers/picture-callouts-place.js"(exports, module) {
+      var { firstCssUrl } = require_css_url();
+      var { busyness: busyness2, CARTIGLIO_CSS: CARTIGLIO_CSS2, gridSvg: gridSvg2, layout: layout3, MARK_STYLES: MARK_STYLES2, markBounds: markBounds2, overlaySvg: overlaySvg2, pickInk: pickInk2, pickStyle: pickStyle2, place: place3, sampler: sampler2, snap: snap2, steer: steer2, TEXTURE_MAX: TEXTURE_MAX2, textureOf: textureOf2 } = (init_dist3(), __toCommonJS(dist_exports3));
+      var { graphLayoutKernel: graphLayoutKernel3, routeWorker: routeWorker2 } = (init_dist4(), __toCommonJS(dist_exports4));
+      var ROUTES = /* @__PURE__ */ new Map();
+      var ROUTES_KEPT = 64;
+      var ASKED = /* @__PURE__ */ new Map();
+      var WORKERS = /* @__PURE__ */ new WeakMap();
+      function keep(key, geo) {
+        ROUTES.delete(key);
+        ROUTES.set(key, geo);
+        while (ROUTES.size > ROUTES_KEPT) ROUTES.delete(ROUTES.keys().next().value);
+      }
+      function workerOf(doc) {
+        const view = doc.defaultView;
+        if (!view) return null;
+        if (!WORKERS.has(view)) WORKERS.set(view, routeWorker2(view, graphLayoutKernel3));
+        const w = WORKERS.get(view);
+        return w && !w.dead ? w : null;
+      }
+      function routerFor(doc) {
+        return {
+          route(...args) {
+            const key = JSON.stringify(args);
+            if (ROUTES.has(key)) return ROUTES.get(key);
+            return workerOf(doc) ? void 0 : null;
+          }
+        };
+      }
+      function ask(list2, args) {
+        const key = JSON.stringify(args);
+        list2.__pcAsked = key;
+        const waiting = ASKED.get(key);
+        if (waiting) {
+          waiting.add(list2);
+          return;
+        }
+        const w = workerOf(list2.ownerDocument);
+        ASKED.set(key, /* @__PURE__ */ new Set([list2]));
+        const answered = (geo) => {
+          keep(key, geo);
+          const lists = ASKED.get(key) || /* @__PURE__ */ new Set();
+          ASKED.delete(key);
+          for (const l of lists) {
+            if (!l.isConnected || l.__pcAsked !== key) continue;
+            try {
+              placeList(l, l.__pcGiven || {});
+            } catch (_e) {
+              unroute(l);
+            }
+          }
+        };
+        if (!w) answered(null);
+        else w.route(args).then(answered, () => answered(null));
+      }
+      var LIST = "ol.picture-callouts[data-cartiglio]";
+      var ART_CLASS = "picture-callouts-art";
+      var GRID_CLASS = "picture-callouts-grid";
+      var STYLE_ID = "cartiglio-css";
+      var MAX_CALLOUTS = 12;
+      var STYLES = ["leader", "chip", "pin"];
+      var COMPOSITIONS = ["clean", "split", "full-bleed", "gallery", "statement"];
+      var WEIGHT_SCALE = { fine: 0.7, bold: 1.4 };
+      var LABELS = ["plate", "plain", "tag"];
+      var COLORS = ["accent", ...Array.from({ length: 12 }, (_, i3) => `cat-${i3 + 1}`)];
+      var LANE_GAP = 16;
+      var KEY_INSET = 12;
+      var frac = (v) => typeof v === "number" && Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : null;
+      var pick = (v, set2) => set2.includes(v) ? v : void 0;
+      function sanitizeSpot(s3) {
+        if (!s3 || typeof s3 !== "object") return null;
+        if (s3.kind === "point") {
+          const x = frac(s3.x);
+          const y = frac(s3.y);
+          return x === null || y === null ? null : { kind: "point", x, y };
+        }
+        if (s3.kind === "region") {
+          const [x0, y0, x1, y1] = [frac(s3.x0), frac(s3.y0), frac(s3.x1), frac(s3.y1)];
+          if ([x0, y0, x1, y1].includes(null) || x1 <= x0 || y1 <= y0) return null;
+          return { kind: "region", x0, y0, x1, y1 };
+        }
+        return null;
+      }
+      function sanitizeModel(text2) {
+        let raw;
+        try {
+          raw = JSON.parse(String(text2));
+        } catch {
+          return null;
+        }
+        if (raw?.v !== 1 || !Array.isArray(raw.callouts)) return null;
+        const callouts = [];
+        for (const c of raw.callouts.slice(0, MAX_CALLOUTS)) {
+          const spot = c && sanitizeSpot(c.spot);
+          if (!spot || !Number.isInteger(c.n) || c.n < 1 || c.n > MAX_CALLOUTS) continue;
+          const out = { n: c.n, spot };
+          if (c.spotlight === true) out.spotlight = true;
+          if (c.snap === true && spot.kind === "region") out.snap = true;
+          const mark = pick(c.mark, MARK_STYLES2);
+          if (mark) out.mark = mark;
+          const color = pick(c.color, COLORS);
+          if (color) out.color = color;
+          const weight = pick(c.weight, Object.keys(WEIGHT_SCALE));
+          if (weight) out.weight = weight;
+          const label = pick(c.label, LABELS);
+          if (label) out.label = label;
+          if (Number.isInteger(c.opacity) && c.opacity >= 10 && c.opacity < 100) out.opacity = c.opacity;
+          const ink = pick(c.ink, ["light", "dark"]);
+          if (ink) out.ink = ink;
+          const snapped = sanitizeSpot(c.snapped);
+          if (snapped && snapped.kind === "region") out.snapped = snapped;
+          callouts.push(out);
+        }
+        if (!callouts.length) return null;
+        const model = { callouts };
+        const texture = readTexture(raw.texture);
+        if (texture) model.texture = texture;
+        const style = pick(raw.style, STYLES);
+        if (style) model.style = style;
+        const n3 = raw.natural;
+        if (n3 && Number.isFinite(n3.w) && Number.isFinite(n3.h) && n3.w > 0 && n3.h > 0 && n3.w <= 1e5 && n3.h <= 1e5) model.natural = { w: n3.w, h: n3.h };
+        return model;
+      }
+      function readTexture(v) {
+        const parts = typeof v === "string" ? v.split(":") : [];
+        if (parts.length !== 3) return null;
+        const cols = Number(parts[0]);
+        const rows = Number(parts[1]);
+        const digits = [...parts[2]];
+        if (!Number.isInteger(cols) || !Number.isInteger(rows) || cols < 1 || rows < 1 || cols > TEXTURE_MAX2 || rows > TEXTURE_MAX2) return null;
+        if (digits.length !== cols * rows || !digits.every((d) => d >= "0" && d <= "9")) return null;
+        return { cols, rows, cells: digits.map(Number) };
+      }
+      var writeTexture = (t) => `${t.cols}:${t.rows}:${t.cells.join("")}`;
+      function readPixels(model, luma) {
+        const sample = sampler2(luma);
+        for (const c of model.callouts) {
+          if (c.snap && !c.snapped) {
+            const s3 = snap2(luma, c.spot);
+            if (s3.ok) c.snapped = s3.region;
+            else c.snapMissed = s3.reason;
+          }
+          if (!c.ink) c.ink = pickInk2(sample, c.snapped || c.spot);
+        }
+        if (!model.texture) model.texture = textureOf2(luma, 32);
+        return model;
+      }
+      function axisFraction(word) {
+        const w = String(word || "").trim();
+        if (w.endsWith("%")) return frac(parseFloat(w) / 100) ?? 0.5;
+        if (/^-?[\d.]+px$/.test(w)) return 0;
+        return { left: 0, top: 0, center: 0.5, right: 1, bottom: 1 }[w] ?? 0.5;
+      }
+      function compositionOf2(section, panel) {
+        const c = section.getAttribute("data-img-composition");
+        if (COMPOSITIONS.includes(c)) return c;
+        return panel.classList.contains("lattice-bg-left") ? "split" : "full-bleed";
+      }
+      function localRect(el, origin, k) {
+        const r = el.getBoundingClientRect();
+        return { x: (r.left - origin.left) / k, y: (r.top - origin.top) / k, w: r.width / k, h: r.height / k };
+      }
+      function ensureStyle(doc) {
+        if (doc.getElementById(STYLE_ID)) return;
+        const style = doc.createElement("style");
+        style.id = STYLE_ID;
+        style.textContent = CARTIGLIO_CSS2;
+        (doc.head || doc.documentElement).appendChild(style);
+      }
+      function begin(list2, given, index) {
+        const section = list2.closest("section");
+        const panel = section?.querySelector(":scope > .lattice-bg");
+        const model = sanitizeModel(list2.getAttribute("data-cartiglio"));
+        const doc = list2.ownerDocument;
+        const art = section?.querySelector(`:scope > .${ART_CLASS}`) || null;
+        if (!section || !panel || !model) {
+          art?.remove();
+          return null;
+        }
+        const natural = given.natural || model.natural;
+        if (!natural) {
+          art?.remove();
+          return null;
+        }
+        if (given.luma) readPixels(model, given.luma);
+        ensureStyle(doc);
+        const priorStyle = list2.getAttribute("data-style");
+        list2.setAttribute("data-placing", "");
+        list2.removeAttribute("data-style");
+        const items = [...list2.children].filter((li) => li.classList.contains("picture-callout"));
+        const prior = items.map((li) => ["style", "data-align", "data-drawn"].map((a) => li.getAttribute(a)));
+        for (const li of items) {
+          li.removeAttribute("style");
+          li.removeAttribute("data-align");
+          li.removeAttribute("data-drawn");
+        }
+        const looks = new Map(model.callouts.map((c) => [c.n, c.label || "plain"]));
+        for (const li of items) {
+          const look = looks.get(Number(li.getAttribute("data-n"))) || "plain";
+          if (li.getAttribute("data-look") !== look) li.setAttribute("data-look", look);
+        }
+        const asked = model.callouts.map((c) => c.label);
+        const listLook = asked.length && asked.every((l) => l && l === asked[0]) ? asked[0] : "plate";
+        if (list2.getAttribute("data-look") !== listLook) list2.setAttribute("data-look", listLook);
+        list2.__pcGiven = given;
+        return { list: list2, section, panel, model, natural, doc, items, index, priorStyle, prior, art };
+      }
+      function panelGeometry(section, panel) {
+        const view = section.ownerDocument.defaultView;
+        const origin = section.getBoundingClientRect();
+        const k = section.offsetWidth ? origin.width / section.offsetWidth : 1;
+        const css = view.getComputedStyle(panel);
+        const edge = (side) => (parseFloat(css[`border${side}Width`]) || 0) + (parseFloat(css[`padding${side}`]) || 0);
+        const outer = localRect(panel, origin, k);
+        const box2 = { x: outer.x + edge("Left"), y: outer.y + edge("Top"), w: outer.w - edge("Left") - edge("Right"), h: outer.h - edge("Top") - edge("Bottom") };
+        const mode = /contain/.test(css.backgroundSize) ? "contain" : "cover";
+        const [fx, fy] = String(css.backgroundPosition).split(/\s+/).map(axisFraction);
+        return { view, origin, k, outer, box: box2, mode, fx, fy };
+      }
+      function labelSize(li, k) {
+        const r = li.getBoundingClientRect();
+        return { w: Math.ceil(r.width / k), h: Math.ceil(r.height / k) };
+      }
+      function bare2(view, el) {
+        const cs = view.getComputedStyle(el);
+        const clear = (c) => c === "transparent" || c.endsWith(", 0)") || c.endsWith("/ 0)");
+        return clear(cs.backgroundColor) && cs.backgroundImage === "none" && cs.boxShadow === "none" && !(parseFloat(cs.borderTopWidth) > 0);
+      }
+      function measure(job) {
+        const { section, panel, model, natural, items } = job;
+        const g = panelGeometry(section, panel);
+        const { view, origin, k, outer, box: box2, mode } = g;
+        if (box2.w < 1 || box2.h < 1) return false;
+        const spots = model.callouts.map((c) => c.snapped || c.spot);
+        let { fx, fy } = g;
+        if (mode === "cover" && !panel.hasAttribute("data-focus")) {
+          const s3 = steer2(natural, box2, spots);
+          fx = s3.focusX;
+          fy = s3.focusY;
+          job.backgroundPosition = `${(fx * 100).toFixed(2)}% ${(fy * 100).toFixed(2)}%`;
+        }
+        const placement = place3(natural, box2, { mode, focusX: fx ?? 0.5, focusY: fy ?? 0.5 });
+        const byN = new Map(items.map((li) => [Number(li.getAttribute("data-n")), li]));
+        const sizes2 = new Map(items.map((li) => [li, labelSize(li, k)]));
+        const sectionCss = view.getComputedStyle(section);
+        const pad = (side) => parseFloat(sectionCss[`padding${side}`]) || 0;
+        const widest = Math.max(...[...sizes2.values()].map((s3) => s3.w), 0);
+        const lanes = [];
+        const leftW = box2.x - LANE_GAP - pad("Left");
+        if (leftW >= widest) lanes.push({ side: "left", x: pad("Left"), y: box2.y, w: leftW, h: box2.h });
+        const rightX = box2.x + box2.w + LANE_GAP;
+        const rightW = section.offsetWidth - pad("Right") - rightX;
+        if (rightW >= widest) lanes.push({ side: "right", x: rightX, y: box2.y, w: rightW, h: box2.h });
+        const obstacles = [...section.children].filter((el) => el.matches(".image-text, header, footer, .lat-media-caption, .cell-coda") && el.offsetWidth).flatMap((el) => el.matches(".image-text") && bare2(view, el) ? [...el.children].filter((c) => c.offsetWidth) : [el]).map((el) => localRect(el, origin, k));
+        const size = { w: section.offsetWidth, h: section.offsetHeight };
+        const slide = { x: pad("Left"), y: pad("Top"), w: size.w - pad("Left") - pad("Right"), h: size.h - pad("Top") - pad("Bottom") };
+        const callouts = model.callouts.filter((c) => byN.has(c.n)).map((c) => ({ id: String(c.n), n: c.n, spot: c.snapped || c.spot, ink: c.ink || "light", label: sizes2.get(byN.get(c.n)), spotlight: c.spotlight, mark: c.mark, opacity: c.opacity ? c.opacity / 100 : 1, tone: c.color || "accent", weight: WEIGHT_SCALE[c.weight] || 1 }));
+        const composition = compositionOf2(section, panel);
+        const style = model.style || pickStyle2(composition, callouts.length, lanes.length > 0);
+        const bounds = { x: 0, y: 0, w: size.w, h: size.h };
+        const scene = { placement, composition, callouts, lanes, obstacles, bounds, safe: slide, router: routerFor(job.doc), ...model.texture ? { texture: model.texture } : {} };
+        Object.assign(job, { k, outer, box: box2, byN, scene, size, slide, out: layout3({ ...scene, style }) });
+        return true;
+      }
+      function remeasureChips(job) {
+        if (job.out.style !== "chip") return true;
+        for (const c of job.scene.callouts) {
+          const li = job.byN.get(c.n);
+          c.label = labelSize(li, job.k);
+        }
+        job.out = layout3({ ...job.scene, style: "chip" });
+        return true;
+      }
+      function setLabels(job) {
+        const { list: list2, panel, items, byN, out } = job;
+        if (job.backgroundPosition) panel.style.backgroundPosition = job.backgroundPosition;
+        list2.removeAttribute("data-placing");
+        list2.setAttribute("data-style", out.style);
+        const set2 = (el, r) => {
+          el.style.left = `${r.x.toFixed(1)}px`;
+          el.style.top = `${r.y.toFixed(1)}px`;
+          el.style.width = `${r.w.toFixed(1)}px`;
+        };
+        for (const li of items) {
+          li.setAttribute("data-drawn", out.dropped.some((d) => d.id === li.getAttribute("data-n")) ? "false" : "true");
+        }
+        for (const r of out.style === "chip" ? out.chips : out.style === "leader" ? out.labels : []) {
+          const li = byN.get(r.n);
+          if (!li) continue;
+          set2(li, r);
+          if (r.align) li.setAttribute("data-align", r.align);
+        }
+      }
+      function pickKeyCorner(job) {
+        if (job.out.style !== "pin") return;
+        const { list: list2, outer, box: box2, out, slide } = job;
+        const kw = list2.offsetWidth;
+        const kh = list2.offsetHeight;
+        const inset = KEY_INSET;
+        const gap = LANE_GAP;
+        const right = Math.min(outer.x + outer.w + gap, slide.x + slide.w - kw);
+        const left = Math.max(outer.x - gap - kw, slide.x);
+        const corners = [];
+        for (const side of ["left", "right"]) {
+          const words = job.scene.obstacles.filter((o) => side === "left" ? o.x + o.w <= outer.x : o.x >= outer.x + outer.w);
+          if (!words.length) continue;
+          const x = side === "left" ? Math.min(...words.map((o) => o.x)) : Math.max(...words.map((o) => o.x + o.w)) - kw;
+          corners.push({ x, y: Math.max(...words.map((o) => o.y + o.h)) + 2 * gap, outside: true });
+        }
+        for (const y of [Math.min(box2.y + box2.h - kh, slide.y + slide.h - kh - inset), Math.max(box2.y, slide.y + inset)]) {
+          if (right >= outer.x + outer.w + 4) corners.push({ x: right, y, outside: true });
+          if (left + kw <= outer.x - 4) corners.push({ x: left, y, outside: true });
+        }
+        corners.push(
+          { x: box2.x, y: outer.y + outer.h + gap, outside: true },
+          { x: box2.x, y: outer.y - gap - kh, outside: true },
+          { x: box2.x + inset, y: box2.y + box2.h - kh - inset },
+          { x: box2.x + box2.w - kw - inset, y: box2.y + box2.h - kh - inset },
+          { x: box2.x + inset, y: box2.y + inset },
+          { x: box2.x + box2.w - kw - inset, y: box2.y + inset }
+        );
+        const texture = job.model.texture;
+        const hits = (r, s3) => r.x < s3.x + s3.w && s3.x < r.x + r.w && r.y < s3.y + s3.h && s3.y < r.y + r.h;
+        const marks = out.marks.map(markBounds2);
+        const obstacles = job.scene.obstacles;
+        const inside = (r) => r.x >= slide.x && r.y >= slide.y && r.x + r.w <= slide.x + slide.w && r.y + r.h <= slide.y + slide.h;
+        const cost = (c) => {
+          const r = { x: c.x, y: c.y, w: kw, h: kh };
+          if (!inside(r)) return Infinity;
+          const busy = c.outside || !texture ? 0 : busyness2(texture, job.scene.placement, r) * 5;
+          return marks.filter((m) => hits(r, m)).length * 10 + obstacles.filter((o) => hits(r, o)).length * 100 + (c.outside ? 0 : 1) + busy;
+        };
+        job.key = corners.reduce((a, c) => cost(c) < cost(a) ? c : a);
+      }
+      function finish(job) {
+        const { list: list2, out, size, index, model } = job;
+        if (job.key) {
+          list2.style.setProperty("--picture-callouts-key-x", `${job.key.x.toFixed(1)}px`);
+          list2.style.setProperty("--picture-callouts-key-y", `${job.key.y.toFixed(1)}px`);
+        } else {
+          list2.style.removeProperty("--picture-callouts-key-x");
+          list2.style.removeProperty("--picture-callouts-key-y");
+        }
+        setOverlay(job.art, list2, ART_CLASS, overlaySvg2(out, { width: size.w, height: size.h, idPrefix: `pc${index}`, ariaHidden: true }), void 0, "before");
+        if (out.routing) {
+          list2.removeAttribute("data-placed");
+          list2.setAttribute("data-routing", "");
+          ask(list2, out.routing);
+        } else {
+          list2.__pcAsked = null;
+          list2.removeAttribute("data-routing");
+          list2.setAttribute("data-placed", out.style);
+        }
+        return { style: out.style, routed: !!out.routed, routing: !!out.routing, dropped: out.dropped, clipped: out.clipped, fallback: out.fallback, snapMissed: model.callouts.filter((c) => c.snapMissed).map((c) => c.n) };
+      }
+      function setOverlay(existing, anchor, className, markup, style, place4 = "after") {
+        const placed = existing?.isConnected && (place4 === "before" ? existing.parentElement === anchor.parentElement && Boolean(existing.compareDocumentPosition(anchor) & 4) : existing.previousElementSibling === anchor);
+        if (existing && existing.__latticeOverlay === markup && placed) return existing;
+        existing?.remove();
+        const el = anchor.ownerDocument.createElement("div");
+        el.className = className;
+        el.setAttribute("aria-hidden", "true");
+        if (style) el.setAttribute("style", style);
+        el.innerHTML = markup;
+        el.__latticeOverlay = markup;
+        if (place4 === "before") anchor.before(el);
+        else anchor.after(el);
+        return el;
+      }
+      function unroute(list2) {
+        list2.__pcAsked = null;
+        list2.removeAttribute("data-routing");
+      }
+      function abandon(job) {
+        unroute(job.list);
+        job.art?.remove();
+        job.list.removeAttribute("data-placing");
+        if (job.priorStyle !== null) job.list.setAttribute("data-style", job.priorStyle);
+        for (const [i3, li] of job.items.entries()) {
+          for (const [j, a] of ["style", "data-align", "data-drawn"].entries()) {
+            const v = job.prior[i3][j];
+            if (v === null) li.removeAttribute(a);
+            else li.setAttribute(a, v);
+          }
+        }
+      }
+      function placeLists(entries) {
+        const all = entries.length ? [...entries[0][0].ownerDocument.querySelectorAll(LIST)] : [];
+        const jobs = entries.map(([list2, given]) => begin(list2, given || {}, all.indexOf(list2)));
+        const live = jobs.filter(Boolean);
+        let failure = null;
+        const guard = (fn) => (job) => {
+          try {
+            return fn(job);
+          } catch (err4) {
+            failure ??= err4;
+            return false;
+          }
+        };
+        let measured = live.filter(guard(measure));
+        for (const job of measured) if (job.out.style === "chip") job.list.setAttribute("data-style", "chip");
+        measured = measured.filter(guard(remeasureChips));
+        measured = measured.filter(guard((job) => setLabels(job) ?? true));
+        measured = measured.filter(guard((job) => pickKeyCorner(job) ?? true));
+        const results = /* @__PURE__ */ new Map();
+        measured = measured.filter(guard((job) => results.set(job, finish(job))));
+        for (const job of live) if (!measured.includes(job)) abandon(job);
+        if (failure) throw failure;
+        return jobs.map((job) => job && results.get(job) || null);
+      }
+      function placeList(list2, given = {}) {
+        return placeLists([[list2, given]])[0];
+      }
+      function placeAll(root, sizeOf) {
+        const lists = [...root.querySelectorAll(LIST)];
+        return placeLists(lists.map((list2) => [list2, sizeOf ? sizeOf(list2) : void 0])).filter(Boolean).length;
+      }
+      var naturalByUrl = /* @__PURE__ */ new Map();
+      function naturalOf(doc, url) {
+        if (!naturalByUrl.has(url)) {
+          naturalByUrl.set(
+            url,
+            new Promise((resolve) => {
+              const img = new doc.defaultView.Image();
+              img.onload = () => resolve(img.naturalWidth && img.naturalHeight ? { w: img.naturalWidth, h: img.naturalHeight } : null);
+              img.onerror = () => resolve(null);
+              img.src = url;
+            })
+          );
+        }
+        return naturalByUrl.get(url);
+      }
+      function clearGrids(root) {
+        for (const g of root.querySelectorAll(`section > .${GRID_CLASS}`)) g.remove();
+      }
+      async function drawGrids(root, sizeOf) {
+        const doc = root.ownerDocument || root;
+        const panels = [...root.querySelectorAll("section > .lattice-bg")];
+        const urls = panels.map((panel) => firstCssUrl(panel.getAttribute("style") || ""));
+        const naturals = await Promise.all(urls.map((u) => !u ? null : sizeOf ? sizeOf(u) : naturalOf(doc, u)));
+        const jobs = [];
+        panels.forEach((panel, i3) => {
+          const section = panel.parentElement;
+          if (!naturals[i3] || !section) return;
+          const g = panelGeometry(section, panel);
+          if (g.box.w < 1 || g.box.h < 1) return;
+          const placement = place3(naturals[i3], g.box, { mode: g.mode, focusX: g.fx ?? 0.5, focusY: g.fy ?? 0.5 });
+          jobs.push({ panel, placement, size: { w: section.offsetWidth, h: section.offsetHeight }, i: i3 });
+        });
+        if (jobs.length) ensureStyle(doc);
+        const drawn = /* @__PURE__ */ new Set();
+        for (const { panel, placement, size, i: i3 } of jobs) {
+          const section = panel.parentElement;
+          const el = setOverlay(
+            section.querySelector(`:scope > .${GRID_CLASS}`),
+            section.querySelector(`:scope > .${ART_CLASS}`) || panel,
+            GRID_CLASS,
+            gridSvg2(placement, { width: size.w, height: size.h, idPrefix: `pg${i3}` }),
+            "position:absolute;inset:0;pointer-events:none;z-index:var(--z-content)"
+          );
+          drawn.add(el);
+        }
+        for (const g of root.querySelectorAll(`section > .${GRID_CLASS}`)) if (!drawn.has(g)) g.remove();
+        return jobs.length;
+      }
+      module.exports = { writeTexture, readTexture, placeAll, placeList, placeLists, drawGrids, clearGrids, readPixels, sanitizeModel, axisFraction, LIST, ART_CLASS, GRID_CLASS, _routing: { ask, abandon } };
+    }
+  });
+
+  // lib/transformers/picture-callouts.js
+  var require_picture_callouts = __commonJS({
+    "lib/transformers/picture-callouts.js"(exports, module) {
+      var { lumaOf: lumaOf2 } = (init_dist3(), __toCommonJS(dist_exports3));
+      var { placeList, drawGrids, clearGrids, LIST } = require_picture_callouts_place();
+      var { firstCssUrl } = require_css_url();
+      var SAMPLE_PX = 256;
+      var PENDING = "data-picture-callouts-pending";
+      var readByUrl = /* @__PURE__ */ new Map();
+      function readPicture(doc, url) {
+        if (readByUrl.has(url)) return readByUrl.get(url);
+        const read = new Promise((resolve) => {
+          const img = new doc.defaultView.Image();
+          img.crossOrigin = "anonymous";
+          img.onload = () => {
+            const natural = { w: img.naturalWidth, h: img.naturalHeight };
+            if (!natural.w || !natural.h) return resolve(null);
+            let luma = null;
+            try {
+              const s3 = Math.min(1, SAMPLE_PX / Math.max(natural.w, natural.h));
+              const w = Math.max(1, Math.round(natural.w * s3));
+              const h = Math.max(1, Math.round(natural.h * s3));
+              const canvas = doc.createElement("canvas");
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext("2d");
+              ctx.drawImage(img, 0, 0, w, h);
+              luma = lumaOf2(ctx.getImageData(0, 0, w, h).data, w, h);
+            } catch {
+              luma = null;
+            }
+            resolve({ natural, luma });
+          };
+          img.onerror = () => resolve(null);
+          img.src = url;
+        });
+        readByUrl.set(url, read);
+        return read;
+      }
+      function panelUrl(list2) {
+        const panel = list2.closest("section")?.querySelector(":scope > .lattice-bg");
+        return panel ? firstCssUrl(panel.getAttribute("style") || "") : null;
+      }
+      async function applyToDom(root) {
+        const doc = root.ownerDocument || root;
+        const placed = await placeLists(doc, root);
+        const gridOn = () => !!doc.documentElement?.hasAttribute(GRID_ATTR);
+        if (gridOn()) await drawGrids(root, async (url) => (await readPicture(doc, url))?.natural ?? null);
+        if (!gridOn()) clearGrids(root);
+        return placed;
+      }
+      var GRID_ATTR = "data-callout-grid";
+      async function placeLists(doc, root) {
+        const lists = [...root.querySelectorAll(LIST)].filter((l) => !l.hasAttribute(PENDING));
+        if (!lists.length) return 0;
+        await doc.fonts?.ready;
+        let placed = 0;
+        await Promise.all(
+          lists.map(async (list2) => {
+            const url = panelUrl(list2);
+            if (!url) return;
+            list2.setAttribute(PENDING, "");
+            try {
+              const read = await readPicture(doc, url);
+              if (read && list2.isConnected && placeList(list2, { natural: read.natural, luma: read.luma || void 0 })) placed++;
+            } finally {
+              list2.removeAttribute(PENDING);
+            }
+          })
+        );
+        return placed;
+      }
+      module.exports = { applyToDom, GRID_ATTR, name: "picture-callouts" };
+    }
+  });
+
+  // lib/core/icon-bind.js
+  var require_icon_bind = __commonJS({
+    "lib/core/icon-bind.js"(exports, module) {
+      module.exports = {
+        BIND_CLASS: "lat-icon-bind",
+        /** One space (or no-break space) and the word after it, at the start of the text that follows an icon. */
+        BIND_WORD: /^[  ]\S+/
+      };
+    }
+  });
+
+  // lib/runtime/icon-bind.js
+  var require_icon_bind2 = __commonJS({
+    "lib/runtime/icon-bind.js"(exports, module) {
+      var { BIND_CLASS, BIND_WORD } = require_icon_bind();
+      module.exports = function bindIconWord2(icon) {
+        const next = icon.nextSibling;
+        const m = next?.nodeType === 3 && !icon.parentNode.classList?.contains(BIND_CLASS) && BIND_WORD.exec(next.data);
+        if (!m) return null;
+        const span2 = icon.ownerDocument.createElement("span");
+        span2.className = BIND_CLASS;
+        icon.replaceWith(span2);
+        span2.append(icon, m[0]);
+        next.data = next.data.slice(m[0].length);
+        if (!next.data) next.remove();
+        return span2;
+      };
     }
   });
 

@@ -1438,7 +1438,7 @@
       }
     ],
     "modifierUsage": {
-      "silent": 399,
+      "silent": 400,
       "trim-spectrum-mono": 2,
       "spectrum-left": 8,
       "spectrum-bottom": 4,
@@ -1452,7 +1452,7 @@
       "timeline": 13,
       "watermark": 12,
       "dark": 164,
-      "gallery": 17,
+      "gallery": 28,
       "statement": 59,
       "full-bleed": 30,
       "takeaway": 44,
@@ -11866,7 +11866,7 @@
       ],
       "excludedModifiers": [],
       "modifierUsage": {
-        "gallery": 5,
+        "gallery": 16,
         "statement": 17,
         "full-bleed": 29,
         "image-card-bottom": 9,
@@ -26218,7 +26218,7 @@
         "compact"
       ],
       "modifierUsage": {
-        "silent": 287,
+        "silent": 288,
         "finish-atrium": 2,
         "spectrum": 4,
         "cover-masthead": 2,

@@ -12575,7 +12575,9 @@ var require_segno_slots = __commonJS({
       // A CALLOUT ON A PICTURE (engineering/decisions/2026-12-09-image-callouts.md § 3). Its own slot, not
       // `legend-entry`'s: a picture's target is a spot (`for=C3`, `x=62, y=38`), and those words must stay
       // errors on a chart. `x=` and `y=` are text because a region is a range (`x=48-99`); Cartiglio reads
-      // them (lib/core/picture-callouts.js). `spotlight` and `snap` are bare flags.
+      // them (lib/core/picture-callouts.js). `spotlight` and `snap` are bare flags. `mark=`, `opacity=`, `color=`,
+      // `weight=` and `label=` are text too, so a word outside their sets reads, and lint names it rather than dropping
+      // the callout.
       "picture-callout": {
         label: "a callout on a picture",
         positional: [{ name: "text", type: "text" }],
@@ -12585,7 +12587,12 @@ var require_segno_slots = __commonJS({
           x: { type: "text", named: true },
           y: { type: "text", named: true },
           spotlight: { type: "flag", word: "spotlight" },
-          snap: { type: "flag", word: "snap" }
+          snap: { type: "flag", word: "snap" },
+          mark: { type: "text", named: true },
+          opacity: { type: "text", named: true },
+          color: { type: "text", named: true },
+          weight: { type: "text", named: true },
+          label: { type: "text", named: true }
         }
       },
       "legend-keyed": {
@@ -27772,6 +27779,34 @@ var require_picture_callouts = __commonJS({
     var { readAddress: readAddress2, cellName: cellName2 } = (init_address(), __toCommonJS(address_exports));
     var { slidePanelSpans } = require_bg_image();
     var STYLES2 = Object.freeze(["leader", "chip", "pin"]);
+    var MARKS = Object.freeze(["box", "ring", "brackets", "underline", "dot"]);
+    var OPACITY_MIN = 10;
+    var OPACITY_MAX = 100;
+    var COLORS = Object.freeze(["accent", ...Array.from({ length: 12 }, (_, i3) => `cat-${i3 + 1}`)]);
+    var WEIGHTS = Object.freeze(["fine", "regular", "bold"]);
+    var WEIGHT_SCALE = Object.freeze({ fine: 0.7, regular: 1, bold: 1.4 });
+    var LABELS = Object.freeze(["plate", "plain", "tag"]);
+    var readColor = (v) => {
+      const w = String(v ?? "").trim().toLowerCase();
+      if (w === "primary") return "accent";
+      return COLORS.includes(w) ? w : null;
+    };
+    var readWord = (set3) => (v) => {
+      const w = String(v ?? "").trim().toLowerCase();
+      return set3.includes(w) ? w : null;
+    };
+    var readWeight = readWord(WEIGHTS);
+    var readLabel = readWord(LABELS);
+    var readMark = (v) => {
+      const w = String(v ?? "").trim().toLowerCase();
+      return MARKS.includes(w) ? w : null;
+    };
+    var readOpacity = (v) => {
+      const w = String(v ?? "").trim();
+      if (!/^\d{1,3}$/.test(w)) return null;
+      const n3 = Number(w);
+      return n3 >= OPACITY_MIN && n3 <= OPACITY_MAX ? n3 : null;
+    };
     var LIST_CLASS = "picture-callouts";
     var MODEL_ATTR = "data-cartiglio";
     var escHtml = (s3) => String(s3).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
@@ -27799,12 +27834,42 @@ var require_picture_callouts = __commonJS({
         return { ok: false, style: null, callouts: [], diagnostics: [diag("picture-callout/syntax")] };
       }
       let style = null;
+      let mark = null;
+      let opacity = null;
+      let color = null;
+      let weight = null;
+      let label = null;
       const callouts = [];
       for (const it of p.item.value.items) {
         const v = it.value;
         if (it.name === "style") {
           if (v.kind === "scalar" && STYLES2.includes(String(v.text).toLowerCase())) style = String(v.text).toLowerCase();
           else diagnostics.push(diag("picture-callout/style", { word: v.text ?? "" }));
+          continue;
+        }
+        if (it.name === "mark") {
+          mark = v.kind === "scalar" ? readMark(v.text) : null;
+          if (!mark) diagnostics.push(diag("picture-callout/mark", { word: v.text ?? "" }));
+          continue;
+        }
+        if (it.name === "opacity") {
+          opacity = v.kind === "scalar" ? readOpacity(v.text) : null;
+          if (opacity === null) diagnostics.push(diag("picture-callout/opacity", { word: v.text ?? "" }));
+          continue;
+        }
+        if (it.name === "color") {
+          color = v.kind === "scalar" ? readColor(v.text) : null;
+          if (!color) diagnostics.push(diag("picture-callout/color", { word: v.text ?? "" }));
+          continue;
+        }
+        if (it.name === "weight") {
+          weight = v.kind === "scalar" ? readWeight(v.text) : null;
+          if (!weight) diagnostics.push(diag("picture-callout/weight", { word: v.text ?? "" }));
+          continue;
+        }
+        if (it.name === "label") {
+          label = v.kind === "scalar" ? readLabel(v.text) : null;
+          if (!label) diagnostics.push(diag("picture-callout/label", { word: v.text ?? "" }));
           continue;
         }
         const records = it.name === null && v.kind === "list" ? v.items.filter(Boolean) : it.name === null && v.kind === "record" ? [v] : null;
@@ -27828,6 +27893,31 @@ var require_picture_callouts = __commonJS({
           if (e.detail) callout.detail = String(e.detail);
           if (e.spotlight) callout.spotlight = true;
           if (e.snap) callout.snap = true;
+          if (e.mark !== void 0) {
+            const m = readMark(e.mark);
+            if (m) callout.mark = m;
+            else diagnostics.push(diag("picture-callout/mark", { word: String(e.mark), text: callout.text }));
+          }
+          if (e.opacity !== void 0) {
+            const o = readOpacity(e.opacity);
+            if (o !== null) callout.opacity = o;
+            else diagnostics.push(diag("picture-callout/opacity", { word: String(e.opacity), text: callout.text }));
+          }
+          if (e.color !== void 0) {
+            const k = readColor(e.color);
+            if (k) callout.color = k;
+            else diagnostics.push(diag("picture-callout/color", { word: String(e.color), text: callout.text }));
+          }
+          if (e.weight !== void 0) {
+            const w = readWeight(e.weight);
+            if (w) callout.weight = w;
+            else diagnostics.push(diag("picture-callout/weight", { word: String(e.weight), text: callout.text }));
+          }
+          if (e.label !== void 0) {
+            const l = readLabel(e.label);
+            if (l) callout.label = l;
+            else diagnostics.push(diag("picture-callout/label", { word: String(e.label), text: callout.text }));
+          }
           if (at.ok) callout.spot = at.spot;
           else {
             callout.problem = at.problem;
@@ -27840,10 +27930,12 @@ var require_picture_callouts = __commonJS({
         diagnostics.push(diag("picture-callout/empty"));
         return { ok: false, style, callouts, diagnostics };
       }
-      const lit2 = callouts.filter((c) => c.spotlight);
-      for (const c of lit2.slice(1)) {
-        delete c.spotlight;
-        diagnostics.push(diag("picture-callout/spotlight-twice", { text: c.text }));
+      for (const c of callouts) {
+        if (mark && !c.mark) c.mark = mark;
+        if (opacity !== null && c.opacity === void 0) c.opacity = opacity;
+        if (color && !c.color) c.color = color;
+        if (weight && !c.weight) c.weight = weight;
+        if (label && !c.label) c.label = label;
       }
       for (const c of callouts) {
         if (c.snap && c.spot && c.spot.kind !== "region") {
@@ -27856,13 +27948,14 @@ var require_picture_callouts = __commonJS({
     function listHtml(read) {
       const drawn = read.callouts.filter((c) => c.spot);
       if (!drawn.length) return "";
-      const model = { v: 1, callouts: drawn.map((c, i3) => ({ n: i3 + 1, spot: spotModel(c.spot), ...c.spotlight ? { spotlight: true } : {}, ...c.snap ? { snap: true } : {} })) };
+      const model = { v: 1, callouts: drawn.map((c, i3) => ({ n: i3 + 1, spot: spotModel(c.spot), ...c.spotlight ? { spotlight: true } : {}, ...c.snap ? { snap: true } : {}, ...c.mark ? { mark: c.mark } : {}, ...c.opacity !== void 0 && c.opacity !== 100 ? { opacity: c.opacity } : {}, ...c.color && c.color !== "accent" ? { color: c.color } : {}, ...c.weight && c.weight !== "regular" ? { weight: c.weight } : {}, ...c.label ? { label: c.label } : {} })) };
       if (read.style) model.style = read.style;
       const items = drawn.map((c, i3) => {
         const where = `Callout ${i3 + 1}, ${placeWords(c.spot)}`;
         const tip = c.detail ? ` title="${escAttr(c.detail)}"` : "";
         const detail = c.detail ? `<span class="picture-callout-detail">${escHtml(c.detail)}</span>` : "";
-        return `<li class="picture-callout" data-n="${i3 + 1}" aria-label="${escAttr(`${where}: ${c.text}`)}"${tip}><span class="picture-callout-n" aria-hidden="true">${i3 + 1}</span><span class="picture-callout-text">${escHtml(c.text)}</span>${detail}</li>`;
+        const tone = c.color && c.color !== "accent" ? ` data-color="${c.color}"` : "";
+        return `<li class="picture-callout" data-n="${i3 + 1}"${tone} aria-label="${escAttr(`${where}: ${c.text}`)}"${tip}><span class="picture-callout-n" aria-hidden="true"><span class="picture-callout-digit">${i3 + 1}</span></span><span class="picture-callout-text">${escHtml(c.text)}</span>${detail}</li>`;
       });
       return `<ol class="${LIST_CLASS}" ${MODEL_ATTR}="${escAttr(JSON.stringify(model))}" aria-label="Callouts">${items.join("")}</ol>`;
     }
@@ -27889,7 +27982,7 @@ var require_picture_callouts = __commonJS({
       const [first] = slidePanelSpans(sectionHtml.slice(open[0].length));
       return first ? open[0].length + first[1] : -1;
     }
-    module.exports = { applyPictureCallouts, readPictureCallouts, listHtml, placeWords, cellName: cellName2, LIST_CLASS, MODEL_ATTR, STYLES: STYLES2 };
+    module.exports = { applyPictureCallouts, readPictureCallouts, listHtml, placeWords, cellName: cellName2, LIST_CLASS, MODEL_ATTR, STYLES: STYLES2, MARKS, COLORS, WEIGHTS, WEIGHT_SCALE, LABELS, OPACITY_MIN, OPACITY_MAX };
   }
 });
 
@@ -42997,11 +43090,15 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       }
       for (const d of read.diagnostics) {
         const a = d.args || {};
-        if (d.code === "picture-callout/address") out.push({ ...at, rule: "callout-address", message: `"${a.text}" points at no spot on the picture, so it is not drawn: ${a.detail}`, fix: PICTURE_CALLOUT_HELP });
+        if (d.code === "picture-callout/address") out.push({ ...at, rule: "callout-address", message: `"${a.text}" names no target on the picture, so it is not drawn: ${a.detail}`, fix: PICTURE_CALLOUT_HELP });
         else if (d.code === "picture-callout/entry") out.push({ ...at, message: `A callout does not read, so it is not drawn: ${a.reason}`, fix: 'Quote a label that holds a comma: `{"Our surveyor, for scale", x=22, y=40}`.' });
         else if (d.code === "picture-callout/style") out.push({ ...at, message: `\`style=${a.word}\` is not a callout style, so the composition picks one.`, fix: "Write `style=leader`, `style=chip` or `style=pin`, or leave it out." });
-        else if (d.code === "picture-callout/spotlight-twice") out.push({ ...at, message: `Only the first \`spotlight\` on a slide draws; "${a.text}" is drawn without one.`, fix: "Keep `spotlight` on one callout." });
-        else if (d.code === "picture-callout/snap-point") out.push({ ...at, message: `\`snap\` fits a ring to a region; "${a.text}" points at a spot, so it does nothing.`, fix: "Give it a span (`for=C3-E4`) or a range (`x=48-99, y=28-74`), or delete `snap`." });
+        else if (d.code === "picture-callout/mark") out.push({ ...at, message: `\`mark=${a.word}\` is not a callout mark, so ${a.text ? `"${a.text}"` : "each callout"} takes the default: a frame on a span, a ring on a point.`, fix: "Write `mark=box`, `mark=ring`, `mark=brackets`, `mark=underline` or `mark=dot`, or leave it out." });
+        else if (d.code === "picture-callout/opacity") out.push({ ...at, message: `\`opacity=${a.word}\` is not a percent from 10 to 100, so ${a.text ? `"${a.text}"` : "each callout"} draws at full strength.`, fix: "Write a whole percent from 10 to 100, such as `opacity=60`, or leave it out." });
+        else if (d.code === "picture-callout/color") out.push({ ...at, message: `\`color=${a.word}\` is not a callout color, so ${a.text ? `"${a.text}"` : "each callout"} draws in the theme's primary color.`, fix: "Write `color=accent` (the primary, the default) or a categorical color, `color=cat-1` through `color=cat-12`, or leave it out." });
+        else if (d.code === "picture-callout/weight") out.push({ ...at, message: `\`weight=${a.word}\` is not a callout weight, so ${a.text ? `"${a.text}"` : "each callout"} draws its mark and leader at the regular weight.`, fix: "Write `weight=fine`, `weight=regular` or `weight=bold`, or leave it out." });
+        else if (d.code === "picture-callout/label") out.push({ ...at, message: `\`label=${a.word}\` is not a label look, so ${a.text ? `"${a.text}"` : "each callout"} sets its label on a plate.`, fix: "Write `label=plate`, `label=plain` or `label=tag`, or leave it out." });
+        else if (d.code === "picture-callout/snap-point") out.push({ ...at, message: `\`snap\` fits a ring to an area; "${a.text}" has a point for its target, so it does nothing.`, fix: "Give it a span (`for=C3-E4`) or a range (`x=48-99, y=28-74`), or delete `snap`." });
         else out.push({ ...at, message: `A callout entry was skipped (${d.code}).`, fix: PICTURE_CALLOUT_HELP });
       }
       const drawn = read.callouts.filter((c) => c.spot).length;
