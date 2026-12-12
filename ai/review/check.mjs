@@ -27786,6 +27786,7 @@ var require_picture_callouts = __commonJS({
     var WEIGHTS = Object.freeze(["fine", "regular", "bold"]);
     var WEIGHT_SCALE = Object.freeze({ fine: 0.7, regular: 1, bold: 1.4 });
     var LABELS = Object.freeze(["plate", "plain", "tag"]);
+    var DIMS = Object.freeze(["picture", "slide"]);
     var readColor = (v) => {
       const w = String(v ?? "").trim().toLowerCase();
       if (w === "primary") return "accent";
@@ -27797,6 +27798,7 @@ var require_picture_callouts = __commonJS({
     };
     var readWeight = readWord(WEIGHTS);
     var readLabel = readWord(LABELS);
+    var readDim = readWord(DIMS);
     var readMark = (v) => {
       const w = String(v ?? "").trim().toLowerCase();
       return MARKS.includes(w) ? w : null;
@@ -27839,6 +27841,7 @@ var require_picture_callouts = __commonJS({
       let color = null;
       let weight = null;
       let label = null;
+      let dim = null;
       const callouts = [];
       for (const it of p.item.value.items) {
         const v = it.value;
@@ -27870,6 +27873,11 @@ var require_picture_callouts = __commonJS({
         if (it.name === "label") {
           label = v.kind === "scalar" ? readLabel(v.text) : null;
           if (!label) diagnostics.push(diag("picture-callout/label", { word: v.text ?? "" }));
+          continue;
+        }
+        if (it.name === "dim") {
+          dim = v.kind === "scalar" ? readDim(v.text) : null;
+          if (!dim) diagnostics.push(diag("picture-callout/dim", { word: v.text ?? "" }));
           continue;
         }
         const records = it.name === null && v.kind === "list" ? v.items.filter(Boolean) : it.name === null && v.kind === "record" ? [v] : null;
@@ -27943,13 +27951,14 @@ var require_picture_callouts = __commonJS({
           diagnostics.push(diag("picture-callout/snap-point", { text: c.text }));
         }
       }
-      return { ok: true, style, callouts, diagnostics };
+      return { ok: true, style, ...dim ? { dim } : {}, callouts, diagnostics };
     }
     function listHtml(read) {
       const drawn = read.callouts.filter((c) => c.spot);
       if (!drawn.length) return "";
       const model = { v: 1, callouts: drawn.map((c, i3) => ({ n: i3 + 1, spot: spotModel(c.spot), ...c.spotlight ? { spotlight: true } : {}, ...c.snap ? { snap: true } : {}, ...c.mark ? { mark: c.mark } : {}, ...c.opacity !== void 0 && c.opacity !== 100 ? { opacity: c.opacity } : {}, ...c.color && c.color !== "accent" ? { color: c.color } : {}, ...c.weight && c.weight !== "regular" ? { weight: c.weight } : {}, ...c.label ? { label: c.label } : {} })) };
       if (read.style) model.style = read.style;
+      if (read.dim === "slide") model.dim = "slide";
       const items = drawn.map((c, i3) => {
         const where = `Callout ${i3 + 1}, ${placeWords(c.spot)}`;
         const tip = c.detail ? ` title="${escAttr(c.detail)}"` : "";
@@ -27982,7 +27991,7 @@ var require_picture_callouts = __commonJS({
       const [first] = slidePanelSpans(sectionHtml.slice(open[0].length));
       return first ? open[0].length + first[1] : -1;
     }
-    module.exports = { applyPictureCallouts, readPictureCallouts, listHtml, placeWords, cellName: cellName2, LIST_CLASS, MODEL_ATTR, STYLES: STYLES2, MARKS, COLORS, WEIGHTS, WEIGHT_SCALE, LABELS, OPACITY_MIN, OPACITY_MAX };
+    module.exports = { applyPictureCallouts, readPictureCallouts, listHtml, placeWords, cellName: cellName2, LIST_CLASS, MODEL_ATTR, STYLES: STYLES2, MARKS, COLORS, WEIGHTS, WEIGHT_SCALE, LABELS, DIMS, OPACITY_MIN, OPACITY_MAX };
   }
 });
 
@@ -43097,7 +43106,8 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
         else if (d.code === "picture-callout/opacity") out.push({ ...at, message: `\`opacity=${a.word}\` is not a percent from 10 to 100, so ${a.text ? `"${a.text}"` : "each callout"} draws at full strength.`, fix: "Write a whole percent from 10 to 100, such as `opacity=60`, or leave it out." });
         else if (d.code === "picture-callout/color") out.push({ ...at, message: `\`color=${a.word}\` is not a callout color, so ${a.text ? `"${a.text}"` : "each callout"} draws in the theme's primary color.`, fix: "Write `color=accent` (the primary, the default) or a categorical color, `color=cat-1` through `color=cat-12`, or leave it out." });
         else if (d.code === "picture-callout/weight") out.push({ ...at, message: `\`weight=${a.word}\` is not a callout weight, so ${a.text ? `"${a.text}"` : "each callout"} draws its mark and leader at the regular weight.`, fix: "Write `weight=fine`, `weight=regular` or `weight=bold`, or leave it out." });
-        else if (d.code === "picture-callout/label") out.push({ ...at, message: `\`label=${a.word}\` is not a label look, so ${a.text ? `"${a.text}"` : "each callout"} sets its label on a plate.`, fix: "Write `label=plate`, `label=plain` or `label=tag`, or leave it out." });
+        else if (d.code === "picture-callout/label") out.push({ ...at, message: `\`label=${a.word}\` is not a label look, so ${a.text ? `"${a.text}"` : "each callout"} sets its label plain, its words alone.`, fix: "Write `label=plate`, `label=plain` or `label=tag`, or leave it out." });
+        else if (d.code === "picture-callout/dim") out.push({ ...at, message: `\`dim=${a.word}\` is not a spotlight dim, so a spotlight dims the picture alone.`, fix: "Write `dim=picture` or `dim=slide`, or leave it out." });
         else if (d.code === "picture-callout/snap-point") out.push({ ...at, message: `\`snap\` fits a ring to an area; "${a.text}" has a point for its target, so it does nothing.`, fix: "Give it a span (`for=C3-E4`) or a range (`x=48-99, y=28-74`), or delete `snap`." });
         else out.push({ ...at, message: `A callout entry was skipped (${d.code}).`, fix: PICTURE_CALLOUT_HELP });
       }

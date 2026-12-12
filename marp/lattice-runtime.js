@@ -49890,14 +49890,16 @@ ${css.slice(end)}`;
   }
   function overlaySvg(layout22, options) {
     const { width, height } = options;
-    const id2 = `${options.idPrefix ?? "cartiglio"}-spot`;
     const parts = [];
     if (layout22.spotlights.length) {
+      const id2 = `${options.idPrefix ?? "cartiglio"}-spot`;
       const hole = layout22.spotlights.map(
         (s3) => s3.shape === "ring" ? `<circle cx="${f(s3.x + s3.w / 2)}" cy="${f(s3.y + s3.h / 2)}" r="${f(s3.w / 2)}" fill="black"/>` : `<rect x="${f(s3.x)}" y="${f(s3.y)}" width="${f(s3.w)}" height="${f(s3.h)}" rx="${f(s3.radius)}" fill="black"/>`
       ).join("");
+      const d = options.dim;
+      const lit2 = d ? `<rect width="${f(width)}" height="${f(height)}" fill="black"/><rect x="${f(d.x)}" y="${f(d.y)}" width="${f(d.w)}" height="${f(d.h)}"${d.r ? ` rx="${f(d.r)}"` : ""} fill="white"/>` : `<rect width="${f(width)}" height="${f(height)}" fill="white"/>`;
       parts.push(
-        `<defs><mask id="${id2}"><rect width="${f(width)}" height="${f(height)}" fill="white"/>${hole}</mask></defs>`,
+        `<defs><mask id="${id2}">${lit2}${hole}</mask></defs>`,
         `<rect class="cartiglio-dim" width="${f(width)}" height="${f(height)}" mask="url(#${id2})"/>`
       );
     }
@@ -53882,6 +53884,7 @@ ${css.slice(end)}`;
         if (texture) model.texture = texture;
         const style = pick(raw.style, STYLES);
         if (style) model.style = style;
+        if (raw.dim === "slide") model.dim = "slide";
         const n3 = raw.natural;
         if (n3 && Number.isFinite(n3.w) && Number.isFinite(n3.h) && n3.w > 0 && n3.h > 0 && n3.w <= 1e5 && n3.h <= 1e5) model.natural = { w: n3.w, h: n3.h };
         return model;
@@ -53980,7 +53983,8 @@ ${css.slice(end)}`;
         const box2 = { x: outer.x + edge("Left"), y: outer.y + edge("Top"), w: outer.w - edge("Left") - edge("Right"), h: outer.h - edge("Top") - edge("Bottom") };
         const mode = /contain/.test(css.backgroundSize) ? "contain" : "cover";
         const [fx, fy] = String(css.backgroundPosition).split(/\s+/).map(axisFraction);
-        return { view, origin, k, outer, box: box2, mode, fx, fy };
+        const radius = Math.max(0, (parseFloat(css.borderTopLeftRadius) || 0) - edge("Left"));
+        return { view, origin, k, outer, box: box2, mode, fx, fy, radius };
       }
       function labelSize(li, k) {
         const r = li.getBoundingClientRect();
@@ -54024,7 +54028,11 @@ ${css.slice(end)}`;
         const style = model.style || pickStyle2(composition, callouts.length, lanes.length > 0);
         const bounds = { x: 0, y: 0, w: size.w, h: size.h };
         const scene = { placement, composition, callouts, lanes, obstacles, bounds, safe: slide, router: routerFor(job.doc), ...model.texture ? { texture: model.texture } : {} };
-        Object.assign(job, { k, outer, box: box2, byN, scene, size, slide, out: layout3({ ...scene, style }) });
+        const d = placement.drawn;
+        const dx = Math.max(box2.x, d.x);
+        const dy = Math.max(box2.y, d.y);
+        const dimBox = { x: dx, y: dy, w: Math.max(0, Math.min(box2.x + box2.w, d.x + d.w) - dx), h: Math.max(0, Math.min(box2.y + box2.h, d.y + d.h) - dy), r: g.radius };
+        Object.assign(job, { k, outer, box: box2, dimBox, byN, scene, size, slide, out: layout3({ ...scene, style }) });
         return true;
       }
       function remeasureChips(job) {
@@ -54106,7 +54114,8 @@ ${css.slice(end)}`;
           list2.style.removeProperty("--picture-callouts-key-x");
           list2.style.removeProperty("--picture-callouts-key-y");
         }
-        setOverlay(job.art, list2, ART_CLASS, overlaySvg2(out, { width: size.w, height: size.h, idPrefix: `pc${index}`, ariaHidden: true }), void 0, "before");
+        const dim = model.dim === "slide" ? void 0 : job.dimBox;
+        setOverlay(job.art, list2, ART_CLASS, overlaySvg2(out, { width: size.w, height: size.h, idPrefix: `pc${index}`, ariaHidden: true, dim }), void 0, "before");
         if (out.routing) {
           list2.removeAttribute("data-placed");
           list2.setAttribute("data-routing", "");

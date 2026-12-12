@@ -1452,7 +1452,7 @@
       "timeline": 13,
       "watermark": 12,
       "dark": 164,
-      "gallery": 29,
+      "gallery": 31,
       "statement": 59,
       "full-bleed": 33,
       "takeaway": 44,
@@ -11866,7 +11866,7 @@
       ],
       "excludedModifiers": [],
       "modifierUsage": {
-        "gallery": 17,
+        "gallery": 19,
         "statement": 17,
         "full-bleed": 32,
         "image-card-bottom": 10,
