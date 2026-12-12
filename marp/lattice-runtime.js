@@ -57751,15 +57751,15 @@ ${source.join("\n")}`;
         const swatch = Math.max(PIE_SWATCH, Math.round(key * 0.75));
         const gap = Math.max(PIE_GAP, Math.floor(key * 0.25));
         if (pitch === PIE_ROW && swatch === PIE_SWATCH && gap === PIE_GAP) return text2;
-        const row = /<g class="legend" transform="translate\(([-\d.]+),\s*([-\d.]+)\)"><rect width="18" height="18"([^>]*)\/><text x="22" y="14">/g;
+        const row = /<g class="legend" transform="translate\(([-\d.]+),\s*([-\d.]+)\)"><rect width="18" height="18"([^>]*?)(\/>|><\/rect>)<text x="22" y="14">/g;
         const rows = [...text2.matchAll(row)];
         const n3 = rows.length;
         if (!n3 || Number(rows[0][1]) <= 0 || rows.some((m, i4) => m[1] !== rows[0][1] || Number(m[2]) !== i4 * PIE_ROW - PIE_ROW * n3 / 2)) return text2;
         const baseline = Math.round((swatch / 2 + key * 0.35) * 10) / 10;
         let i3 = 0;
-        let out = text2.replace(row, (_m, x, _y, rest) => {
+        let out = text2.replace(row, (_m, x, _y, rest, close) => {
           const y = i3++ * pitch - pitch * n3 / 2;
-          return `<g class="legend" transform="translate(${x},${y})"><rect width="${swatch}" height="${swatch}"${rest}/><text x="${swatch + gap}" y="${baseline}">`;
+          return `<g class="legend" transform="translate(${x},${y})"><rect width="${swatch}" height="${swatch}"${rest}${close}<text x="${swatch + gap}" y="${baseline}">`;
         });
         const grow3 = swatch - PIE_SWATCH + gap - PIE_GAP;
         const half = pitch * n3 / 2;
@@ -57777,8 +57777,9 @@ ${source.join("\n")}`;
         return out;
       }
       var DIAGRAM_STAGE_WIDTH = 784;
+      var DIAGRAM_STAGE_OFFSET = 8;
       var STAGE_TEXT_RESET = "all:initial;direction:ltr;display:block;";
-      module.exports = { MERMAID_KINDS, mermaidKindLabel, labelDiagramSvg, stampNaturalSize, finishSankeySvg, finishGanttAxis, spacePieLegend, DIAGRAM_STAGE_WIDTH, STAGE_TEXT_RESET };
+      module.exports = { MERMAID_KINDS, mermaidKindLabel, labelDiagramSvg, stampNaturalSize, finishSankeySvg, finishGanttAxis, spacePieLegend, DIAGRAM_STAGE_WIDTH, DIAGRAM_STAGE_OFFSET, STAGE_TEXT_RESET };
     }
   });
 
@@ -57903,7 +57904,7 @@ ${source.join("\n")}`;
       var { engineInitConfig } = require_init_directive();
       var { reorientMermaidForPortrait } = require_reorient();
       var { overlongLabelText, overlongMessage } = require_label_length();
-      var { labelDiagramSvg, stampNaturalSize, finishSankeySvg, finishGanttAxis, spacePieLegend, DIAGRAM_STAGE_WIDTH, STAGE_TEXT_RESET } = require_baked_figure();
+      var { labelDiagramSvg, stampNaturalSize, finishSankeySvg, finishGanttAxis, spacePieLegend, DIAGRAM_STAGE_WIDTH, DIAGRAM_STAGE_OFFSET, STAGE_TEXT_RESET } = require_baked_figure();
       var { tagMermaidMotion } = require_motion_roles();
       var { tagNestedClusters } = require_nested_clusters();
       function createPass(ctx) {
@@ -58342,7 +58343,7 @@ ${source.join("\n")}`;
           if (!exportStageEl?.isConnected) {
             exportStageEl = document.createElement("div");
             exportStageEl.setAttribute("aria-hidden", "true");
-            exportStageEl.style.cssText = `${STAGE_TEXT_RESET}position:absolute;left:0;top:0;width:${DIAGRAM_STAGE_WIDTH}px;visibility:hidden;pointer-events:none;`;
+            exportStageEl.style.cssText = `${STAGE_TEXT_RESET}position:absolute;left:${DIAGRAM_STAGE_OFFSET}px;top:${DIAGRAM_STAGE_OFFSET}px;width:${DIAGRAM_STAGE_WIDTH}px;visibility:hidden;pointer-events:none;`;
             (document.body || document.documentElement).appendChild(exportStageEl);
           }
           return exportStageEl;
