@@ -57372,13 +57372,14 @@ ${source.join("\n")}`;
         // flip with the canvas too, so ink and fill always stay matched". That holds
         // for 27 of the 32 shipped palettes and fails hard on the other five.
         //
-        // The `a11y-*` family PINS its categorical tier mode-invariant — the chips are
+        // The `a11y-*` family used to PIN its categorical tier light — the chips were
         // fixed pale hexes carrying tested CVD-safe textures — while the canvas still
-        // flips with `color-scheme`. So on an a11y palette in a dark context
-        // `--on-cat-pale` is #000000 (right: the chips are pale) and `--bg` is also
-        // #000000, and any ink sited on the CANVAS rather than on a chip renders at
+        // flipped with `color-scheme`. So on an a11y palette in a dark context
+        // `--on-cat-pale` was #000000 (right: the chips were pale) and `--bg` was also
+        // #000000, and any ink sited on the CANVAS rather than on a chip rendered at
         // 1.00:1. Rendered on a11y-deuteranopia: flowchart edge labels vanished
-        // outright, black on black.
+        // outright, black on black. The tier flips since 2026-12-12; the split stays,
+        // because it is the right model for any palette.
         //
         //   CHIP-SITED  → --on-cat-pale   text on a categorical fill (node, bar, slice,
         //                                 actor, band). Pairs with a --cat-* fill, so it
@@ -58040,8 +58041,8 @@ ${source.join("\n")}`;
       function c4Colors(themeVars) {
         const out = {};
         C4_COLOR_KINDS.forEach((kind, i3) => {
-          const bg = themeVars[`fillType${i3}`];
-          const border = themeVars.primaryBorderColor;
+          const bg = themeVars[`fillType${i3}`] && `var(--cat-${i3 + 1}-pale)`;
+          const border = themeVars.primaryBorderColor && "var(--mermaid-stroke)";
           for (const k of [kind, `external_${kind}`]) {
             for (const shape of ["", "_db", "_queue"]) {
               if (bg) out[`${k}${shape}_bg_color`] = bg;
@@ -65765,6 +65766,8 @@ ${src}`;
       var CHART_FILLS = ["#2e2e2e", "#3b3b3b", "#484848", "#565656", "#656565", "#737373", "#838383", "#929292"];
       var CAT_INK = "#1a1a1a";
       var CHART_INK = "#f5f5f5";
+      var CHART_FILLS_DARK = ["#d0d0d0", "#bdbdbd", "#ababab", "#999999", "#878787", "#787878", "#686868", "#5b5b5b"];
+      var CHART_INK_DARK = "#1a1a1a";
       var CAT_FILLS_DARK = [
         "#2e2e2e",
         "#333333",
@@ -65818,7 +65821,7 @@ ${src}`;
           return `<pattern id="${prefix}-${n3}" patternUnits="userSpaceOnUse" width="8" height="8"><rect width="8" height="8" fill="${fills[i3]}"/><g ${inkAttr}>${svg}</g></pattern>`;
         }).join("");
       }
-      function schemeAwarePatternSet(prefix, lightFills, darkFills, lightInk, darkInk, geometries = GEOMETRIES) {
+      function schemeAwarePatternSet(prefix, lightFills, darkFills, lightInk, darkInk, geometries = GEOMETRIES, styleText = (css) => css) {
         const rules = [];
         const patterns = geometries.slice(0, lightFills.length).map(({ mode, svg }, i3) => {
           const n3 = i3 + 1;
@@ -65827,32 +65830,59 @@ ${src}`;
           const inkAttr = mode === "fill" ? `fill="${lightInk}" fill-opacity="0.40"` : `fill="none" stroke="${lightInk}" stroke-opacity="0.45" stroke-width="1" stroke-linecap="square"`;
           return `<pattern id="${prefix}-${n3}" patternUnits="userSpaceOnUse" width="8" height="8"><rect class="${prefix}-r${n3}" fill="${lightFills[i3]}" width="8" height="8"/><g class="${prefix}-i${n3}" ${inkAttr}>${svg}</g></pattern>`;
         }).join("");
-        return `<style>${rules.join("")}</style>${patterns}`;
+        return `<style>${styleText(rules.join(""))}</style>${patterns}`;
       }
       var TEXTURE_SETS = [
         ["latt-a11y-tex", () => patternSet("latt-a11y-tex", CAT_FILLS, CAT_INK)],
         ["latt-a11y-chart-tex", () => patternSet("latt-a11y-chart-tex", CHART_FILLS, CHART_INK)],
+        // The a11y palettes' own cycle, in both schemes: light is `latt-a11y-tex` value for
+        // value (pale fills, #1a1a1a ink); dark is onyx's (deep-gray fills, #f5f5f5 ink).
+        // `latt-a11y-tex` itself stays light-only: section.print points every theme at it.
+        ["latt-a11y-dual-tex", (styleText) => schemeAwarePatternSet(
+          "latt-a11y-dual-tex",
+          CAT_FILLS,
+          CAT_FILLS_DARK,
+          CAT_INK,
+          CAT_INK_DARK,
+          GEOMETRIES,
+          styleText
+        )],
+        // The a11y native-chart set, both schemes (light is `latt-a11y-chart-tex`, which print keeps), and
+        // its dark side pinned, for a `section.dark` slide whose scheme the page-level set cannot see.
+        ["latt-a11y-dual-chart-tex", (styleText) => schemeAwarePatternSet(
+          "latt-a11y-dual-chart-tex",
+          CHART_FILLS,
+          CHART_FILLS_DARK,
+          CHART_INK,
+          CHART_INK_DARK,
+          GEOMETRIES,
+          styleText
+        )],
+        ["latt-a11y-chart-tex-dark", () => patternSet("latt-a11y-chart-tex-dark", CHART_FILLS_DARK, CHART_INK_DARK)],
         // onyx: scheme-flipping categorical set — light chips + dark ink (light mode)
         // ⟷ dark chips + light ink (dark mode). NOTE onyx's LIGHT ink is CAT_INK_ONYX_LIGHT
         // (#8a8a8a, a mid-gray — NOT the a11y CAT_INK #1a1a1a), so the texture whispers under
         // the black labels; darkInk=CAT_INK_DARK (light). onyx shares the GENERIC family with
         // the a11y set and diverges only in this ink + the dark ramp.
-        ["latt-onyx-tex", () => schemeAwarePatternSet(
+        ["latt-onyx-tex", (styleText) => schemeAwarePatternSet(
           "latt-onyx-tex",
           CAT_FILLS,
           CAT_FILLS_DARK,
           CAT_INK_ONYX_LIGHT,
-          CAT_INK_DARK
+          CAT_INK_DARK,
+          GEOMETRIES,
+          styleText
         )],
         // concrete: same scheme-flip, but the BESPOKE concrete family and concrete's own
         // ramp — near-white chips + dark ink (light) ⟷ muted-tint chips + light ink (dark).
-        ["latt-concrete-tex", () => schemeAwarePatternSet(
+        ["latt-concrete-tex", (styleText) => schemeAwarePatternSet(
           "latt-concrete-tex",
           CONCRETE_FILLS_LIGHT,
           CONCRETE_FILLS_DARK,
           CONCRETE_INK_LIGHT,
           CONCRETE_INK_DARK,
-          CONCRETE_GEOMETRIES
+          CONCRETE_GEOMETRIES,
+          styleText
         )],
         // PINNED sets — one polarity baked per pattern, literal hex, no light-dark().
         // A <pattern> paints the same wherever it is referenced, so a slide that PINS a
@@ -65894,9 +65924,9 @@ ${src}`;
         }
         return TEXTURE_SET_PREFIXES.filter((prefix) => found.has(prefix));
       }
-      function texturePatternDefs2(only) {
+      function texturePatternDefs2(only, styleText) {
         const wanted = Array.isArray(only) ? TEXTURE_SETS.filter(([prefix]) => only.includes(prefix)) : TEXTURE_SETS;
-        const defs = wanted.map(([, build]) => build()).join("");
+        const defs = wanted.map(([, build]) => build(styleText)).join("");
         const sets = wanted.map(([prefix]) => prefix).join(" ");
         return `<svg width="0" height="0" aria-hidden="true" style="position:absolute" class="latt-a11y-defs" data-latt-tex-sets="${sets}"><defs>${defs}</defs></svg>`;
       }
