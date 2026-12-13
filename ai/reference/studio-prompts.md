@@ -98,7 +98,7 @@ INLINE CODE means different things BY POSITION: a `code`-only paragraph above th
 
 The finish generator prompt lives in `docs/src/components/studio/mastro.ts` and is
 computed from the live finish catalog, so it cannot be read without loading that module —
-which imports `fuse.js` and `react` from the docs workspace. Extracting it made a root-only
+which imports `minisearch` and `react` from the docs workspace. Extracting it made a root-only
 `npm ci` fail, so it is deliberately absent rather than shipped through a build step that
 breaks installation.
 
