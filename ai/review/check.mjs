@@ -28758,6 +28758,7 @@ var require_deck_settings = __commonJS({
       { key: "title", label: "Title", kind: "text", group: "general", default: "the first heading" },
       { key: "lfm", label: "LFM Version", kind: "text", rule: "lfm-version", group: "developer", default: "1.0" },
       { key: "theme", label: "Theme", kind: "register", vocab: "themeNames", rule: "unknown-theme", generic: true, caseSensitive: true, onUnknown: "every surface renders in the default palette; the command line also warns and names the install command", group: "look", default: DEFAULT_PALETTE },
+      { key: "author", label: "Author", kind: "text", group: "general", default: "none" },
       { key: "lang", label: "Language", kind: "text", group: "general", default: "en" },
       { key: "ai-lang", label: "AI Language", kind: "text", group: "general", default: "follows lang" },
       { key: "size", label: "Size", kind: "register", vocab: "sizeNames", rule: "unknown-size", generic: true, caseSensitive: true, group: "look", default: "hd" },
@@ -28835,12 +28836,12 @@ var require_deck_settings = __commonJS({
       { key: "lens-default", label: "Lens Default", kind: "text", offer: false, group: "developer", default: "none", docs: "design/skills/lens.md" },
       { key: "lens-defaults", label: "Lens Defaults", kind: "text", offer: false, group: "developer", default: "on", docs: "design/skills/lens.md" },
       // Marp metadata. A Marp deck carries these; Lattice reads none of them, and a warning on
-      // a valid Marp key would teach authors to ignore the warning.
+      // a valid Marp key would teach authors to ignore the warning. (`author:` was one; Lattice
+      // now writes it to every export's metadata, so its row sits with the general keys above.)
       { key: "marp", label: "Marp", kind: "marp", offer: false, group: "raw", default: "none" },
       { key: "headingDivider", label: "Heading Divider", kind: "marp", offer: false, group: "raw", default: "none" },
       { key: "math", label: "Math", kind: "marp", offer: false, group: "raw", default: "none" },
       { key: "description", label: "Description", kind: "marp", offer: false, group: "raw", default: "none" },
-      { key: "author", label: "Author", kind: "marp", offer: false, group: "raw", default: "none" },
       { key: "keywords", label: "Keywords", kind: "marp", offer: false, group: "raw", default: "none" },
       { key: "url", label: "URL", kind: "marp", offer: false, group: "raw", default: "none" },
       { key: "transition", label: "Transition", kind: "marp", offer: false, group: "raw", default: "none" },
