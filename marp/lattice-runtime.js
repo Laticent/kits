@@ -58782,6 +58782,7 @@ ${source.join("\n")}`;
         const globalScope = ctx.win;
         const OWN_SCRIPT2 = ctx.ownScript;
         const getPluginHost = ctx.host;
+        const runtimeDebug2 = typeof ctx.debug === "function" ? ctx.debug : () => false;
         const scheduleRun = ctx.schedule;
         const initAndRun = ctx.runAll;
         const diagramScopeKey = ctx.scopeKey;
@@ -59156,8 +59157,8 @@ ${source.join("\n")}`;
               }
               return;
             }
-            releaseUnrenderableFences();
-            if (mermaidLibraryFailed) mermaidLibraryFailed("the plugin host could not load its library");
+            const released = releaseUnrenderableFences();
+            if (mermaidLibraryFailed) mermaidLibraryFailed("the plugin host could not load its library", released);
           });
           if (state === "loading" || state === "failed") mermaidLibraryRequest = state;
           if (state === "loading") wrapFences();
@@ -59374,11 +59375,12 @@ ${source.join("\n")}`;
           const MERMAID_WAIT_MS = 1e4;
           const THEME_WAIT_CAP = 30;
           let gaveUp = false;
-          const giveUp = (why) => {
+          const giveUp = (why, releasedBefore = 0) => {
             if (gaveUp) return;
             gaveUp = true;
-            const released = releaseUnrenderableFences();
+            const released = releasedBefore + releaseUnrenderableFences();
             if (typeof console === "undefined") return;
+            if (released === 0 && !runtimeDebug2()) return;
             const line = `[lattice-runtime] real mermaid never loaded; giving up \u2014 ${why}. Handed ${released} fence(s) back to their source.`;
             const say = released > 0 ? console.warn : console.log;
             say(
@@ -59388,12 +59390,13 @@ ${source.join("\n")}`;
               "\u2014 check that the mermaid <script src> path resolves and that no other extension is shadowing window.mermaid."
             );
           };
-          if (typeof setTimeout === "function") {
+          const armDeadline = () => {
+            if (typeof setTimeout !== "function") return;
             setTimeout(() => {
               if (isRealMermaid(globalScope.mermaid)) return;
               giveUp(`nothing real on window.mermaid after ${MERMAID_WAIT_MS}ms`);
             }, MERMAID_WAIT_MS);
-          }
+          };
           const scriptFileName = (el) => {
             const raw = el.src || el.getAttribute("src") || "";
             try {
@@ -59419,7 +59422,7 @@ ${source.join("\n")}`;
               return;
             }
             if (initAndRun()) {
-              if (typeof console !== "undefined") {
+              if (typeof console !== "undefined" && runtimeDebug2()) {
                 console.log("[lattice-runtime] init OK after", themeWaitFrames, "theme-wait frame(s)");
               }
               return;
@@ -59440,6 +59443,7 @@ ${source.join("\n")}`;
             if (requestMermaidLibrary() === "failed") giveUp("the plugin host could not load its library");
           }
           if (!hostMermaidTag && !document.querySelector(FENCE_CODE_SELECTOR)) return;
+          armDeadline();
           tick();
         }
         function restoreStrippedDiagrams(records) {
@@ -59725,6 +59729,41 @@ ${source.join("\n")}`;
   }
   var init_code_copy = __esm({
     "lib/core/code-copy.mjs"() {
+    }
+  });
+
+  // lib/runtime/runtime-debug.js
+  var require_runtime_debug = __commonJS({
+    "lib/runtime/runtime-debug.js"(exports, module) {
+      var STORAGE_KEY = "lattice-runtime-debug";
+      var ATTR2 = "data-lattice-runtime-debug";
+      function runtimeDebug2(win = typeof window !== "undefined" ? window : void 0) {
+        if (!win) return false;
+        try {
+          if (win.LATTICE_RUNTIME_DEBUG === true) return true;
+        } catch (_) {
+        }
+        try {
+          if (win.document?.documentElement?.hasAttribute(ATTR2)) return true;
+        } catch (_) {
+        }
+        try {
+          const v = win.localStorage?.getItem(STORAGE_KEY);
+          if (v === "1" || v === "true") return true;
+        } catch (_) {
+        }
+        return false;
+      }
+      function vscodeWebview2(win = typeof window !== "undefined" ? window : void 0) {
+        try {
+          const loc = win?.location;
+          if (!loc) return false;
+          return loc.protocol === "vscode-webview:" || /\/webview\/browser\/pre\//.test(loc.pathname || "");
+        } catch (_) {
+          return false;
+        }
+      }
+      module.exports = { runtimeDebug: runtimeDebug2, vscodeWebview: vscodeWebview2, RUNTIME_DEBUG_KEY: STORAGE_KEY, RUNTIME_DEBUG_ATTR: ATTR2 };
     }
   });
 
@@ -66585,6 +66624,7 @@ ${src}`;
   var { HYDRATORS } = require_hydrate_generated();
   var { PASSES } = require_passes_generated();
   var { codeCopy: codeCopy2 } = (init_code_copy(), __toCommonJS(code_copy_exports));
+  var { runtimeDebug, vscodeWebview } = require_runtime_debug();
   var { RUNTIME_DRAWN: RUNTIME_DRAWN2 } = (init_drawn_generated(), __toCommonJS(drawn_generated_exports));
   var { markPluginsOff: markPluginsOff2 } = (init_mark_off(), __toCommonJS(mark_off_exports));
   var { DATA_PLUGINS: DATA_PLUGINS2 } = (init_data_probe_generated(), __toCommonJS(data_probe_generated_exports));
@@ -66827,7 +66867,9 @@ ${src}`;
             // Whether this document is the Studio's Webpage bake frame, the one export producer that
             // writes `playerBake: true` into its settings block (see `exportSettingsOnce`). Not "any
             // export": a Marp bundle carries the block too. Read lazily: a pass asks at draw time.
-            isPlayerBake: () => exportSettingsOnce()?.playerBake === true
+            isPlayerBake: () => exportSettingsOnce()?.playerBake === true,
+            // Whether a diagnostic line that reports no problem may speak (lib/runtime/runtime-debug.js). Read lazily.
+            debug: () => runtimeDebug()
           });
           return entry;
         });
@@ -67861,7 +67903,7 @@ ${fm}
       window.__latticeCodeCopy = (button, nav) => copyButtons.copy(button, nav);
     }
     function bootstrap() {
-      if (typeof console !== "undefined") {
+      if (typeof console !== "undefined" && (vscodeWebview() || runtimeDebug())) {
         try {
           console.log("[lattice-runtime] bootstrap", Object.assign({ passes: Object.fromEntries(drawPasses().map((e) => [e.name, e.pass.describe()])) }, {
             readyState: document.readyState,
