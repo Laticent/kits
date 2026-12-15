@@ -14670,6 +14670,7 @@ function expandInternal(raw) {
   const out = [];
   const one = (text3) => out.push({ text: text3 });
   for (const [key, value2] of Object.entries(rec.d)) {
+    if (key === "title" && Object.hasOwn(rec.d, "pane")) continue;
     if (key === "pane") one(`<!-- _pane: ${value2} -->`);
     else if (key === "panes") one(`<!-- panes: ${value2} -->`);
     else one(`<!-- ${rec.carry ? "" : "_"}${key}${value2 === "" && FLAG_KEYS.has(key) ? "" : `: ${value2 === "" ? '""' : quoteIfQuoted(value2)}`} -->`);
@@ -29651,6 +29652,7 @@ __export(slide_title_exports, {
   clean: () => clean,
   commentsOf: () => commentsOf2,
   headingText: () => headingText,
+  inLens: () => inLens,
   mastheadOf: () => mastheadOf,
   paneMarker: () => paneMarker,
   paneTitle: () => paneTitle,
@@ -29816,23 +29818,28 @@ function paneTitle(chunkLines, p) {
   const head = p.title != null ? headingText(chunkLines[p.title]) : null;
   return head || (marker ? recordTitle(marker.comment) : null);
 }
-var import_pane_spec, splitPaneMarkdown, mayHavePanes, TITLE_KEY, recordTitle;
+var import_pane_spec, splitPaneMarkdown, mayHavePanes, recordField, recordTitle, inLens;
 var init_slide_title = __esm({
   "lib/core/slide-title.mjs"() {
     init_comment_directive();
     init_meta_door();
     import_pane_spec = __toESM(require_pane_spec(), 1);
     ({ splitPaneMarkdown, mayHavePanes } = import_pane_spec.default);
-    TITLE_KEY = /* @__PURE__ */ new Set(["title"]);
-    recordTitle = (text3) => {
-      let title = null;
+    recordField = (text3, key) => {
+      const known = /* @__PURE__ */ new Set([key]);
+      let value2 = null;
       for (const c of commentsOf2(text3)) {
         if (!isRecordOpener(c.slice(4, -3))) continue;
-        const e = readDirectiveComment(c, { known: TITLE_KEY });
-        if (e) title = String(e.value ?? "").trim() ? clean(e.value) : null;
+        const e = readDirectiveComment(c, { known });
+        if (e) value2 = String(e.value ?? "").trim() ? String(e.value).trim() : null;
       }
-      return title;
+      return value2;
     };
+    recordTitle = (text3) => {
+      const v = recordField(text3, "title");
+      return v === null ? null : clean(v);
+    };
+    inLens = (text3) => recordField(text3, "lens") !== null;
   }
 });
 
@@ -29841,7 +29848,7 @@ var require_slide_titles = __commonJS({
   "lib/authoring/slide-titles.js"(exports, module) {
     var { splitTopLevel: splitTopLevel2 } = require_slide_split();
     var { splitPaneMarkdown: splitPaneMarkdown2, mayHavePanes: mayHavePanes2, isPillLine, pillText } = require_pane_spec();
-    var { atxHeading: atxHeading2, blankCommentsAndFences: blankCommentsAndFences2, headingText: headingText2, clean: clean2, mastheadOf: mastheadOf2, paneMarker: paneMarker2, paneTitle: paneTitle2, recordTitle: recordTitle2 } = (init_slide_title(), __toCommonJS(slide_title_exports));
+    var { atxHeading: atxHeading2, blankCommentsAndFences: blankCommentsAndFences2, headingText: headingText2, clean: clean2, inLens: inLens2, mastheadOf: mastheadOf2, paneMarker: paneMarker2, paneTitle: paneTitle2, recordTitle: recordTitle2 } = (init_slide_title(), __toCommonJS(slide_title_exports));
     var { fmChunks: fmChunks2 } = (init_slide_boundaries(), __toCommonJS(slide_boundaries_exports));
     var RULE = "title-missing";
     var MAX_WORDS = 8;
@@ -29955,6 +29962,7 @@ var require_slide_titles = __commonJS({
       const out = [];
       for (const s3 of census) {
         if (s3.chunk.lastIndexOf("<!--") > s3.chunk.lastIndexOf("-->")) continue;
+        if (!inLens2(s3.masthead)) continue;
         if (!s3.title) {
           const guess = titleGuess(s3.masthead, { layout: s3.layout, taken, fallback: titleFallback(s3.layout, s3.slide) });
           out.push({
