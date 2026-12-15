@@ -42827,9 +42827,10 @@ ${css.slice(end)}`;
         if (err4) throw err4;
         return out;
       }
+      var QUIET_ZONE = 4;
       function qrSvg(data, opts = {}) {
         if (!QRCode || data == null || data === "") return "";
-        const { ecLevel = "M", margin = 3, label } = opts;
+        const { ecLevel = "M", margin = QUIET_ZONE, label } = opts;
         let raw;
         try {
           raw = encodeSync(data, { type: "svg", errorCorrectionLevel: ecLevel, margin });
@@ -42843,7 +42844,7 @@ ${css.slice(end)}`;
         }
         return out;
       }
-      module.exports = { qrSvg };
+      module.exports = { qrSvg, QUIET_ZONE };
     }
   });
 
@@ -42890,7 +42891,7 @@ ${css.slice(end)}`;
         const m = body.match(/<p\b[^>]*>\s*<code\b[^>]*>([\s\S]*?)<\/code>\s*<\/p>/i);
         return m ? decodeEntities(stripTags2(m[1])).trim() : "";
       }
-      var encode = (payload, label) => qrSvg(payload, { ecLevel: "M", margin: 3, label });
+      var encode = (payload, label) => qrSvg(payload, { ecLevel: "M", label });
       function walkSections(html, name, renderSection) {
         if (typeof html !== "string" || html.indexOf(name) === -1) return html;
         const has2 = (c) => c.trim().split(/\s+/).includes(name);
