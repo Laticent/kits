@@ -7763,6 +7763,53 @@ var require_boundary_parser = __commonJS({
   }
 });
 
+// lib/core/prose-words.js
+var require_prose_words = __commonJS({
+  "lib/core/prose-words.js"(exports, module) {
+    var CLASS_HEAD = /\s*_?class:/y;
+    function stripClassComments(text3) {
+      const s3 = String(text3);
+      let out = "";
+      let from = 0;
+      let gt = -1;
+      let at = s3.indexOf("<!--");
+      while (at >= 0) {
+        CLASS_HEAD.lastIndex = at + 4;
+        if (CLASS_HEAD.test(s3)) {
+          const head = CLASS_HEAD.lastIndex;
+          if (gt < head) gt = s3.indexOf(">", head);
+          if (gt < 0) break;
+          if (gt - 2 >= head && s3[gt - 1] === "-" && s3[gt - 2] === "-") {
+            out += s3.slice(from, at);
+            from = gt + 1;
+            at = s3.indexOf("<!--", from);
+            continue;
+          }
+        }
+        at = s3.indexOf("<!--", at + 1);
+      }
+      return out + s3.slice(from);
+    }
+    function proseWordCount(slide) {
+      return stripAllComments(stripClassComments(slide)).replace(/^##?\s.*$/gm, "").replace(/[#>*`_[\]()|-]/g, " ").split(/\s+/).filter(Boolean).length;
+    }
+    function stripAllComments(text3) {
+      const s3 = String(text3);
+      let out = "";
+      let from = 0;
+      for (let at = s3.indexOf("<!--"); at !== -1; ) {
+        const close = s3.indexOf("-->", at + 4);
+        if (close === -1) break;
+        out += s3.slice(from, at);
+        from = close + 3;
+        at = s3.indexOf("<!--", from);
+      }
+      return out + s3.slice(from);
+    }
+    module.exports = { proseWordCount, stripAllComments, stripClassComments };
+  }
+});
+
 // lib/core/label-set-catalog.generated.js
 var require_label_set_catalog_generated = __commonJS({
   "lib/core/label-set-catalog.generated.js"(exports, module) {
@@ -14772,10 +14819,15 @@ function registerClasses(reg, value2) {
   return { out, unknown };
 }
 function isRecordOpener(body) {
-  return String(body ?? "").split("\n", 1)[0].trimStart().startsWith("@meta{");
+  return openerLine(body).startsWith("@meta{");
+}
+function openerLine(body) {
+  const s3 = String(body ?? "");
+  const nl = s3.indexOf("\n");
+  return (nl < 0 ? s3 : s3.slice(0, nl)).trimStart();
 }
 function isBareRecordOpener(body) {
-  return String(body ?? "").split("\n", 1)[0].trimStart().startsWith("{");
+  return openerLine(body).startsWith("{");
 }
 function recordEnd(body, from) {
   let depth3 = 0;
@@ -15801,30 +15853,7 @@ var require_plugin_ctx = __commonJS({
 // lib/authoring/prose-budgets.js
 var require_prose_budgets = __commonJS({
   "lib/authoring/prose-budgets.js"(exports, module) {
-    var CLASS_HEAD = /\s*_?class:/y;
-    function stripClassComments(text3) {
-      const s3 = String(text3);
-      let out = "";
-      let from = 0;
-      let gt = -1;
-      let at = s3.indexOf("<!--");
-      while (at >= 0) {
-        CLASS_HEAD.lastIndex = at + 4;
-        if (CLASS_HEAD.test(s3)) {
-          const head = CLASS_HEAD.lastIndex;
-          if (gt < head) gt = s3.indexOf(">", head);
-          if (gt < 0) break;
-          if (gt - 2 >= head && s3[gt - 1] === "-" && s3[gt - 2] === "-") {
-            out += s3.slice(from, at);
-            from = gt + 1;
-            at = s3.indexOf("<!--", from);
-            continue;
-          }
-        }
-        at = s3.indexOf("<!--", at + 1);
-      }
-      return out + s3.slice(from);
-    }
+    var { stripClassComments } = require_prose_words();
     var UNIVERSAL_PROSE_BUDGETS = Object.freeze({
       title: { soft: 10, hard: 14, label: "slide title", note: "the takeaway lands in one tight line" },
       eyebrow: { soft: 5, hard: 8, label: "eyebrow", note: "a label, not a sentence" },
@@ -18677,7 +18706,7 @@ var require_front_matter_key = __commonJS({
       const line = topLevelKey2(keysOf(fm), key);
       return line ? frontMatterScalar(line.raw) : null;
     }
-    function frontMatterName(fm, key) {
+    function frontMatterName2(fm, key) {
       const value2 = frontMatterValue(fm, key);
       if (value2 === null) return null;
       return BARE_NAME.test(value2) ? value2 : null;
@@ -18689,7 +18718,7 @@ var require_front_matter_key = __commonJS({
       topLevelFrontMatterValue,
       topLevelRegisterValue,
       frontMatterScalar,
-      frontMatterName,
+      frontMatterName: frontMatterName2,
       PRESETS,
       PRESET_NAMES,
       PRESET_KEYS,
@@ -19029,6 +19058,7 @@ var init_meta_scan = __esm({
 var class_directive_scan_exports = {};
 __export(class_directive_scan_exports, {
   classDirectiveAt: () => classDirectiveAt,
+  classDirectivesOf: () => classDirectivesOf,
   default: () => class_directive_scan_default,
   metaAt: () => metaAt,
   slideClassDirectives: () => slideClassDirectives
@@ -19041,9 +19071,12 @@ function metaAt(getLine3, lineNo, key) {
   return last && last.value ? last : null;
 }
 function slideClassDirectives(source) {
-  return scanMetaSource(source).slides.map(({ resolved }) => {
+  return classDirectivesOf(scanMetaSource(source));
+}
+function classDirectivesOf(scan) {
+  return scan.slides.map(({ resolved }) => {
     const e = resolved.get("class");
-    return e ? { payload: e.value, text: e.text, line: e.line } : { payload: "", text: "", line: 0 };
+    return e ? { payload: e.value, text: e.text, line: e.line, spot: !!e.spot } : { payload: "", text: "", line: 0, spot: false };
   });
 }
 function classDirectiveAt(getLine3, lineNo) {
@@ -19600,7 +19633,8 @@ var require_review_core = __commonJS({
     var { restoreFindings } = require_elided_findings();
     var { imageLineRanges } = require_image_line_payloads();
     var { boundaryParser: boundaryParser2, FRONT_MATTER: BOUNDARY_FRONT_MATTER } = require_boundary_parser();
-    var { elementWordEntries, universalProseOverages, stripClassComments } = require_prose_budgets();
+    var { elementWordEntries, universalProseOverages } = require_prose_budgets();
+    var { proseWordCount } = require_prose_words();
     var { splitTopLevel: splitTopLevel2 } = require_slide_split();
     var { fmChunks: fmChunks2 } = (init_slide_boundaries(), __toCommonJS(slide_boundaries_exports));
     var { resolveProfile } = require_deck_profiles();
@@ -19678,22 +19712,6 @@ var require_review_core = __commonJS({
       if (!first) return void 0;
       const clean2 = first.replace(/^([-*]|\d+\.)\s+/, "").trim();
       return clean2.length > max ? `${clean2.slice(0, max - 1)}\u2026` : clean2;
-    }
-    function proseWordCount(slide) {
-      return stripAllComments(stripClassComments(slide)).replace(/^##?\s.*$/gm, "").replace(/[#>*`_[\]()|-]/g, " ").split(/\s+/).filter(Boolean).length;
-    }
-    function stripAllComments(text3) {
-      const s3 = String(text3);
-      let out = "";
-      let from = 0;
-      for (let at = s3.indexOf("<!--"); at !== -1; ) {
-        const close = s3.indexOf("-->", at + 4);
-        if (close === -1) break;
-        out += s3.slice(from, at);
-        from = close + 3;
-        at = s3.indexOf("<!--", from);
-      }
-      return out + s3.slice(from);
     }
     function topBulletCount(slide) {
       return slide.split("\n").filter((l) => /^([-*]|\d+\.)\s+\S/.test(l)).length;
@@ -28263,7 +28281,7 @@ var require_deck_class_register = __commonJS({
 // lib/core/resolve-fit.js
 var require_resolve_fit = __commonJS({
   "lib/core/resolve-fit.js"(exports, module) {
-    var { frontMatterName } = require_front_matter_key();
+    var { frontMatterName: frontMatterName2 } = require_front_matter_key();
     var { frontMatterMatch: frontMatterMatch2 } = (init_front_matter_fence(), __toCommonJS(front_matter_fence_exports));
     var FIT_NAMES = Object.freeze(["report", "heal", "trim", "pack"]);
     var FIT_TOKENS = Object.freeze(["fit-report", "fit-heal", "fit-trim"]);
@@ -28273,7 +28291,7 @@ var require_resolve_fit = __commonJS({
       if (!md) return null;
       const m = frontMatterMatch2(md);
       if (!m) return null;
-      return frontMatterName(m[1], "fit");
+      return frontMatterName2(m[1], "fit");
     }
     function isKnownFit(value2) {
       return typeof value2 === "string" && FIT_NAME_SET.has(value2.trim().toLowerCase());
@@ -28284,7 +28302,7 @@ var require_resolve_fit = __commonJS({
       return v === "report" ? "fit-report" : v === "trim" ? "fit-trim" : "";
     }
     function fitPacks(fmBody) {
-      const fit = frontMatterName(fmBody || "", "fit");
+      const fit = frontMatterName2(fmBody || "", "fit");
       if (typeof fit === "string" && fit.trim()) {
         const v = fit.trim().toLowerCase();
         return v === "pack" || !FIT_NAME_SET.has(v);
@@ -28292,7 +28310,7 @@ var require_resolve_fit = __commonJS({
       return true;
     }
     function fitClassFromFrontMatter(fmBody) {
-      return fitClass(frontMatterName(fmBody || "", "fit") || "");
+      return fitClass(frontMatterName2(fmBody || "", "fit") || "");
     }
     function isFitToken(token) {
       return FIT_TOKEN_SET.has(token);
@@ -28444,7 +28462,7 @@ ${css.slice(end)}`;
 // lib/core/resolve-venue.js
 var require_resolve_venue = __commonJS({
   "lib/core/resolve-venue.js"(exports, module) {
-    var { frontMatterName } = require_front_matter_key();
+    var { frontMatterName: frontMatterName2 } = require_front_matter_key();
     var { frontMatterMatch: frontMatterMatch2 } = (init_front_matter_fence(), __toCommonJS(front_matter_fence_exports));
     var VENUE_REGISTER = Object.freeze({
       laptop: "venue-laptop",
@@ -28509,7 +28527,7 @@ var require_resolve_venue = __commonJS({
       if (!md) return null;
       const m = frontMatterMatch2(md);
       if (!m) return null;
-      return frontMatterName(m[1], "venue");
+      return frontMatterName2(m[1], "venue");
     }
     function isKnownVenue(value2) {
       return typeof value2 === "string" && Object.hasOwn(VENUE_REGISTER, value2.trim().toLowerCase());
@@ -28572,7 +28590,7 @@ var require_venue_prose = __commonJS({
 // lib/core/resolve-drawing.js
 var require_resolve_drawing = __commonJS({
   "lib/core/resolve-drawing.js"(exports, module) {
-    var { frontMatterName } = require_front_matter_key();
+    var { frontMatterName: frontMatterName2 } = require_front_matter_key();
     var { frontMatterMatch: frontMatterMatch2 } = (init_front_matter_fence(), __toCommonJS(front_matter_fence_exports));
     var DRAWING_REGISTER = Object.freeze({
       clean: "",
@@ -28592,7 +28610,7 @@ var require_resolve_drawing = __commonJS({
       if (!md) return null;
       const m = frontMatterMatch2(md);
       if (!m) return null;
-      return frontMatterName(m[1], "drawing");
+      return frontMatterName2(m[1], "drawing");
     }
     function isKnownDrawing(value2) {
       return typeof value2 === "string" && Object.hasOwn(DRAWING_REGISTER, value2.trim().toLowerCase());
@@ -29107,6 +29125,41 @@ var init_deck_plugins = __esm({
     BOM = "\uFEFF";
     NAME = /^[a-z][a-z0-9-]*$/;
     isPluginsLine = (l) => l.startsWith("plugins") && /^plugins[ \t]*:/.test(l);
+  }
+});
+
+// lib/core/resolve-split.mjs
+var resolve_split_exports = {};
+__export(resolve_split_exports, {
+  DEFAULT_SPLIT: () => DEFAULT_SPLIT,
+  SPLIT_MODES: () => SPLIT_MODES,
+  SPLIT_NAMES: () => SPLIT_NAMES,
+  isKnownSplit: () => isKnownSplit,
+  readFrontMatterSplit: () => readFrontMatterSplit,
+  resolveSplitMode: () => resolveSplitMode
+});
+function readFrontMatterSplit(md) {
+  if (typeof md !== "string" || !md.length) return null;
+  const m = frontMatterMatch(md);
+  if (!m) return null;
+  return frontMatterName(m[1], "split");
+}
+function isKnownSplit(value2) {
+  return typeof value2 === "string" && SPLIT_MODES.includes(value2.trim().toLowerCase());
+}
+function resolveSplitMode(md, override) {
+  const pick = (v) => isKnownSplit(v) ? v.trim().toLowerCase() : null;
+  return pick(override) || pick(readFrontMatterSplit(md)) || DEFAULT_SPLIT;
+}
+var import_front_matter_key, frontMatterName, SPLIT_MODES, SPLIT_NAMES, DEFAULT_SPLIT;
+var init_resolve_split = __esm({
+  "lib/core/resolve-split.mjs"() {
+    init_front_matter_fence();
+    import_front_matter_key = __toESM(require_front_matter_key(), 1);
+    ({ frontMatterName } = import_front_matter_key.default);
+    SPLIT_MODES = Object.freeze(["rule", "headings"]);
+    SPLIT_NAMES = SPLIT_MODES;
+    DEFAULT_SPLIT = "headings";
   }
 });
 
@@ -38314,7 +38367,7 @@ var require_gantt_pill = __commonJS({
 // lib/core/resolve-inline-code.js
 var require_resolve_inline_code = __commonJS({
   "lib/core/resolve-inline-code.js"(exports, module) {
-    var { frontMatterName } = require_front_matter_key();
+    var { frontMatterName: frontMatterName2 } = require_front_matter_key();
     var INLINE_CODE_NAMES = Object.freeze(["rich", "literal"]);
     var INLINE_CODE_LITERAL = "inline-code-literal";
     var INLINE_CODE_TOKENS = Object.freeze([INLINE_CODE_LITERAL]);
@@ -38323,7 +38376,7 @@ var require_resolve_inline_code = __commonJS({
       if (!md) return null;
       const m = frontMatterMatch2(md);
       if (!m) return null;
-      return frontMatterName(m[1], "inline-code");
+      return frontMatterName2(m[1], "inline-code");
     }
     function isKnownInlineCode(value2) {
       return typeof value2 === "string" && INLINE_CODE_NAME_SET.has(value2.trim().toLowerCase());
@@ -40535,8 +40588,10 @@ var require_lint_core = __commonJS({
     var { PLUGIN_REGISTERS: SHIPPED_PLUGIN_REGISTERS } = require_registers_generated();
     var { deckPluginList: deckPluginList2, isPluginName: isPluginName2 } = (init_deck_plugins(), __toCommonJS(deck_plugins_exports));
     var { PLUGIN_NAMES: PLUGIN_NAMES2, PLUGIN_FENCES: PLUGIN_FENCES2 } = (init_blocks_generated(), __toCommonJS(blocks_generated_exports));
-    var { topLevelFrontMatterValue, frontMatterScalar, frontMatterName, presetValue } = require_front_matter_key();
+    var { topLevelFrontMatterValue, frontMatterScalar, frontMatterName: frontMatterName2, presetValue } = require_front_matter_key();
     var { scanMetaSource: scanMetaSource2, hasMarker: hasMarker2, META_MIGRATE_KIT: META_MIGRATE_KIT2 } = (init_meta_scan(), __toCommonJS(meta_scan_exports));
+    var { classDirectivesOf: classDirectivesOf2 } = (init_class_directive_scan(), __toCommonJS(class_directive_scan_exports));
+    var { resolveSplitMode: resolveSplitMode2 } = (init_resolve_split(), __toCommonJS(resolve_split_exports));
     var { hideOfComment: hideOfComment2 } = (init_hide_directive(), __toCommonJS(hide_directive_exports));
     var { paginateOn: paginateOn2, slidePaginates } = require_pagination();
     var { cardTagClassesFromFrontMatter } = require_resolve_card_tag();
@@ -40553,12 +40608,7 @@ var require_lint_core = __commonJS({
     }
     function slideClassDirectives2(source) {
       const memo2 = metaScan(source);
-      if (!memo2.classes) {
-        memo2.classes = memo2.scan.slides.map(({ resolved }) => {
-          const e = resolved.get("class");
-          return e ? { payload: e.value, text: e.text, line: e.line, spot: e.spot } : { payload: "", text: "", line: 0, spot: false };
-        });
-      }
+      if (!memo2.classes) memo2.classes = classDirectivesOf2(memo2.scan);
       return memo2.classes;
     }
     function slideMetaComments(source, idx) {
@@ -44201,7 +44251,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       const sixteenNine = isSixteenNine(source);
       const slack = lineSlack(source);
       const fmClaimBlock = String(source || "").match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/);
-      const deckClaimRaw = fmClaimBlock && frontMatterName(fmClaimBlock[1], "claim");
+      const deckClaimRaw = fmClaimBlock && frontMatterName2(fmClaimBlock[1], "claim");
       const deckClaimName = deckClaimRaw ? deckClaimRaw.trim().toLowerCase() : "";
       const deckClaimToken = ["quiet", "hero", "bleed"].includes(deckClaimName) ? `claim-${deckClaimName}` : null;
       const deckVenueToken = fmClaimBlock ? venueClassFromFrontMatter(fmClaimBlock[1]) : null;
@@ -44212,7 +44262,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       ];
       const deckFitToken = fmClaimBlock ? fitClassFromFrontMatter(fmClaimBlock[1]) : "";
       const slideFitLevel = (tokens) => fitLevel(tokens.some((t) => isFitToken(t)) ? tokens : [deckFitToken]);
-      const measuredDeck = !(fmClaimBlock && String(frontMatterName(fmClaimBlock[1], "fit") || "").trim().toLowerCase() === "heal");
+      const measuredDeck = !(fmClaimBlock && String(frontMatterName2(fmClaimBlock[1], "fit") || "").trim().toLowerCase() === "heal");
       const scaleTokensFor = (tokens) => capacityVenueTokens(tokens.some((t) => t.startsWith("venue-")) ? [...tokens, ...deckClassTokens2.filter((t) => !t.startsWith("venue-"))] : [...tokens, ...deckClassTokens2], family);
       const wordsOf = (sc) => sc.words > sc.measuredTo ? `of ${sc.measuredTo}+ words` : `of up to ${Math.round(sc.words)} words`;
       const venueSeverity = (tokens) => tokens.some((t) => t.startsWith("venue-") && FONT_SCALE_KEYS[t]) ? "warning" : "info";
@@ -45263,10 +45313,8 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       findings.push(...findAxisBudgetIssues(source));
       return findings;
     }
-    var SPLIT_RULE = /^[ \t]*split:[ \t]*["']?rule["']?[ \t]*(?:#.*)?$/im;
     function splitsOnHeadings(source) {
-      const fm = /^\uFEFF?---\r?\n([\s\S]*?)\r?\n---\r?\n?/.exec(source);
-      return !(fm && SPLIT_RULE.test(fm[1]));
+      return resolveSplitMode2(source) === "headings";
     }
     var HEADING_SHAPED2 = /^ {0,3}(?:#{1,2}(?:[ \t]|\r?$)|=+[ \t]*\r?$|-+[ \t]*\r?$)/gm;
     function headingSplitLines(chunk) {
@@ -47656,7 +47704,7 @@ ${item[1]}  > ${prose}` });
       if (!fmBlock) return [];
       const out = [];
       const lineOf = (key) => (fmBlock[1].split(/\r?\n/).findLast((l) => new RegExp(`^${key}\\s*:`).test(l)) || "").trim();
-      const fit = frontMatterName(fmBlock[1], "fit");
+      const fit = frontMatterName2(fmBlock[1], "fit");
       const known = new Set([...fitNames].map((n3) => String(n3).toLowerCase()));
       if (fit && !known.has(fit.toLowerCase())) {
         out.push({

@@ -6756,7 +6756,12 @@
     return { out, unknown };
   }
   function isRecordOpener(body) {
-    return String(body ?? "").split("\n", 1)[0].trimStart().startsWith("@meta{");
+    return openerLine(body).startsWith("@meta{");
+  }
+  function openerLine(body) {
+    const s3 = String(body ?? "");
+    const nl = s3.indexOf("\n");
+    return (nl < 0 ? s3 : s3.slice(0, nl)).trimStart();
   }
   function recordEnd(body, from) {
     let depth3 = 0;
