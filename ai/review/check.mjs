@@ -29805,7 +29805,8 @@ ${raw}`;
 function slideTitles(chunk, specs = null) {
   const text3 = String(chunk ?? "");
   const split = mayHavePanes(text3) ? splitPaneMarkdown(text3, specs) : null;
-  const title = headingText(text3) || recordTitle(mastheadOf(text3, split));
+  const masthead = mastheadOf(text3, split);
+  const title = headingText(masthead) || recordTitle(masthead);
   if (!split) return { title, panes: [] };
   const lines = text3.split("\n");
   return { title, panes: split.panes.map((p) => paneTitle(lines, p)) };
@@ -29840,7 +29841,7 @@ var require_slide_titles = __commonJS({
   "lib/authoring/slide-titles.js"(exports, module) {
     var { splitTopLevel: splitTopLevel2 } = require_slide_split();
     var { splitPaneMarkdown: splitPaneMarkdown2, mayHavePanes: mayHavePanes2, isPillLine, pillText } = require_pane_spec();
-    var { blankCommentsAndFences: blankCommentsAndFences2, headingText: headingText2, clean: clean2, mastheadOf: mastheadOf2, paneMarker: paneMarker2, paneTitle: paneTitle2, recordTitle: recordTitle2 } = (init_slide_title(), __toCommonJS(slide_title_exports));
+    var { atxHeading: atxHeading2, blankCommentsAndFences: blankCommentsAndFences2, headingText: headingText2, clean: clean2, mastheadOf: mastheadOf2, paneMarker: paneMarker2, paneTitle: paneTitle2, recordTitle: recordTitle2 } = (init_slide_title(), __toCommonJS(slide_title_exports));
     var { fmChunks: fmChunks2 } = (init_slide_boundaries(), __toCommonJS(slide_boundaries_exports));
     var RULE = "title-missing";
     var MAX_WORDS = 8;
@@ -29894,13 +29895,13 @@ var require_slide_titles = __commonJS({
     function openingWords(lines) {
       for (const l of lines) {
         if (isPillLine(l) || isTableRule(l)) continue;
-        const words = clean2(itemText(l) ?? l.replace(/^\s*(?:>\s*)+/, "")).split(/\s+/).filter(Boolean);
+        const words = clean2(itemText(l) ?? atxHeading2(l) ?? l.replace(/^\s*(?:>\s*)+/, "")).split(/\s+/).filter(Boolean);
         if (!wordsOf(words.join(" ")).length) continue;
         return words.length > OPENING_WORDS ? `${words.slice(0, OPENING_WORDS).join(" ")}\u2026` : words.join(" ");
       }
       return null;
     }
-    function titleGuess(text3, { layout = "", taken = /* @__PURE__ */ new Set() } = {}) {
+    function titleGuess(text3, { layout = "", taken = /* @__PURE__ */ new Set(), fallback = null } = {}) {
       const lines = contentLines(text3);
       const first = lines[0];
       const candidates = [
@@ -29912,8 +29913,13 @@ var require_slide_titles = __commonJS({
         const n3 = c ? wordsOf(c).length : 0;
         return n3 >= 1 && n3 <= MAX_WORDS && !taken.has(c.toLowerCase());
       };
-      return candidates.find(good) ?? null;
+      return candidates.find(good) ?? fallback ?? null;
     }
+    var componentName = (cls) => {
+      const w = String(cls || "").trim().replace(/-/g, " ");
+      return w ? w[0].toUpperCase() + w.slice(1) : "Slide";
+    };
+    var titleFallback = (cls, slide, pane = null) => `${componentName(cls)} \xB7 slide ${slide}${pane === null ? "" : `, pane ${pane + 1}`}`;
     function titleCensus(source, { specs = null, layoutOf = () => "" } = {}) {
       const text3 = String(source || "");
       const fm = fmChunks2(text3);
@@ -29922,7 +29928,7 @@ var require_slide_titles = __commonJS({
         if (idx < fm || !chunk.trim()) return;
         const split = mayHavePanes2(chunk) ? splitPaneMarkdown2(chunk, specs) : null;
         const masthead = mastheadOf2(chunk, split);
-        const slide = { idx, slide: idx - fm + 1, chunk, masthead, layout: layoutOf(idx) || "", title: headingText2(chunk) || recordTitle2(masthead), panes: [] };
+        const slide = { idx, slide: idx - fm + 1, chunk, masthead, layout: layoutOf(idx) || "", title: headingText2(masthead) || recordTitle2(masthead), panes: [] };
         if (split) {
           const chunkLines = chunk.split("\n");
           split.panes.forEach((p, n3) => {
@@ -29938,7 +29944,7 @@ var require_slide_titles = __commonJS({
       const record2 = lines.find((l) => /^\s*<!--\s*@meta\{/.test(l));
       return (record2 || lines.find((l) => l.trim()) || "").trim();
     }
-    var guessed = (guess, fix2) => guess ? `${fix2} A guess from its own words: \`title=${guess}\`.` : fix2;
+    var guessed = (guess, fix2) => guess ? `${fix2} A suggestion: \`title=${guess}\`.` : fix2;
     function findTitleMissing(source, o = {}) {
       const census = titleCensus(source, o);
       const taken = /* @__PURE__ */ new Set();
@@ -29950,7 +29956,7 @@ var require_slide_titles = __commonJS({
       for (const s3 of census) {
         if (s3.chunk.lastIndexOf("<!--") > s3.chunk.lastIndexOf("-->")) continue;
         if (!s3.title) {
-          const guess = titleGuess(s3.masthead, { layout: s3.layout, taken }) ?? (s3.panes.length ? titleGuess(s3.chunk, { layout: s3.layout, taken }) : null);
+          const guess = titleGuess(s3.masthead, { layout: s3.layout, taken, fallback: titleFallback(s3.layout, s3.slide) });
           out.push({
             slide: s3.slide,
             rule: "title-missing",
@@ -29960,12 +29966,12 @@ var require_slide_titles = __commonJS({
             input: "title",
             guess,
             message: "This slide has no title: no heading, and no `title` in its record. The outline, a lens and the chat name a slide by its title.",
-            fix: guessed(guess, "Write a title into its record (`<!-- @meta{\u2026, title=\u2026} -->`). It names the slide and is never drawn.")
+            fix: guessed(guess, "Write a title into its record (`<!-- @meta{\u2026, title=\u2026} -->`). It is the slide's title, not shown on the slide.")
           });
         }
         for (const p of s3.panes) {
           if (p.title || !p.marker) continue;
-          const guess = titleGuess(p.markdown, { layout: p.cls, taken });
+          const guess = titleGuess(p.markdown, { layout: p.cls, taken, fallback: titleFallback(p.cls, s3.slide, p.n) });
           out.push({
             slide: s3.slide,
             rule: "title-missing",
@@ -29976,14 +29982,14 @@ var require_slide_titles = __commonJS({
             input: "title",
             pane: p.n,
             guess,
-            message: `This \`${p.cls}\` pane has no title: no \`###\`, and no \`title\` in its record. A title says what the pane holds to someone who was not in the room.`,
-            fix: guessed(guess, "Write a `###` at the top of the pane, or a title into its record (`<!-- @meta{pane=\u2026, title=\u2026} -->`), which is never drawn.")
+            message: `This \`${p.cls}\` pane has no heading: no \`###\`, and no \`title\` in its record. A heading says what the pane holds to someone who was not in the room.`,
+            fix: guessed(guess, "Write a `###` at the top of the pane, or its heading into its record (`<!-- @meta{pane=\u2026, title=\u2026} -->`), not shown on the slide.")
           });
         }
       }
       return out;
     }
-    module.exports = { RULE, findTitleMissing, titleGuess, titleCensus, headingText: headingText2 };
+    module.exports = { RULE, findTitleMissing, titleGuess, titleFallback, titleCensus, headingText: headingText2 };
   }
 });
 
@@ -40565,7 +40571,7 @@ var require_lint_core = __commonJS({
     var { replaceClosedComments } = require_closed_comments();
     var { splitPaneMarkdown: splitPaneMarkdown2, scanPanes, parseLayout, specOf, arrangePanes, paneBudgetLimit, classLayout, mayHavePanes: mayHavePanes2, paneHeadText, paneInsights, headedBudget, chromeBudget, isPillLine, ownsHeadings, LABEL_SEP, RATIO_WORD_RE, LAYOUTS: PANE_LAYOUTS } = require_pane_spec();
     var PANE_LINT = require_pane_lint_generated();
-    var { findTitleMissing, titleGuess } = require_slide_titles();
+    var { findTitleMissing, titleGuess, titleFallback } = require_slide_titles();
     var { slideShape, slotProblems, unpackContract, word: contractWord } = require_slot_contract();
     var ownersMemo = /* @__PURE__ */ new WeakMap();
     function variantOwners(table3) {
@@ -49332,6 +49338,7 @@ ${strip(lines[c])}`;
       findEmptySections,
       findTitleMissing,
       titleGuess,
+      titleFallback,
       /** The pane catalog the lint reads, for the writer a confirmed title goes through (docs/src/components/studio/slide-title-edit.mjs,
        *  which the Studio loads on Done rather than carrying it in the lint core). */
       PANE_SPEC: PANE_LINT.spec,
