@@ -29708,6 +29708,7 @@ __export(slide_title_exports, {
   inLens: () => inLens,
   mastheadOf: () => mastheadOf,
   paneMarker: () => paneMarker,
+  paneSource: () => paneSource,
   paneTitle: () => paneTitle,
   recordTitle: () => recordTitle,
   slideTitles: () => slideTitles,
@@ -29865,6 +29866,17 @@ function slideTitles(chunk, specs = null) {
   if (!split) return { title, panes: [] };
   const lines = text3.split("\n");
   return { title, panes: split.panes.map((p) => paneTitle(lines, p)) };
+}
+function paneSource(chunk, k) {
+  const text3 = String(chunk ?? "");
+  const split = mayHavePanes(text3) ? splitPaneMarkdown(text3, null) : null;
+  const p = split?.panes[k];
+  if (!p) return null;
+  const marker = paneMarker(text3.split("\n"), p);
+  return `${marker ? `${marker.comment}
+
+` : ""}${p.markdown.replace(/^\n+/, "").trimEnd()}
+`;
 }
 function paneTitle(chunkLines, p) {
   const marker = paneMarker(chunkLines, p);

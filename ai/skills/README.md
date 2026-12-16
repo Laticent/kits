@@ -26,7 +26,7 @@ you never have to chase a link mid-task. Each opens with front matter (`name`,
 | Use when creating or choosing a finish: backdrop — the layered, palette-blind atmosphere painted behind slide content. (≈4.0k tokens) | [`finish.md`](./finish.md) |
 | Use when turning lint, Coach or overflow findings into fixes: reading `lattice lint` output, the common rule ids and their fixes, and fitting a slide without shrinking type. (≈3.9k tokens) | [`fix-findings.md`](./fix-findings.md) |
 | Use when bringing outside content into Lattice: pasted Markdown, a Marp deck, a PowerPoint or PDF, then cleaning the result into the house deck shape. (≈3.7k tokens) | [`import.md`](./import.md) |
-| Use when defining a reader lens (Lente): an approved subset of a deck's slides, projected for another audience without editing it. (≈5.7k tokens) | [`lens.md`](./lens.md) |
+| Use when defining a reader lens (Lente): an approved subset of a deck's slides, projected for another audience without editing it. (≈6.0k tokens) | [`lens.md`](./lens.md) |
 | Use when a slide carries math: inline $x$ or a display equation, the math layout and its variants, legends for symbols, and when prose beats an equation. (≈2.8k tokens) | [`math.md`](./math.md) |
 | Use when a deck is about to meet its audience: attack its argument as the toughest person in the room would, then invert it (how does this deck fail?), and strengthen the slides that do not hold. (≈1.5k tokens) | [`red-team-deck.md`](./red-team-deck.md) |
 | Use when changing how a deck looks without changing what it says: theme, color mode, preset, finish, mode, registers, per-slide modifiers, or a better-fitting layout. (≈3.3k tokens) | [`restyle-deck.md`](./restyle-deck.md) |
