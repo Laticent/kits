@@ -29168,6 +29168,31 @@ var init_resolve_split = __esm({
   }
 });
 
+// lib/core/section-boundary.mjs
+var section_boundary_exports = {};
+__export(section_boundary_exports, {
+  SECTION_COMPONENT: () => SECTION_COMPONENT,
+  opensSection: () => opensSection
+});
+function opensSection(classes) {
+  if (!classes) return false;
+  const words = typeof classes === "string" ? classes.split(/\s+/) : [...classes];
+  return words.includes(SECTION_COMPONENT);
+}
+var SECTION_COMPONENT;
+var init_section_boundary = __esm({
+  "lib/core/section-boundary.mjs"() {
+    SECTION_COMPONENT = "divider";
+  }
+});
+
+// lib/core/section-boundary.js
+var require_section_boundary = __commonJS({
+  "lib/core/section-boundary.js"(exports, module) {
+    module.exports = (init_section_boundary(), __toCommonJS(section_boundary_exports));
+  }
+});
+
 // lib/packages/chrome.generated.js
 var require_chrome_generated = __commonJS({
   "lib/packages/chrome.generated.js"(exports, module) {
@@ -40610,6 +40635,7 @@ var require_lint_core = __commonJS({
     var { classDirectivesOf: classDirectivesOf2 } = (init_class_directive_scan(), __toCommonJS(class_directive_scan_exports));
     var { resolveSplitMode: resolveSplitMode2 } = (init_resolve_split(), __toCommonJS(resolve_split_exports));
     var { hideOfComment: hideOfComment2 } = (init_hide_directive(), __toCommonJS(hide_directive_exports));
+    var { opensSection: opensSection2 } = require_section_boundary();
     var { paginateOn: paginateOn2, slidePaginates } = require_pagination();
     var { cardTagClassesFromFrontMatter } = require_resolve_card_tag();
     var { parseImagesSetting } = require_image_policy();
@@ -41125,7 +41151,7 @@ var require_lint_core = __commonJS({
       splitTopLevel2(text3).forEach((chunk, idx) => {
         if (idx < fm || !chunk.trim()) return;
         const tokens = (directives[idx]?.payload || "").split(/\s+/).filter(Boolean);
-        const isDivider = tokens.includes("divider");
+        const isDivider = opensSection2(tokens);
         if (isDivider && prevDivider) {
           out.push({
             slide: idx - fm + 1,
@@ -47162,7 +47188,7 @@ ${item[1]}  > ${prose}` });
           const v = hideOfComment2(c.raw);
           if (v) hidden = v === "on";
         }
-        if (tokens.includes("divider") && !hidden) sections += 1;
+        if (opensSection2(tokens) && !hidden) sections += 1;
         if (!tokens.includes("agenda")) return;
         const text3 = stripAgendaHtmlBlocks(replaceClosedComments(stripAgendaFences(String(chunks[idx] || "")), () => ""));
         if (/^ {0,3}(?:\d{1,9}[.)]|[-*+])[ \t]+\S/m.test(text3)) return;

@@ -7184,6 +7184,31 @@
     }
   });
 
+  // lib/core/section-boundary.mjs
+  var section_boundary_exports = {};
+  __export(section_boundary_exports, {
+    SECTION_COMPONENT: () => SECTION_COMPONENT,
+    opensSection: () => opensSection
+  });
+  function opensSection(classes) {
+    if (!classes) return false;
+    const words = typeof classes === "string" ? classes.split(/\s+/) : [...classes];
+    return words.includes(SECTION_COMPONENT);
+  }
+  var SECTION_COMPONENT;
+  var init_section_boundary = __esm({
+    "lib/core/section-boundary.mjs"() {
+      SECTION_COMPONENT = "divider";
+    }
+  });
+
+  // lib/core/section-boundary.js
+  var require_section_boundary = __commonJS({
+    "lib/core/section-boundary.js"(exports, module) {
+      module.exports = (init_section_boundary(), __toCommonJS(section_boundary_exports));
+    }
+  });
+
   // lib/transformers/topic-track.js
   var require_topic_track = __commonJS({
     "lib/transformers/topic-track.js"(exports, module) {
@@ -7196,12 +7221,13 @@
       } = (init_dist(), __toCommonJS(dist_exports));
       var { parseTrackSpec, MIN_TRACK_LABELS } = require_track_spec();
       var { isHiddenSection: isHiddenSection2, isHiddenElement: isHiddenElement2 } = require_hidden_slides();
+      var { opensSection: opensSection2 } = require_section_boundary();
       var TRACK_CLASS = "tile-track";
       var TRACK_ATTR = "data-track";
       function tokens2(cls) {
         return String(cls || "").trim().split(/\s+/).filter(Boolean);
       }
-      var isDivider = (t) => t.includes("divider");
+      var isDivider = (t) => opensSection2(t);
       var isTopic = (t) => t.includes("topic");
       var TRACK_TAIL = new RegExp(`<ul class="${TRACK_CLASS}"[^>]*>[\\s\\S]*<\\/ul>\\s*$`);
       var TRACK_CLASS_RE = new RegExp(`(?:^|\\s)${TRACK_CLASS}(?:\\s|$)`);
@@ -7320,11 +7346,11 @@
         });
       }
       function withSectionEyebrowDom(slides, doc) {
-        const total = slides.filter((s3) => s3.classList.contains("divider") && !isHiddenElement2(s3)).length;
+        const total = slides.filter((s3) => opensSection2(s3.classList) && !isHiddenElement2(s3)).length;
         let n3 = 0;
         let name = "";
         for (const s3 of slides) {
-          if (s3.classList.contains("divider")) {
+          if (opensSection2(s3.classList)) {
             if (!isHiddenElement2(s3)) {
               n3 += 1;
               name = domText(s3.querySelector(":scope > h2") || { textContent: "" });
@@ -7401,7 +7427,7 @@
         let cur = null;
         const own2 = /* @__PURE__ */ new Map();
         for (const s3 of slides) {
-          if (s3.classList.contains("divider")) {
+          if (opensSection2(s3.classList)) {
             if (!isHiddenElement2(s3)) {
               cur = [];
               sections.push(cur);
@@ -64889,9 +64915,10 @@ color-mode: ${mode}`;
     "lib/core/section-index.js"(exports, module) {
       var { splitSections: splitSections2, readClassAttr: readClassAttr2 } = (init_dist(), __toCommonJS(dist_exports));
       var { isHiddenSection: isHiddenSection2, isHiddenElement: isHiddenElement2 } = require_hidden_slides();
+      var { opensSection: opensSection2 } = require_section_boundary();
       var SECTION_INDEX_ATTR = "data-lat-section";
       function isNumberedDivider(classList) {
-        return classList.includes("divider") && classList.includes("numbered");
+        return opensSection2(classList) && classList.includes("numbered");
       }
       function classTokens(str) {
         return String(str || "").split(/\s+/).filter(Boolean);
@@ -64908,7 +64935,7 @@ color-mode: ${mode}`;
           if (p.type === "gap") return p.text;
           const cls = classTokens(readClassAttr2(p.openTag));
           const hidden = isHiddenSection2(p.openTag);
-          if (cls.includes("divider") && !hidden) n3 += 1;
+          if (opensSection2(cls) && !hidden) n3 += 1;
           if (!isNumberedDivider(cls)) {
             return p.openTag + p.inner + "</section>";
           }
@@ -64940,7 +64967,8 @@ color-mode: ${mode}`;
         if (!doc || typeof doc.querySelectorAll !== "function") return;
         const virtual = !!doc.querySelector?.(".lattice[data-lv]");
         let n3 = 0;
-        for (const s3 of doc.querySelectorAll("section.divider")) {
+        for (const s3 of doc.querySelectorAll("section")) {
+          if (!opensSection2(s3.classList)) continue;
           if (s3.parentElement?.closest?.("section")) continue;
           const hidden = isHiddenElement2(s3);
           if (!hidden) n3 += 1;
@@ -65161,6 +65189,7 @@ ${src}`;
       var { splitSections: splitSections2, maskInert: maskInert2 } = (init_dist(), __toCommonJS(dist_exports));
       var { dockInFooterCell } = require_footer_dock();
       var { isHiddenSection: isHiddenSection2, isHiddenElement: isHiddenElement2 } = require_hidden_slides();
+      var { opensSection: opensSection2 } = require_section_boundary();
       var MAX_DOTS = 10;
       var MIN_SECTIONS = 3;
       var MIN_SECTIONS_FORCED = 2;
@@ -65173,7 +65202,7 @@ ${src}`;
       var AUTO_LINE_PAST = 8;
       var carriesRail = (has2) => has2("form");
       var MARKER_CLASS = "divider-marker";
-      var carriesMarker = (has2) => has2("divider");
+      var carriesMarker = (tokens2) => opensSection2(tokens2);
       var EDGE_TOKEN = "progress-track-edge";
       function dotPlan(idx, total) {
         const shown = Math.min(total, MAX_DOTS);
@@ -65316,8 +65345,8 @@ ${src}`;
             hidden: isHiddenSection2(p.openTag),
             continuation,
             pagination: (p.openTag.match(PAGINATION_RE) || [])[1] ?? null,
-            divider: tokens2.includes("divider"),
-            name: tokens2.includes("divider") ? firstHeadingInner(p.inner) ?? "" : ""
+            divider: opensSection2(tokens2),
+            name: opensSection2(tokens2) ? firstHeadingInner(p.inner) ?? "" : ""
           };
         });
         const pages = dividerPages(entries);
@@ -65362,7 +65391,7 @@ ${src}`;
         const suppliedTotal = supplied && Number.isInteger(supplied.total) && supplied.total > 0 ? supplied.total : 0;
         const suppliedIndex = supplied && Number.isInteger(supplied.index) && supplied.index > 0 ? supplied.index : 0;
         const suppliedSlides = supplied && Number.isInteger(supplied.slides) && supplied.slides > 0 ? supplied.slides : 0;
-        const total = suppliedTotal || pieces.filter((p) => p.type === "section" && p.cls.split(/\s+/).includes("divider") && !isHiddenSection2(p.openTag)).length;
+        const total = suppliedTotal || pieces.filter((p) => p.type === "section" && opensSection2(p.cls) && !isHiddenSection2(p.openTag)).length;
         const slides = suppliedSlides || pieces.filter((p) => p.type === "section" && !isHiddenSection2(p.openTag)).length;
         if (total < MIN_SECTIONS_FORCED) return html;
         let cur = suppliedIndex;
@@ -65371,14 +65400,14 @@ ${src}`;
           const tokens2 = p.cls.split(/\s+/);
           const has2 = (t) => tokens2.includes(t);
           const hidden = isHiddenSection2(p.openTag);
-          if (has2("divider") && !hidden && !suppliedIndex) cur += 1;
+          if (opensSection2(tokens2) && !hidden && !suppliedIndex) cur += 1;
           let inner = p.inner;
           const openTag = p.openTag;
           if (!railWanted(total, slides, has2) || !railShown({ contains: has2 })) return openTag + inner + "</section>";
           if (has2("agenda")) inner = withAgendaLegend(inner, total, has2);
           if (cur === 0) return openTag + inner + "</section>";
-          if (carriesMarker(has2) && hidden) return openTag + inner + "</section>";
-          if (carriesMarker(has2) && !inner.includes(`class="${MARKER_CLASS}`)) {
+          if (carriesMarker(tokens2) && hidden) return openTag + inner + "</section>";
+          if (carriesMarker(tokens2) && !inner.includes(`class="${MARKER_CLASS}`)) {
             return openTag + markerHtml(cur, total, has2) + inner + "</section>";
           }
           if (carriesRail(has2) && !inner.includes('class="tile-progress')) {
@@ -65422,7 +65451,7 @@ ${src}`;
           const run = s3.getAttribute("data-split-run");
           const continuation = run !== null && run === prevRun;
           prevRun = run;
-          const divider = s3.classList.contains("divider");
+          const divider = opensSection2(s3.classList);
           return { hidden: isHiddenElement2(s3), continuation, pagination: own2, divider, name: divider ? s3.querySelector("h1,h2,h3,h4,h5,h6")?.textContent ?? "" : "" };
         }));
         if (!pages) return;
@@ -65463,7 +65492,7 @@ ${src}`;
         }
         agendaPagesDom(doc, sections);
         for (const s3 of sections) if (s3.classList.contains("agenda")) agendaRowsDom(doc, s3);
-        const total = sections.filter((s3) => s3.classList.contains("divider") && !isHiddenElement2(s3)).length;
+        const total = sections.filter((s3) => opensSection2(s3.classList) && !isHiddenElement2(s3)).length;
         const slides = sections.filter((s3) => !isHiddenElement2(s3)).length;
         if (total < MIN_SECTIONS_FORCED) return;
         const make = (tag, cls) => {
@@ -65494,11 +65523,11 @@ ${src}`;
         for (const s3 of sections) {
           const has2 = (t) => s3.classList.contains(t);
           const hidden = isHiddenElement2(s3);
-          if (has2("divider") && !hidden) cur += 1;
+          if (opensSection2(s3.classList) && !hidden) cur += 1;
           if (has2("agenda")) agendaLegendDom(s3, railWanted(total, slides, has2) && railShown(s3.classList), has2);
           if (cur === 0) continue;
           const wanted = railWanted(total, slides, has2) && railShown(s3.classList);
-          if (carriesMarker(has2)) {
+          if (carriesMarker(s3.classList)) {
             const existing2 = s3.querySelector(`:scope > .${MARKER_CLASS}`);
             if (!wanted || hidden) {
               if (existing2) existing2.remove();
@@ -65554,6 +65583,7 @@ ${src}`;
     "lib/forms/tile/watermark/watermark.transform.js"(exports, module) {
       var { splitSections: splitSections2 } = (init_dist(), __toCommonJS(dist_exports));
       var { isHiddenSection: isHiddenSection2, isHiddenElement: isHiddenElement2 } = require_hidden_slides();
+      var { opensSection: opensSection2 } = require_section_boundary();
       var MARKER = "tile-watermark";
       var glyph = (n3) => String(n3).padStart(2, "0");
       function applyToHtml(html, ctx) {
@@ -65561,13 +65591,13 @@ ${src}`;
         const pieces = splitSections2(html);
         const supplied = ctx?.deckSection;
         const suppliedIndex = supplied && Number.isInteger(supplied.index) && supplied.index > 0 ? supplied.index : 0;
-        const hasDivider = suppliedIndex > 0 || pieces.some((p) => p.type === "section" && p.cls.split(/\s+/).includes("divider") && !isHiddenSection2(p.openTag));
+        const hasDivider = suppliedIndex > 0 || pieces.some((p) => p.type === "section" && opensSection2(p.cls) && !isHiddenSection2(p.openTag));
         if (!hasDivider) return html;
         let cur = suppliedIndex;
         return pieces.map((p) => {
           if (p.type === "gap") return p.text;
           const tokens2 = p.cls.split(/\s+/);
-          if (tokens2.includes("divider") && !isHiddenSection2(p.openTag) && !suppliedIndex) cur += 1;
+          if (opensSection2(tokens2) && !isHiddenSection2(p.openTag) && !suppliedIndex) cur += 1;
           let inner = p.inner;
           if (tokens2.includes("form") && tokens2.includes("watermark") && cur > 0 && !inner.includes(`class="${MARKER}"`)) {
             inner += `<div class="${MARKER}" aria-hidden="true">${glyph(cur)}</div>`;
@@ -65578,10 +65608,10 @@ ${src}`;
       function applyToDom(doc) {
         if (!doc) return;
         const sections = [...doc.querySelectorAll("section[data-lattice-slide]")];
-        if (!sections.some((s3) => s3.classList.contains("divider") && !isHiddenElement2(s3))) return;
+        if (!sections.some((s3) => opensSection2(s3.classList) && !isHiddenElement2(s3))) return;
         let cur = 0;
         for (const s3 of sections) {
-          if (s3.classList.contains("divider") && !isHiddenElement2(s3)) cur += 1;
+          if (opensSection2(s3.classList) && !isHiddenElement2(s3)) cur += 1;
           if (!s3.classList.contains("form") || !s3.classList.contains("watermark") || cur === 0) continue;
           if (s3.querySelector(`:scope > .${MARKER}`)) continue;
           const wm = doc.createElement("div");
