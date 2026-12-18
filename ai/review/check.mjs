@@ -41166,6 +41166,34 @@ var require_lint_core = __commonJS({
       });
       return out;
     }
+    function findLensTagContradictions(source) {
+      const text3 = String(source || "");
+      const out = [];
+      const fm = fmChunks2(text3);
+      metaScan(text3).scan.slides.forEach((_s, idx) => {
+        if (idx < fm) return;
+        const entry = slideMetaEntry(text3, idx, "lens");
+        if (!entry?.record) return;
+        const include = /* @__PURE__ */ new Set();
+        const exclude = /* @__PURE__ */ new Set();
+        for (const tok of String(entry.value ?? "").split(/\s+/).filter(Boolean)) {
+          if (tok.startsWith("-")) exclude.add(tok.slice(1));
+          else include.add(tok.startsWith("+") ? tok.slice(1) : tok);
+        }
+        for (const id2 of include) {
+          if (!id2 || !exclude.has(id2)) continue;
+          out.push({
+            slide: idx - fm + 1,
+            rule: "tag-contradiction",
+            severity: "warning",
+            line: String(entry.text ?? "").trim(),
+            message: `This slide is tagged both into and out of the \`${id2}\` lens, so every reader leaves it out of \`${id2}\`.`,
+            fix: `Keep one tag: \`${id2}\` to show the slide in that lens, or \`-${id2}\` to leave it out.`
+          });
+        }
+      });
+      return out;
+    }
     function findRetiredPaginateComments(source) {
       const text3 = String(source || "");
       const out = [];
@@ -45309,6 +45337,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       findings.push(...findRetiredPaginateComments(source));
       findings.push(...findRetiredTokens(source, { css: vocab?.sourceKind === "css" }));
       findings.push(...findMetaCommentIssues(source, vocab));
+      findings.push(...findLensTagContradictions(source));
       findings.push(...findMalformedNotes(source));
       const plainNotes = findPlainCommentNotes(source);
       findings.push(...plainNotes);
@@ -49416,6 +49445,7 @@ ${strip(lines[c])}`;
        *  which the Studio loads on Done rather than carrying it in the lint core). */
       PANE_SPEC: PANE_LINT.spec,
       findMetaCommentIssues,
+      findLensTagContradictions,
       findUnknownFinish,
       findUnknownPace,
       PACE_NAMES,
