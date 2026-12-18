@@ -87,7 +87,7 @@ what is wrong for free. If they do not, say so rather than inventing a command.
 
 The full catalog — 80 layouts, one file each, with slots, capacity and
 anti-patterns — is published at
-<https://github.com/Laticent/lattice/tree/dist-kits/agent>.
+<https://github.com/Laticent/kits/tree/main/ai>.
 Read `upload/lattice-2-pick-a-layout.md` to choose, then that layout's own file.
 The same folder carries `review/check.mjs`, a runnable deck checker.
 

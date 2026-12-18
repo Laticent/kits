@@ -23,7 +23,7 @@ THIS IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRE
 EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ==============================================================================
-linkify-it@5.0.2
+linkify-it@5.0.4
 ==============================================================================
 
 Copyright (c) 2015 Vitaly Puzrin.

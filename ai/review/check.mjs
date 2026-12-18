@@ -5240,7 +5240,9 @@ function re_default(opts) {
   re.src_xn = "xn--[a-z0-9\\-]{1,59}";
   re.src_domain_root = // Allow letters & digits (http://test1)
   "(?:" + re.src_xn + `|${re.src_pseudo_letter}{1,63})`;
-  re.src_domain = "(?:" + re.src_xn + `|(?:${re.src_pseudo_letter})|(?:${re.src_pseudo_letter}(?:-|${re.src_pseudo_letter}){0,61}${re.src_pseudo_letter}))`;
+  re.src_domain = // The last alternative already covers punycode labels. A separate
+  // `xn--` branch would cause exponential backtracking.
+  `(?:(?:${re.src_pseudo_letter})|(?:${re.src_pseudo_letter}(?:-|${re.src_pseudo_letter}){0,61}${re.src_pseudo_letter}))`;
   re.src_host = `(?:(?:(?:(?:${re.src_domain})\\.)*${re.src_domain}))`;
   re.tpl_host_fuzzy = "(?:" + re.src_ip4 + `|(?:(?:(?:${re.src_domain})\\.)+(?:%TLDS%)))`;
   re.tpl_host_no_ip_fuzzy = `(?:(?:(?:${re.src_domain})\\.)+(?:%TLDS%))`;
@@ -5444,6 +5446,9 @@ var init_linkify_it = __esm({
       "ftp:": "http:",
       "//": {
         validate: function(text3, pos, self) {
+          if (pos >= 3 && (text3[pos - 3] === ":" || text3[pos - 3] === "/")) {
+            return 0;
+          }
           const tail = text3.slice(pos);
           if (!self.re.no_http) {
             self.re.no_http = new RegExp(
@@ -5454,12 +5459,6 @@ var init_linkify_it = __esm({
             );
           }
           if (self.re.no_http.test(tail)) {
-            if (pos >= 3 && text3[pos - 3] === ":") {
-              return 0;
-            }
-            if (pos >= 3 && text3[pos - 3] === "/") {
-              return 0;
-            }
             return tail.match(self.re.no_http)[0].length;
           }
           return 0;

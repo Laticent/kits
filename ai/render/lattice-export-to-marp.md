@@ -95,8 +95,8 @@ which matters, because there are dozens of font files and no practical way to na
 them one at a time:
 
 ```sh
-curl -fsSL https://github.com/Laticent/lattice/archive/refs/heads/dist-kits.tar.gz \
-  | tar -xz --strip-components=1 lattice-dist-kits/marp
+curl -fsSL https://github.com/Laticent/kits/archive/refs/heads/main.tar.gz \
+  | tar -xz --strip-components=1 kits-main/marp
 ```
 
 That leaves a `marp/` directory holding the stylesheets, the palettes, `fonts/` and the
@@ -133,21 +133,21 @@ The scripts are the one asset that may be a URL, so a deck can carry them direct
 you download nothing but the two stylesheets:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/Laticent/lattice@dist-kits/marp/mermaid-v11-min.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/Laticent/lattice@dist-kits/marp/lattice-dagre-min.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/Laticent/lattice@dist-kits/marp/lattice-runtime-min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/Laticent/kits@main/marp/mermaid-v11-min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/Laticent/kits@main/marp/lattice-dagre-min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/Laticent/kits@main/marp/lattice-runtime-min.js"></script>
 ```
 
 Two costs to know before you take that trade. The render now needs network access, so
-it fails where the kit route would not; and **`@dist-kits` is a moving branch**, which
+it fails where the kit route would not; and **`@main` is a moving branch**, which
 is what you want for fixes and not what you want for a deck that must render the same
-way next year. Pin a tag instead of the branch when that matters.
+way next year. Pin a commit instead of the branch when that matters.
 
 There is a second URL for these files, and it is **not** interchangeable. To grab one
 file on its own — a different palette, say — fetch it from the repository directly:
 
 ```sh
-curl -fsSLO https://raw.githubusercontent.com/Laticent/lattice/dist-kits/marp/cuoio-dark-min.css
+curl -fsSLO https://raw.githubusercontent.com/Laticent/kits/main/marp/cuoio-dark-min.css
 ```
 
 **That host is for downloading and never for a `<script src>`.** It serves JavaScript
