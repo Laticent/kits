@@ -29136,6 +29136,7 @@ __export(resolve_split_exports, {
   SPLIT_NAMES: () => SPLIT_NAMES,
   isKnownSplit: () => isKnownSplit,
   readFrontMatterSplit: () => readFrontMatterSplit,
+  resolveSourceSplitMode: () => resolveSourceSplitMode,
   resolveSplitMode: () => resolveSplitMode
 });
 function readFrontMatterSplit(md) {
@@ -29150,6 +29151,10 @@ function isKnownSplit(value2) {
 function resolveSplitMode(md, override) {
   const pick = (v) => isKnownSplit(v) ? v.trim().toLowerCase() : null;
   return pick(override) || pick(readFrontMatterSplit(md)) || DEFAULT_SPLIT;
+}
+function resolveSourceSplitMode(source, override) {
+  const s3 = typeof source === "string" && source.charCodeAt(0) === 65279 ? source.slice(1) : source;
+  return resolveSplitMode(s3, override);
 }
 var import_front_matter_key, frontMatterName, SPLIT_MODES, SPLIT_NAMES, DEFAULT_SPLIT;
 var init_resolve_split = __esm({
