@@ -29170,18 +29170,13 @@ var init_resolve_split = __esm({
 // lib/core/section-boundary.mjs
 var section_boundary_exports = {};
 __export(section_boundary_exports, {
-  SECTION_COMPONENT: () => SECTION_COMPONENT,
   opensSection: () => opensSection
 });
-function opensSection(classes) {
-  if (!classes) return false;
-  const words = typeof classes === "string" ? classes.split(/\s+/) : [...classes];
-  return words.includes(SECTION_COMPONENT);
+function opensSection(classes, slide) {
+  return !!classes && !slide?.hidden && (classes.split ? classes.split(/\s+/) : [...classes]).includes("divider");
 }
-var SECTION_COMPONENT;
 var init_section_boundary = __esm({
   "lib/core/section-boundary.mjs"() {
-    SECTION_COMPONENT = "divider";
   }
 });
 
@@ -47187,7 +47182,7 @@ ${item[1]}  > ${prose}` });
           const v = hideOfComment2(c.raw);
           if (v) hidden = v === "on";
         }
-        if (opensSection2(tokens) && !hidden) sections += 1;
+        if (opensSection2(tokens, { hidden })) sections += 1;
         if (!tokens.includes("agenda")) return;
         const text3 = stripAgendaHtmlBlocks(replaceClosedComments(stripAgendaFences(String(chunks[idx] || "")), () => ""));
         if (/^ {0,3}(?:\d{1,9}[.)]|[-*+])[ \t]+\S/m.test(text3)) return;
