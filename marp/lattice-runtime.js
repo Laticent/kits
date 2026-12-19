@@ -18941,8 +18941,8 @@ ${cr}` : "";
           { el: "path", d: `M${sx(target)} 5V25`, role: "target" }
         ];
       }
-      var SMALL = new Intl.NumberFormat("en-US", { maximumSignificantDigits: 2, useGrouping: false });
-      var fmt = (n3) => Math.abs(n3) < 1 && n3 !== 0 ? SMALL.format(n3) : String(r2(n3));
+      var small = null;
+      var fmt = (n3) => Math.abs(n3) < 1 && n3 !== 0 ? (small ??= new Intl.NumberFormat("en-US", { maximumSignificantDigits: 2, useGrouping: false })).format(n3) : String(r2(n3));
       function labelFor(type, data) {
         if (data.kind === "ratio") {
           if (data.pct) return `${fmt(data.value)}%`;
@@ -42842,15 +42842,21 @@ ${css.slice(end)}`;
   // lib/components/connect/_qr-card/qr.js
   var require_qr = __commonJS({
     "lib/components/connect/_qr-card/qr.js"(exports, module) {
-      var QRCode = null;
-      try {
-        QRCode = require_browser();
-      } catch (_e) {
+      var QRCode;
+      function encoder() {
+        if (QRCode === void 0) {
+          try {
+            QRCode = require_browser();
+          } catch (_e) {
+            QRCode = null;
+          }
+        }
+        return QRCode;
       }
       function encodeSync(data, opts) {
         let out = "";
         let err4 = null;
-        QRCode.toString(String(data), opts, (e, s3) => {
+        encoder().toString(String(data), opts, (e, s3) => {
           err4 = e;
           out = s3;
         });
@@ -42859,7 +42865,7 @@ ${css.slice(end)}`;
       }
       var QUIET_ZONE = 4;
       function qrSvg(data, opts = {}) {
-        if (!QRCode || data == null || data === "") return "";
+        if (data == null || data === "" || !encoder()) return "";
         const { ecLevel = "M", margin = QUIET_ZONE, label } = opts;
         let raw;
         try {

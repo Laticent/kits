@@ -32508,8 +32508,8 @@ var require_sparks_inline = __commonJS({
         { el: "path", d: `M${sx(target)} 5V25`, role: "target" }
       ];
     }
-    var SMALL = new Intl.NumberFormat("en-US", { maximumSignificantDigits: 2, useGrouping: false });
-    var fmt = (n3) => Math.abs(n3) < 1 && n3 !== 0 ? SMALL.format(n3) : String(r2(n3));
+    var small = null;
+    var fmt = (n3) => Math.abs(n3) < 1 && n3 !== 0 ? (small ??= new Intl.NumberFormat("en-US", { maximumSignificantDigits: 2, useGrouping: false })).format(n3) : String(r2(n3));
     function labelFor(type, data) {
       if (data.kind === "ratio") {
         if (data.pct) return `${fmt(data.value)}%`;
