@@ -914,7 +914,8 @@ body{counter-reset:katexEqnNo mmlEqnNo}
    * canvas, card (--bg-alt), key-insight panel (--accent-soft), or a dark
    * island. That means a surface only ever needs to rebind ONE value, the ink:
    *   section.title code { --code-inline: var(--on-bg-inverse); }
-   * and the wash/border follow automatically. The bg/border tokens exist as
+   * and the wash/border follow automatically. A LINK wears the same ink (base.elements.css `section a`), and each
+   * surface's rebinding selects `:is(code, a)`, so a link is AA wherever the chip is. The bg/border tokens exist as
    * optional seams for a theme that wants an opaque chip instead of the wash.
    * See engineering/decisions/2026-06-08-inline-code-contrast.md.
    *
@@ -947,6 +948,16 @@ body{counter-reset:katexEqnNo mmlEqnNo}
    * a default FOR is not a default; leave the seam empty and let the fallback be the default. */
   --code-inline-bg:     color-mix(in srgb, currentColor 10%, transparent);
   --code-inline-border: color-mix(in srgb, currentColor 22%, transparent);
+
+  /* ── Links ──────────────────────────────────────────────────────────────
+   * `--link` and `--link-visited` are role tokens every shipped palette curates, for light and dark (themes/<name>/
+   * <name>.css): on brand, AA on the canvas, the card, the accent-soft panel and the dark bookend panel, the visited
+   * color lighter or darker than the link (not only another hue), and clear of the status colors. These defaults
+   * serve a theme that sets neither: the inline accent ink, and a visited color mixed toward body text, which moves
+   * it away from the canvas, so it keeps at least the link's contrast. A dark island or an accent fill rebinds both
+   * to its own ink (base.modifiers.css, `:is(code, a)`; the on-accent fills in their components and image text). */
+  --link: var(--code-inline, var(--accent));
+  --link-visited: color-mix(in oklab, var(--link) 70%, var(--text-body));
 
 
   /* ── Print band — universal ink-on-white defaults ─────────────────────────
@@ -992,6 +1003,10 @@ body{counter-reset:katexEqnNo mmlEqnNo}
   --print-text-label:      #2E2E2E;
   --print-text-secondary:  #3D3D3D;
   --print-text-muted:      #6E6E6E;
+  /* Links on paper: ink, carried by the underline (the band never uses hue). One color for both states: a printed
+   * page has no history, and a print PDF that is opened later has no reader's history either. 21:1 on --print-bg. */
+  --print-link:            #000000;
+  --print-link-visited:    #000000;
   /* The DECORATION half of the muted tier (#1715). Same value as the text half, which
    * is what reproduces the pre-split print output exactly: before the role was split,
    * one token served both and the remap below moved them together. Kept as its own
@@ -2410,6 +2425,24 @@ section .lat-label { color:var(--text-heading); font-weight:600; }
  * reading line) the bold shows as bold; in a heavy tag it is as heavy as the face goes. */
 section .lat-label :is(strong, b) { color:inherit; font-weight:bolder; }
 section em { font-style:italic; }
+/* A LINK wears the palette's link roles: `--link`, and `--link-visited` once the reader has opened it (base.tokens.css;
+ * every shipped palette curates both for light and dark). Before this rule no `a` was styled, so a link took the
+ * browser's own blue, sub-AA on a dark slide and after the player's scheme toggle. Each dark island and accent fill
+ * rebinds both roles to its own ink (base.modifiers.css `:is(code, a)`). Only a real link (`:any-link`): an `<a>` the
+ * link-safety pass left with no `href` reads as text. Not inside an SVG: a Mermaid `click` node keeps the diagram's own
+ * label paint. Both wrapped in `:where()`, so each rule stays at element specificity and any component that styles a
+ * link wins.
+ *   · Underlined always, so a link never depends on its color alone (WCAG 1.4.1).
+ *   · Hover changes the SHAPE, not the color: a thicker underline, so no third color needs curating.
+ *   · Keyboard focus draws a ring in the link's own color (`currentColor`), so the ring is as legible as the link. */
+section a:where(:any-link):not(:where(svg a)) { color:var(--link); text-decoration-line:underline; text-underline-offset:0.12em; text-decoration-thickness:0.06em; }
+/* `:visited` is matched only bare: a browser never matches it inside `:where()`, `:is()` or `:not()` (history privacy), so
+ * this rule cannot share the scoping above. Its specificity (0,1,2) beats the link rule, as it must; the SVG reset after
+ * it puts a diagram's visited link back on the diagram's own paint. */
+section a:visited { color:var(--link-visited); }
+section svg a:visited { color:inherit; }
+section a:where(:any-link:hover):not(:where(svg a)) { text-decoration-thickness:0.14em; }
+section a:where(:any-link:focus-visible):not(:where(svg a)) { outline:0.15em solid currentColor; outline-offset:0.12em; border-radius:0.12em; }
 /* Inline code chip. Surface-aware: the ink is --code-inline (default
  * --accent), and the fill/border derive from that ink via color-mix(currentColor)
  * so the chip is always a subtle delta from whatever surface it sits on. A
@@ -10079,6 +10112,8 @@ section.image:is([data-img-composition="full-bleed"], [data-img-composition="sta
 section.image[data-img-composition="statement"] .image-text,
 section.image[data-img-composition="full-bleed"]:is(.image-card-light, .image-card-dark) .image-text {
   --code-inline: var(--_card-heading-ink, rgba(255, 255, 255, 0.98));
+  --link: var(--code-inline);
+  --link-visited: var(--code-inline);
   --code-inline-bg: color-mix(in srgb, var(--code-inline) 14%, transparent);
   --code-inline-border: color-mix(in srgb, var(--code-inline) 30%, transparent);
 }
@@ -10265,6 +10300,7 @@ section.inventory:not(.cards):not(.timeline):not(.magazine) > .cell-stage > bloc
   padding: var(--sp-xs) var(--sp-md);
   background: var(--accent); color: var(--on-accent); border-radius: var(--radius-md);
   font-size: var(--fs-message); font-weight: 600;
+  --code-inline: var(--on-accent); --link: var(--on-accent); --link-visited: var(--on-accent);
 }
 
 /* ── Variant · CARDS — equal grid, insight as a centered pull-quote ──
@@ -14339,6 +14375,7 @@ section.list-steps.chevron ol:where(.cell-stage > *) > li > .lat-label {
   letter-spacing:0.05em; text-transform:uppercase;
   padding:0 1cqi 2cqi;
   clip-path:polygon(0 0, 100% 0, 100% 66%, 50% 100%, 0 66%);
+  --code-inline: var(--on-accent); --link: var(--on-accent); --link-visited: var(--on-accent);
 }
 /* The tab is a flex box, so an author's `**bold**` word inside it would become a flex item of its
  * own and the tag's words would split apart ("PROBLEM" beside a stacked "AND MORE"). The emphasis
@@ -14381,7 +14418,7 @@ section.list-steps.converge ol:where(.cell-stage > *) > li:nth-child(2)    { cli
 section.list-steps.converge ol:where(.cell-stage > *) > li:nth-child(3)    { clip-path:polygon(13.5% 0,  86.5% 0,    79.75% 100%, 20.25% 100%); padding-inline:19cqi; background:color-mix(in srgb, var(--accent) 92%, var(--accent-soft)); }
 section.list-steps.converge ol:where(.cell-stage > *) > li:nth-child(n+4)  { clip-path:polygon(20.25% 0, 79.75% 0,   73% 100%,    27% 100%);    padding-inline:25cqi; background:var(--accent); }
 section.list-steps.converge ol:where(.cell-stage > *) > li:nth-child(-n+2) :is(.lat-label, ul li) { color:var(--accent-soft-body); }
-section.list-steps.converge ol:where(.cell-stage > *) > li:nth-child(n+3)  :is(.lat-label, ul li) { color:var(--on-accent); }
+section.list-steps.converge ol:where(.cell-stage > *) > li:nth-child(n+3)  :is(.lat-label, ul li) { color:var(--on-accent); --code-inline: var(--on-accent); --link: var(--on-accent); --link-visited: var(--on-accent); }
 section.list-steps.converge ol:where(.cell-stage > *) > li > .lat-label {
   font-family:var(--font-label); font-size:var(--fs-h5); font-weight:700;
   text-transform:uppercase; letter-spacing:0.05em;
@@ -18919,6 +18956,7 @@ section.pricing > .cell-stage > ul > li > em {
   color: var(--on-accent); background: var(--accent);
   padding: 0.3em var(--sp-sm);
   border-end-start-radius: var(--radius-card, var(--radius-md));
+  --code-inline: var(--on-accent); --link: var(--on-accent); --link-visited: var(--on-accent);
 }
 
 /* ── Elevated tier ── any card carrying a marker (standalone :has). */
@@ -20888,6 +20926,8 @@ section.redline ins, section.redline :is(p) ins {
   text-decoration-color:var(--pass);
   color:var(--pass);
   background:var(--pass-bg);
+  /* A link or chip inside an insertion takes the insertion's ink: the theme link fell to 4.26–4.44:1 on this tint. */
+  --code-inline: var(--pass); --link: var(--pass); --link-visited: var(--pass);
   padding:0 0.234375cqi;
   border-radius:var(--radius-sm);
   font-style:normal;
@@ -20903,6 +20943,8 @@ section.redline del, section.redline s {
   text-decoration-color:var(--fail);
   color:var(--text-heading);
   background:var(--fail-bg);
+  /* Likewise a deletion's: the theme link fell to 4.07–4.22:1 on this tint; --text-heading is 8.16:1 worst. */
+  --code-inline: var(--text-heading); --link: var(--text-heading); --link-visited: var(--text-heading);
   padding:0 0.234375cqi;
   border-radius:var(--radius-sm);
 }
@@ -20996,6 +21038,7 @@ section.redline.annotated > .cell-stage > blockquote sup {
   border-radius:var(--radius-full);
   line-height:1.4;
   vertical-align:super;
+  --code-inline: var(--on-accent); --link: var(--on-accent); --link-visited: var(--on-accent);
 }
 section.redline.annotated > .cell-stage > :is(ol, ul) {
   counter-reset:rl var(--lat-split-offset, 0);
@@ -31255,6 +31298,8 @@ section.print {
   /* Chrome: inline-code chips + the Marp header/footer are theme-accent-tinted;
    * ink them so nothing but content carries tone. */
   --code-inline: var(--print-text-body);
+  --link: var(--print-link);
+  --link-visited: var(--print-link-visited);
   --marp-slide-header-color: var(--print-text-muted);
   --marp-slide-footer-color: var(--print-text-muted);
   /* Code panel → light framed ink (a dark syntax panel prints as a muddy toner
@@ -31495,11 +31540,12 @@ section:is(.title, .closing).cover-light:not(.print) {
  * fully-dark themes are NOT listed — they flip color-scheme, so --accent (and
  * thus the chip) already resolves to its dark-canvas value.
  * See engineering/decisions/2026-06-08-inline-code-contrast.md. */
-section.title code,
-section.divider code,
-section.closing code,
-section.split-panel:not(.metric, .steps, .watermark, .cat-1, .cat-2, .cat-3, .cat-4, .cat-5, .cat-6, .cat-7, .cat-8) .panel-left code,
-section.split-panel.metric .panel-right code,
+/* A LINK takes the chip's ink (base.elements.css `section a`), so each island below rebinds both. */
+section.title :is(code, a),
+section.divider :is(code, a),
+section.closing :is(code, a),
+section.split-panel:not(.metric, .steps, .watermark, .cat-1, .cat-2, .cat-3, .cat-4, .cat-5, .cat-6, .cat-7, .cat-8) .panel-left :is(code, a),
+section.split-panel.metric .panel-right :is(code, a),
 /* split-compare's rail paints the SAME `--bg-inverse` as the two above and was simply
  * missing from this list. That was latent while the chip rode `--accent`, and stopped being
  * latent the moment themes' own `--code-inline` started reaching the page: a theme
@@ -31510,13 +31556,15 @@ section.split-panel.metric .panel-right code,
  * these rails are DESCENDANTS, and the ink tokens they inherit were already resolved at the
  * `section` under the section's scheme, so flipping a descendant's scheme cannot move them.
  * That asymmetry is why sections take the scheme and rails take an explicit ink. */
-section.split-compare .compare-left code,
+section.split-compare .compare-left :is(code, a),
 /* `topic` paints --bg-inverse in every mode and was simply missing from this list, the
  * same way it was missing from base.finish.css until #2294. Measured on the `--player`
  * export's light toggle, indaco: an inline chip on a topic slide read 1.79:1 --
  * rgb(0,101,153) on rgb(0,61,102), the brand accent on the inverse panel. */
-section.topic code {
+section.topic :is(code, a) {
   --code-inline: var(--on-bg-inverse);
+  --link: var(--code-inline);
+  --link-visited: var(--code-inline);
 }
 /* ── split-panel's panel is not always the inverse field ──
  * The line above used to read `section.split-panel:not(.metric) .panel-left code`, i.e. every
@@ -31527,12 +31575,6 @@ section.topic code {
  * by luck of the palette. Each field now takes the ink its own text already uses: `.steps`
  * keeps the canvas default (no rule), `.watermark` the curated `--on-accent`, and a category
  * tint `--on-cat-pale`, the ink the categorical contract guarantees at AA on every tint. */
-section.split-panel.watermark .panel-left code {
-  --code-inline: var(--on-accent);
-}
-section.split-panel:is(.cat-1, .cat-2, .cat-3, .cat-4, .cat-5, .cat-6, .cat-7, .cat-8) .panel-left code {
-  --code-inline: var(--on-cat-pale);
-}
 /* ── THE ACCENT COVERS ARE A DARK ISLAND TOO, and their ink is --on-accent, not
  * --on-bg-inverse (#2292). A cover floods `var(--accent)`, which is a HUE rather than a
  * dark neutral, and every theme curates --on-accent for AAA against its own accent in both
@@ -31545,21 +31587,33 @@ section.split-panel:is(.cat-1, .cat-2, .cat-3, .cat-4, .cat-5, .cat-6, .cat-7, .
  * KEYED ON THE SIX CLASSES, not on `[data-split-role="cover"]`: the role stamp also lands
  * on the PRINT de-flood's framed panel, where the ink is the print band's text tiers and
  * --on-accent would be wrong. The classes name the accent field exactly. */
+/* split-panel's watermark rail paints `--accent` too (above). */
+section.split-panel.watermark .panel-left :is(code, a),
+/* Not in print: the print de-flood repaints a cover with the light --bg-inverse, where --on-accent (white) would
+ * read 1.18:1; the print band's own chip and link ink apply there instead. */
 section:is(.decision-cover, .compare-code-cover, .compare-split-cover,
-           .list-tabular-cover, .split-panel-cover, .lat-split-cover) code {
+           .list-tabular-cover, .split-panel-cover, .lat-split-cover):not(.print) :is(code, a) {
   --code-inline: var(--on-accent);
+  --link: var(--code-inline);
+  --link-visited: var(--code-inline);
 }
 /* …except a split-panel cover in a CATEGORY: it floods `--panel-fill`, the category tint, not
  * the accent (split-panel.styles.css § AUTO-SPLIT), so `--on-accent` put a white chip on a
  * light pink/peach tint — measured 1.45–1.70:1 on a square `cat-3` run, where the same
  * formula on the unsplit panel reads. Same ink as that panel: `--on-cat-pale`. Keyed on the
  * `data-split-mods` stamp, the only way the modifier reaches a split page. */
-section.split-panel-cover:is([data-split-mods~="cat-1"], [data-split-mods~="cat-2"], [data-split-mods~="cat-3"], [data-split-mods~="cat-4"], [data-split-mods~="cat-5"], [data-split-mods~="cat-6"], [data-split-mods~="cat-7"], [data-split-mods~="cat-8"]) code {
+/* split-panel's category rail takes the same ink (above). */
+section.split-panel:is(.cat-1, .cat-2, .cat-3, .cat-4, .cat-5, .cat-6, .cat-7, .cat-8) .panel-left :is(code, a),
+section.split-panel-cover:is([data-split-mods~="cat-1"], [data-split-mods~="cat-2"], [data-split-mods~="cat-3"], [data-split-mods~="cat-4"], [data-split-mods~="cat-5"], [data-split-mods~="cat-6"], [data-split-mods~="cat-7"], [data-split-mods~="cat-8"]) :is(code, a) {
   --code-inline: var(--on-cat-pale);
+  --link: var(--code-inline);
+  --link-visited: var(--code-inline);
 }
 /* divider.light is the bright-canvas variant — keep the brand-accent ink. */
-section.divider.light code {
+section.divider.light :is(code, a) {
   --code-inline: var(--accent);
+  --link: inherit;
+  --link-visited: inherit;
 }
 
 
