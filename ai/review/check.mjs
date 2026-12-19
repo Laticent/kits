@@ -7789,8 +7789,47 @@ var require_prose_words = __commonJS({
       }
       return out + s3.slice(from);
     }
+    var isSpace5 = (c) => c === 32 || c >= 9 && c <= 13 || c === 160 || c === 5760 || c >= 8192 && c <= 8202 || c === 8232 || c === 8233 || c === 8239 || c === 8287 || c === 12288 || c === 65279;
+    var isLineEnd = (c) => c === 10 || c === 13 || c === 8232 || c === 8233;
+    var isMark = (c) => c === 35 || c === 62 || c === 42 || c === 96 || c === 95 || c === 91 || c === 93 || c === 40 || c === 41 || c === 124 || c === 45;
+    function headingEnd(s3, i3) {
+      const n3 = s3.length;
+      let k = -1;
+      if (s3.charCodeAt(i3 + 1) === 35 && i3 + 2 < n3 && isSpace5(s3.charCodeAt(i3 + 2))) k = i3 + 3;
+      else if (i3 + 1 < n3 && isSpace5(s3.charCodeAt(i3 + 1))) k = i3 + 2;
+      if (k < 0) return -1;
+      while (k < n3 && !isLineEnd(s3.charCodeAt(k))) k++;
+      return k;
+    }
     function proseWordCount(slide) {
-      return stripAllComments(stripClassComments(slide)).replace(/^##?\s.*$/gm, "").replace(/[#>*`_[\]()|-]/g, " ").split(/\s+/).filter(Boolean).length;
+      const s3 = stripAllComments(stripClassComments(slide));
+      const n3 = s3.length;
+      let words = 0;
+      let inWord = false;
+      let lineStart = true;
+      for (let i3 = 0; i3 < n3; ) {
+        const c = s3.charCodeAt(i3);
+        if (lineStart && c === 35) {
+          const k = headingEnd(s3, i3);
+          if (k >= 0) {
+            i3 = k;
+            continue;
+          }
+        }
+        if (isLineEnd(c)) {
+          inWord = false;
+          lineStart = true;
+        } else {
+          lineStart = false;
+          if (isSpace5(c) || isMark(c)) inWord = false;
+          else if (!inWord) {
+            inWord = true;
+            words++;
+          }
+        }
+        i3++;
+      }
+      return words;
     }
     function stripAllComments(text3) {
       const s3 = String(text3);
@@ -29728,13 +29767,17 @@ __export(slide_title_exports, {
   blankCommentsAndFences: () => blankCommentsAndFences,
   clean: () => clean,
   commentsOf: () => commentsOf2,
+  headingAt: () => headingAt,
+  headingSource: () => headingSource,
   headingText: () => headingText,
   inLens: () => inLens,
   mastheadOf: () => mastheadOf,
   paneMarker: () => paneMarker,
   paneSource: () => paneSource,
   paneTitle: () => paneTitle,
+  paragraphLine: () => paragraphLine,
   recordTitle: () => recordTitle,
+  setextUnderline: () => setextUnderline,
   slideTitles: () => slideTitles,
   unlink: () => unlink,
   untag: () => untag
@@ -29837,12 +29880,60 @@ function untag(s3) {
   }
   return out + s3.slice(at);
 }
-function headingText(text3) {
-  for (const line of blankCommentsAndFences(text3)) {
-    const h = atxHeading(line);
-    if (h !== null) return clean(h);
+function setextUnderline(line) {
+  let i3 = 0;
+  while (i3 < 3 && line[i3] === " ") i3++;
+  const c = line[i3];
+  if (c !== "=" && c !== "-") return false;
+  let j = i3;
+  while (line[j] === c) j++;
+  return !line.slice(j).trim();
+}
+function blockStart(line) {
+  const s3 = line.trimStart();
+  if (line.length - s3.length > 3) return { kind: "code" };
+  if (s3[0] === ">") return { kind: "quote" };
+  const bullet = /^[-*+](?:[ \t]|$)/.test(s3);
+  const ordered = /^(\d{1,9})[.)](?:[ \t]|$)/.exec(s3);
+  if (/^(?:(?:\*[ \t]*){3,}|(?:_[ \t]*){3,}|(?:-[ \t]*){3,})$/.test(s3)) return { kind: "break" };
+  if (bullet || ordered) return { kind: "list", one: bullet || ordered[1] === "1", empty: !s3.slice(bullet ? 1 : ordered[0].length).trim() };
+  const tag = /^<\/?([A-Za-z][A-Za-z0-9-]*)/.exec(s3);
+  if (tag) return { kind: "html", block: BLOCK_TAGS.has(tag[1].toLowerCase()) };
+  return null;
+}
+function paragraphLine(line) {
+  return !!line.trim() && atxHeading(line) === null && blockStart(line) === null;
+}
+function headingAt(lines) {
+  let state = "none";
+  let para = -1;
+  for (let i3 = 0; i3 < lines.length; i3++) {
+    const line = lines[i3];
+    const atx = line.trim() && line.length - line.trimStart().length <= 3 ? atxHeading(line) : null;
+    if (atx !== null) return { first: i3, last: i3, atx, underline: null };
+    if (state === "para" && setextUnderline(line)) return { first: para, last: i3 - 1, atx: null, underline: i3 };
+    const next = nextState(state, line);
+    if (next === "para" && state !== "para") para = i3;
+    state = next;
   }
   return null;
+}
+function nextState(state, line) {
+  if (!line.trim()) return "none";
+  if (state === "block") return "block";
+  const b = blockStart(line);
+  if (state === "para") return b && interrupts(b) ? afterBlock(b) : "para";
+  return b ? afterBlock(b) : "para";
+}
+function headingSource(text3) {
+  const lines = blankCommentsAndFences(text3);
+  const h = headingAt(lines);
+  if (!h) return null;
+  return h.atx ?? lines.slice(h.first, h.last + 1).map((l) => l.trim()).join(" ");
+}
+function headingText(text3) {
+  const h = headingSource(text3);
+  return h === null ? null : clean(h);
 }
 function clean(s3) {
   return untag(unlink(String(s3 || ""))).replace(/`+([^`]*)`+/g, "$1").replace(/(\*\*|__|\*|~~)/g, "").replace(/\\([\\`*_{}[\]()#+\-.!|>])/g, "$1").replace(/\|/g, " ").replace(/\s+/g, " ").trim();
@@ -29907,13 +29998,18 @@ function paneTitle(chunkLines, p) {
   const head = p.title != null ? headingText(chunkLines[p.title]) : null;
   return head || (marker ? recordTitle(marker.comment) : null);
 }
-var import_pane_spec, splitPaneMarkdown, mayHavePanes, recordField, recordTitle, inLens;
+var import_pane_spec, splitPaneMarkdown, mayHavePanes, BLOCK_TAGS, interrupts, afterBlock, recordField, recordTitle, inLens;
 var init_slide_title = __esm({
   "lib/core/slide-title.mjs"() {
     init_comment_directive();
     init_meta_door();
     import_pane_spec = __toESM(require_pane_spec(), 1);
     ({ splitPaneMarkdown, mayHavePanes } = import_pane_spec.default);
+    BLOCK_TAGS = new Set(
+      "address article aside base basefont blockquote body caption center col colgroup dd details dialog dir div dl dt fieldset figcaption figure footer form frame frameset h1 h2 h3 h4 h5 h6 head header hr html iframe legend li link main menu menuitem nav noframes ol optgroup option p param pre script section source style summary table tbody td textarea tfoot th thead title tr track ul".split(" ")
+    );
+    interrupts = (b) => b.kind !== "code" && (b.kind !== "list" || b.one && !b.empty) && (b.kind !== "html" || b.block);
+    afterBlock = (b) => b.kind === "break" ? "none" : "block";
     recordField = (text3, key) => {
       const known = /* @__PURE__ */ new Set([key]);
       let value2 = null;
@@ -37113,7 +37209,7 @@ var require_first_list_tree = __commonJS({
     var LIST_ITEM = /^([ \t]*)([-*+]|\d+[.)])[ \t]+(.*)$/;
     function firstListTree(md) {
       const lines = md.split("\n");
-      const headingAt = lines.findIndex((l) => /^#{1,6}\s/.test(l));
+      const headingAt2 = lines.findIndex((l) => /^#{1,6}\s/.test(l));
       const roots = [];
       const stack = [];
       let started = false;
@@ -37121,7 +37217,7 @@ var require_first_list_tree = __commonJS({
       let lastNode = null;
       const consumed = /* @__PURE__ */ new Set();
       const kindOf = (marker) => /\d/.test(marker) ? `ol${marker.slice(-1)}` : marker;
-      for (let i3 = headingAt >= 0 ? headingAt + 1 : 0; i3 < lines.length; i3++) {
+      for (let i3 = headingAt2 >= 0 ? headingAt2 + 1 : 0; i3 < lines.length; i3++) {
         const raw = lines[i3];
         const m = raw.match(LIST_ITEM);
         if (!started) {
@@ -45540,8 +45636,8 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
           continue;
         }
         const item = line.match(/^(\s*)([-*+]|(\d{1,9})[.)])\s+/);
-        const interrupts = item && !(inParagraph && !stack.length && item[3] !== void 0 && Number(item[3]) !== 1);
-        if (item && interrupts) {
+        const interrupts2 = item && !(inParagraph && !stack.length && item[3] !== void 0 && Number(item[3]) !== 1);
+        if (item && interrupts2) {
           while (stack.length && indent < stack[stack.length - 1]) stack.pop();
           if (!stack.length) {
             if (sawTop && prose) out.push({ kind: "aside", line: text3 });
