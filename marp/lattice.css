@@ -3042,9 +3042,31 @@ section.agenda ol:where(.cell-stage > *) > li code.agenda-page {
   font-family: var(--font-label); font-weight: 600; letter-spacing: 0.03em;
   color: var(--text-secondary); font-size: var(--fs-body-compact);
 }
+/* BESIDE A LEGEND, the right column stops growing: the legend grows instead and right-aligns its marks
+   (progress.css § the agenda legend), so the page number keeps one width on every row, the widest one's
+   in characters (`--ag-page-ch`, set on the list by progress.transform.js), and the rails line up as a
+   column a row-gap left of it. Tabular figures keep `p.11` as wide as `p.16`. */
+/* `:is(code.agenda-page, code)` lifts this to the loose-row rule's weight, which comes earlier, so a row
+   the pass did not split stops its code growing too. Each character takes 1ch plus the label face's
+   0.03em tracking, so the widest page fills its width exactly. */
+section.agenda ol:where(.cell-stage > *) > li .agenda-rail + :is(code.agenda-page, code) {
+  flex: none; padding-inline-start: 0;
+  min-width: calc(var(--ag-page-ch, 0) * (1ch + 0.03em));
+  font-variant-numeric: tabular-nums;
+}
 section.agenda:not(.circles):not(.checks) ol:where(.cell-stage > *) > li::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
   background-color: var(--ag-outline);
+  /* THE AGENDA MARK, the rail's default form (progress.transform.js `withAgendaMarks`): the row's place
+     along its rule (`--ag-at`) lights the ONE dot of the rule there, in the rail's lit ink, the same dot,
+     only darker. `round()` snaps the lit band to the 12px dot tile that holds the place, so exactly one
+     dot lights (a renderer without `round()` draws no mark: a `var()` value fails at computed time, so an
+     earlier fallback declaration could never win). A row with no place (`--ag-at` unset) paints the band
+     off the rule. */
+  --_ag-at: var(--ag-at, -24px);
+  background-image: linear-gradient(to right, transparent round(down, var(--_ag-at), 12px),
+    var(--_rail-on) round(down, var(--_ag-at), 12px) calc(round(down, var(--_ag-at), 12px) + 12px),
+    transparent calc(round(down, var(--_ag-at), 12px) + 12px));
   -webkit-mask: var(--ag-dots) repeat-x left center / 12px 4px;
   mask: var(--ag-dots) repeat-x left center / 12px 4px;
 }
@@ -42192,11 +42214,15 @@ section.divider.progress-track-edge .divider-marker.line-auto .dot.on {
 
 /* ── THE AGENDA LEGEND ─────────────────────────────────────────────────────────────
  * progress.transform.js ends each item of a deck's contents with the rail as it will look in that
- * item's section: the same marks, a little smaller than the footer's, set in the line after the
- * title. Padding, not margin (HARD RULE #20). */
+ * item's section: the same marks, a little smaller than the footer's. The legend GROWS to fill the
+ * row and packs its marks to the end, so the rails form one right-aligned column: a gap left of the
+ * page number when the row has one (agenda.styles.css sizes that column), where the page number
+ * would end when it has none (the owner, 2026-12-19). Padding, not margin (HARD RULE #20). */
 .agenda-rail {
   --_mk: 0.8;
   display: inline-flex;
+  flex: 1 0 auto;
+  justify-content: flex-end;
   align-items: center;
   gap: calc(var(--_sec-1cqi, 1cqi) * 0.6 * var(--_mk)); /* the marker's unit at the legend's scale */
   padding-inline-start: var(--sp-md);

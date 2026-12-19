@@ -21045,8 +21045,12 @@ var init_switches = __esm({
       // the stripe on each card (`card-spectrum:`)
       "treatment",
       //     tints and marks (the atmospheric treatments)
-      "finish"
+      "finish",
       //        the finish (backdrop preset)
+      "rail",
+      //          an agenda's section rail (by default one lit dot on each row's rule; `with-rail`, the full rail)
+      "pages"
+      //         an agenda's page numbers (the right column of a filled agenda)
     ].map((name) => Object.freeze({ name, silent: SILENCED_NAMES.includes(name), no: `no-${name}`, with: `with-${name}` })));
     BY_NAME = new Map(SWITCHES.map((s3) => [s3.name, s3]));
     SILENCED = Object.freeze(SWITCHES.filter((s3) => s3.silent));

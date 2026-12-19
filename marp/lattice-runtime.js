@@ -1358,8 +1358,12 @@
         // the stripe on each card (`card-spectrum:`)
         "treatment",
         //     tints and marks (the atmospheric treatments)
-        "finish"
+        "finish",
         //        the finish (backdrop preset)
+        "rail",
+        //          an agenda's section rail (by default one lit dot on each row's rule; `with-rail`, the full rail)
+        "pages"
+        //         an agenda's page numbers (the right column of a filled agenda)
       ].map((name) => Object.freeze({ name, silent: SILENCED_NAMES.includes(name), no: `no-${name}`, with: `with-${name}` })));
       BY_NAME = new Map(SWITCHES.map((s3) => [s3.name, s3]));
       SILENCED = Object.freeze(SWITCHES.filter((s3) => s3.silent));
@@ -65203,6 +65207,12 @@ ${src}`;
         const shown = Math.min(total, MAX_DOTS);
         return { shown, on: Math.min(shown - 1, Math.floor((idx - 1) * shown / total)) };
       }
+      function agendaRailForm(total, slides, has2) {
+        if (has2("with-rail")) return total >= MIN_SECTIONS_FORCED ? "legend" : null;
+        if (has2("no-rail") || has2("circles") || has2("checks")) return null;
+        return railWanted(total, slides, has2) && railShown({ contains: has2 }) ? "mark" : null;
+      }
+      var pagesWanted = (has2) => has2("agenda") && switchOn3("pages", { contains: has2 }, has2("agenda-pages"));
       function railShown(tokens2) {
         if (tokens2.contains("progress-track-off") && !tokens2.contains("with-progress")) return false;
         return switchOn3("progress", tokens2);
@@ -65277,18 +65287,61 @@ ${src}`;
         }
         return out;
       }
+      var AGENDA_AT_PROP = "--ag-at";
+      var markAt = (k, total) => `${((k - 0.5) / total * 100).toFixed(3)}%`;
+      function withAgendaMarks(inner, total) {
+        if (inner.includes("--ag-at:")) return inner;
+        const masked = maskInert2(inner);
+        const items = directItems(masked);
+        if (!items || items.length !== total) return inner;
+        let out = inner;
+        for (let k = items.length - 1; k >= 0; k -= 1) out = withStyleDecl(out, items[k][0], `--ag-at:${markAt(k + 1, total)};`);
+        return out;
+      }
       function withAgendaLegend(inner, total, has2) {
         if (inner.includes(`class="${AGENDA_CLASS}`)) return inner;
         const masked = maskInert2(inner);
         const items = directItems(masked);
         if (!items || items.length !== total) return inner;
         let out = inner;
+        let widest = 0;
         for (let k = items.length - 1; k >= 0; k -= 1) {
           const [start, end] = items[k];
           const at = start + legendAt(masked.slice(start, end));
+          widest = Math.max(widest, rightColumnChars(inner.slice(at, end)));
           out = out.slice(0, at) + agendaRailHtml(k + 1, total, has2) + out.slice(at);
         }
-        return out;
+        return widest ? withStyleDecl(out, masked.search(/<ol\b/i), `--ag-page-ch:${widest};`) : out;
+      }
+      function rightColumnChars(html) {
+        let text2 = "";
+        let inTag = false;
+        for (const c of html) {
+          if (c === "<") inTag = true;
+          else if (c === ">") inTag = false;
+          else if (!inTag) text2 += c;
+        }
+        let n3 = 0;
+        const t = text2.trim();
+        for (let i3 = 0; i3 < t.length; i3 += 1) {
+          const end = t[i3] === "&" ? t.indexOf(";", i3) : -1;
+          if (end > i3 + 1 && end - i3 <= 10 && [...t.slice(i3 + 1, end)].every((c) => c === "#" || c >= "0" && c <= "9" || c.toLowerCase() >= "a" && c.toLowerCase() <= "z")) i3 = end;
+          n3 += 1;
+        }
+        return n3;
+      }
+      function withStyleDecl(html, at, decl) {
+        if (at < 0) return html;
+        const close = html.indexOf(">", at);
+        const tag = html.slice(at, close);
+        const dq = tag.indexOf(' style="');
+        const sq = tag.indexOf(" style='");
+        const styleAt = dq >= 0 ? dq : sq;
+        if (styleAt < 0) return `${html.slice(0, at)}${tag} style="${decl}"${html.slice(close)}`;
+        const valueEnd = tag.indexOf(dq >= 0 ? '"' : "'", styleAt + 8);
+        const value2 = tag.slice(styleAt + 8, valueEnd).trimEnd();
+        const sep = value2 && !value2.endsWith(";") ? ";" : "";
+        return html.slice(0, at) + tag.slice(0, styleAt + 8) + value2 + sep + decl + tag.slice(valueEnd) + html.slice(close);
       }
       var AGENDA_PAGE_CLASS = "agenda-page";
       var agendaPageHtml = (n3) => `<code class="${AGENDA_PAGE_CLASS}" data-agenda-page="">p.${n3}</code>`;
@@ -65328,7 +65381,8 @@ ${src}`;
         return null;
       }
       function withAgendaPagesHtml(pieces) {
-        if (!pieces.some((p) => p.type === "section" && p.cls.split(/\s+/).includes("agenda-pages"))) return null;
+        const paged = (p) => p.type === "section" && pagesWanted((t) => p.cls.split(/\s+/).includes(t));
+        if (!pieces.some(paged)) return null;
         const runOf = (tag) => (tag.match(/\sdata-split-run="([^"]*)"/) || [])[1] ?? null;
         let prevRun = null;
         const entries = pieces.filter((p) => p.type === "section").map((p) => {
@@ -65347,7 +65401,7 @@ ${src}`;
         const pages = dividerPages(entries);
         if (!pages) return null;
         return pieces.map((p) => {
-          if (p.type !== "section" || !p.cls.split(/\s+/).includes("agenda-pages") || p.inner.includes("data-agenda-page")) return p;
+          if (!paged(p) || p.inner.includes("data-agenda-page")) return p;
           const masked = maskInert2(p.inner);
           const items = directItems(masked);
           if (!items || items.length !== pages.length) return p;
@@ -65398,8 +65452,12 @@ ${src}`;
           if (opensSection2(tokens2) && !hidden && !suppliedIndex) cur += 1;
           let inner = p.inner;
           const openTag = p.openTag;
+          if (has2("agenda")) {
+            const form = agendaRailForm(total, slides, has2);
+            if (form === "legend") inner = withAgendaLegend(inner, total, has2);
+            else if (form === "mark") inner = withAgendaMarks(inner, total);
+          }
           if (!railWanted(total, slides, has2) || !railShown({ contains: has2 })) return openTag + inner + "</section>";
-          if (has2("agenda")) inner = withAgendaLegend(inner, total, has2);
           if (cur === 0) return openTag + inner + "</section>";
           if (carriesMarker(tokens2) && hidden) return openTag + inner + "</section>";
           if (carriesMarker(tokens2) && !inner.includes(`class="${MARKER_CLASS}`)) {
@@ -65438,7 +65496,7 @@ ${src}`;
         }
       }
       function agendaPagesDom(doc, sections) {
-        const agendas = sections.filter((s3) => s3.classList.contains("agenda-pages"));
+        const agendas = sections.filter((s3) => pagesWanted((t) => s3.classList.contains(t)));
         if (!agendas.length) return;
         let prevRun = null;
         const pages = dividerPages(sections.map((s3) => {
@@ -65474,15 +65532,21 @@ ${src}`;
           });
         }
       }
+      function reconcileVirtual(sections) {
+        for (const s3 of sections) {
+          if (railShown(s3.classList)) continue;
+          const keepLegend = s3.classList.contains("with-rail");
+          for (const n3 of s3.querySelectorAll(`.tile-progress, .${MARKER_CLASS}, .${AGENDA_CLASS}`)) {
+            if (!(keepLegend && n3.classList.contains(AGENDA_CLASS))) n3.remove();
+          }
+          for (const li of s3.querySelectorAll("li")) li.style?.removeProperty(AGENDA_AT_PROP);
+        }
+      }
       function applyToDom(doc) {
         if (!doc) return;
         const sections = [...doc.querySelectorAll("section[data-lattice-slide]")];
-        const virtual = !!doc.querySelector?.(".lattice[data-lv]");
-        if (virtual) {
-          for (const s3 of sections) {
-            if (railShown(s3.classList)) continue;
-            for (const n3 of s3.querySelectorAll(`.tile-progress, .${MARKER_CLASS}, .${AGENDA_CLASS}`)) n3.remove();
-          }
+        if (doc.querySelector?.(".lattice[data-lv]")) {
+          reconcileVirtual(sections);
           return;
         }
         agendaPagesDom(doc, sections);
@@ -65500,12 +65564,16 @@ ${src}`;
           for (let k = 0; k < shown; k++) into.appendChild(make("span", "dot" + (k === on ? " on" : "")));
         };
         const agendaLegendDom = (s3, wanted, has2) => {
-          const items = [...s3.querySelector("ol")?.children || []].filter((li) => li.tagName === "LI");
+          const ol = s3.querySelector("ol");
+          const items = [...ol?.children || []].filter((li) => li.tagName === "LI");
           const existing = s3.querySelectorAll(`.${AGENDA_CLASS}`);
           if (!wanted || items.length !== total) {
             for (const n3 of existing) n3.remove();
+            ol?.style?.removeProperty("--ag-page-ch");
             return;
           }
+          const widest = Math.max(0, ...items.map((li) => trailingPageRef(li)?.textContent.trim().length ?? 0));
+          if (widest) ol.style.setProperty("--ag-page-ch", String(widest));
           if (existing.length) return;
           items.forEach((li, k) => {
             const legend = make("span", AGENDA_CLASS + (autoLine(total, has2) ? " line-auto" : ""));
@@ -65514,12 +65582,24 @@ ${src}`;
             li.insertBefore(legend, trailingPageRef(li));
           });
         };
+        const agendaMarksDom = (s3, wanted) => {
+          const items = [...s3.querySelector("ol")?.children || []].filter((li) => li.tagName === "LI");
+          const on = wanted && items.length === total;
+          items.forEach((li, k) => {
+            if (on) li.style.setProperty(AGENDA_AT_PROP, markAt(k + 1, total));
+            else li.style.removeProperty(AGENDA_AT_PROP);
+          });
+        };
         let cur = 0;
         for (const s3 of sections) {
           const has2 = (t) => s3.classList.contains(t);
           const hidden = isHiddenElement2(s3);
           if (opensSection2(s3.classList) && !hidden) cur += 1;
-          if (has2("agenda")) agendaLegendDom(s3, railWanted(total, slides, has2) && railShown(s3.classList), has2);
+          if (has2("agenda")) {
+            const form = agendaRailForm(total, slides, has2);
+            agendaLegendDom(s3, form === "legend", has2);
+            agendaMarksDom(s3, form === "mark");
+          }
           if (cur === 0) continue;
           const wanted = railWanted(total, slides, has2) && railShown(s3.classList);
           if (carriesMarker(s3.classList)) {
