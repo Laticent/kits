@@ -2079,6 +2079,9 @@ var init_block = __esm({
 // node_modules/markdown-it/lib/rules_core/inline.mjs
 function inline(state) {
   const tokens = state.tokens;
+  if (state.env?.references) {
+    state.env.referenceBudget = Math.max(1e5, state.src.length);
+  }
   for (let i3 = 0, l = tokens.length; i3 < l; i3++) {
     const tok = tokens[i3];
     if (tok.type === "inline") {
@@ -2810,6 +2813,8 @@ function table(state, startLine, endLine, silent) {
   if (silent) {
     return true;
   }
+  if (!state.env) state.env = {};
+  state.env.tableCellBudget = state.env.tableCellBudget ?? 1e5;
   const oldParentType = state.parentType;
   state.parentType = "table";
   const terminatorRules = state.md.block.ruler.getRules("blockquote");
@@ -2833,7 +2838,6 @@ function table(state, startLine, endLine, silent) {
   state.push("tr_close", "tr", -1);
   state.push("thead_close", "thead", -1);
   let tbodyLines;
-  let autocompletedCells = 0;
   for (nextLine = startLine + 2; nextLine < endLine; nextLine++) {
     if (state.sCount[nextLine] < state.blkIndent) {
       break;
@@ -2858,10 +2862,11 @@ function table(state, startLine, endLine, silent) {
     columns = escapedSplit(lineText);
     if (columns.length && columns[0] === "") columns.shift();
     if (columns.length && columns[columns.length - 1] === "") columns.pop();
-    autocompletedCells += columnCount - columns.length;
-    if (autocompletedCells > MAX_AUTOCOMPLETED_CELLS) {
+    const missingCells = Math.max(0, columnCount - columns.length);
+    if (missingCells > state.env.tableCellBudget) {
       break;
     }
+    state.env.tableCellBudget -= missingCells;
     if (nextLine === startLine + 2) {
       const token_tbo = state.push("tbody_open", "tbody", 1);
       token_tbo.map = tbodyLines = [startLine + 2, 0];
@@ -2890,11 +2895,9 @@ function table(state, startLine, endLine, silent) {
   state.line = nextLine;
   return true;
 }
-var MAX_AUTOCOMPLETED_CELLS;
 var init_table = __esm({
   "node_modules/markdown-it/lib/rules_block/table.mjs"() {
     init_utils();
-    MAX_AUTOCOMPLETED_CELLS = 65536;
   }
 });
 
@@ -3679,7 +3682,7 @@ var init_html_blocks = __esm({
 });
 
 // node_modules/markdown-it/lib/common/html_re.mjs
-var attr_name, unquoted, single_quoted, double_quoted, attr_value, attribute, open_tag, close_tag, comment, processing, declaration, cdata, HTML_TAG_RE, HTML_OPEN_CLOSE_TAG_RE;
+var attr_name, unquoted, single_quoted, double_quoted, attr_value, ws, attribute, open_tag, close_tag, comment, processing, declaration, cdata, HTML_TAG_RE, HTML_OPEN_CLOSE_TAG_RE;
 var init_html_re = __esm({
   "node_modules/markdown-it/lib/common/html_re.mjs"() {
     attr_name = "[a-zA-Z_:][a-zA-Z0-9:._-]*";
@@ -3687,9 +3690,10 @@ var init_html_re = __esm({
     single_quoted = "'[^']*'";
     double_quoted = '"[^"]*"';
     attr_value = "(?:" + unquoted + "|" + single_quoted + "|" + double_quoted + ")";
-    attribute = "(?:\\s+" + attr_name + "(?:\\s*=\\s*" + attr_value + ")?)";
-    open_tag = "<[A-Za-z][A-Za-z0-9\\-]*" + attribute + "*\\s*\\/?>";
-    close_tag = "<\\/[A-Za-z][A-Za-z0-9\\-]*\\s*>";
+    ws = "[ \\t\\n\\r]";
+    attribute = `(?:${ws}+${attr_name}(?:${ws}*=${ws}*${attr_value})?)`;
+    open_tag = `<[A-Za-z][A-Za-z0-9\\-]*${attribute}*${ws}*\\/?>`;
+    close_tag = `<\\/[A-Za-z][A-Za-z0-9\\-]*${ws}*>`;
     comment = "<!---?>|<!--(?:[^-]|-[^-]|--[^>])*-->";
     processing = "<[?][\\s\\S]*?[?]>";
     declaration = "<![A-Za-z][^>]*>";
@@ -4235,9 +4239,9 @@ function newline(state, silent) {
   if (!silent) {
     if (pmax >= 0 && state.pending.charCodeAt(pmax) === 32) {
       if (pmax >= 1 && state.pending.charCodeAt(pmax - 1) === 32) {
-        let ws2 = pmax - 1;
-        while (ws2 >= 1 && state.pending.charCodeAt(ws2 - 1) === 32) ws2--;
-        state.pending = state.pending.slice(0, ws2);
+        let ws3 = pmax - 1;
+        while (ws3 >= 1 && state.pending.charCodeAt(ws3 - 1) === 32) ws3--;
+        state.pending = state.pending.slice(0, ws3);
         state.push("hardbreak", "br", 0);
       } else {
         state.pending = state.pending.slice(0, -1);
@@ -4657,6 +4661,16 @@ function link(state, silent) {
     }
     href = ref2.href;
     title = ref2.title;
+    if (state.env.referenceBudget !== void 0) {
+      const cost = href.length + (title?.length ?? 0);
+      if (cost > state.env.referenceBudget) {
+        state.pos = oldPos;
+        return false;
+      }
+      if (!silent) {
+        state.env.referenceBudget -= cost;
+      }
+    }
   }
   if (!silent) {
     state.pos = labelStart;
@@ -4771,6 +4785,16 @@ function image(state, silent) {
     }
     href = ref2.href;
     title = ref2.title;
+    if (state.env.referenceBudget !== void 0) {
+      const cost = href.length + (title?.length ?? 0);
+      if (cost > state.env.referenceBudget) {
+        state.pos = oldPos;
+        return false;
+      }
+      if (!silent) {
+        state.env.referenceBudget -= cost;
+      }
+    }
   }
   if (!silent) {
     content = state.src.slice(labelStart, labelEnd);
@@ -9966,16 +9990,16 @@ function tidy(s3) {
     if (!isWs(c)) continue;
     if (c === 32 && i3 + 1 < b && !isWs(src.charCodeAt(i3 + 1))) continue;
     let out = src.slice(a, i3);
-    let ws2 = true;
+    let ws22 = true;
     for (let j = i3; j < b; j++) {
       const d = src.charCodeAt(j);
       if (isWs(d)) {
-        ws2 = true;
+        ws22 = true;
         continue;
       }
-      if (ws2) {
+      if (ws22) {
         out += " ";
-        ws2 = false;
+        ws22 = false;
       }
       out += src[j];
     }
@@ -10838,7 +10862,7 @@ function compileSlot(spec, where = "slot") {
     fail3(where, e instanceof Error ? e.message : String(e));
   }
 }
-var MAX_UNIT, ANY, part, lit, set2, oneOf, noneOf, any, seq, alt, many, opt, ref, node, GRAMMAR_ERROR, GrammarError, MAX_DEPTH, MAX_NODES_LIMIT, T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, R0, R1, KINDS, s, n, i, depth, err, buf, top, RULES, OK, WS, STOP, TAGS, DESCRIBE, ws, bare, topBare, firstBare, descText, notationSpec, plainRecordSpec, T02, T12, T22, T32, R02, R12, KINDS2, s2, n2, i2, depth2, err2, buf2, top2, RULES2, OK2, MAX_NESTING, isSpace3, ReadError, K_BARE, K_QUOTED, K_RECORD, K_LIST, K_WORD, K_TAGGED, K_DESC, kindsSeen, FLAT_KIND, quote, handedText, handedResult, MAX_INDEX_SPAN, BUILT_IN, isBuiltIn, CLASS_ORDER, text2, TYPEABLE, MAX_INDEXED, id, MAGNITUDE, SIGN_LOOKALIKES, SIGN_LOOKALIKE, SYM, CORE, TAIL, NUMERIC, EU_NUMBER, ISO_GROUPED, ISO_4217, DOLLAR_LETTERS, MONEY_LEAD, MONEY_END, CRORE_END, CURRENCY_TOKEN, MONEY_MAX, SYMBOL_LEAD, MAGNITUDE_WORD, WORD_ALWAYS, WORD_WITH_MONEY, WORD_VALUE, CORE_ONLY, number, MONTHS, MONTHS_FULL, time, NO_SPELLINGS, isSlot, clsOf, err3, PARAM_NAME, SCHEMA_ERROR, SchemaError, Binding, bindMode, S, SIMPLE;
+var MAX_UNIT, ANY, part, lit, set2, oneOf, noneOf, any, seq, alt, many, opt, ref, node, GRAMMAR_ERROR, GrammarError, MAX_DEPTH, MAX_NODES_LIMIT, T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, R0, R1, KINDS, s, n, i, depth, err, buf, top, RULES, OK, WS, STOP, TAGS, DESCRIBE, ws2, bare, topBare, firstBare, descText, notationSpec, plainRecordSpec, T02, T12, T22, T32, R02, R12, KINDS2, s2, n2, i2, depth2, err2, buf2, top2, RULES2, OK2, MAX_NESTING, isSpace3, ReadError, K_BARE, K_QUOTED, K_RECORD, K_LIST, K_WORD, K_TAGGED, K_DESC, kindsSeen, FLAT_KIND, quote, handedText, handedResult, MAX_INDEX_SPAN, BUILT_IN, isBuiltIn, CLASS_ORDER, text2, TYPEABLE, MAX_INDEXED, id, MAGNITUDE, SIGN_LOOKALIKES, SIGN_LOOKALIKE, SYM, CORE, TAIL, NUMERIC, EU_NUMBER, ISO_GROUPED, ISO_4217, DOLLAR_LETTERS, MONEY_LEAD, MONEY_END, CRORE_END, CURRENCY_TOKEN, MONEY_MAX, SYMBOL_LEAD, MAGNITUDE_WORD, WORD_ALWAYS, WORD_WITH_MONEY, WORD_VALUE, CORE_ONLY, number, MONTHS, MONTHS_FULL, time, NO_SPELLINGS, isSlot, clsOf, err3, PARAM_NAME, SCHEMA_ERROR, SchemaError, Binding, bindMode, S, SIMPLE;
 var init_read = __esm({
   "docs/src/lib/segno/dist/read.mjs"() {
     MAX_UNIT = 65535;
@@ -10905,7 +10929,7 @@ var init_read = __esm({
     STOP = ',={}[]"|';
     TAGS = "~^!>";
     DESCRIBE = ">";
-    ws = many(oneOf(WS, "a space"));
+    ws2 = many(oneOf(WS, "a space"));
     bare = node("bare", seq(noneOf(STOP + WS, "a value"), many(noneOf(STOP, "a value"))));
     topBare = node("bare", seq(noneOf(STOP + WS + TAGS, "a value"), many(noneOf(STOP, "a value"))));
     firstBare = node("bare", seq(noneOf(STOP + WS + DESCRIBE, "a value"), many(noneOf(STOP, "a value"))));
@@ -10913,19 +10937,19 @@ var init_read = __esm({
     notationSpec = {
       start: "span",
       rules: {
-        span: seq(ws, alt(node("tagged", seq(oneOf(TAGS, "a tag"), ref("record"), ws)), ref("top"))),
+        span: seq(ws2, alt(node("tagged", seq(oneOf(TAGS, "a tag"), ref("record"), ws2)), ref("top"))),
         // `item`, less the bare runs that start with a tag character (see TAGS).
-        top: alt(seq(ref("record"), ws), seq(ref("list"), ws), seq(ref("quoted"), ws), node("word", seq(topBare, opt(seq("=", ws, ref("value")))))),
-        record: node("record", seq("{", alt(node("desc", seq(DESCRIBE, descText)), seq(ref("first"), many(seq(",", ws, ref("item"))))), "}")),
-        list: node("list", seq("[", ws, opt(ref("item")), many(seq(",", ws, opt(ref("item")))), "]")),
+        top: alt(seq(ref("record"), ws2), seq(ref("list"), ws2), seq(ref("quoted"), ws2), node("word", seq(topBare, opt(seq("=", ws2, ref("value")))))),
+        record: node("record", seq("{", alt(node("desc", seq(DESCRIBE, descText)), seq(ref("first"), many(seq(",", ws2, ref("item"))))), "}")),
+        list: node("list", seq("[", ws2, opt(ref("item")), many(seq(",", ws2, opt(ref("item")))), "]")),
         quoted: node("quoted", seq('"', many(alt(seq("\\", any()), noneOf('"\\', "text"))), '"')),
         // A value: a record, a list, quoted text, or a bare run. Trailing space after a bare run
         // is part of the run (the reader trims it), which is what keeps the loop LL(1).
-        value: alt(seq(ref("record"), ws), seq(ref("list"), ws), seq(ref("quoted"), ws), bare),
+        value: alt(seq(ref("record"), ws2), seq(ref("list"), ws2), seq(ref("quoted"), ws2), bare),
         // A record's first item: an item whose bare run cannot start with `>` (see DESCRIBE).
-        first: alt(seq(ref("record"), ws), seq(ref("list"), ws), seq(ref("quoted"), ws), node("word", seq(firstBare, opt(seq("=", ws, ref("value")))))),
+        first: alt(seq(ref("record"), ws2), seq(ref("list"), ws2), seq(ref("quoted"), ws2), node("word", seq(firstBare, opt(seq("=", ws2, ref("value")))))),
         // An item is a value, or a bare NAME followed by `=` and a value.
-        item: alt(seq(ref("record"), ws), seq(ref("list"), ws), seq(ref("quoted"), ws), node("word", seq(bare, opt(seq("=", ws, ref("value"))))))
+        item: alt(seq(ref("record"), ws2), seq(ref("list"), ws2), seq(ref("quoted"), ws2), node("word", seq(bare, opt(seq("=", ws2, ref("value"))))))
       }
     };
     plainRecordSpec = restrict(notationSpec, { rules: ["list", "quoted"], nodes: ["tagged", "desc"] });
@@ -14418,12 +14442,12 @@ var require_media_display = __commonJS({
 var require_fence_opener = __commonJS({
   "lib/core/fence-opener.js"(exports, module) {
     var TERMINATOR = /[\n\r\u2028\u2029]/;
-    var WS2 = /\s/;
+    var WS3 = /\s/;
     function fenceOpener2(line, lead = "blank") {
       const s3 = String(line);
       let i3 = 0;
       if (lead === "blank") while (i3 < s3.length && (s3[i3] === " " || s3[i3] === "	")) i3++;
-      else if (lead === "space") while (i3 < s3.length && WS2.test(s3[i3])) i3++;
+      else if (lead === "space") while (i3 < s3.length && WS3.test(s3[i3])) i3++;
       else if (typeof lead === "number") while (i3 < s3.length && i3 < lead && s3[i3] === " ") i3++;
       const ch = s3[i3];
       if (ch !== "`" && ch !== "~") return null;
@@ -14457,9 +14481,9 @@ var require_fence_opener = __commonJS({
 });
 
 // lib/core/fence-ranges.mjs
-function indentWidth(ws2) {
+function indentWidth(ws3) {
   let col = 0;
-  for (const ch of ws2) col = ch === "	" ? col + 4 - col % 4 : col + 1;
+  for (const ch of ws3) col = ch === "	" ? col + 4 - col % 4 : col + 1;
   return col;
 }
 function fenceRanges(text3) {
@@ -16203,6 +16227,7 @@ function table2(state, startLine, endLine, silent) {
   const columnCount = trimmedColumns(lineText);
   if (columnCount === 0 || columnCount !== aligns.length) return false;
   if (silent) return true;
+  state.cells.push(startLine, 0);
   const oldParentType = state.parentType;
   state.parentType = "table";
   const terminatorRules = state.p.chain.blockquote;
@@ -16217,7 +16242,6 @@ function table2(state, startLine, endLine, silent) {
   state.pushK(K_TR_CLOSE, -1, -1, -1);
   state.pushK(K_THEAD_CLOSE, -1, -1, -1);
   let tbodyTok = -1;
-  let autocompletedCells = 0;
   for (nextLine = startLine + 2; nextLine < endLine; nextLine++) {
     if (state.sCount[nextLine] < state.blkIndent) break;
     const terminate = terminates(terminatorRules, state, nextLine, endLine);
@@ -16225,8 +16249,7 @@ function table2(state, startLine, endLine, silent) {
     lineText = getLine2(state, nextLine).trim();
     if (!lineText) break;
     if (state.sCount[nextLine] - state.blkIndent >= 4) break;
-    autocompletedCells += columnCount - trimmedColumns(lineText);
-    if (autocompletedCells > 65536) break;
+    if (!state.spendCells(nextLine, columnCount - trimmedColumns(lineText))) break;
     if (nextLine === startLine + 2) tbodyTok = state.pushK(K_TBODY_OPEN, 1, startLine + 2, 0);
     state.setCol(state.pushK(K_TR_OPEN, 1, nextLine, nextLine + 1), nextLine);
     for (let i3 = 0; i3 < columnCount; i3++) {
@@ -16860,12 +16883,14 @@ function ingest(source) {
   if (s3.charCodeAt(0) === 65279) s3 = s3.replace(/^\uFEFF/, "");
   return s3.indexOf("\r") >= 0 ? s3.replace(/\r\n?/g, "\n") : s3;
 }
-function segmentsOf(tape, length, side, forward, memoAt, bm, em, bmBase, lineFrom, lineTo) {
+function segmentsOf(tape, length, side, forward, memoAt, cells, bm, em, bmBase, lineFrom, lineTo) {
   const out = [];
   let tok = 0;
   let line = lineFrom;
   const keys = side.size ? [...side.keys()].sort((a, b) => a - b) : [];
   let k = 0;
+  let c = 0;
+  let visits = 0;
   const make = (end, nextLine, closed) => {
     let sideHere = null;
     for (; k < keys.length && keys[k] < end; k++) {
@@ -16876,7 +16901,14 @@ function segmentsOf(tape, length, side, forward, memoAt, bm, em, bmBase, lineFro
     let fwd = null;
     for (const f of forward) if (f >= line && (f < nextLine || !closed)) (fwd ??= []).push(f);
     const memo2 = memoAt >= line && (memoAt < nextLine || !closed) ? memoAt : -1;
-    out.push({ tape, t0: tok, length: end - tok, line0: line, lines: n3, bm, em, b0: line - bmBase, off0: bm[Math.min(line, lineTo) - bmBase], closed, side: sideHere, forward: fwd, memo: memo2 });
+    let cellsHere = null;
+    let spent = 0;
+    for (; c < cells.length && (cells[c] < nextLine || !closed); c += 2) {
+      visits++;
+      (cellsHere ??= []).push(cells[c], cells[c + 1]);
+      spent += cells[c + 1];
+    }
+    out.push({ tape, t0: tok, length: end - tok, line0: line, lines: n3, bm, em, b0: line - bmBase, off0: bm[Math.min(line, lineTo) - bmBase], closed, side: sideHere, forward: fwd, memo: memo2, cells: cellsHere, spent });
     tok = end;
     line = nextLine;
   };
@@ -16885,6 +16917,7 @@ function segmentsOf(tape, length, side, forward, memoAt, bm, em, bmBase, lineFro
     if (tape[at + T_KIND] === KIND.hr && tape[at + T_LEVEL] === 0) make(i3 + 1, tape[at + T_L0] + 1, true);
   }
   make(length, Math.max(line, lineTo), false);
+  deckModelStats.cellVisits += visits;
   return out;
 }
 function segmentOf(starts, n3, at) {
@@ -16908,13 +16941,19 @@ function deckModel(source, options) {
   const src = typeof source === "string" ? source : "";
   const text22 = options.raw ? src : ingest(src);
   const bodyStart = frontMatterEnd(text22, options);
-  const flat = options.parser.parse(text22.slice(bodyStart), 0, options.detail);
-  const segs = segmentsOf(flat.tape, flat.length, flat.side, flat.forward, flat.memoAt, flat.bMarks, flat.eMarks, 0, 0, flat.lines);
+  const flat = options.parser.parse(text22.slice(bodyStart), 0, options.detail, cellBudgetOf(options));
+  const segs = segmentsOf(flat.tape, flat.length, flat.side, flat.forward, flat.memoAt, flat.cells, flat.bMarks, flat.eMarks, 0, 0, flat.lines);
   deckModelStats.fullLines += flat.lines;
   if (segs.length > 1) deckModelStats.fullDecks++;
   return new DeckModel(src, text22, bodyStart, flat.lines, segs, options, flat);
 }
-var CORE_KINDS, K_PARAGRAPH_OPEN, K_PARAGRAPH_CLOSE, K_INLINE, K_HEADING_OPEN, K_HEADING_CLOSE, K_BULLET_LIST_OPEN, K_BULLET_LIST_CLOSE, K_ORDERED_LIST_OPEN, K_ORDERED_LIST_CLOSE, K_LIST_ITEM_OPEN, K_LIST_ITEM_CLOSE, K_BLOCKQUOTE_OPEN, K_BLOCKQUOTE_CLOSE, K_FENCE, K_CODE_BLOCK, K_HTML_BLOCK, K_HR, K_TABLE_OPEN, K_TABLE_CLOSE, K_THEAD_OPEN, K_THEAD_CLOSE, K_TBODY_OPEN, K_TBODY_CLOSE, K_TR_OPEN, K_TR_CLOSE, K_TH_OPEN, K_TH_CLOSE, K_TD_OPEN, K_TD_CLOSE, KIND, STRIDE, T_KIND, T_LEVEL, T_NEST, T_L0, T_L1, T_FLAGS, T_AUX, F_HIDDEN, F_SIDE, F_CLOSED, MAX_NESTING2, isSpace4, BLOCK_NAMES, ATTR_NAME, ATTR_VALUE, ATTRIBUTE, OPEN_TAG, CLOSE_TAG, HTML_OPEN_CLOSE_TAG, NEVER, HTML_SEQUENCES2, BAD_PROTO_RE2, GOOD_DATA_RE2, ESCAPABLE, NUMERIC_ENTITY, Handle, scratch, State, ALIGN_RE, MAX_LABEL_LENGTH2, CORE_STARTS, CORE_RULES, BlockParser, ENGINE_FRONT_MATTER, deckModelStats, CONTAINER_OPENS, DeckModel;
+function pushShifted(out, pairs2, dl) {
+  if (pairs2) for (let c = 0; c < pairs2.length; c += 2) out.push(pairs2[c] + dl, pairs2[c + 1]);
+}
+function cellBudgetOf(options) {
+  return options.tableCellBudget ?? TABLE_CELL_BUDGET;
+}
+var CORE_KINDS, K_PARAGRAPH_OPEN, K_PARAGRAPH_CLOSE, K_INLINE, K_HEADING_OPEN, K_HEADING_CLOSE, K_BULLET_LIST_OPEN, K_BULLET_LIST_CLOSE, K_ORDERED_LIST_OPEN, K_ORDERED_LIST_CLOSE, K_LIST_ITEM_OPEN, K_LIST_ITEM_CLOSE, K_BLOCKQUOTE_OPEN, K_BLOCKQUOTE_CLOSE, K_FENCE, K_CODE_BLOCK, K_HTML_BLOCK, K_HR, K_TABLE_OPEN, K_TABLE_CLOSE, K_THEAD_OPEN, K_THEAD_CLOSE, K_TBODY_OPEN, K_TBODY_CLOSE, K_TR_OPEN, K_TR_CLOSE, K_TH_OPEN, K_TH_CLOSE, K_TD_OPEN, K_TD_CLOSE, KIND, STRIDE, T_KIND, T_LEVEL, T_NEST, T_L0, T_L1, T_FLAGS, T_AUX, F_HIDDEN, F_SIDE, F_CLOSED, MAX_NESTING2, TABLE_CELL_BUDGET, isSpace4, BLOCK_NAMES, ATTR_NAME, ATTR_VALUE, WS2, ATTRIBUTE, OPEN_TAG, CLOSE_TAG, HTML_OPEN_CLOSE_TAG, NEVER, HTML_SEQUENCES2, BAD_PROTO_RE2, GOOD_DATA_RE2, ESCAPABLE, NUMERIC_ENTITY, Handle, scratch, State, ALIGN_RE, MAX_LABEL_LENGTH2, CORE_STARTS, CORE_RULES, BlockParser, ENGINE_FRONT_MATTER, deckModelStats, CONTAINER_OPENS, DeckModel;
 var init_dist2 = __esm({
   "docs/src/lib/segno-languages/dist/index.mjs"() {
     CORE_KINDS = [
@@ -17020,6 +17059,7 @@ var init_dist2 = __esm({
     F_SIDE = 2;
     F_CLOSED = 4;
     MAX_NESTING2 = 20;
+    TABLE_CELL_BUDGET = 1e5;
     isSpace4 = (c) => c === 9 || c === 32;
     BLOCK_NAMES = [
       "address",
@@ -17087,9 +17127,10 @@ var init_dist2 = __esm({
     ];
     ATTR_NAME = "[a-zA-Z_:][a-zA-Z0-9:._-]*";
     ATTR_VALUE = `(?:[^"'=<>\`\\x00-\\x20]+|'[^']*'|"[^"]*")`;
-    ATTRIBUTE = `(?:\\s+${ATTR_NAME}(?:\\s*=\\s*${ATTR_VALUE})?)`;
-    OPEN_TAG = `<[A-Za-z][A-Za-z0-9\\-]*${ATTRIBUTE}*\\s*\\/?>`;
-    CLOSE_TAG = "<\\/[A-Za-z][A-Za-z0-9\\-]*\\s*>";
+    WS2 = "[ \\t\\n\\r]";
+    ATTRIBUTE = `(?:${WS2}+${ATTR_NAME}(?:${WS2}*=${WS2}*${ATTR_VALUE})?)`;
+    OPEN_TAG = `<[A-Za-z][A-Za-z0-9\\-]*${ATTRIBUTE}*${WS2}*\\/?>`;
+    CLOSE_TAG = `<\\/[A-Za-z][A-Za-z0-9\\-]*${WS2}*>`;
     HTML_OPEN_CLOSE_TAG = `^(?:${OPEN_TAG}|${CLOSE_TAG})`;
     NEVER = /(?!)/;
     HTML_SEQUENCES2 = [
@@ -17194,6 +17235,31 @@ var init_dist2 = __esm({
       forward = [];
       /** The line of the first `scansAhead` try after which a memo was held, or -1. */
       memoAt = -1;
+      /**
+       * markdown-it 14.3.4's `env.tableCellBudget`: the empty cells a table may still autocomplete, across the whole
+       * document (a short row in a wide table is filled out to the header's width). A row that would take more ends its
+       * table. A parse starts with `TABLE_CELL_BUDGET`, or what its caller says its env holds.
+       */
+      cellBudget = TABLE_CELL_BUDGET;
+      /** The table rule's spending, as `BlockTape.cells` holds it. */
+      cells = [];
+      /** The first line a table ended on because `cellBudget` ran out, or -1. */
+      capAt = -1;
+      /**
+       * Autocomplete a row's `missing` cells at `line` from the budget (a row wider than its header spends nothing). False:
+       * more than is left, so the row ends its table.
+       */
+      spendCells(line, missing) {
+        if (missing > this.cellBudget) {
+          if (this.capAt < 0) this.capAt = line;
+          return false;
+        }
+        if (missing > 0) {
+          this.cellBudget -= missing;
+          this.cells.push(line, missing);
+        }
+        return true;
+      }
       /** A detail parse's recorder (`Recorder`), or null for a lean parse. */
       rec = null;
       /**
@@ -17557,14 +17623,16 @@ var init_dist2 = __esm({
        * The block structure of `src`, which must already be normalized (S0: no BOM, `\n` line ends), as
        * markdown-it's `md.block.parse` would tokenize it. `startLine` begins the parse part-way down, which
        * is exact at a line where every container is closed (just after a top-level thematic break). With a `recorder`
-       * it is a DETAIL parse, which also records what a token adapter needs (`Recorder`, detail.ts).
+       * it is a DETAIL parse, which also records what a token adapter needs (`Recorder`, detail.ts). `cellBudget` is the
+       * table cell budget the parse starts with (markdown-it's `env.tableCellBudget`, when the caller's env holds one).
        */
-      parse(src, startLine = 0, recorder) {
+      parse(src, startLine = 0, recorder, cellBudget = TABLE_CELL_BUDGET) {
         const state = new State(src, this);
+        state.cellBudget = cellBudget;
         if (recorder) state.rec = recorder(state);
         if (src) this.tokenize(state, startLine, state.lineMax);
         const n3 = state.lineMax + 1;
-        return { src, kinds: this.kinds, tape: state.tape.slice(0, state.n * STRIDE), length: state.n, lines: state.lineMax, bMarks: state.bMarks.slice(0, n3), eMarks: state.eMarks.slice(0, n3), side: state.side, forward: state.forward, memoAt: state.memoAt, detail: state.rec?.done() };
+        return { src, kinds: this.kinds, tape: state.tape.slice(0, state.n * STRIDE), length: state.n, lines: state.lineMax, bMarks: state.bMarks.slice(0, n3), eMarks: state.eMarks.slice(0, n3), side: state.side, forward: state.forward, memoAt: state.memoAt, cells: state.cells, capAt: state.capAt, detail: state.rec?.done() };
       }
       /**
        * The incremental door. The caller writes the line index into `lineScratch(lines)` (every line from
@@ -17573,15 +17641,16 @@ var init_dist2 = __esm({
        * it stopped (false: it ran to the end of the input). The scratch index is left as the parse found it,
        * so the caller can copy the lines it needs out of it.
        */
-      parseFrom(src, lines, from, stop) {
+      parseFrom(src, lines, from, stop, cellBudget = TABLE_CELL_BUDGET) {
         const state = new State(src, this, { bMarks: scratch.bMarks, eMarks: scratch.eMarks, lines, from });
         state.stop = stop;
+        state.cellBudget = cellBudget;
         if (src) this.tokenize(state, from, state.lineMax);
-        return { tape: state.tape.slice(0, state.n * STRIDE), length: state.n, stopped: state.stopped, side: state.side, forward: state.forward, memoAt: state.memoAt };
+        return { tape: state.tape.slice(0, state.n * STRIDE), length: state.n, stopped: state.stopped, side: state.side, forward: state.forward, memoAt: state.memoAt, cells: state.cells, capAt: state.capAt };
       }
     };
     ENGINE_FRONT_MATTER = /^---\n[\s\S]*?\n---\n?/;
-    deckModelStats = { full: 0, incremental: 0, reparsedLines: 0, fullLines: 0, fullDecks: 0 };
+    deckModelStats = { full: 0, incremental: 0, reparsedLines: 0, fullLines: 0, fullDecks: 0, cellVisits: 0 };
     CONTAINER_OPENS = /* @__PURE__ */ new Set([KIND.bullet_list_open, KIND.ordered_list_open, KIND.list_item_open, KIND.blockquote_open, KIND.table_open, KIND.tr_open]);
     DeckModel = class {
       /** The source as given. */
@@ -17601,6 +17670,11 @@ var init_dist2 = __esm({
       segLine;
       segOff;
       segTok;
+      /**
+       * @internal Whether a table ended early because the deck's cell budget ran out. Then an earlier slide's tables
+       * decide where a later slide's table ends, so an update parses the whole deck (`updateDeckModel`).
+       */
+      capped;
       _blocks;
       _boundaries;
       _slides;
@@ -17613,6 +17687,7 @@ var init_dist2 = __esm({
         this.lines = lines;
         this.segs = segs;
         this.options = options;
+        this.capped = flat ? flat.capAt >= 0 : false;
         const n3 = segs.length;
         this.segLine = new Int32Array(n3 + 1);
         this.segOff = new Int32Array(n3 + 1);
@@ -17643,6 +17718,7 @@ var init_dist2 = __esm({
           const eMarks = new Int32Array(this.lines + 1);
           const side = /* @__PURE__ */ new Map();
           const forward = [];
+          const cells = [];
           let memoAt = -1;
           for (let i3 = 0; i3 < this.segs.length; i3++) {
             const g = this.segs[i3];
@@ -17664,10 +17740,11 @@ var init_dist2 = __esm({
             if (g.side) for (const [k, v] of g.side) side.set(this.segTok[i3] + k, v);
             if (g.forward) for (const f of g.forward) forward.push(f + dl);
             if (memoAt < 0 && g.memo >= 0) memoAt = g.memo + dl;
+            pushShifted(cells, g.cells, dl);
           }
           bMarks[this.lines] = this.body.length;
           eMarks[this.lines] = this.body.length;
-          this._blocks = { src: this.body, kinds: this.options.parser.kinds, tape, length, lines: this.lines, bMarks, eMarks, side, forward, memoAt };
+          this._blocks = { src: this.body, kinds: this.options.parser.kinds, tape, length, lines: this.lines, bMarks, eMarks, side, forward, memoAt, cells, capAt: -1 };
         }
         return this._blocks;
       }
@@ -23317,9 +23394,9 @@ var require_shape_glyphs = __commonJS({
         return false;
       });
     }
-    function indentWidth4(ws2) {
+    function indentWidth4(ws3) {
       let col = 0;
-      for (const ch of ws2) col = ch === "	" ? col + 4 - col % 4 : col + 1;
+      for (const ch of ws3) col = ch === "	" ? col + 4 - col % 4 : col + 1;
       return col;
     }
     function htmlOpen(line) {
@@ -25600,14 +25677,14 @@ var require_notes_core = __commonJS({
     function isLoneTag(s3) {
       let i3 = 0;
       const n3 = s3.length;
-      const ws2 = (c) => c !== void 0 && /\s/.test(c);
+      const ws3 = (c) => c !== void 0 && /\s/.test(c);
       const tagName = () => {
         if (!/[A-Za-z]/.test(s3[i3] || "")) return false;
         while (i3 < n3 && /[A-Za-z0-9-]/.test(s3[i3])) i3++;
         return true;
       };
       const rest = () => {
-        while (i3 < n3 && ws2(s3[i3])) i3++;
+        while (i3 < n3 && ws3(s3[i3])) i3++;
         return i3 === n3;
       };
       if (s3[i3] !== "<") return false;
@@ -25615,7 +25692,7 @@ var require_notes_core = __commonJS({
       if (s3[i3] === "/") {
         i3++;
         if (!tagName()) return false;
-        while (i3 < n3 && ws2(s3[i3])) i3++;
+        while (i3 < n3 && ws3(s3[i3])) i3++;
         if (s3[i3] !== ">") return false;
         i3++;
         return rest();
@@ -25623,7 +25700,7 @@ var require_notes_core = __commonJS({
       if (!tagName()) return false;
       for (; ; ) {
         const from = i3;
-        while (i3 < n3 && ws2(s3[i3])) i3++;
+        while (i3 < n3 && ws3(s3[i3])) i3++;
         if (s3[i3] === ">" || s3[i3] === "/" && s3[i3 + 1] === ">") {
           i3 += s3[i3] === ">" ? 1 : 2;
           return rest();
@@ -25631,10 +25708,10 @@ var require_notes_core = __commonJS({
         if (i3 === from || !/[a-zA-Z_:]/.test(s3[i3] || "")) return false;
         while (i3 < n3 && /[a-zA-Z0-9:._-]/.test(s3[i3])) i3++;
         let j = i3;
-        while (j < n3 && ws2(s3[j])) j++;
+        while (j < n3 && ws3(s3[j])) j++;
         if (s3[j] !== "=") continue;
         j++;
-        while (j < n3 && ws2(s3[j])) j++;
+        while (j < n3 && ws3(s3[j])) j++;
         const q = s3[j];
         if (q === '"' || q === "'") {
           const close = s3.indexOf(q, j + 1);
@@ -40561,9 +40638,9 @@ function recordForComment(inner, opts) {
   const rec = recordFor(inner, opts);
   return rec === MULTILINE ? null : rec;
 }
-function indentWidth3(ws2) {
+function indentWidth3(ws3) {
   let col = 0;
-  for (const ch of ws2) col = ch === "	" ? col + 4 - col % 4 : col + 1;
+  for (const ch of ws3) col = ch === "	" ? col + 4 - col % 4 : col + 1;
   return col;
 }
 function migrateMetaSource(source, opts = {}) {
@@ -48518,7 +48595,7 @@ ${item[1]}  > ${prose}` });
           continue;
         }
         if (!known.has(word)) {
-          const byAxis = Object.entries(axes || {}).map(([a, ws2]) => `a ${CARD_TAG_AXIS_LABELS[a] || a} (${[...ws2].join(", ")})`);
+          const byAxis = Object.entries(axes || {}).map(([a, ws3]) => `a ${CARD_TAG_AXIS_LABELS[a] || a} (${[...ws3].join(", ")})`);
           out.push(withTokenSuggestion({
             slide: 0,
             rule: "unknown-card-tag",
