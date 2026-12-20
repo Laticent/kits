@@ -32324,11 +32324,12 @@ var require_panes = __commonJS({
         body: dropFooter(dropMasthead(inner))
       };
     }
-    function paneHeadHtml(md, head) {
+    function paneHeadHtml(md, head, references) {
       if (!head) return "";
-      const para = (src) => src === null ? "" : `<p>${md.renderInline(src)}</p>`;
-      const eyebrow = head.eyebrow === null ? "" : `${spec.labelOf(md.renderInline(head.eyebrow))}${spec.LABEL_SEP}`;
-      return `<h3>${eyebrow}${md.renderInline(head.title)}</h3>${para(head.subtitle)}`;
+      const inline2 = (src) => md.renderInline(src, { references });
+      const para = (src) => src === null ? "" : `<p>${inline2(src)}</p>`;
+      const eyebrow = head.eyebrow === null ? "" : `${spec.labelOf(inline2(head.eyebrow))}${spec.LABEL_SEP}`;
+      return `<h3>${eyebrow}${inline2(head.title)}</h3>${para(head.subtitle)}`;
     }
     function embed(html, carved) {
       const bySlot = new Map(carved.map((c) => [c.slot, c]));
