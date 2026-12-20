@@ -29939,8 +29939,63 @@ function headingText(text3) {
   const h = headingSource(text3);
   return h === null ? null : clean(h);
 }
+function holdCodeSpans(t, hold) {
+  let out = "";
+  let i3 = 0;
+  while (i3 < t.length) {
+    if (t[i3] !== "`") {
+      out += t[i3++];
+      continue;
+    }
+    let n3 = i3;
+    while (t[n3] === "`") n3++;
+    const ticks = n3 - i3;
+    let close = -1;
+    for (let j = n3; j < t.length; ) {
+      if (t[j] !== "`") {
+        j++;
+        continue;
+      }
+      let k = j;
+      while (t[k] === "`") k++;
+      if (k - j === ticks) {
+        close = j;
+        break;
+      }
+      j = k;
+    }
+    if (close < 0) {
+      out += t.slice(i3, n3);
+      i3 = n3;
+      continue;
+    }
+    out += hold(t.slice(n3, close));
+    i3 = close + ticks;
+  }
+  return out;
+}
+function dropSingleUnderscores(t) {
+  const isFlank = (c) => c === void 0 || FLANK.test(c);
+  const isSpace5 = (c) => c === void 0 || /\s/.test(c);
+  const before = (i3) => i3 === 0 ? void 0 : String.fromCodePoint(t.codePointAt(i3 >= 2 && /[\uDC00-\uDFFF]/.test(t[i3 - 1]) ? i3 - 2 : i3 - 1));
+  const after = (i3) => i3 + 1 >= t.length ? void 0 : String.fromCodePoint(t.codePointAt(i3 + 1));
+  const drop = /* @__PURE__ */ new Set();
+  const open = [];
+  for (let i3 = 0; i3 < t.length; i3++) {
+    if (t[i3] !== "_") continue;
+    if (open.length && !isSpace5(before(i3)) && isFlank(after(i3))) drop.add(open.pop()).add(i3);
+    else if (isFlank(before(i3)) && !isSpace5(after(i3))) open.push(i3);
+  }
+  if (!drop.size) return t;
+  let out = "";
+  for (let i3 = 0; i3 < t.length; i3++) if (!drop.has(i3)) out += t[i3];
+  return out;
+}
 function clean(s3) {
-  return untag(unlink(String(s3 || ""))).replace(/`+([^`]*)`+/g, "$1").replace(/(\*\*|__|\*|~~)/g, "").replace(/\\([\\`*_{}[\]()#+\-.!|>])/g, "$1").replace(/\|/g, " ").replace(/\s+/g, " ").trim();
+  const held2 = [];
+  const hold = (text3) => `\uE000${held2.push(text3) - 1}\uE001`;
+  const t = holdCodeSpans(untag(unlink(String(s3 || ""))).replace(/[\uE000\uE001]/g, ""), hold).replace(/\\([\\`*_~{}[\]()#+\-.!|>])/g, (_m, ch) => hold(ch)).replace(/(\*\*|__|\*|~~)/g, () => hold(""));
+  return dropSingleUnderscores(t).replace(HOLD, (_m, i3) => held2[Number(i3)]).replace(/\|/g, " ").replace(/\s+/g, " ").trim();
 }
 function commentsOf2(text3) {
   const out = [];
@@ -30002,7 +30057,7 @@ function paneTitle(chunkLines, p) {
   const head = p.title != null ? headingText(chunkLines[p.title]) : null;
   return head || (marker ? recordTitle(marker.comment) : null);
 }
-var import_pane_spec, splitPaneMarkdown, mayHavePanes, BLOCK_TAGS, interrupts, afterBlock, recordField, recordTitle, inLens;
+var import_pane_spec, splitPaneMarkdown, mayHavePanes, BLOCK_TAGS, interrupts, afterBlock, FLANK, HOLD, recordField, recordTitle, inLens;
 var init_slide_title = __esm({
   "lib/core/slide-title.mjs"() {
     init_comment_directive();
@@ -30014,6 +30069,8 @@ var init_slide_title = __esm({
     );
     interrupts = (b) => b.kind !== "code" && (b.kind !== "list" || b.one && !b.empty) && (b.kind !== "html" || b.block);
     afterBlock = (b) => b.kind === "break" ? "none" : "block";
+    FLANK = /[\s\p{P}\p{S}\uE000\uE001]/u;
+    HOLD = /\uE000(\d+)\uE001/g;
     recordField = (text3, key) => {
       const known = /* @__PURE__ */ new Set([key]);
       let value2 = null;
