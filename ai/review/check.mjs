@@ -29887,6 +29887,14 @@ var require_closed_comments = __commonJS({
 });
 
 // lib/core/title-runs.mjs
+var title_runs_exports = {};
+__export(title_runs_exports, {
+  TITLE_MARKS: () => TITLE_MARKS,
+  titleForms: () => titleForms,
+  titleRuns: () => titleRuns,
+  titleStats: () => titleStats,
+  titleText: () => titleText
+});
 function hasSpecial(s3) {
   for (let i3 = 0; i3 < s3.length; i3++) if (SPECIAL.has(s3[i3])) return true;
   return false;
@@ -30084,6 +30092,7 @@ function balancePairs(delims2) {
 function markTilde(tokens, open, close, alt2) {
   tokens[open.token].ev = alt2 ? 0 : S2;
   tokens[close.token].ev = alt2 ? 0 : -S2;
+  tokens[open.token].pair = S2;
   tokens[open.token].t = "";
   tokens[close.token].t = "";
   const prev = tokens[close.token - 1];
@@ -30106,6 +30115,7 @@ function markEmphasis(tokens, delims2, i3, alt2) {
   tokens[open.token].t = "";
   tokens[close.token].t = "";
   if (!strong) return 1;
+  tokens[open.token].pair = BOLD;
   tokens[delims2[i3 - 1].token].t = "";
   tokens[delims2[open.end + 1].token].t = "";
   return 2;
@@ -30187,12 +30197,14 @@ function runsOf(s3) {
   const w = new RunWriter();
   const depth3 = { [EM]: 0, [S2]: 0 };
   let alt2 = 0;
+  let pairs2 = 0;
   for (const tok of new Scan(s3).run()) {
+    pairs2 |= tok.pair ?? 0;
     alt2 += (tok.altOpen ?? 0) - (tok.altClose ?? 0);
     if (tok.ev) depth3[Math.abs(tok.ev)] += Math.sign(tok.ev);
     else if (tok.t) w.write(tok.t, alt2 > 0 ? 0 : tok.bits | (depth3[EM] > 0 ? EM : 0) | (depth3[S2] > 0 ? S2 : 0));
   }
-  return w.done();
+  return { runs: w.done(), pairs: pairs2 };
 }
 function titleForms(raw) {
   const s3 = String(raw ?? "");
@@ -30201,19 +30213,20 @@ function titleForms(raw) {
   let src = s3.replace(HOLD_MARKS, "");
   if (src.includes("\r")) src = src.split("\r\n").join("\n").split("\r").join("\n");
   let runs;
+  let pairs2 = 0;
   if (!hasSpecial(src)) {
     const t = src.replace(/[\s|]+/g, " ").trim();
     runs = t ? [Object.freeze({ t })] : [];
   } else {
     stats.scans++;
-    runs = runsOf(src);
+    ({ runs, pairs: pairs2 } = runsOf(src));
   }
-  hit = Object.freeze({ text: runs.map((r) => r.t).join(""), runs: Object.freeze(runs) });
+  hit = Object.freeze({ text: runs.map((r) => r.t).join(""), runs: Object.freeze(runs), bold: !!(pairs2 & BOLD), strike: !!(pairs2 & S2) });
   if (cache.size >= CACHE_MAX) cache.clear();
   cache.set(s3, hit);
   return hit;
 }
-var PUNCT, isPunct, TITLE_MARKS, EM, S2, CODE, TAG_BIT, MARKS_OF, titleStats, stats, STAR, UNDER, TILDE, SPECIAL, charAt, linkDestination, isSpaceOrLF, AUTOLINK, EMAIL, isTagSpace, isAlpha, isDigit, isTagNameChar, isNameStart, isNameChar, isBareValue, oddMatch, Scan, RULES3, WS3, RunWriter, HOLD_MARKS, CACHE_MAX, cache, titleRuns, titleText;
+var PUNCT, isPunct, TITLE_MARKS, EM, S2, CODE, BOLD, TAG_BIT, MARKS_OF, titleStats, stats, STAR, UNDER, TILDE, SPECIAL, charAt, linkDestination, isSpaceOrLF, AUTOLINK, EMAIL, isTagSpace, isAlpha, isDigit, isTagNameChar, isNameStart, isNameChar, isBareValue, oddMatch, Scan, RULES3, WS3, RunWriter, HOLD_MARKS, CACHE_MAX, cache, titleRuns, titleText;
 var init_title_runs = __esm({
   "lib/core/title-runs.mjs"() {
     init_dist2();
@@ -30223,6 +30236,7 @@ var init_title_runs = __esm({
     EM = 1;
     S2 = 2;
     CODE = 4;
+    BOLD = 128;
     TAG_BIT = { u: 8, sup: 16, sub: 32, mark: 64 };
     MARKS_OF = [];
     for (let bits = 0; bits < 128; bits++) MARKS_OF.push(Object.freeze(TITLE_MARKS.filter((_, i3) => bits & 1 << i3)));
@@ -30405,11 +30419,11 @@ function paneMarker(chunkLines, p) {
   const comment2 = text3.slice(open, close + 3);
   return { comment: comment2, lines: comment2.split("\n").length };
 }
-function blankCommentsAndFences(text3) {
+function blankCommentsAndFences(text3, state = null) {
   const lines = String(text3 || "").split("\n");
   let fence3 = null;
   let comment2 = false;
-  return lines.map((raw) => {
+  const blanked = lines.map((raw) => {
     if (fence3) {
       const close = raw.trim().match(/^(`{3,}|~{3,})\s*$/);
       if (close && close[1][0] === fence3[0] && close[1].length >= fence3.length) fence3 = null;
@@ -30441,6 +30455,8 @@ function blankCommentsAndFences(text3) {
     }
     return out;
   });
+  if (state) state.comment = comment2;
+  return blanked;
 }
 function atxHeading(line) {
   let i3 = 0;
@@ -30717,7 +30733,8 @@ var require_slide_titles = __commonJS({
   "lib/authoring/slide-titles.js"(exports, module) {
     var { splitTopLevel: splitTopLevel2 } = require_slide_split();
     var { splitPaneMarkdown: splitPaneMarkdown3, mayHavePanes: mayHavePanes3 } = require_pane_spec();
-    var { headingText: headingText2, inLens: inLens2, mastheadOf: mastheadOf2, paneMarker: paneMarker2, paneTitle: paneTitle2, recordTitle: recordTitle2 } = (init_slide_title(), __toCommonJS(slide_title_exports));
+    var { atxHeading: atxHeading2, blankCommentsAndFences: blankCommentsAndFences2, headingAt: headingAt2, headingSource: headingSource2, headingText: headingText2, clean: clean2, inLens: inLens2, mastheadOf: mastheadOf2, paneMarker: paneMarker2, paneTitle: paneTitle2, recordTitle: recordTitle2 } = (init_slide_title(), __toCommonJS(slide_title_exports));
+    var { titleForms: titleForms2 } = (init_title_runs(), __toCommonJS(title_runs_exports));
     var { fmChunks: fmChunks2 } = (init_slide_boundaries(), __toCommonJS(slide_boundaries_exports));
     var RULE = "title-missing";
     var { titleGuess: titleGuess2, titleFallback: titleFallback2 } = (init_title_guess(), __toCommonJS(title_guess_exports));
@@ -30729,11 +30746,14 @@ var require_slide_titles = __commonJS({
         if (idx < fm || !chunk.trim()) return;
         const split = mayHavePanes3(chunk) ? splitPaneMarkdown3(chunk, specs) : null;
         const masthead = mastheadOf2(chunk, split);
-        const slide = { idx, slide: idx - fm + 1, chunk, masthead, layout: layoutOf(idx) || "", title: headingText2(masthead) || recordTitle2(masthead), panes: [] };
+        const head = headingSource2(masthead);
+        const headLine = head === null ? -1 : headingAt2(blankCommentsAndFences2(masthead)).first;
+        const slide = { idx, slide: idx - fm + 1, chunk, masthead, layout: layoutOf(idx) || "", head, headLine, title: head && clean2(head) || recordTitle2(masthead), panes: [] };
         if (split) {
           const chunkLines = chunk.split("\n");
           split.panes.forEach((p, n3) => {
-            slide.panes.push({ n: n3, cls: p.cls, line: p.line, marker: paneMarker2(chunkLines, p), markdown: p.markdown, title: paneTitle2(chunkLines, p) });
+            const paneHead = p.title != null ? headingSource2(chunkLines[p.title]) : null;
+            slide.panes.push({ n: n3, cls: p.cls, line: p.line, marker: paneMarker2(chunkLines, p), markdown: p.markdown, title: paneTitle2(chunkLines, p), head: paneHead, headLine: p.title });
           });
         }
         out.push(slide);
@@ -30747,7 +30767,7 @@ var require_slide_titles = __commonJS({
     }
     var guessed = (guess, fix2) => guess ? `${fix2} A suggestion: \`title=${guess}\`.` : fix2;
     function findTitleMissing(source, o = {}) {
-      const census = titleCensus(source, o);
+      const census = o.census || titleCensus(source, o);
       const taken = /* @__PURE__ */ new Set();
       for (const s3 of census) {
         if (s3.title) taken.add(s3.title.toLowerCase());
@@ -30755,7 +30775,7 @@ var require_slide_titles = __commonJS({
       }
       const out = [];
       for (const s3 of census) {
-        if (s3.chunk.lastIndexOf("<!--") > s3.chunk.lastIndexOf("-->")) continue;
+        if (swallowed(s3.chunk)) continue;
         if (!inLens2(s3.masthead)) continue;
         if (!s3.title) {
           const guess = titleGuess2(s3.masthead, { layout: s3.layout, taken, fallback: titleFallback2(s3.layout, s3.slide) });
@@ -30791,7 +30811,41 @@ var require_slide_titles = __commonJS({
       }
       return out;
     }
-    module.exports = { RULE, findTitleMissing, titleGuess: titleGuess2, titleFallback: titleFallback2, titleCensus, headingText: headingText2 };
+    var swallowed = (chunk) => {
+      const state = {};
+      blankCommentsAndFences2(chunk, state);
+      return state.comment;
+    };
+    var MARK_ADVICE = {
+      bold: ["Bold does nothing in a heading: a heading is already bold.", "Drop the `**` or `__`; to stress a word, use `*italic*`."],
+      strike: ["A strikethrough in a heading hides what changed, and a screen reader still reads the struck words.", "Say what changed: `from 8% to 5%`, not `~~8%~~ 5%`."]
+    };
+    function findTitleMarks(census) {
+      const out = [];
+      for (const s3 of census) {
+        const lines = s3.chunk.split("\n");
+        for (const { head, headLine } of [s3, ...s3.panes]) if (head) out.push(...headingMarks(s3.slide, head, lines[headLine], headLine));
+      }
+      return out;
+    }
+    function headingMarks(slide, head, line, chunkLine) {
+      const f = titleForms2(head);
+      if (!f.bold && !f.strike) return [];
+      const fixed = line.split("**").join("").split("__").join("");
+      const hidden = line.includes("<") || line.includes("[") || line.includes("://");
+      const g = titleForms2(atxHeading2(fixed) ?? "");
+      return ["bold", "strike"].filter((k) => f[k]).map((k) => ({
+        slide,
+        rule: "title-marks",
+        severity: "warning",
+        line: line.trim(),
+        chunkLine,
+        ...k === "bold" && !hidden && !g.bold && g.text === f.text ? { autofixable: true, replaceLine: fixed } : {},
+        message: MARK_ADVICE[k][0],
+        fix: MARK_ADVICE[k][1]
+      }));
+    }
+    module.exports = { RULE, findTitleMissing, findTitleMarks, titleGuess: titleGuess2, titleFallback: titleFallback2, titleCensus, headingText: headingText2 };
   }
 });
 
@@ -41493,7 +41547,7 @@ var require_lint_core = __commonJS({
     var { replaceClosedComments } = require_closed_comments();
     var { splitPaneMarkdown: splitPaneMarkdown3, scanPanes, parseLayout, specOf, arrangePanes: arrangePanes2, paneBudgetLimit, classLayout, mayHavePanes: mayHavePanes3, paneHeadText, paneInsights, headedBudget, chromeBudget, isPillLine: isPillLine2, ownsHeadings, LABEL_SEP, RATIO_WORD_RE, LAYOUTS: PANE_LAYOUTS } = require_pane_spec();
     var PANE_LINT2 = require_pane_lint_generated();
-    var { findTitleMissing, titleGuess: titleGuess2, titleFallback: titleFallback2 } = require_slide_titles();
+    var { findTitleMissing, findTitleMarks, titleCensus, titleGuess: titleGuess2, titleFallback: titleFallback2 } = require_slide_titles();
     var { slideShape, slotProblems, unpackContract, word: contractWord } = require_slot_contract();
     var ownersMemo = /* @__PURE__ */ new WeakMap();
     function variantOwners(table3) {
@@ -46072,7 +46126,9 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       findings.push(...findLegacyTermKeys(source));
       findings.push(...findIgnoredTerms(source));
       findings.push(...findEmptySections(source));
-      findings.push(...findTitleMissing(source, { specs: PANE_LINT2.spec, layoutOf: (idx) => (slideClassDirectives2(source)[idx]?.payload || "").split(/\s+/)[0] }));
+      const titleOpts = { specs: PANE_LINT2.spec, layoutOf: (idx) => (slideClassDirectives2(source)[idx]?.payload || "").split(/\s+/)[0] };
+      titleOpts.census = titleCensus(source, titleOpts);
+      findings.push(...findTitleMissing(source, titleOpts), ...findTitleMarks(titleOpts.census));
       findings.push(...findRetiredFormKey(source));
       findings.push(...findRetiredFormTokens(source));
       findings.push(...findStrayOverflowMarker(source));
