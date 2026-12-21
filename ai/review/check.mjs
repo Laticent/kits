@@ -19338,7 +19338,7 @@ var require_pane_spec = __commonJS({
     function layoutComment(l) {
       return `<!-- lat-panes: ${l.direction === "stack" ? "stack " : ""}${l.a}/${l.b}${l.rule ? "" : " no-spine"}${l.heads ? " heads" : ""} -->`;
     }
-    function mayHavePanes2(text3) {
+    function mayHavePanes3(text3) {
       const s3 = String(text3 || "");
       if (s3.includes("pane:") || /\bpanes?\s*=|"panes?"/.test(s3)) return true;
       return (s3.includes("class") || s3.includes("layout") || s3.includes("@meta{")) && /\b(?:columns|rows)\b/.test(s3);
@@ -19349,11 +19349,11 @@ var require_pane_spec = __commonJS({
       const m = html.match(/^<code\b[^>]*>([\s\S]*)<\/code>$/);
       return m ? m[1] : html;
     }
-    function pillText(src) {
+    function pillText2(src) {
       const m = String(src || "").trim().match(/^(`+)\s?([\s\S]*?)\s?\1$/);
       return m ? m[2] : null;
     }
-    function isPillLine(line) {
+    function isPillLine2(line) {
       const t = String(line || "").trim();
       const open = t.match(/^`+/);
       if (!open) return false;
@@ -19371,7 +19371,7 @@ var require_pane_spec = __commonJS({
       const skipBlank = () => {
         while (i3 < lines.length && !lines[i3].trim()) i3++;
       };
-      const pill = (l) => isPillLine(l) ? pillText(l) : null;
+      const pill = (l) => isPillLine2(l) ? pillText2(l) : null;
       skipBlank();
       let eyebrow = null;
       if (pill(lines[i3]) !== null && /^\s*###\s/.test(lines[i3 + 1] || "")) eyebrow = pill(lines[i3++]);
@@ -19410,7 +19410,7 @@ var require_pane_spec = __commonJS({
       const least = spec[direction];
       return least !== false && share >= least;
     }
-    function arrangePanes(specs, classes, layout) {
+    function arrangePanes2(specs, classes, layout) {
       const shares = [layout.a, layout.b];
       const misfit = (direction) => classes.map((cls, i3) => ({ cls, share: shares[i3], spec: specOf(specs, cls) })).find(({ spec, share }) => !fits(spec, direction, share));
       const other = layout.direction === "stack" ? "side" : "stack";
@@ -19662,7 +19662,7 @@ var require_pane_spec = __commonJS({
         }
         return out + text3.slice(at);
       };
-      const onlyPill = (from, to) => withoutComments(lines.slice(from, to).join("\n")).split("\n").filter((l) => l.trim()).every((l, _i, all) => all.length === 1 && isPillLine(l));
+      const onlyPill = (from, to) => withoutComments(lines.slice(from, to).join("\n")).split("\n").filter((l) => l.trim()).every((l, _i, all) => all.length === 1 && isPillLine2(l));
       const starts = [];
       let current = null;
       let titleOpen = false;
@@ -19687,22 +19687,22 @@ var require_pane_spec = __commonJS({
       }
       return starts;
     }
-    function splitPaneMarkdown2(slide, specs = null) {
+    function splitPaneMarkdown3(slide, specs = null) {
       return scanPanes(slide, specs).split;
     }
     function paneVocab(ms) {
-      const paneSpec2 = {};
+      const paneSpec4 = {};
       const paneBudget = {};
       for (const m of ms) {
         if (!m.pane) continue;
         const h3 = Object.values(m.slots || {}).some((s3) => /(?:^|[\s>+~,(])h3\b/.test(String(s3?.selector || "")));
-        paneSpec2[m.name] = { side: m.pane.side, stack: m.pane.stack, ...h3 ? { h3: true } : {}, ...m.hosts ? { host: true } : {} };
+        paneSpec4[m.name] = { side: m.pane.side, stack: m.pane.stack, ...h3 ? { h3: true } : {}, ...m.hosts ? { host: true } : {} };
         if (m.pane.budget) {
           const { axis, min, at, side, stack } = m.pane.budget;
           paneBudget[m.name] = { axis, ...min ? { min } : {}, ...at ? { at } : {}, ...side ? { side: { ...side } } : {}, ...stack ? { stack: { ...stack } } : {} };
         }
       }
-      return { paneSpec: paneSpec2, paneBudget };
+      return { paneSpec: paneSpec4, paneBudget };
     }
     function paneInsights(markdown) {
       const body = (paneHeadText(markdown)?.body ?? markdown).split(/\r?\n/);
@@ -19752,7 +19752,7 @@ var require_pane_spec = __commonJS({
       classLayout,
       classOf,
       layoutComment,
-      mayHavePanes: mayHavePanes2,
+      mayHavePanes: mayHavePanes3,
       paneHeadText,
       headedBudget,
       chromeBudget,
@@ -19760,14 +19760,14 @@ var require_pane_spec = __commonJS({
       RATIO_WORD_RE,
       SLASH_RATIO_RE,
       labelOf,
-      pillText,
-      isPillLine,
+      pillText: pillText2,
+      isPillLine: isPillLine2,
       LABEL_SEP,
       specOf,
       fits,
-      arrangePanes,
+      arrangePanes: arrangePanes2,
       paneBudgetLimit,
-      splitPaneMarkdown: splitPaneMarkdown2,
+      splitPaneMarkdown: splitPaneMarkdown3,
       scanPanes,
       paneVocab,
       paneInsights
@@ -19796,8 +19796,8 @@ var require_review_core = __commonJS({
     var { resolveProfile } = require_deck_profiles();
     var { slideClassDirectives: slideClassDirectives2 } = (init_class_directive_scan(), __toCommonJS(class_directive_scan_exports));
     var { RESERVED_MARKERS } = require_pills_inline();
-    var { splitPaneMarkdown: splitPaneMarkdown2, mayHavePanes: mayHavePanes2 } = require_pane_spec();
-    var PANE_LINT = require_pane_lint_generated();
+    var { splitPaneMarkdown: splitPaneMarkdown3, mayHavePanes: mayHavePanes3 } = require_pane_spec();
+    var PANE_LINT2 = require_pane_lint_generated();
     var LABEL_WORDS = /* @__PURE__ */ new Set([
       "overview",
       "results",
@@ -19945,7 +19945,7 @@ var require_review_core = __commonJS({
             });
           }
         }
-        const panes = mayHavePanes2(slide) ? splitPaneMarkdown2(slide, PANE_LINT.spec) : null;
+        const panes = mayHavePanes3(slide) ? splitPaneMarkdown3(slide, PANE_LINT2.spec) : null;
         const lead = panes ? slide.split("\n").slice(0, panes.panes[0].line).join("\n") : "";
         const graph = comp === "flowchart" || comp === "state-chart";
         const bullets = graph ? 0 : panes ? Math.max(topBulletCount(lead), ...panes.panes.map((p) => topBulletCount(p.markdown))) : topBulletCount(slide);
@@ -26403,12 +26403,12 @@ var require_resolve_logo = __commonJS({
       if (file.length > 1 && (file[0] === '"' || file[0] === "'") && file.endsWith(file[0])) file = file.slice(1, -1);
       return { file, words, rawWords, others: middle.map((t) => t.text), leading: lo };
     }
-    var wordsOf = (value2) => typeof value2 === "string" ? splitLogoValue(value2).words.join(" ") : value2;
+    var wordsOf2 = (value2) => typeof value2 === "string" ? splitLogoValue(value2).words.join(" ") : value2;
     var REGISTER = Object.freeze({
       ...BASE,
-      parse: (value2) => BASE.parse(wordsOf(value2)),
-      classes: (value2) => BASE.classes(wordsOf(value2)),
-      classesFromFrontMatter: (fm) => BASE.classes(wordsOf(BASE.read(fm) || ""))
+      parse: (value2) => BASE.parse(wordsOf2(value2)),
+      classes: (value2) => BASE.classes(wordsOf2(value2)),
+      classesFromFrontMatter: (fm) => BASE.classes(wordsOf2(BASE.read(fm) || ""))
     });
     function commentAt(line) {
       const s3 = String(line);
@@ -30617,19 +30617,74 @@ var init_slide_title = __esm({
   }
 });
 
-// lib/authoring/slide-titles.js
-var require_slide_titles = __commonJS({
-  "lib/authoring/slide-titles.js"(exports, module) {
-    var { splitTopLevel: splitTopLevel2 } = require_slide_split();
-    var { splitPaneMarkdown: splitPaneMarkdown2, mayHavePanes: mayHavePanes2, isPillLine, pillText } = require_pane_spec();
-    var { atxHeading: atxHeading2, blankCommentsAndFences: blankCommentsAndFences2, headingText: headingText2, clean: clean2, inLens: inLens2, mastheadOf: mastheadOf2, paneMarker: paneMarker2, paneTitle: paneTitle2, recordTitle: recordTitle2 } = (init_slide_title(), __toCommonJS(slide_title_exports));
-    var { fmChunks: fmChunks2 } = (init_slide_boundaries(), __toCommonJS(slide_boundaries_exports));
-    var RULE = "title-missing";
-    var MAX_WORDS = 8;
-    var OPENING_WORDS = 6;
-    var wordsOf = (s3) => String(s3 || "").split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w));
-    var contentLines = (text3) => blankCommentsAndFences2(text3).filter((l) => l.trim());
-    var itemText = (line) => {
+// lib/authoring/title-guess.mjs
+var title_guess_exports = {};
+__export(title_guess_exports, {
+  titleFallback: () => titleFallback,
+  titleGuess: () => titleGuess
+});
+function layoutLabel(lines, layout) {
+  if (layout === "contact") {
+    for (const l of lines) {
+      const item = itemText(l)?.trimEnd();
+      if (item?.endsWith("`name`") && item.length > 6) return clean(item.slice(0, -6));
+    }
+  }
+  if (layout === "big-number") {
+    const at = lines.findIndex((l) => itemText(l) !== null && !/^\s/.test(l));
+    if (at >= 0) {
+      const figure = clean(itemText(lines[at]));
+      const nested = lines[at + 1] && /^\s+/.test(lines[at + 1]) ? itemText(lines[at + 1]) : null;
+      const caption = nested ? clean(nested) : "";
+      if (figure && caption && wordsOf(`${figure} ${caption}`).length <= MAX_WORDS) return `${figure} \xB7 ${caption}`;
+      if (figure) return figure;
+    }
+  }
+  const quoted = lines.findIndex((l) => /^\s*>/.test(l));
+  if (quoted < 0) return null;
+  for (let n3 = quoted + 1; n3 < lines.length; n3++) {
+    if (/^\s*>/.test(lines[n3])) continue;
+    const t = lines[n3].trim();
+    const lead = t.startsWith("\u2014") || t.startsWith("\u2013") ? 1 : t.startsWith("--") ? 2 : 0;
+    if (lead && t.slice(lead).trim()) return clean(t.slice(lead));
+    if (isPillLine(lines[n3])) return clean(pillText(lines[n3]));
+  }
+  return null;
+}
+function openingWords(lines) {
+  for (const l of lines) {
+    if (isPillLine(l) || isTableRule(l)) continue;
+    const words = clean(itemText(l) ?? atxHeading(l) ?? l.replace(/^\s*(?:>\s*)+/, "")).split(/\s+/).filter(Boolean);
+    if (!wordsOf(words.join(" ")).length) continue;
+    return words.length > OPENING_WORDS ? `${words.slice(0, OPENING_WORDS).join(" ")}\u2026` : words.join(" ");
+  }
+  return null;
+}
+function titleGuess(text3, { layout = "", taken = /* @__PURE__ */ new Set(), fallback = null } = {}) {
+  const lines = contentLines(text3);
+  const first = lines[0];
+  const candidates = [
+    first && isPillLine(first) ? clean(pillText(first)) : null,
+    layoutLabel(lines, layout),
+    openingWords(lines)
+  ];
+  const good = (c) => {
+    const n3 = c ? wordsOf(c).length : 0;
+    return n3 >= 1 && n3 <= MAX_WORDS && !taken.has(c.toLowerCase());
+  };
+  return candidates.find(good) ?? fallback ?? null;
+}
+var import_pane_spec2, isPillLine, pillText, MAX_WORDS, OPENING_WORDS, wordsOf, contentLines, itemText, isTableRule, componentName, titleFallback;
+var init_title_guess = __esm({
+  "lib/authoring/title-guess.mjs"() {
+    import_pane_spec2 = __toESM(require_pane_spec(), 1);
+    init_slide_title();
+    ({ isPillLine, pillText } = import_pane_spec2.default);
+    MAX_WORDS = 8;
+    OPENING_WORDS = 6;
+    wordsOf = (s3) => String(s3 || "").split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w));
+    contentLines = (text3) => blankCommentsAndFences(text3).filter((l) => l.trim());
+    itemText = (line) => {
       const t = String(line).trimStart();
       let i3 = 0;
       if (t[0] === "-" || t[0] === "*" || t[0] === "+") i3 = 1;
@@ -30641,73 +30696,34 @@ var require_slide_titles = __commonJS({
       if (t[i3] !== " " && t[i3] !== "	") return null;
       return t.slice(i3).trim();
     };
-    function layoutLabel(lines, layout) {
-      if (layout === "contact") {
-        for (const l of lines) {
-          const item = itemText(l)?.trimEnd();
-          if (item?.endsWith("`name`") && item.length > 6) return clean2(item.slice(0, -6));
-        }
-      }
-      if (layout === "big-number") {
-        const at = lines.findIndex((l) => itemText(l) !== null && !/^\s/.test(l));
-        if (at >= 0) {
-          const figure = clean2(itemText(lines[at]));
-          const nested = lines[at + 1] && /^\s+/.test(lines[at + 1]) ? itemText(lines[at + 1]) : null;
-          const caption = nested ? clean2(nested) : "";
-          if (figure && caption && wordsOf(`${figure} ${caption}`).length <= MAX_WORDS) return `${figure} \xB7 ${caption}`;
-          if (figure) return figure;
-        }
-      }
-      const quoted = lines.findIndex((l) => /^\s*>/.test(l));
-      if (quoted < 0) return null;
-      for (let n3 = quoted + 1; n3 < lines.length; n3++) {
-        if (/^\s*>/.test(lines[n3])) continue;
-        const t = lines[n3].trim();
-        const lead = t.startsWith("\u2014") || t.startsWith("\u2013") ? 1 : t.startsWith("--") ? 2 : 0;
-        if (lead && t.slice(lead).trim()) return clean2(t.slice(lead));
-        if (isPillLine(lines[n3])) return clean2(pillText(lines[n3]));
-      }
-      return null;
-    }
-    var isTableRule = (l) => {
+    isTableRule = (l) => {
       const t = String(l).trim();
       return t.includes("-") && [...t].every((c) => c === "|" || c === ":" || c === "-" || c === " " || c === "	");
     };
-    function openingWords(lines) {
-      for (const l of lines) {
-        if (isPillLine(l) || isTableRule(l)) continue;
-        const words = clean2(itemText(l) ?? atxHeading2(l) ?? l.replace(/^\s*(?:>\s*)+/, "")).split(/\s+/).filter(Boolean);
-        if (!wordsOf(words.join(" ")).length) continue;
-        return words.length > OPENING_WORDS ? `${words.slice(0, OPENING_WORDS).join(" ")}\u2026` : words.join(" ");
-      }
-      return null;
-    }
-    function titleGuess(text3, { layout = "", taken = /* @__PURE__ */ new Set(), fallback = null } = {}) {
-      const lines = contentLines(text3);
-      const first = lines[0];
-      const candidates = [
-        first && isPillLine(first) ? clean2(pillText(first)) : null,
-        layoutLabel(lines, layout),
-        openingWords(lines)
-      ];
-      const good = (c) => {
-        const n3 = c ? wordsOf(c).length : 0;
-        return n3 >= 1 && n3 <= MAX_WORDS && !taken.has(c.toLowerCase());
-      };
-      return candidates.find(good) ?? fallback ?? null;
-    }
-    var componentName = (cls) => {
+    componentName = (cls) => {
       const w = String(cls || "").trim().replace(/-/g, " ");
       return w ? w[0].toUpperCase() + w.slice(1) : "Slide";
     };
-    var titleFallback = (cls, slide, pane = null) => `${componentName(cls)} \xB7 slide ${slide}${pane === null ? "" : `, pane ${pane + 1}`}`;
+    titleFallback = (cls, slide, pane = null) => `${componentName(cls)} \xB7 slide ${slide}${pane === null ? "" : `, pane ${pane + 1}`}`;
+  }
+});
+
+// lib/authoring/slide-titles.js
+var require_slide_titles = __commonJS({
+  "lib/authoring/slide-titles.js"(exports, module) {
+    var { splitTopLevel: splitTopLevel2 } = require_slide_split();
+    var { splitPaneMarkdown: splitPaneMarkdown3, mayHavePanes: mayHavePanes3 } = require_pane_spec();
+    var { headingText: headingText2, inLens: inLens2, mastheadOf: mastheadOf2, paneMarker: paneMarker2, paneTitle: paneTitle2, recordTitle: recordTitle2 } = (init_slide_title(), __toCommonJS(slide_title_exports));
+    var { fmChunks: fmChunks2 } = (init_slide_boundaries(), __toCommonJS(slide_boundaries_exports));
+    var RULE = "title-missing";
+    var { titleGuess: titleGuess2, titleFallback: titleFallback2 } = (init_title_guess(), __toCommonJS(title_guess_exports));
     function titleCensus(source, { specs = null, layoutOf = () => "" } = {}) {
       const text3 = String(source || "");
       const fm = fmChunks2(text3);
       const out = [];
       splitTopLevel2(text3).forEach((chunk, idx) => {
         if (idx < fm || !chunk.trim()) return;
-        const split = mayHavePanes2(chunk) ? splitPaneMarkdown2(chunk, specs) : null;
+        const split = mayHavePanes3(chunk) ? splitPaneMarkdown3(chunk, specs) : null;
         const masthead = mastheadOf2(chunk, split);
         const slide = { idx, slide: idx - fm + 1, chunk, masthead, layout: layoutOf(idx) || "", title: headingText2(masthead) || recordTitle2(masthead), panes: [] };
         if (split) {
@@ -30738,7 +30754,7 @@ var require_slide_titles = __commonJS({
         if (s3.chunk.lastIndexOf("<!--") > s3.chunk.lastIndexOf("-->")) continue;
         if (!inLens2(s3.masthead)) continue;
         if (!s3.title) {
-          const guess = titleGuess(s3.masthead, { layout: s3.layout, taken, fallback: titleFallback(s3.layout, s3.slide) });
+          const guess = titleGuess2(s3.masthead, { layout: s3.layout, taken, fallback: titleFallback2(s3.layout, s3.slide) });
           out.push({
             slide: s3.slide,
             rule: "title-missing",
@@ -30753,7 +30769,7 @@ var require_slide_titles = __commonJS({
         }
         for (const p of s3.panes) {
           if (p.title || !p.marker) continue;
-          const guess = titleGuess(p.markdown, { layout: p.cls, taken, fallback: titleFallback(p.cls, s3.slide, p.n) });
+          const guess = titleGuess2(p.markdown, { layout: p.cls, taken, fallback: titleFallback2(p.cls, s3.slide, p.n) });
           out.push({
             slide: s3.slide,
             rule: "title-missing",
@@ -30771,7 +30787,7 @@ var require_slide_titles = __commonJS({
       }
       return out;
     }
-    module.exports = { RULE, findTitleMissing, titleGuess, titleFallback, titleCensus, headingText: headingText2 };
+    module.exports = { RULE, findTitleMissing, titleGuess: titleGuess2, titleFallback: titleFallback2, titleCensus, headingText: headingText2 };
   }
 });
 
@@ -39574,7 +39590,7 @@ ${src}`;
       const merged = seen ? lines.join("\n") : `${body}${eol}size: ${name}`;
       return src.slice(0, fm.index) + open + merged + close + src.slice(fm.index + full.length);
     }
-    function sizeFor(name) {
+    function sizeFor2(name) {
       return isRegisteredSize(name) ? SIZES[name] : DEFAULT_SIZE;
     }
     function isRegisteredSize(name) {
@@ -39583,7 +39599,68 @@ ${src}`;
     function sizeBlock(prefix = " * ") {
       return Object.entries(SIZES).map(([name, { width, height }]) => `${prefix}@size ${name.padEnd(8)} ${width.padEnd(6)} ${height}`).join("\n");
     }
-    module.exports = { SIZES, DEFAULT_SIZE, DEFAULT_SIZE_NAME, sizeFor, isRegisteredSize, sizeBlock, wideFactor, canvasWideFactor, withSize };
+    module.exports = { SIZES, DEFAULT_SIZE, DEFAULT_SIZE_NAME, sizeFor: sizeFor2, isRegisteredSize, sizeBlock, wideFactor, canvasWideFactor, withSize };
+  }
+});
+
+// lib/authoring/pane-split.mjs
+var pane_split_exports = {};
+__export(pane_split_exports, {
+  deckFamily: () => deckFamily,
+  deckSizeName: () => deckSizeName,
+  isSixteenNine: () => isSixteenNine,
+  paneSplitLine: () => paneSplitLine,
+  paneStarts: () => paneStarts
+});
+function deckSizeName(source) {
+  const head = deckFrontMatter(source);
+  if (!head) return void 0;
+  const fm = source.slice(0, head.end);
+  const all = [...fm.matchAll(/^size[ \t]*:[ \t]*["']?([\w:/.-]+)/gm)];
+  return all.length ? all[all.length - 1][1] : void 0;
+}
+function isSixteenNine(source) {
+  const name = deckSizeName(source);
+  if (!name) return true;
+  const { width, height } = sizeFor(name);
+  const a = parseFloat(width) / parseFloat(height);
+  return Number.isFinite(a) && Math.abs(a - 16 / 9) < 0.02;
+}
+function deckFamily(source) {
+  const name = deckSizeName(source);
+  if (!name) return "wide";
+  const { width, height } = sizeFor(name);
+  const w = parseFloat(width);
+  const h = parseFloat(height);
+  if (!Number.isFinite(w) || !Number.isFinite(h) || h <= 0) return "wide";
+  const a = w / h;
+  if (a > 1.05) return "wide";
+  if (a > 0.9) return "square";
+  if (a > 0.5) return "tall";
+  return "strip";
+}
+function paneSplitLine(slide, source) {
+  if (!mayHavePanes2(slide)) return -1;
+  const split = splitPaneMarkdown2(slide, import_pane_lint_generated.default.spec);
+  if (!split) return -1;
+  if (deckFamily(source) !== "wide") return split.panes[1].line;
+  const arranged = arrangePanes(import_pane_lint_generated.default.spec, split.panes.map((p) => p.cls), split.layout);
+  return arranged.as === "split" ? split.panes[1].line : -1;
+}
+function paneStarts(slide) {
+  if (!mayHavePanes2(slide)) return [];
+  const split = splitPaneMarkdown2(slide, import_pane_lint_generated.default.spec);
+  return split ? split.panes.map((p) => p.line) : [];
+}
+var import_pane_spec3, import_sizes, import_pane_lint_generated, arrangePanes, mayHavePanes2, splitPaneMarkdown2, sizeFor;
+var init_pane_split = __esm({
+  "lib/authoring/pane-split.mjs"() {
+    import_pane_spec3 = __toESM(require_pane_spec(), 1);
+    import_sizes = __toESM(require_sizes(), 1);
+    init_slide_boundaries();
+    import_pane_lint_generated = __toESM(require_pane_lint_generated(), 1);
+    ({ arrangePanes, mayHavePanes: mayHavePanes2, splitPaneMarkdown: splitPaneMarkdown2 } = import_pane_spec3.default);
+    ({ sizeFor } = import_sizes.default);
   }
 });
 
@@ -41223,6 +41300,66 @@ var init_meta_migrate = __esm({
   }
 });
 
+// lib/authoring/nearest-name.js
+var require_nearest_name = __commonJS({
+  "lib/authoring/nearest-name.js"(exports, module) {
+    function editDistance(a, b, max) {
+      const m = a.length;
+      const n3 = b.length;
+      if (Math.abs(m - n3) > max) return max + 1;
+      let prev = new Array(n3 + 1);
+      let curr = new Array(n3 + 1);
+      for (let j = 0; j <= n3; j++) prev[j] = j;
+      for (let i3 = 1; i3 <= m; i3++) {
+        curr[0] = i3;
+        let rowMin = curr[0];
+        for (let j = 1; j <= n3; j++) {
+          const cost = a.charCodeAt(i3 - 1) === b.charCodeAt(j - 1) ? 0 : 1;
+          curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+          if (curr[j] < rowMin) rowMin = curr[j];
+        }
+        if (rowMin > max) return max + 1;
+        [prev, curr] = [curr, prev];
+      }
+      return prev[n3];
+    }
+    function nearestName(name, candidates) {
+      const q = name.toLowerCase();
+      const max = q.length <= 4 ? 1 : q.length <= 8 ? 2 : 3;
+      let best = null;
+      let bestD = max + 1;
+      for (const c of candidates) {
+        const d = editDistance(q, c.toLowerCase(), max);
+        if (d < bestD) {
+          bestD = d;
+          best = c;
+          if (d === 0) break;
+        }
+      }
+      return bestD <= max ? best : null;
+    }
+    module.exports = { editDistance, nearestName };
+  }
+});
+
+// lib/authoring/pill-fit.js
+var require_pill_fit = __commonJS({
+  "lib/authoring/pill-fit.js"(exports, module) {
+    var CROWDABLE_PILL_SHAPES = /* @__PURE__ */ new Set(["circle", "diamond"]);
+    var GRAPHEMES = typeof Intl !== "undefined" && Intl.Segmenter ? new Intl.Segmenter(void 0, { granularity: "grapheme" }) : null;
+    function graphemeCount(text3) {
+      return GRAPHEMES ? [...GRAPHEMES.segment(text3)].length : [...text3].length;
+    }
+    function pillFitsShape(label) {
+      return graphemeCount(label) <= 1 || /^\p{Nd}{1,2}$/u.test(label);
+    }
+    function pillIsCrowded(pill) {
+      return Boolean(pill && CROWDABLE_PILL_SHAPES.has(pill.shape) && !pillFitsShape(pill.value));
+    }
+    module.exports = { pillFitsShape, pillIsCrowded };
+  }
+});
+
 // lib/authoring/lint-core.js
 var require_lint_core = __commonJS({
   "lib/authoring/lint-core.js"(exports, module) {
@@ -41350,9 +41487,9 @@ var require_lint_core = __commonJS({
     var { isLayoutWord: isLayoutWord2, LAYOUT_NAMES: LAYOUT_NAMES2 } = (init_layout_names(), __toCommonJS(layout_names_exports));
     var { termsIssues: termsIssues2, termEntries: termEntries2 } = (init_resolve_narration(), __toCommonJS(resolve_narration_exports));
     var { replaceClosedComments } = require_closed_comments();
-    var { splitPaneMarkdown: splitPaneMarkdown2, scanPanes, parseLayout, specOf, arrangePanes, paneBudgetLimit, classLayout, mayHavePanes: mayHavePanes2, paneHeadText, paneInsights, headedBudget, chromeBudget, isPillLine, ownsHeadings, LABEL_SEP, RATIO_WORD_RE, LAYOUTS: PANE_LAYOUTS } = require_pane_spec();
-    var PANE_LINT = require_pane_lint_generated();
-    var { findTitleMissing, titleGuess, titleFallback } = require_slide_titles();
+    var { splitPaneMarkdown: splitPaneMarkdown3, scanPanes, parseLayout, specOf, arrangePanes: arrangePanes2, paneBudgetLimit, classLayout, mayHavePanes: mayHavePanes3, paneHeadText, paneInsights, headedBudget, chromeBudget, isPillLine: isPillLine2, ownsHeadings, LABEL_SEP, RATIO_WORD_RE, LAYOUTS: PANE_LAYOUTS } = require_pane_spec();
+    var PANE_LINT2 = require_pane_lint_generated();
+    var { findTitleMissing, titleGuess: titleGuess2, titleFallback: titleFallback2 } = require_slide_titles();
     var { slideShape, slotProblems, unpackContract, word: contractWord } = require_slot_contract();
     var ownersMemo = /* @__PURE__ */ new WeakMap();
     function variantOwners(table3) {
@@ -41618,36 +41755,10 @@ var require_lint_core = __commonJS({
       const to = layout && RENAMED_VARIANTS[layout]?.[t];
       return to ? { to, autofix: true, severity: "error", message: `'${layout} ${t}' is now '${layout} ${to}'; the old name does nothing.`, loses: "Until then the slide wears the layout's default look." } : void 0;
     }
-    var { sizeFor, SIZES } = require_sizes();
-    function deckSizeName(source) {
-      const head = deckFrontMatter2(source);
-      if (!head) return void 0;
-      const fm = source.slice(0, head.end);
-      const all = [...fm.matchAll(/^size[ \t]*:[ \t]*["']?([\w:/.-]+)/gm)];
-      return all.length ? all[all.length - 1][1] : void 0;
-    }
-    function isSixteenNine(source) {
-      const name = deckSizeName(source);
-      if (!name) return true;
-      const { width, height } = sizeFor(name);
-      const a = parseFloat(width) / parseFloat(height);
-      return Number.isFinite(a) && Math.abs(a - 16 / 9) < 0.02;
-    }
-    function deckFamily(source) {
-      const name = deckSizeName(source);
-      if (!name) return "wide";
-      const { width, height } = sizeFor(name);
-      const w = parseFloat(width);
-      const h = parseFloat(height);
-      if (!Number.isFinite(w) || !Number.isFinite(h) || h <= 0) return "wide";
-      const a = w / h;
-      if (a > 1.05) return "wide";
-      if (a > 0.9) return "square";
-      if (a > 0.5) return "tall";
-      return "strip";
-    }
+    var { sizeFor: sizeFor2, SIZES } = require_sizes();
+    var { deckSizeName: deckSizeName2, isSixteenNine: isSixteenNine2, deckFamily: deckFamily2, paneSplitLine: paneSplitLine2, paneStarts: paneStarts2 } = (init_pane_split(), __toCommonJS(pane_split_exports));
     function lineSlack(source) {
-      const h = parseFloat(sizeFor(deckSizeName(source)).height);
+      const h = parseFloat(sizeFor2(deckSizeName2(source)).height);
       return h > 0 ? 12 * (2160 / h - 1) : 0;
     }
     var AUTOSPLIT_DIRECTIVE = /^\s*autosplit:\s*(\S+)\s*$/im;
@@ -41658,7 +41769,7 @@ var require_lint_core = __commonJS({
       const hit = text3.slice(0, head.end).match(AUTOSPLIT_DIRECTIVE);
       if (!hit) return [];
       const off = /^(off|false|no)$/i.test(hit[1]);
-      const paginates = deckFamily(source) !== "wide";
+      const paginates = deckFamily2(source) !== "wide";
       return [{
         slide: 0,
         rule: "autosplit-retired",
@@ -43219,52 +43330,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       }
       throw new Error("lint-core: await loadFixDriver() first");
     }
-    function editDistance(a, b, max) {
-      const m = a.length, n3 = b.length;
-      if (Math.abs(m - n3) > max) return max + 1;
-      let prev = new Array(n3 + 1);
-      let curr = new Array(n3 + 1);
-      for (let j = 0; j <= n3; j++) prev[j] = j;
-      for (let i3 = 1; i3 <= m; i3++) {
-        curr[0] = i3;
-        let rowMin = curr[0];
-        for (let j = 1; j <= n3; j++) {
-          const cost = a.charCodeAt(i3 - 1) === b.charCodeAt(j - 1) ? 0 : 1;
-          curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
-          if (curr[j] < rowMin) rowMin = curr[j];
-        }
-        if (rowMin > max) return max + 1;
-        [prev, curr] = [curr, prev];
-      }
-      return prev[n3];
-    }
-    function nearestRegion(name, candidates) {
-      const q = name.toLowerCase();
-      const max = q.length <= 4 ? 1 : q.length <= 8 ? 2 : 3;
-      let best = null, bestD = max + 1;
-      for (const c of candidates) {
-        const d = editDistance(q, c.toLowerCase(), max);
-        if (d < bestD) {
-          bestD = d;
-          best = c;
-          if (d === 0) break;
-        }
-      }
-      return bestD <= max ? best : null;
-    }
-    function paneSplitLine(slide, source) {
-      if (!mayHavePanes2(slide)) return -1;
-      const split = splitPaneMarkdown2(slide, PANE_LINT.spec);
-      if (!split) return -1;
-      if (deckFamily(source) !== "wide") return split.panes[1].line;
-      const arranged = arrangePanes(PANE_LINT.spec, split.panes.map((p) => p.cls), split.layout);
-      return arranged.as === "split" ? split.panes[1].line : -1;
-    }
-    function paneStarts(slide) {
-      if (!mayHavePanes2(slide)) return [];
-      const split = splitPaneMarkdown2(slide, PANE_LINT.spec);
-      return split ? split.panes.map((p) => p.line) : [];
-    }
+    var { editDistance, nearestName: nearestRegion } = require_nearest_name();
     var layoutWords = (l) => `${l.direction === "stack" ? "rows" : "columns"}${l.a === 50 ? "" : ` ratio-${l.a}-${l.b}`}${l.rule ? "" : " no-spine"}`;
     var ratioWords = (text3) => String(text3).replace(/\b(\d+)\/(\d+)\b/g, "ratio-$1-$2");
     var CHROME_NAMES = [["eyebrow", "eyebrow"], ["subtitle", "subtitle"], ["insight", "Key Insight"], ["note", "note"]];
@@ -43272,8 +43338,8 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       const mast = lines.slice(0, split.panes[0].line);
       const title = mast.findIndex((l) => /^ {0,3}#{1,2}(?:\s|$)/.test(l));
       const chrome = {
-        eyebrow: mast.some((l, n3) => (title < 0 || n3 < title) && isPillLine(l)),
-        subtitle: title >= 0 && mast.some((l, n3) => n3 > title && isPillLine(l)),
+        eyebrow: mast.some((l, n3) => (title < 0 || n3 < title) && isPillLine2(l)),
+        subtitle: title >= 0 && mast.some((l, n3) => n3 > title && isPillLine2(l)),
         insight: false,
         note: false
       };
@@ -43298,9 +43364,9 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
     }
     function findPaneIssues(source, vocab) {
       const has3 = (o) => o && Object.keys(o).length > 0;
-      const paneSpecs = has3(vocab.paneSpec) ? vocab.paneSpec : PANE_LINT.spec;
-      const paneBudgets = has3(vocab.paneBudget) ? vocab.paneBudget : PANE_LINT.budget;
-      const wide = deckFamily(source) === "wide";
+      const paneSpecs = has3(vocab.paneSpec) ? vocab.paneSpec : PANE_LINT2.spec;
+      const paneBudgets = has3(vocab.paneBudget) ? vocab.paneBudget : PANE_LINT2.budget;
+      const wide = deckFamily2(source) === "wide";
       const findings = [];
       const slides = splitTopLevel2(source);
       const fm = fmChunks2(source);
@@ -43335,7 +43401,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
         }
       });
       slides.forEach((slide, idx) => {
-        if (runSlides.has(idx) || !mayHavePanes2(slide)) return;
+        if (runSlides.has(idx) || !mayHavePanes3(slide)) return;
         const lines = slide.split(/\r?\n/);
         const at = { slide: idx - fm + 1 };
         const scan = scanPanes(slide, paneSpecs);
@@ -43493,7 +43559,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
           });
         }
         if (!wide) return;
-        const arranged = arrangePanes(paneSpecs, split.panes.map((p) => p.cls), split.layout);
+        const arranged = arrangePanes2(paneSpecs, split.panes.map((p) => p.cls), split.layout);
         if (arranged.as !== "written") {
           const l = arranged.layout;
           findings.push({
@@ -43529,10 +43595,10 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
         }
         const chrome = paneSlideChrome(lines, split);
         split.panes.forEach((p, i3) => {
-          const paneSpec2 = specOf(paneSpecs, p.cls);
+          const paneSpec4 = specOf(paneSpecs, p.cls);
           const line = paneLine(p);
           const budget = Object.hasOwn(paneBudgets, p.cls) ? paneBudgets[p.cls] : null;
-          const base = paneBudgetLimit(budget, paneSpec2, arranged.layout, i3);
+          const base = paneBudgetLimit(budget, paneSpec4, arranged.layout, i3);
           if (!base) return;
           const head = split.layout.heads ? paneHeadText(p.markdown) : null;
           const titled = head && !p.mods?.includes("no-title");
@@ -43762,18 +43828,8 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       });
       return findings;
     }
-    var CROWDABLE_PILL_SHAPES = /* @__PURE__ */ new Set(["circle", "diamond"]);
     var INLINE_CODE_LITERAL_CLASS = "inline-code-literal";
-    var GRAPHEMES = typeof Intl !== "undefined" && Intl.Segmenter ? new Intl.Segmenter(void 0, { granularity: "grapheme" }) : null;
-    function graphemeCount(text3) {
-      return GRAPHEMES ? [...GRAPHEMES.segment(text3)].length : [...text3].length;
-    }
-    function pillFitsShape(label) {
-      return graphemeCount(label) <= 1 || /^\p{Nd}{1,2}$/u.test(label);
-    }
-    function pillIsCrowded(pill) {
-      return Boolean(pill && CROWDABLE_PILL_SHAPES.has(pill.shape) && !pillFitsShape(pill.value));
-    }
+    var { pillFitsShape, pillIsCrowded } = require_pill_fit();
     function inlineCodeSpans(line) {
       const out = [];
       let i3 = 0;
@@ -44547,7 +44603,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       return table3[n3] ? table3[n3][rung] : Math.floor(table3[6][rung] * 6 / n3);
     }
     function findTrailBudgetIssues(source) {
-      if (deckFamily(source) !== "wide") return [];
+      if (deckFamily2(source) !== "wide") return [];
       const fmBlock = source.match(/^---\r?\n([\s\S]*?)\r?\n---/);
       const deckTokens = [
         ...drawingClassesFromSource(source).split(/\s+/),
@@ -44644,7 +44700,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
         ...fmBlock ? deckClassTokensFromFrontMatter(fmBlock[1]) : []
       ].filter(Boolean);
       const venue = fmBlock ? venueClassFromFrontMatter(fmBlock[1]) : null;
-      const wide = deckFamily(source) === "wide";
+      const wide = deckFamily2(source) === "wide";
       const findings = [];
       const slides = splitTopLevel2(source);
       const directives = slideClassDirectives2(source);
@@ -44994,12 +45050,12 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       const isH2AnchoredSplit = (tokens) => tokens.includes("split-panel") && !tokens.includes("pullquote") || tokens.includes("split-compare");
       const slides = splitTopLevel2(source);
       const fm = fmChunks2(source);
-      const family = deckFamily(source);
+      const family = deckFamily2(source);
       const codeCanvas = (() => {
-        const { width, height } = sizeFor(deckSizeName(source) || "hd");
+        const { width, height } = sizeFor2(deckSizeName2(source) || "hd");
         return `${parseFloat(width)}x${parseFloat(height)}`;
       })();
-      const sixteenNine = isSixteenNine(source);
+      const sixteenNine = isSixteenNine2(source);
       const slack = lineSlack(source);
       const fmClaimBlock = String(source || "").match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/);
       const deckClaimRaw = fmClaimBlock && frontMatterName2(fmClaimBlock[1], "claim");
@@ -45015,7 +45071,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       const slideFitLevel = (tokens) => fitLevel(tokens.some((t) => isFitToken(t)) ? tokens : [deckFitToken]);
       const measuredDeck = !(fmClaimBlock && String(frontMatterName2(fmClaimBlock[1], "fit") || "").trim().toLowerCase() === "heal");
       const scaleTokensFor = (tokens) => capacityVenueTokens(tokens.some((t) => t.startsWith("venue-")) ? [...tokens, ...deckClassTokens2.filter((t) => !t.startsWith("venue-"))] : [...tokens, ...deckClassTokens2], family);
-      const wordsOf = (sc) => sc.words > sc.measuredTo ? `of ${sc.measuredTo}+ words` : `of up to ${Math.round(sc.words)} words`;
+      const wordsOf2 = (sc) => sc.words > sc.measuredTo ? `of ${sc.measuredTo}+ words` : `of up to ${Math.round(sc.words)} words`;
       const venueSeverity = (tokens) => tokens.some((t) => t.startsWith("venue-") && FONT_SCALE_KEYS[t]) ? "warning" : "info";
       const VENUE_BY_KEY = { 1: "laptop", l: "huddle", xl: "conference", "2xl": "hall" };
       const sizeWords = (tokens, key) => tokens.some((t) => t.startsWith("venue-") && FONT_SCALE_KEYS[t]) ? family === "wide" ? `At ${VENUE_BY_KEY[key]} size` : "At this deck's venue size" : `At \`scale-${key}\``;
@@ -45505,7 +45561,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
                 // bare, and q-and-a's five compact pairs fit at 1x (rendered).
                 // A count is a budget, not a measured fit, so the venue case says "may"; past the
                 // laptop-size budget too, the slide is cut off at any size.
-                message: claimsDesigned ? `'${scaled.label}' fits about ${scaled.designed} ${axisNoun(cap.axis, scaled.designed)} ${wordsOf(scaled)} even at laptop size; this slide has ${n3}, so some are cut off.` : `${sizeWords(scaleTokensFor(tokens), scaleKey)} '${scaled.label}' fits ${scaled.ceiling ? `about ${scaled.ceiling} ${noun}` : `not even one ${axisNoun(cap.axis, 1)}`} ${wordsOf(scaled)}; this slide has ${n3}, so some may be cut off.`,
+                message: claimsDesigned ? `'${scaled.label}' fits about ${scaled.designed} ${axisNoun(cap.axis, scaled.designed)} ${wordsOf2(scaled)} even at laptop size; this slide has ${n3}, so some are cut off.` : `${sizeWords(scaleTokensFor(tokens), scaleKey)} '${scaled.label}' fits ${scaled.ceiling ? `about ${scaled.ceiling} ${noun}` : `not even one ${axisNoun(cap.axis, 1)}`} ${wordsOf2(scaled)}; this slide has ${n3}, so some may be cut off.`,
                 fix: claimsDesigned ? `Split the slide, or cut to ${scaled.ceiling} ${noun}.${hallHint(scaleTokensFor(tokens))}` : `${scaled.ceiling ? `Cut to ${scaled.ceiling} ${noun}` : "Shorten each one"}, split the slide, or ${smallerSize(scaleTokensFor(tokens), scaleKey, (r) => n3 <= scaled.at(FONT_SCALE_ORDER.indexOf(r)))}.${hallHint(scaleTokensFor(tokens))}`
               });
             }
@@ -45547,7 +45603,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
                   severity: "warning",
                   classToken: t,
                   line: m[0],
-                  message: `'${d.label}' fits about ${d.designed} ${noun} ${wordsOf(d)} at laptop size; this slide has ${n3}, so some are cut off.`,
+                  message: `'${d.label}' fits about ${d.designed} ${noun} ${wordsOf2(d)} at laptop size; this slide has ${n3}, so some are cut off.`,
                   fix: `Split the slide, or keep ${Math.max(1, d.designed)} ${noun} or fewer.`
                 });
               }
@@ -45760,7 +45816,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
           const comp = contractComp;
           const entry = SLOT_CONTRACT2[comp];
           const push = (f) => findings.push({ slide: idx - fm + 1, line: m[0], ...f });
-          for (const p of slotProblems(comp, entry, tokens, slideShape(slide, boundaryParser2), paneStarts(slide).length > 0)) {
+          for (const p of slotProblems(comp, entry, tokens, slideShape(slide, boundaryParser2), paneStarts2(slide).length > 0)) {
             if (isH2AnchoredSplit(tokens) && p.slot === "heading") continue;
             if (p.kind === "missing" && comp === "split-panel" && p.slot === "quote") continue;
             push({ rule: "slot-contract", severity: "error", classToken: comp, message: p.message, fix: p.fix });
@@ -46012,7 +46068,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       findings.push(...findLegacyTermKeys(source));
       findings.push(...findIgnoredTerms(source));
       findings.push(...findEmptySections(source));
-      findings.push(...findTitleMissing(source, { specs: PANE_LINT.spec, layoutOf: (idx) => (slideClassDirectives2(source)[idx]?.payload || "").split(/\s+/)[0] }));
+      findings.push(...findTitleMissing(source, { specs: PANE_LINT2.spec, layoutOf: (idx) => (slideClassDirectives2(source)[idx]?.payload || "").split(/\s+/)[0] }));
       findings.push(...findRetiredFormKey(source));
       findings.push(...findRetiredFormTokens(source));
       findings.push(...findStrayOverflowMarker(source));
@@ -46274,7 +46330,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
           });
         }
       };
-      const split = mayHavePanes2(slide) ? splitPaneMarkdown2(slide, PANE_LINT.spec) : null;
+      const split = mayHavePanes3(slide) ? splitPaneMarkdown3(slide, PANE_LINT2.spec) : null;
       if (split) for (const pane of split.panes) check(pane.markdown, [pane.cls, ...pane.mods || []]);
       else check(slide, tokens);
       return out;
@@ -47201,7 +47257,7 @@ ${item[1]}  > ${prose}` });
         const tree = hubSpoke.markdownTree(blankCommentSpans(stripFencedCode(slide)));
         const model = hubSpoke.buildModel(tree, tokens);
         if (!model) return;
-        const family = deckFamily(source);
+        const family = deckFamily2(source);
         const stage = family === "wide" ? "landscape" : family === "square" ? "square" : "portrait";
         for (const f of hubSpoke.lintModel(model, { hand, stage })) {
           findings.push({
@@ -48753,7 +48809,7 @@ ${item[1]}  > ${prose}` });
       return out;
     }
     function findHandheldChromeHidden(source) {
-      const fm = deckFamily(source) !== "wide" && frontMatterMatch2(source);
+      const fm = deckFamily2(source) !== "wide" && frontMatterMatch2(source);
       if (!fm) return [];
       const venue = String(topLevelFrontMatterValue(fm[1], "venue") || "").trim().toLowerCase();
       if (venue && venue !== "phone" && venue !== "tablet") return [];
@@ -50072,8 +50128,8 @@ ${strip(lines[c])}`;
       __stripAgendaHtmlBlocksForTest: stripAgendaHtmlBlocks,
       renderedInlineSpans,
       MODIFIER_PREFIXES,
-      paneSplitLine,
-      paneStarts,
+      paneSplitLine: paneSplitLine2,
+      paneStarts: paneStarts2,
       FOCUS_AXES,
       FOCUS_STYLES,
       CARD_STYLE_LAYOUTS,
@@ -50145,11 +50201,11 @@ ${strip(lines[c])}`;
       findUnsupportedPaginateValues,
       findEmptySections,
       findTitleMissing,
-      titleGuess,
-      titleFallback,
+      titleGuess: titleGuess2,
+      titleFallback: titleFallback2,
       /** The pane catalog the lint reads, for the writer a confirmed title goes through (docs/src/components/studio/slide-title-edit.mjs,
        *  which the Studio loads on Done rather than carrying it in the lint core). */
-      PANE_SPEC: PANE_LINT.spec,
+      PANE_SPEC: PANE_LINT2.spec,
       findMetaCommentIssues,
       findLensTagContradictions,
       findUnknownFinish,
