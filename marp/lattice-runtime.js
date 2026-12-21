@@ -6718,21 +6718,23 @@
   function flatCopy(s3) {
     const text2 = String(s3);
     memoStats.copiedChars += text2.length;
-    return JSON.parse(JSON.stringify(text2));
+    return ` ${text2}`.slice(1);
   }
   function memoGet(map, key, maxChars = Number.POSITIVE_INFINITY) {
     if (key.length > maxChars) return void 0;
     const hit = map.get(key);
     if (hit === void 0) return void 0;
     map.delete(key);
-    map.set(key, hit);
-    return hit;
+    map.set(hit.k, hit);
+    return hit.v;
   }
   function memoSet(map, key, value2, maxChars) {
     if (String(key).length > maxChars) return;
     const k = flatCopy(key);
-    let size = (held.get(map) ?? 0) + k.length;
-    map.set(k, value2);
+    const was = map.get(k);
+    let size = (held.get(map) ?? 0) + (was ? 0 : k.length);
+    map.delete(k);
+    map.set(k, { k, v: value2 });
     for (const old of map.keys()) {
       if (size <= maxChars || old === k) break;
       size -= old.length;
@@ -7009,6 +7011,7 @@
       init_meta_keys();
       init_meta_memo();
       init_meta_internal();
+      init_meta_memo();
       camel = (s3) => String(s3).replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase());
       RETIRED_NOTE_FIELDS = Object.freeze({ note: "note", say: "say", describe: "alt", reader: "handout" });
       CLASS_FIELDS = Object.freeze(["layout", "variant", "universal", "modifiers"]);
