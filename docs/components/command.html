@@ -22,6 +22,7 @@
 <div class="table" tabindex="0" role="region" aria-label="Keys table"><table><thead><tr><th scope="col">Keys</th><th scope="col">Action</th></tr></thead><tbody><tr><td><code>Arrow Up / Arrow Down</code></td><td>move the highlight</td></tr><tr><td><code>Enter</code></td><td>runs the highlighted item</td></tr><tr><td><code>Escape</code></td><td>closes CommandDialog</td></tr></tbody></table></div>
 <ul class="plain"><li>Typing filters the list; the highlight follows the first match.</li><li>The search input draws no focus ring of its own; tokens.css rings its wrapper with an accent rule when the field has focus.</li></ul>
 <h2>States</h2><ul class="plain"><li>empty</li><li>filtered</li><li>item highlighted</li><li>item disabled</li></ul>
+<h2>Motion</h2><p>CommandDialog appears and leaves at once, with no fade or zoom: a palette opened from the keyboard many times a day should not make you wait (it passes <code>still</code> to DialogContent).</p>
 <h2>What it needs</h2>
 <dl class="facts">
 <dt>File</dt><dd><a href="https://github.com/Laticent/kits/blob/main/ui/components/ui/command.tsx"><code>components/ui/command.tsx</code></a></dd>

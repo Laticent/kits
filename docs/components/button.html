@@ -22,7 +22,7 @@
 <div class="table" tabindex="0" role="region" aria-label="Keys table"><table><thead><tr><th scope="col">Keys</th><th scope="col">Action</th></tr></thead><tbody><tr><td><code>Enter / Space</code></td><td>press it</td></tr><tr><td><code>Tab</code></td><td>moves focus to it</td></tr></tbody></table></div>
 <ul class="plain"><li>The focus ring is the control layer halo: --ctl-ring-width of --ctl-ring.</li><li>Disabled uses the native attribute, so it is skipped by Tab and announced as dimmed.</li></ul>
 <h2>States</h2><ul class="plain"><li>default</li><li>hover</li><li>focus-visible</li><li>disabled</li><li>aria-invalid</li></ul>
-<h2>Motion</h2><p>Colors and shadow transition on hover (transition-all).</p>
+<h2>Motion</h2><p>Color, border, ring and opacity fade on hover and focus over 150 ms on --ease-out. Add the <code>lx-press</code> class to a button pressed now and then (not one used all day) and it shrinks to 0.97 while held, over --dur-press; never when disabled, and not under reduced motion.</p>
 <h2>What it needs</h2>
 <dl class="facts">
 <dt>File</dt><dd><a href="https://github.com/Laticent/kits/blob/main/ui/components/ui/button.tsx"><code>components/ui/button.tsx</code></a></dd>

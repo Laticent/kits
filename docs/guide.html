@@ -338,6 +338,22 @@ body <code>px-4 flex-1 min-h-0 overflow-y-auto</code> so it scrolls between them
 <li><strong>Make a <code>CardTitle</code> a heading with <code>role=&quot;heading&quot;</code> and <code>aria-level</code>.</strong> That keeps its look; a
 nested <code>&lt;h2&gt;</code> takes your page's heading styles instead.</li>
 </ul>
+<h2>Move it</h2>
+<ul>
+<li><strong>The parts already move.</strong> Each manifest's <code>motion</code> says how (dialogs fade and zoom, sheets slide,
+menus grow from their trigger), all on the kit's motion tokens. Do not add your own animation classes to them.</li>
+<li><strong>Your own motion uses the tokens.</strong> <code>tokens.css</code> defines <code>--ease-out</code>, <code>--ease-in-out</code>, <code>--ease-drawer</code>
+and the <code>--dur-*</code> times. A <code>transition-*</code> class that names no curve gets <code>--ease-out</code>; add <code>ease-in-out</code>
+when something already on screen moves, such as a chevron turning. The design kit's <code>web-motion</code> skill
+has the full rules.</li>
+<li><strong>Press feedback is one class.</strong> Add <code>lx-press</code> to a control pressed now and then (a Compose button, not
+every list row): it shrinks to 0.97 while held and keeps its color fade.</li>
+<li><strong>A palette appears at once.</strong> <code>CommandDialog</code> does not fade or zoom. For your own surface opened from the
+keyboard many times a day, pass <code>still</code> to <code>DialogContent</code>.</li>
+<li><strong>Keep a closing view in the page until its exit ends.</strong> <code>{open &amp;&amp; &lt;View /&gt;}</code> removes it at once, so
+its exit never plays. The kit's parts handle this themselves; a view of your own stays mounted, marked as
+leaving, until its <code>animationend</code> or <code>transitionend</code>.</li>
+</ul>
 <h2>Keep the keyboard working</h2>
 <p>Each manifest's <code>a11y.keyboard</code> lists the keys that component answers. In short:</p>
 <ul>
