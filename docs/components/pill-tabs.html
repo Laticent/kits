@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pill-tabs · Lattice ui kit</title>
+<meta name="description" content="The Lattice ui kit: React components for application UI, themed from your palette.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Lattice ui kit</a><nav aria-label="Site"><a href="../guide.html">Guide</a><a href="../index.html#parts" aria-current="page">Components</a><a href="../license.html">License</a><a href="https://github.com/Laticent/kits/tree/main/ui">Source</a></nav></div></header>
+<main id="main" class="doc">
+<span class="kind">component</span>
+<h1><code>pill-tabs</code></h1>
+<p class="lede">A row of pill buttons that switch between views, with roving arrow keys and an overflow menu when the row runs out of room.</p>
+<h2>When to use it</h2><ul class="plain"><li><strong>Switching views in a panel.</strong> Two to eight sibling views where the caller renders the chosen one.</li><li><strong>A narrow row.</strong> Pass overflow to fold the extra pills into a ⋯ menu instead of wrapping.</li></ul>
+<h2>What not to do</h2><ul class="plain"><li><strong>Tabs with panels to link.</strong> PillTabs has no tabpanel wiring by design. Use Tabs when each tab owns a panel.</li></ul>
+<h2>Props</h2><div class="table" tabindex="0" role="region" aria-label="Name table"><table><thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>tabs</code></td><td><code>PillTab[] ({ value, label, icon? })</code></td><td></td><td>The pills.</td></tr><tr><td><code>value / onValueChange</code></td><td><code>string / (value: string) =&gt; void</code></td><td></td><td>The chosen pill. Controlled.</td></tr><tr><td><code>ariaLabel</code></td><td><code>string</code></td><td></td><td>Names the tablist.</td></tr><tr><td><code>dense</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Tighter pills.</td></tr><tr><td><code>iconOnly</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Pills show only their icons; the label becomes the name.</td></tr><tr><td><code>renderHint</code></td><td><code>(label, tab) =&gt; ReactNode</code></td><td></td><td>Wraps each icon-only pill, e.g. in Tip, so its label shows as a hint.</td></tr><tr><td><code>overflow</code></td><td><code>{ hideFirst: string[]; moreLabel?: string }</code></td><td></td><td>Which pills fold first into the overflow menu: a &quot;More&quot; pill (moreLabel), or an ellipsis when iconOnly.</td></tr></tbody></table></div>
+<h2>Keyboard and screen readers</h2>
+<dl class="facts"><dt>Role</dt><dd><code>tablist with tab buttons</code></dd></dl>
+<div class="table" tabindex="0" role="region" aria-label="Keys table"><table><thead><tr><th scope="col">Keys</th><th scope="col">Action</th></tr></thead><tbody><tr><td><code>Arrow Left / Arrow Up</code></td><td>move to and choose the previous pill, wrapping</td></tr><tr><td><code>Arrow Right / Arrow Down</code></td><td>move to and choose the next pill, wrapping</td></tr><tr><td><code>Home / End</code></td><td>jump to the first or last pill</td></tr><tr><td><code>Tab</code></td><td>enters on the chosen pill (roving tabindex)</td></tr></tbody></table></div>
+<ul class="plain"><li>There is no aria-controls: the caller renders the view.</li><li>It has no focus ring of its own; tokens.css draws the control layer's focus-visible outline on it inside .lx-ui.</li></ul>
+<h2>States</h2><ul class="plain"><li>chosen</li><li>not chosen</li><li>hover</li><li>focus-visible</li><li>folded into the overflow menu</li></ul>
+<h2>What it needs</h2>
+<dl class="facts">
+<dt>File</dt><dd><a href="https://github.com/Laticent/kits/blob/main/ui/components/ui/pill-tabs.tsx"><code>components/ui/pill-tabs.tsx</code></a></dd>
+<dt>Exports</dt><dd><code>PillTab</code>, <code>PillTabs</code>, <code>foldPills</code></dd>
+<dt>npm packages</dt><dd><code>lucide-react</code>, <code>react</code></dd>
+<dt>Kit files</dt><dd><a href="./dropdown-menu.html"><code>dropdown-menu</code></a>, <a href="./use-isomorphic-layout-effect.html"><code>use-isomorphic-layout-effect</code></a></dd>
+<dt>CSS variables</dt><dd><code>--accent</code>, <code>--border</code></dd>
+<dt>Theme colors</dt><dd><code>background</code>, <code>border</code>, <code>muted-foreground</code>, <code>primary</code>, <code>primary-foreground</code></dd>
+</dl>
+<h2>Related</h2><ul class="plain"><li><a href="./tabs.html"><code>tabs</code></a>: when each tab owns a panel</li><li><a href="./toggle-group.html"><code>toggle-group</code></a>: for options rather than views</li></ul>
+</main>
+<footer class="site"><div>Apache-2.0. Published from <a href="https://github.com/Laticent/lattice">Laticent/lattice</a>.</div></footer>
+</body>
+</html>

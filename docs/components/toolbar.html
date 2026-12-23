@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>toolbar · Lattice ui kit</title>
+<meta name="description" content="The Lattice ui kit: React components for application UI, themed from your palette.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Lattice ui kit</a><nav aria-label="Site"><a href="../guide.html">Guide</a><a href="../index.html#parts" aria-current="page">Components</a><a href="../license.html">License</a><a href="https://github.com/Laticent/kits/tree/main/ui">Source</a></nav></div></header>
+<main id="main" class="doc">
+<span class="kind">component</span>
+<h1><code>toolbar</code></h1>
+<p class="lede">A row of controls with a rule under it, spaced and padded from the control layer.</p>
+<h2>When to use it</h2><ul class="plain"><li><strong>A bar of ghost buttons.</strong> The actions above an editor or a list.</li></ul>
+<h2>What not to do</h2><ul class="plain"><li><strong>Expecting arrow-key roving.</strong> It names no role and moves no focus. A caller that implements roving focus passes role=&quot;toolbar&quot; itself.</li></ul>
+<h2>Props</h2><div class="table" tabindex="0" role="region" aria-label="Name table"><table><thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>className</code></td><td><code>string</code></td><td></td><td>Passed through; toolbarClass exports the classes for a custom element.</td></tr><tr><td><code>ToolbarSpacer</code></td><td><code>component</code></td><td></td><td>Put it between two groups: it takes the leftover space, so the groups after it sit at the bar's end. aria-hidden.</td></tr></tbody></table></div>
+<h2>Keyboard and screen readers</h2>
+<dl class="facts"><dt>Role</dt><dd><code>none by default</code></dd></dl>
+<div class="table" tabindex="0" role="region" aria-label="Keys table"><table><thead><tr><th scope="col">Keys</th><th scope="col">Action</th></tr></thead><tbody><tr><td><code>Tab</code></td><td>moves through its controls</td></tr></tbody></table></div>
+<ul class="plain"><li>Pass role=&quot;toolbar&quot; only with arrow-key roving focus.</li><li>A vertical separator between groups needs a height (h-5): the row is items-center, so it does not stretch.</li></ul>
+<h2>States</h2><ul class="plain"><li>default</li></ul>
+<h2>What it needs</h2>
+<dl class="facts">
+<dt>File</dt><dd><a href="https://github.com/Laticent/kits/blob/main/ui/components/ui/toolbar.tsx"><code>components/ui/toolbar.tsx</code></a></dd>
+<dt>Exports</dt><dd><code>Toolbar</code>, <code>ToolbarSpacer</code>, <code>toolbarClass</code></dd>
+<dt>npm packages</dt><dd><code>react</code></dd>
+<dt>Kit files</dt><dd>none</dd>
+<dt>CSS variables</dt><dd><code>--ctl-bar-gap</code>, <code>--ctl-bar-pad-x</code>, <code>--ctl-bar-pad-y</code></dd>
+<dt>Theme colors</dt><dd><code>border</code>, <code>foreground</code></dd>
+</dl>
+<h2>Related</h2><ul class="plain"><li><a href="./button.html"><code>button</code></a>: its usual content, as ghost</li><li><a href="./separator.html"><code>separator</code></a>: to group its buttons</li></ul>
+</main>
+<footer class="site"><div>Apache-2.0. Published from <a href="https://github.com/Laticent/lattice">Laticent/lattice</a>.</div></footer>
+</body>
+</html>

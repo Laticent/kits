@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>app-menu · Lattice ui kit</title>
+<meta name="description" content="The Lattice ui kit: React components for application UI, themed from your palette.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Lattice ui kit</a><nav aria-label="Site"><a href="../guide.html">Guide</a><a href="../index.html#parts" aria-current="page">Components</a><a href="../license.html">License</a><a href="https://github.com/Laticent/kits/tree/main/ui">Source</a></nav></div></header>
+<main id="main" class="doc">
+<span class="kind">component</span>
+<h1><code>app-menu</code></h1>
+<p class="lede">An app's main menu from one definition: a dropdown from 768px up, a bottom drawer on a phone, with rows that drill in to a level with Back.</p>
+<h2>When to use it</h2><ul class="plain"><li><strong>The app's main menu behind a menu button.</strong> Everyday rows first, then labeled groups (Help), Settings last. Pass phone={usePhone()}. A row with rows drills in, the same at every width. Give the icon-only trigger aria-label=&quot;Menu&quot;.</li></ul>
+<h2>What not to do</h2><ul class="plain"><li><strong>Side submenus.</strong> They fail on a phone and on touch; drill in with rows instead.</li><li><strong>Two menus for two widths.</strong> One definition keeps the rows and their order the same everywhere.</li></ul>
+<h2>Props</h2><div class="table" tabindex="0" role="region" aria-label="Name table"><table><thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>trigger</code></td><td><code>ReactElement</code></td><td></td><td>The menu button (an icon button with aria-label=&quot;Menu&quot;).</td></tr><tr><td><code>groups</code></td><td><code>AppMenuGroup[]</code></td><td></td><td>{ label?, rows }; a row is { id, label, icon?, shortcut?, description?, onSelect?, rows? }.</td></tr><tr><td><code>phone</code></td><td><code>boolean</code></td><td></td><td>Pass usePhone(): a bottom drawer below 768px.</td></tr><tr><td><code>label</code></td><td><code>string</code></td><td><code>&quot;Menu&quot;</code></td><td>The drawer's title and the Back row's text.</td></tr><tr><td><code>open / onOpenChange</code></td><td><code>boolean</code></td><td></td><td>Optional control; a closed menu always reopens at its top level.</td></tr><tr><td><code>align</code></td><td><code>&quot;start&quot; | &quot;center&quot; | &quot;end&quot;</code></td><td><code>&quot;end&quot;</code></td><td>Which edge of the trigger the dropdown lines up with: &quot;start&quot; for a menu button on the left.</td></tr></tbody></table></div>
+<h2>Keyboard and screen readers</h2>
+<dl class="facts"><dt>Role</dt><dd><code>menu</code></dd></dl>
+<div class="table" tabindex="0" role="region" aria-label="Keys table"><table><thead><tr><th scope="col">Keys</th><th scope="col">Action</th></tr></thead><tbody><tr><td><code>Arrow keys</code></td><td>move through the rows (dropdown)</td></tr><tr><td><code>Enter / Space</code></td><td>runs a row, or drills in</td></tr><tr><td><code>Escape</code></td><td>steps out of a level, then closes</td></tr></tbody></table></div>
+<ul class="plain"><li>A drill or Back hands focus to the new level's first row.</li><li>A drilling row carries aria-haspopup=&quot;menu&quot;.</li></ul>
+<h2>States</h2><ul class="plain"><li>closed</li><li>open (top level)</li><li>open (drilled in)</li></ul>
+<h2>Motion</h2><p>A dropdown from 768px up and a bottom sheet on a phone, each with its own motion; a drill swaps the rows in place.</p>
+<h2>What it needs</h2>
+<dl class="facts">
+<dt>File</dt><dd><a href="https://github.com/Laticent/kits/blob/main/ui/components/ui/app-menu.tsx"><code>components/ui/app-menu.tsx</code></a></dd>
+<dt>Exports</dt><dd><code>AppMenu</code>, <code>AppMenuGroup</code>, <code>AppMenuRow</code></dd>
+<dt>npm packages</dt><dd><code>lucide-react</code>, <code>react</code></dd>
+<dt>Kit files</dt><dd><a href="./dropdown-menu.html"><code>dropdown-menu</code></a>, <a href="./sheet.html"><code>sheet</code></a></dd>
+<dt>CSS variables</dt><dd>none</dd>
+<dt>Theme colors</dt><dd><code>accent</code>, <code>border</code>, <code>heading</code>, <code>muted-foreground</code>, <code>primary</code>, <code>ring</code></dd>
+</dl>
+<h2>Related</h2><ul class="plain"><li><a href="./dropdown-menu.html"><code>dropdown-menu</code></a>: its renderer from 768px up</li><li><a href="./sheet.html"><code>sheet</code></a>: its renderer on a phone</li><li><a href="./use-phone.html"><code>use-phone</code></a>: picks the renderer</li><li><a href="./use-shortcut.html"><code>use-shortcut</code></a>: for the shortcuts its rows show</li></ul>
+</main>
+<footer class="site"><div>Apache-2.0. Published from <a href="https://github.com/Laticent/lattice">Laticent/lattice</a>.</div></footer>
+</body>
+</html>

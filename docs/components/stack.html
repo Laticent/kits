@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>stack · Lattice ui kit</title>
+<meta name="description" content="The Lattice ui kit: React components for application UI, themed from your palette.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Lattice ui kit</a><nav aria-label="Site"><a href="../guide.html">Guide</a><a href="../index.html#parts" aria-current="page">Components</a><a href="../license.html">License</a><a href="https://github.com/Laticent/kits/tree/main/ui">Source</a></nav></div></header>
+<main id="main" class="doc">
+<span class="kind">component</span>
+<h1><code>stack</code></h1>
+<p class="lede">A flex column or row spaced by gap: the one way to space a run of things without margins.</p>
+<h2>When to use it</h2><ul class="plain"><li><strong>A column of fields or blocks.</strong> A form, a list of settings rows, a card body.</li><li><strong>A row.</strong> A label beside its control, a row of buttons, an icon beside its text: direction=&quot;row&quot;, which centers the children across.</li><li><strong>A row of chips that wraps.</strong> direction=&quot;row&quot; with wrap, so the chips fall onto a second line on a phone.</li></ul>
+<h2>What not to do</h2><ul class="plain"><li><strong>Margins on children.</strong> Spacing by margin collapses unpredictably and loses to page resets; use the Stack's gap.</li><li><strong>Equal columns.</strong> Cards or tiles in columns are a grid, not a wrapping row: use Grid.</li><li><strong>A page's content column.</strong> The centered, capped column with a side gutter is Container.</li></ul>
+<h2>Props</h2><div class="table" tabindex="0" role="region" aria-label="Name table"><table><thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>gap</code></td><td><code>StackGap: &quot;0&quot; | &quot;0.5&quot; | &quot;1&quot; | &quot;1.5&quot; | &quot;2&quot; | &quot;2.5&quot; | &quot;3&quot; | &quot;4&quot; | &quot;6&quot; | &quot;8&quot;</code></td><td><code>2</code></td><td>The Tailwind gap step (2 is 0.5rem, 2.5 is 0.625rem). StackGap is exported for typing; Grid takes the same steps.</td></tr><tr><td><code>direction</code></td><td><code>StackDirection: &quot;column&quot; | &quot;row&quot;</code></td><td><code>column</code></td><td>column stacks top to bottom; row runs side by side.</td></tr><tr><td><code>align</code></td><td><code>StackAlign: &quot;start&quot; | &quot;center&quot; | &quot;end&quot; | &quot;stretch&quot; | &quot;baseline&quot;</code></td><td><code>stretch in a column, center in a row</code></td><td>Cross-axis alignment (align-items). baseline lines up text of different sizes in a row.</td></tr><tr><td><code>justify</code></td><td><code>StackJustify: &quot;start&quot; | &quot;center&quot; | &quot;end&quot; | &quot;between&quot;</code></td><td><code>start</code></td><td>Main-axis distribution. between pushes the first and last child to the two ends, as a settings row does.</td></tr><tr><td><code>wrap</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Let the children wrap onto more lines.</td></tr><tr><td><code>as</code></td><td><code>&quot;div&quot; | &quot;section&quot; | &quot;ul&quot; | &quot;ol&quot; | &quot;fieldset&quot; | &quot;nav&quot; | &quot;header&quot; | &quot;footer&quot;</code></td><td><code>div</code></td><td>The element it renders.</td></tr></tbody></table></div>
+<h2>Keyboard and screen readers</h2>
+<dl class="facts"><dt>Role</dt><dd><code>none, or the element passed with as</code></dd></dl>
+<h2>States</h2><ul class="plain"><li>default</li></ul>
+<h2>What it needs</h2>
+<dl class="facts">
+<dt>File</dt><dd><a href="https://github.com/Laticent/kits/blob/main/ui/components/ui/stack.tsx"><code>components/ui/stack.tsx</code></a></dd>
+<dt>Exports</dt><dd><code>Stack</code>, <code>StackAlign</code>, <code>StackDirection</code>, <code>StackGap</code>, <code>StackJustify</code>, <code>StackProps</code>, <code>gapClass</code></dd>
+<dt>npm packages</dt><dd><code>react</code></dd>
+<dt>Kit files</dt><dd>none</dd>
+<dt>CSS variables</dt><dd>none</dd>
+<dt>Theme colors</dt><dd>none</dd>
+</dl>
+<h2>Related</h2><ul class="plain"><li><a href="./card.html"><code>card</code></a>: which a Stack often fills</li><li><a href="./grid.html"><code>grid</code></a>: for equal columns; it shares the gap scale</li><li><a href="./container.html"><code>container</code></a>: for the page's centered content column</li></ul>
+</main>
+<footer class="site"><div>Apache-2.0. Published from <a href="https://github.com/Laticent/lattice">Laticent/lattice</a>.</div></footer>
+</body>
+</html>

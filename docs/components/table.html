@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>table · Lattice ui kit</title>
+<meta name="description" content="The Lattice ui kit: React components for application UI, themed from your palette.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Lattice ui kit</a><nav aria-label="Site"><a href="../guide.html">Guide</a><a href="../index.html#parts" aria-current="page">Components</a><a href="../license.html">License</a><a href="https://github.com/Laticent/kits/tree/main/ui">Source</a></nav></div></header>
+<main id="main" class="doc">
+<span class="kind">component</span>
+<h1><code>table</code></h1>
+<p class="lede">A data table with a header, rows divided by rules, a footer and a caption, in a container that scrolls sideways when it is too wide.</p>
+<h2>When to use it</h2><ul class="plain"><li><strong>Rows that share columns.</strong> Comparing items across the same few attributes.</li></ul>
+<h2>What not to do</h2><ul class="plain"><li><strong>Layout.</strong> Use grid or flex for layout; a table is for data.</li></ul>
+<h2>Props</h2><div class="table" tabindex="0" role="region" aria-label="Name table"><table><thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>className (each part)</code></td><td><code>string</code></td><td></td><td>Every part passes className through.</td></tr></tbody></table></div>
+<h2>Keyboard and screen readers</h2>
+<dl class="facts"><dt>Role</dt><dd><code>table (native &lt;table&gt; with &lt;th&gt; headers)</code></dd></dl>
+<ul class="plain"><li>Use TableHead for column headers so each cell is announced with its column.</li></ul>
+<h2>States</h2><ul class="plain"><li>default</li><li>row hover</li><li>row selected (data-state=&quot;selected&quot;)</li></ul>
+<h2>What it needs</h2>
+<dl class="facts">
+<dt>File</dt><dd><a href="https://github.com/Laticent/kits/blob/main/ui/components/ui/table.tsx"><code>components/ui/table.tsx</code></a></dd>
+<dt>Exports</dt><dd><code>Table</code>, <code>TableBody</code>, <code>TableCaption</code>, <code>TableCell</code>, <code>TableFooter</code>, <code>TableHead</code>, <code>TableHeader</code>, <code>TableRow</code></dd>
+<dt>npm packages</dt><dd><code>react</code></dd>
+<dt>Kit files</dt><dd>none</dd>
+<dt>CSS variables</dt><dd>none</dd>
+<dt>Theme colors</dt><dd><code>foreground</code>, <code>muted</code>, <code>muted-foreground</code></dd>
+</dl>
+<h2>Related</h2><ul class="plain"><li><a href="./card.html"><code>card</code></a>: for items that do not share columns</li></ul>
+</main>
+<footer class="site"><div>Apache-2.0. Published from <a href="https://github.com/Laticent/lattice">Laticent/lattice</a>.</div></footer>
+</body>
+</html>

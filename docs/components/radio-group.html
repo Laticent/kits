@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>radio-group · Lattice ui kit</title>
+<meta name="description" content="The Lattice ui kit: React components for application UI, themed from your palette.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Lattice ui kit</a><nav aria-label="Site"><a href="../guide.html">Guide</a><a href="../index.html#parts" aria-current="page">Components</a><a href="../license.html">License</a><a href="https://github.com/Laticent/kits/tree/main/ui">Source</a></nav></div></header>
+<main id="main" class="doc">
+<span class="kind">component</span>
+<h1><code>radio-group</code></h1>
+<p class="lede">One choice from a few options, as chips, as classic radio circles, or unstyled for the caller to draw.</p>
+<h2>When to use it</h2><ul class="plain"><li><strong>A few exclusive options, all visible.</strong> Two to five choices the reader should compare at a glance.</li><li><strong>Choose the look by variant.</strong> chip for compact rounded options, radio for the classic circle with a label beside it, plain to style your own rows.</li></ul>
+<h2>What not to do</h2><ul class="plain"><li><strong>Many options.</strong> Past about six, use Select.</li><li><strong>An action.</strong> Options choose a value; use Button for an action.</li></ul>
+<h2>Props</h2><div class="table" tabindex="0" role="region" aria-label="Name table"><table><thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>variant (RadioGroupItem)</code></td><td><code>&quot;plain&quot; | &quot;chip&quot; | &quot;radio&quot;</code></td><td><code>plain</code></td><td>Set on each item; the group takes none. plain draws only focus and disabled; chip and radio are full looks.</td></tr><tr><td><code>value / onValueChange (RadioGroup)</code></td><td><code>string / (value: string) =&gt; void</code></td><td></td><td>The chosen value.</td></tr><tr><td><code>aria-label (RadioGroup)</code></td><td><code>string</code></td><td></td><td>Names the group, or use aria-labelledby on a visible heading.</td></tr><tr><td><code>className (RadioGroup)</code></td><td><code>string</code></td><td></td><td>It is a flex row: add flex-wrap gap-1.5 for chips, gap-4 for radios, or flex-col.</td></tr></tbody></table></div>
+<h2>Keyboard and screen readers</h2>
+<dl class="facts"><dt>Role</dt><dd><code>radiogroup with radio items</code></dd></dl>
+<div class="table" tabindex="0" role="region" aria-label="Keys table"><table><thead><tr><th scope="col">Keys</th><th scope="col">Action</th></tr></thead><tbody><tr><td><code>Arrow keys</code></td><td>move to and choose the next or previous option</td></tr><tr><td><code>Tab</code></td><td>enters on the chosen option</td></tr></tbody></table></div>
+<ul class="plain"><li>A chip or plain item's children are its visible text and name.</li><li>A radio-variant item has no room for text: its children become a visually hidden name. Show the label beside it with a Label (htmlFor).</li></ul>
+<h2>States</h2><ul class="plain"><li>checked</li><li>unchecked</li><li>focus-visible</li><li>disabled</li></ul>
+<h2>What it needs</h2>
+<dl class="facts">
+<dt>File</dt><dd><a href="https://github.com/Laticent/kits/blob/main/ui/components/ui/radio-group.tsx"><code>components/ui/radio-group.tsx</code></a></dd>
+<dt>Exports</dt><dd><code>RadioGroup</code>, <code>RadioGroupItem</code>, <code>radioGroupItemVariants</code></dd>
+<dt>npm packages</dt><dd><code>class-variance-authority</code>, <code>radix-ui</code>, <code>react</code></dd>
+<dt>Kit files</dt><dd>none</dd>
+<dt>CSS variables</dt><dd><code>--accent</code>, <code>--ctl-disabled-opacity</code>, <code>--ctl-font-size-xs</code>, <code>--ctl-indicator</code>, <code>--ctl-indicator-dot</code>, <code>--ctl-ring</code>, <code>--ctl-ring-width</code></dd>
+<dt>Theme colors</dt><dd><code>accent-soft</code>, <code>background</code>, <code>border</code>, <code>heading</code>, <code>muted-foreground</code>, <code>ring</code></dd>
+</dl>
+<h2>Related</h2><ul class="plain"><li><a href="./toggle-group.html"><code>toggle-group</code></a>: for pressed buttons rather than a form value</li><li><a href="./select.html"><code>select</code></a>: for many options</li><li><a href="./checkbox.html"><code>checkbox</code></a>: when several may be on</li></ul>
+</main>
+<footer class="site"><div>Apache-2.0. Published from <a href="https://github.com/Laticent/lattice">Laticent/lattice</a>.</div></footer>
+</body>
+</html>

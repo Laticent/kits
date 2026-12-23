@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>focus-return · Lattice ui kit</title>
+<meta name="description" content="The Lattice ui kit: React components for application UI, themed from your palette.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Lattice ui kit</a><nav aria-label="Site"><a href="../guide.html">Guide</a><a href="../index.html#parts" aria-current="page">Components</a><a href="../license.html">License</a><a href="https://github.com/Laticent/kits/tree/main/ui">Source</a></nav></div></header>
+<main id="main" class="doc">
+<span class="kind">helper</span>
+<h1><code>focus-return</code></h1>
+<p class="lede">Where focus goes when a dialog or sheet closes: back to the element and caret it came from, or, on a touch screen where that would raise the keyboard, to the control that opened it.</p>
+<h2>When to use it</h2><ul class="plain"><li><strong>A surface of your own that opens over the page.</strong> Read caretWithin and tappedLauncher when it opens; call returnFocus, or focusLauncher where raisesTouchKeyboard says the hand-back would raise a keyboard, when it closes. Dialog, sheet and persistent-surface already do this.</li></ul>
+<h2>What not to do</h2><ul class="plain"><li><strong>Calling element.focus() on close.</strong> On a phone, focusing a text field raises the software keyboard, and a plain focus() loses the caret position the reader left.</li></ul>
+<h2>Props</h2><div class="table" tabindex="0" role="region" aria-label="Name table"><table><thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>raisesTouchKeyboard(el)</code></td><td><code>function</code></td><td></td><td>True when el is editable text and the pointer is coarse: handing focus back would raise a software keyboard.</td></tr><tr><td><code>tappedLauncher()</code></td><td><code>function</code></td><td></td><td>The control the last tap landed on, read when a surface opens.</td></tr><tr><td><code>focusLauncher(launcher)</code></td><td><code>function</code></td><td></td><td>Focuses the launcher if it is still in the page; false when it is gone.</td></tr><tr><td><code>caretWithin(el)</code></td><td><code>function</code></td><td></td><td>The caret inside el, kept up to date while the surface is open; stop() ends the watch.</td></tr><tr><td><code>returnFocus(el, caret)</code></td><td><code>function</code></td><td></td><td>Focuses el and puts the caret back where it was.</td></tr></tbody></table></div>
+<h2>Keyboard and screen readers</h2>
+<dl class="facts"><dt>Role</dt><dd><code>none</code></dd></dl>
+<ul class="plain"><li>A keyboard user gets focus back where they left it, caret included; a close made from a hardware keyboard always hands back, since no software keyboard rises.</li></ul>
+<h2>What it needs</h2>
+<dl class="facts">
+<dt>File</dt><dd><a href="https://github.com/Laticent/kits/blob/main/ui/components/ui/focus-return.ts"><code>components/ui/focus-return.ts</code></a></dd>
+<dt>Exports</dt><dd><code>Caret</code>, <code>FOCUS_RETURN</code>, <code>caretWithin</code>, <code>focusLauncher</code>, <code>isTextField</code>, <code>raisesTouchKeyboard</code>, <code>resetLastInput</code>, <code>returnFocus</code>, <code>tappedLauncher</code>, <code>useFocusHandBack</code></dd>
+<dt>npm packages</dt><dd><code>react</code></dd>
+<dt>Kit files</dt><dd>none</dd>
+<dt>CSS variables</dt><dd>none</dd>
+<dt>Theme colors</dt><dd>none</dd>
+</dl>
+<h2>Related</h2><ul class="plain"><li><a href="./sheet.html"><code>sheet</code></a>: uses it on close</li><li><a href="./persistent-surface.html"><code>persistent-surface</code></a>: uses it on close</li></ul>
+</main>
+<footer class="site"><div>Apache-2.0. Published from <a href="https://github.com/Laticent/lattice">Laticent/lattice</a>.</div></footer>
+</body>
+</html>

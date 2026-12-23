@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>swipe-dismiss-hook · Lattice ui kit</title>
+<meta name="description" content="The Lattice ui kit: React components for application UI, themed from your palette.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Lattice ui kit</a><nav aria-label="Site"><a href="../guide.html">Guide</a><a href="../index.html#parts" aria-current="page">Components</a><a href="../license.html">License</a><a href="https://github.com/Laticent/kits/tree/main/ui">Source</a></nav></div></header>
+<main id="main" class="doc">
+<span class="kind">helper</span>
+<h1><code>swipe-dismiss-hook</code></h1>
+<p class="lede">useSwipeDismiss: wires swipe-to-close onto a sheet box, loading the gesture code on first use so a page that never opens a phone sheet never downloads it.</p>
+<h2>When to use it</h2><ul class="plain"><li><strong>A sheet that comes from the bottom on a phone.</strong> SheetContent uses it for side=&quot;bottom&quot;; a new bottom surface should too.</li></ul>
+<h2>What not to do</h2><ul class="plain"><li><strong>Importing swipe-dismiss directly.</strong> That puts the gesture code in the page's first load.</li></ul>
+<h2>Props</h2><div class="table" tabindex="0" role="region" aria-label="Name table"><table><thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>useSwipeDismiss(el, enabled, onDismiss)</code></td><td><code>hook</code></td><td></td><td>Attaches the gesture while enabled; the box gets data-swipe-ready once wired.</td></tr></tbody></table></div>
+<h2>Keyboard and screen readers</h2>
+<dl class="facts"><dt>Role</dt><dd><code>none</code></dd></dl>
+<ul class="plain"><li>The gesture adds a way to close; Escape, the close button and the scrim still work.</li></ul>
+<h2>States</h2><ul class="plain"><li>loading</li><li>ready (data-swipe-ready)</li></ul>
+<h2>What it needs</h2>
+<dl class="facts">
+<dt>File</dt><dd><a href="https://github.com/Laticent/kits/blob/main/ui/components/ui/swipe-dismiss-hook.ts"><code>components/ui/swipe-dismiss-hook.ts</code></a></dd>
+<dt>Exports</dt><dd><code>useSwipeDismiss</code></dd>
+<dt>npm packages</dt><dd><code>react</code></dd>
+<dt>Kit files</dt><dd>none</dd>
+<dt>CSS variables</dt><dd>none</dd>
+<dt>Theme colors</dt><dd>none</dd>
+</dl>
+<h2>Related</h2><ul class="plain"><li><a href="./swipe-dismiss.html"><code>swipe-dismiss</code></a>: the gesture it loads</li><li><a href="./sheet.html"><code>sheet</code></a>: uses it</li></ul>
+</main>
+<footer class="site"><div>Apache-2.0. Published from <a href="https://github.com/Laticent/lattice">Laticent/lattice</a>.</div></footer>
+</body>
+</html>

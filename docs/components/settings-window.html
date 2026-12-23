@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>settings-window · Lattice ui kit</title>
+<meta name="description" content="The Lattice ui kit: React components for application UI, themed from your palette.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Lattice ui kit</a><nav aria-label="Site"><a href="../guide.html">Guide</a><a href="../index.html#parts" aria-current="page">Components</a><a href="../license.html">License</a><a href="https://github.com/Laticent/kits/tree/main/ui">Source</a></nav></div></header>
+<main id="main" class="doc">
+<span class="kind">component</span>
+<h1><code>settings-window</code></h1>
+<p class="lede">An app's settings: a section list beside the open section from 768px up, and a list that pushes one section with Back on a phone.</p>
+<h2>When to use it</h2><ul class="plain"><li><strong>Settings with more than one section.</strong> Group the sections (Account, Notifications, Advanced), keep the open section in state, and pass phone={usePhone()}. Put it inside a dialog from 768px up and a full-height sheet on a phone.</li></ul>
+<h2>What not to do</h2><ul class="plain"><li><strong>Tabs for settings.</strong> tabs crowd past four sections and do not push on a phone; a settings window scales and reads as one place.</li><li><strong>One long scrolling page of every setting.</strong> A reader cannot see where anything is; group them into sections.</li></ul>
+<h2>Props</h2><div class="table" tabindex="0" role="region" aria-label="Name table"><table><thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>groups</code></td><td><code>SettingsGroup[]</code></td><td></td><td>Each group's label and its sections: { id, label, status? }.</td></tr><tr><td><code>value / onValueChange</code></td><td><code>string | null</code></td><td></td><td>The open section; on a phone null shows the list, and Back sets it to null.</td></tr><tr><td><code>phone</code></td><td><code>boolean</code></td><td></td><td>Pass usePhone(): the list and the section take turns below 768px.</td></tr><tr><td><code>title</code></td><td><code>string</code></td><td><code>&quot;Settings&quot;</code></td><td>The list's label and the Back button's text.</td></tr><tr><td><code>search</code></td><td><code>ReactNode</code></td><td></td><td>A field over the list, docked below it on a phone; filter groups yourself.</td></tr><tr><td><code>empty</code></td><td><code>ReactNode</code></td><td></td><td>Shown when groups is empty, as after a search with no match.</td></tr><tr><td><code>SettingsSectionTitle</code></td><td><code>component</code></td><td></td><td>The section's h2 at the top of its pane; on a phone it takes focus when the section opens.</td></tr></tbody></table></div>
+<h2>Keyboard and screen readers</h2>
+<dl class="facts"><dt>Role</dt><dd><code>navigation</code></dd></dl>
+<div class="table" tabindex="0" role="region" aria-label="Keys table"><table><thead><tr><th scope="col">Keys</th><th scope="col">Action</th></tr></thead><tbody><tr><td><code>Tab / Shift+Tab</code></td><td>moves through the section list, then the pane</td></tr><tr><td><code>Enter / Space</code></td><td>opens a section</td></tr></tbody></table></div>
+<ul class="plain"><li>The open row carries aria-current=&quot;page&quot;.</li><li>On a phone, focus moves to the section's title when it opens and back to its row on Back.</li></ul>
+<h2>States</h2><ul class="plain"><li>list and section (768px and up)</li><li>list (phone)</li><li>section with Back (phone)</li></ul>
+<h2>What it needs</h2>
+<dl class="facts">
+<dt>File</dt><dd><a href="https://github.com/Laticent/kits/blob/main/ui/components/ui/settings-window.tsx"><code>components/ui/settings-window.tsx</code></a></dd>
+<dt>Exports</dt><dd><code>SettingsGroup</code>, <code>SettingsSection</code>, <code>SettingsSectionTitle</code>, <code>SettingsWindow</code></dd>
+<dt>npm packages</dt><dd><code>lucide-react</code>, <code>react</code></dd>
+<dt>Kit files</dt><dd>none</dd>
+<dt>CSS variables</dt><dd>none</dd>
+<dt>Theme colors</dt><dd><code>accent</code>, <code>border</code>, <code>card</code>, <code>heading</code>, <code>muted-foreground</code>, <code>primary</code>, <code>primary-foreground</code>, <code>ring</code></dd>
+</dl>
+<h2>Related</h2><ul class="plain"><li><a href="./use-phone.html"><code>use-phone</code></a>: tells it which layout to draw</li><li><a href="./dialog.html"><code>dialog</code></a>: holds it from 768px up</li><li><a href="./sheet.html"><code>sheet</code></a>: holds it on a phone</li></ul>
+</main>
+<footer class="site"><div>Apache-2.0. Published from <a href="https://github.com/Laticent/lattice">Laticent/lattice</a>.</div></footer>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tabs · Lattice ui kit</title>
+<meta name="description" content="The Lattice ui kit: React components for application UI, themed from your palette.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Lattice ui kit</a><nav aria-label="Site"><a href="../guide.html">Guide</a><a href="../index.html#parts" aria-current="page">Components</a><a href="../license.html">License</a><a href="https://github.com/Laticent/kits/tree/main/ui">Source</a></nav></div></header>
+<main id="main" class="doc">
+<span class="kind">component</span>
+<h1><code>tabs</code></h1>
+<p class="lede">Views that share one place, each tab owning a panel: Radix Tabs with full tab and tabpanel wiring.</p>
+<h2>When to use it</h2><ul class="plain"><li><strong>Panels behind tabs.</strong> When each tab has its own content panel that should be linked for screen readers.</li></ul>
+<h2>What not to do</h2><ul class="plain"><li><strong>Switching a view the caller renders.</strong> Use PillTabs, which has no panels and folds into a menu when narrow.</li></ul>
+<h2>Props</h2><div class="table" tabindex="0" role="region" aria-label="Name table"><table><thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>variant (TabsList)</code></td><td><code>&quot;default&quot; | &quot;line&quot;</code></td><td><code>default</code></td><td>A filled track or an underline.</td></tr><tr><td><code>orientation (Tabs)</code></td><td><code>&quot;horizontal&quot; | &quot;vertical&quot;</code></td><td><code>horizontal</code></td><td>Direction.</td></tr></tbody></table></div>
+<h2>Keyboard and screen readers</h2>
+<dl class="facts"><dt>Role</dt><dd><code>tablist, tab and tabpanel</code></dd></dl>
+<div class="table" tabindex="0" role="region" aria-label="Keys table"><table><thead><tr><th scope="col">Keys</th><th scope="col">Action</th></tr></thead><tbody><tr><td><code>Arrow keys</code></td><td>move between tabs</td></tr><tr><td><code>Home / End</code></td><td>first or last tab</td></tr><tr><td><code>Tab</code></td><td>moves from the tab into its panel</td></tr></tbody></table></div>
+<h2>States</h2><ul class="plain"><li>active</li><li>inactive</li><li>focus-visible</li><li>disabled</li></ul>
+<h2>What it needs</h2>
+<dl class="facts">
+<dt>File</dt><dd><a href="https://github.com/Laticent/kits/blob/main/ui/components/ui/tabs.tsx"><code>components/ui/tabs.tsx</code></a></dd>
+<dt>Exports</dt><dd><code>Tabs</code>, <code>TabsContent</code>, <code>TabsList</code>, <code>TabsTrigger</code>, <code>tabsListVariants</code></dd>
+<dt>npm packages</dt><dd><code>class-variance-authority</code>, <code>radix-ui</code>, <code>react</code></dd>
+<dt>Kit files</dt><dd>none</dd>
+<dt>CSS variables</dt><dd>none</dd>
+<dt>Theme colors</dt><dd><code>background</code>, <code>foreground</code>, <code>input</code>, <code>muted</code>, <code>muted-foreground</code>, <code>ring</code></dd>
+</dl>
+<h2>Related</h2><ul class="plain"><li><a href="./pill-tabs.html"><code>pill-tabs</code></a>: for a row of view switches without panels</li></ul>
+</main>
+<footer class="site"><div>Apache-2.0. Published from <a href="https://github.com/Laticent/lattice">Laticent/lattice</a>.</div></footer>
+</body>
+</html>

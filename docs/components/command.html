@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>command · Lattice ui kit</title>
+<meta name="description" content="The Lattice ui kit: React components for application UI, themed from your palette.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Lattice ui kit</a><nav aria-label="Site"><a href="../guide.html">Guide</a><a href="../index.html#parts" aria-current="page">Components</a><a href="../license.html">License</a><a href="https://github.com/Laticent/kits/tree/main/ui">Source</a></nav></div></header>
+<main id="main" class="doc">
+<span class="kind">component</span>
+<h1><code>command</code></h1>
+<p class="lede">A searchable list of commands or options, filtered as you type: cmdk, styled, alone or in a dialog as a command palette.</p>
+<h2>When to use it</h2><ul class="plain"><li><strong>A command palette.</strong> CommandDialog behind a shortcut, listing every action by name.</li><li><strong>A long pick list with search.</strong> When a Select would scroll for pages, let the reader type to narrow it.</li></ul>
+<h2>What not to do</h2><ul class="plain"><li><strong>A short fixed list.</strong> Five options do not need search; use Select or RadioGroup.</li><li><strong>Relying on the default match for short queries.</strong> cmdk's default match is loose: &quot;inv&quot; also matches &quot;variables in prototypes&quot;. Pass filter for a prefix or word match, and give each item keywords.</li></ul>
+<h2>Props</h2><div class="table" tabindex="0" role="region" aria-label="Name table"><table><thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>title (CommandDialog)</code></td><td><code>string</code></td><td></td><td>The dialog name a screen reader announces; it also names the search field. Required.</td></tr><tr><td><code>showCloseButton (CommandDialog)</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Shows the dialog close button.</td></tr><tr><td><code>description (CommandItem)</code></td><td><code>string</code></td><td></td><td>Read by a screen reader after the row's name (a hidden role=note). Not shown, and not searched.</td></tr><tr><td><code>alwaysRender (CommandSeparator)</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Keep the rule while the reader searches; by default it steps out, as cmdk's does. The rule is hidden from assistive tech: a listbox holds only options and groups.</td></tr><tr><td><code>open / onOpenChange / defaultOpen / modal (CommandDialog)</code></td><td><code>Radix Dialog props</code></td><td></td><td>Go to the dialog. Every other prop (filter, shouldFilter, value, loop) goes to cmdk's Command, so a stricter filter is filter={(value, search) =&gt; …}.</td></tr></tbody></table></div>
+<h2>Keyboard and screen readers</h2>
+<dl class="facts"><dt>Role</dt><dd><code>combobox (the input) controlling a listbox of options</code></dd></dl>
+<div class="table" tabindex="0" role="region" aria-label="Keys table"><table><thead><tr><th scope="col">Keys</th><th scope="col">Action</th></tr></thead><tbody><tr><td><code>Arrow Up / Arrow Down</code></td><td>move the highlight</td></tr><tr><td><code>Enter</code></td><td>runs the highlighted item</td></tr><tr><td><code>Escape</code></td><td>closes CommandDialog</td></tr></tbody></table></div>
+<ul class="plain"><li>Typing filters the list; the highlight follows the first match.</li><li>The search input draws no focus ring of its own; tokens.css rings its wrapper with an accent rule when the field has focus.</li></ul>
+<h2>States</h2><ul class="plain"><li>empty</li><li>filtered</li><li>item highlighted</li><li>item disabled</li></ul>
+<h2>What it needs</h2>
+<dl class="facts">
+<dt>File</dt><dd><a href="https://github.com/Laticent/kits/blob/main/ui/components/ui/command.tsx"><code>components/ui/command.tsx</code></a></dd>
+<dt>Exports</dt><dd><code>Command</code>, <code>CommandDialog</code>, <code>CommandEmpty</code>, <code>CommandGroup</code>, <code>CommandInput</code>, <code>CommandItem</code>, <code>CommandList</code>, <code>CommandSeparator</code>, <code>CommandShortcut</code></dd>
+<dt>npm packages</dt><dd><code>cmdk</code>, <code>lucide-react</code>, <code>react</code></dd>
+<dt>Kit files</dt><dd><a href="./dialog.html"><code>dialog</code></a></dd>
+<dt>CSS variables</dt><dd>none</dd>
+<dt>Theme colors</dt><dd><code>accent</code>, <code>accent-foreground</code>, <code>border</code>, <code>foreground</code>, <code>muted-foreground</code>, <code>popover</code>, <code>popover-foreground</code></dd>
+</dl>
+<h2>Related</h2><ul class="plain"><li><a href="./select.html"><code>select</code></a>: for a short list without search</li><li><a href="./dialog.html"><code>dialog</code></a>: which CommandDialog opens in</li></ul>
+</main>
+<footer class="site"><div>Apache-2.0. Published from <a href="https://github.com/Laticent/lattice">Laticent/lattice</a>.</div></footer>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>button · Lattice ui kit</title>
+<meta name="description" content="The Lattice ui kit: React components for application UI, themed from your palette.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Lattice ui kit</a><nav aria-label="Site"><a href="../guide.html">Guide</a><a href="../index.html#parts" aria-current="page">Components</a><a href="../license.html">License</a><a href="https://github.com/Laticent/kits/tree/main/ui">Source</a></nav></div></header>
+<main id="main" class="doc">
+<span class="kind">component</span>
+<h1><code>button</code></h1>
+<p class="lede">The press target for every action: a filled primary, quieter secondary and outline forms, a ghost for toolbars, and a link look.</p>
+<h2>When to use it</h2><ul class="plain"><li><strong>An action.</strong> Anything that does something when pressed. Pick the variant by weight: one default per view, secondary or outline beside it, ghost in a dense bar.</li><li><strong>An icon-only control.</strong> Use an icon size (icon-sm in a dense header, icon elsewhere) and give it an aria-label. Wrap it in Tip to show that name as a hint on hover and keyboard focus.</li></ul>
+<h2>What not to do</h2><ul class="plain"><li><strong>A button that navigates.</strong> Use a link, or asChild with an &lt;a&gt;, so it opens in a new tab and reads as a link.</li><li><strong>Two default buttons side by side.</strong> The filled look marks the one primary action. A second one splits attention; make it outline, or secondary off a card.</li><li><strong>secondary on a card.</strong> secondary fills with the card's own color (both are --bg-alt), so on a Card it reads as plain text. Use outline there.</li></ul>
+<h2>Props</h2><div class="table" tabindex="0" role="region" aria-label="Name table"><table><thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>variant</code></td><td><code>&quot;default&quot; | &quot;destructive&quot; | &quot;outline&quot; | &quot;secondary&quot; | &quot;ghost&quot; | &quot;link&quot;</code></td><td><code>default</code></td><td>Its weight.</td></tr><tr><td><code>size</code></td><td><code>&quot;default&quot; | &quot;xs&quot; | &quot;sm&quot; | &quot;lg&quot; | &quot;icon&quot; | &quot;icon-xs&quot; | &quot;icon-sm&quot; | &quot;icon-lg&quot;</code></td><td><code>default</code></td><td>Height and padding, from the control layer (--ctl-h*, --ctl-pad-x*).</td></tr><tr><td><code>asChild</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Render the child element with the button look.</td></tr></tbody></table></div>
+<h2>Keyboard and screen readers</h2>
+<dl class="facts"><dt>Role</dt><dd><code>button (a native &lt;button&gt;)</code></dd></dl>
+<div class="table" tabindex="0" role="region" aria-label="Keys table"><table><thead><tr><th scope="col">Keys</th><th scope="col">Action</th></tr></thead><tbody><tr><td><code>Enter / Space</code></td><td>press it</td></tr><tr><td><code>Tab</code></td><td>moves focus to it</td></tr></tbody></table></div>
+<ul class="plain"><li>The focus ring is the control layer halo: --ctl-ring-width of --ctl-ring.</li><li>Disabled uses the native attribute, so it is skipped by Tab and announced as dimmed.</li></ul>
+<h2>States</h2><ul class="plain"><li>default</li><li>hover</li><li>focus-visible</li><li>disabled</li><li>aria-invalid</li></ul>
+<h2>Motion</h2><p>Colors and shadow transition on hover (transition-all).</p>
+<h2>What it needs</h2>
+<dl class="facts">
+<dt>File</dt><dd><a href="https://github.com/Laticent/kits/blob/main/ui/components/ui/button.tsx"><code>components/ui/button.tsx</code></a></dd>
+<dt>Exports</dt><dd><code>Button</code>, <code>buttonVariants</code></dd>
+<dt>npm packages</dt><dd><code>class-variance-authority</code>, <code>radix-ui</code>, <code>react</code></dd>
+<dt>Kit files</dt><dd>none</dd>
+<dt>CSS variables</dt><dd><code>--ctl-disabled-opacity</code>, <code>--ctl-fill-hover</code>, <code>--ctl-hover-dim</code>, <code>--ctl-ring</code>, <code>--ctl-ring-width</code>, <code>--ctl-shadow-xs</code>, <code>--ctl-surface-alt-hover</code>, <code>--ctl-wash</code>, <code>--ctl-wash-hover</code></dd>
+<dt>Theme colors</dt><dd><code>accent</code>, <code>accent-foreground</code>, <code>background</code>, <code>destructive</code>, <code>destructive-foreground</code>, <code>destructive-mark</code>, <code>input</code>, <code>primary</code>, <code>primary-foreground</code>, <code>ring</code>, <code>secondary</code>, <code>secondary-foreground</code></dd>
+</dl>
+<h2>Related</h2><ul class="plain"><li><a href="./fire-once-button.html"><code>fire-once-button</code></a>: when a double press must not run the action twice</li><li><a href="./toggle-group.html"><code>toggle-group</code></a>: for a set of on and off options</li><li><a href="./toolbar.html"><code>toolbar</code></a>: to group ghost buttons in a bar</li></ul>
+</main>
+<footer class="site"><div>Apache-2.0. Published from <a href="https://github.com/Laticent/lattice">Laticent/lattice</a>.</div></footer>
+</body>
+</html>

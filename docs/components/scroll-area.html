@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>scroll-area · Lattice ui kit</title>
+<meta name="description" content="The Lattice ui kit: React components for application UI, themed from your palette.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Lattice ui kit</a><nav aria-label="Site"><a href="../guide.html">Guide</a><a href="../index.html#parts" aria-current="page">Components</a><a href="../license.html">License</a><a href="https://github.com/Laticent/kits/tree/main/ui">Source</a></nav></div></header>
+<main id="main" class="doc">
+<span class="kind">component</span>
+<h1><code>scroll-area</code></h1>
+<p class="lede">A region that scrolls with thin custom scrollbars that look the same on every platform: Radix ScrollArea. It renders the vertical bar only; add &lt;ScrollBar orientation=&quot;horizontal&quot;/&gt; for a horizontal one.</p>
+<h2>When to use it</h2><ul class="plain"><li><strong>A fixed-height list or panel.</strong> Where native scrollbars would look out of place or shift the layout.</li></ul>
+<h2>What not to do</h2><ul class="plain"><li><strong>The whole page.</strong> Let the page scroll natively.</li><li><strong>truncate or line-clamp inside it, as is.</strong> Radix wraps the content in a display:table box, which grows to fit the longest line, so truncate never cuts and rows run past the edge. Until the kit fixes it, add [&amp;_[data-slot=scroll-area-viewport]&gt;div]:block! to the ScrollArea.</li></ul>
+<h2>Props</h2><div class="table" tabindex="0" role="region" aria-label="Name table"><table><thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>orientation (ScrollBar)</code></td><td><code>&quot;vertical&quot; | &quot;horizontal&quot;</code></td><td><code>vertical</code></td><td>Which bar.</td></tr></tbody></table></div>
+<h2>Keyboard and screen readers</h2>
+<dl class="facts"><dt>Role</dt><dd><code>none: a scrollable region; the viewport takes focus for keyboard scrolling</code></dd></dl>
+<div class="table" tabindex="0" role="region" aria-label="Keys table"><table><thead><tr><th scope="col">Keys</th><th scope="col">Action</th></tr></thead><tbody><tr><td><code>Arrow keys / Page Up / Page Down</code></td><td>scroll it when focused</td></tr></tbody></table></div>
+<ul class="plain"><li>The viewport shows the focus ring when focused.</li></ul>
+<h2>States</h2><ul class="plain"><li>scrolled</li></ul>
+<h2>What it needs</h2>
+<dl class="facts">
+<dt>File</dt><dd><a href="https://github.com/Laticent/kits/blob/main/ui/components/ui/scroll-area.tsx"><code>components/ui/scroll-area.tsx</code></a></dd>
+<dt>Exports</dt><dd><code>ScrollArea</code>, <code>ScrollBar</code></dd>
+<dt>npm packages</dt><dd><code>radix-ui</code>, <code>react</code></dd>
+<dt>Kit files</dt><dd>none</dd>
+<dt>CSS variables</dt><dd>none</dd>
+<dt>Theme colors</dt><dd><code>border</code>, <code>ring</code></dd>
+</dl>
+<h2>Related</h2><ul class="plain"><li><a href="./resizable.html"><code>resizable</code></a>: for panels the reader sizes</li></ul>
+</main>
+<footer class="site"><div>Apache-2.0. Published from <a href="https://github.com/Laticent/lattice">Laticent/lattice</a>.</div></footer>
+</body>
+</html>

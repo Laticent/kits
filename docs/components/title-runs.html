@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>title-runs · Lattice ui kit</title>
+<meta name="description" content="The Lattice ui kit: React components for application UI, themed from your palette.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Lattice ui kit</a><nav aria-label="Site"><a href="../guide.html">Guide</a><a href="../index.html#parts" aria-current="page">Components</a><a href="../license.html">License</a><a href="https://github.com/Laticent/kits/tree/main/ui">Source</a></nav></div></header>
+<main id="main" class="doc">
+<span class="kind">component</span>
+<h1><code>title-runs</code></h1>
+<p class="lede">A slide title's styled words (italic, strikethrough, code, underline, superscript, subscript, highlight), drawn as text inside a fixed map of elements.</p>
+<h2>When to use it</h2><ul class="plain"><li><strong>A list of slide titles.</strong> The slide rail, Present's section rail, the motion sheet, the change card: anywhere the Studio shows a title the author styled.</li></ul>
+<h2>What not to do</h2><ul class="plain"><li><strong>A string field.</strong> An aria-label, a lens address, a search, a message to the model or the clipboard takes the plain text, never runs.</li><li><strong>HTML from a title.</strong> Never set innerHTML from a title; this component is the only way runs reach the page.</li></ul>
+<h2>Keyboard and screen readers</h2>
+<dl class="facts"><dt>Role</dt><dd><code>none: native em, s, code, u, sup, sub and mark inside a span</code></dd></dl>
+<ul class="plain"><li>A screen reader reads the words; the surface's own aria-label carries the plain title.</li></ul>
+<h2>States</h2><ul class="plain"><li>default</li></ul>
+<h2>What it needs</h2>
+<dl class="facts">
+<dt>File</dt><dd><a href="https://github.com/Laticent/kits/blob/main/ui/components/ui/title-runs.tsx"><code>components/ui/title-runs.tsx</code></a></dd>
+<dt>Exports</dt><dd><code>TitleRun</code>, <code>TitleRuns</code></dd>
+<dt>npm packages</dt><dd><code>react</code></dd>
+<dt>Kit files</dt><dd>none</dd>
+<dt>CSS variables</dt><dd>none</dd>
+<dt>Theme colors</dt><dd><code>muted</code>, <code>primary</code></dd>
+</dl>
+</main>
+<footer class="site"><div>Apache-2.0. Published from <a href="https://github.com/Laticent/lattice">Laticent/lattice</a>.</div></footer>
+</body>
+</html>

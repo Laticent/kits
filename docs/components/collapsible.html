@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>collapsible · Lattice ui kit</title>
+<meta name="description" content="The Lattice ui kit: React components for application UI, themed from your palette.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Lattice ui kit</a><nav aria-label="Site"><a href="../guide.html">Guide</a><a href="../index.html#parts" aria-current="page">Components</a><a href="../license.html">License</a><a href="https://github.com/Laticent/kits/tree/main/ui">Source</a></nav></div></header>
+<main id="main" class="doc">
+<span class="kind">component</span>
+<h1><code>collapsible</code></h1>
+<p class="lede">A region that a trigger shows and hides, with no look of its own: Radix Collapsible, unstyled.</p>
+<h2>When to use it</h2><ul class="plain"><li><strong>Optional detail.</strong> Advanced settings, a longer explanation or a list the reader opens only when needed.</li></ul>
+<h2>What not to do</h2><ul class="plain"><li><strong>Hiding the main task.</strong> Do not collapse what most readers need; they will not find it.</li></ul>
+<h2>Props</h2><div class="table" tabindex="0" role="region" aria-label="Name table"><table><thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>open / defaultOpen</code></td><td><code>boolean</code></td><td></td><td>Controlled or initial state.</td></tr><tr><td><code>onOpenChange</code></td><td><code>(open: boolean) =&gt; void</code></td><td></td><td>Called when it opens or closes.</td></tr></tbody></table></div>
+<h2>Keyboard and screen readers</h2>
+<dl class="facts"><dt>Role</dt><dd><code>button (the trigger) with aria-expanded and aria-controls</code></dd></dl>
+<div class="table" tabindex="0" role="region" aria-label="Keys table"><table><thead><tr><th scope="col">Keys</th><th scope="col">Action</th></tr></thead><tbody><tr><td><code>Enter / Space</code></td><td>opens or closes it from the trigger</td></tr></tbody></table></div>
+<h2>States</h2><ul class="plain"><li>open</li><li>closed</li></ul>
+<h2>What it needs</h2>
+<dl class="facts">
+<dt>File</dt><dd><a href="https://github.com/Laticent/kits/blob/main/ui/components/ui/collapsible.tsx"><code>components/ui/collapsible.tsx</code></a></dd>
+<dt>Exports</dt><dd><code>Collapsible</code>, <code>CollapsibleContent</code>, <code>CollapsibleTrigger</code></dd>
+<dt>npm packages</dt><dd><code>radix-ui</code></dd>
+<dt>Kit files</dt><dd>none</dd>
+<dt>CSS variables</dt><dd>none</dd>
+<dt>Theme colors</dt><dd>none</dd>
+</dl>
+<h2>Related</h2><ul class="plain"><li><a href="./help-tip.html"><code>help-tip</code></a>: for one paragraph of help beside a label</li></ul>
+</main>
+<footer class="site"><div>Apache-2.0. Published from <a href="https://github.com/Laticent/lattice">Laticent/lattice</a>.</div></footer>
+</body>
+</html>

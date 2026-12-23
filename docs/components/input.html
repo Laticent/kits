@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>input · Lattice ui kit</title>
+<meta name="description" content="The Lattice ui kit: React components for application UI, themed from your palette.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Lattice ui kit</a><nav aria-label="Site"><a href="../guide.html">Guide</a><a href="../index.html#parts" aria-current="page">Components</a><a href="../license.html">License</a><a href="https://github.com/Laticent/kits/tree/main/ui">Source</a></nav></div></header>
+<main id="main" class="doc">
+<span class="kind">component</span>
+<h1><code>input</code></h1>
+<p class="lede">The single-line text field: a bordered box with the control layer focus halo and an invalid state.</p>
+<h2>When to use it</h2><ul class="plain"><li><strong>Short free text.</strong> A name, a search, a number, a URL.</li></ul>
+<h2>What not to do</h2><ul class="plain"><li><strong>Several lines.</strong> Use Textarea.</li><li><strong>A fixed set of values.</strong> Use Select or RadioGroup.</li><li><strong>text-sm on a phone.</strong> The input is 16px below 768px (text-base md:text-sm) so iPhone Safari does not zoom in on focus. A caller's text-sm or text-xs wins and brings the zoom back; use md:text-sm. Checked in WebKit only.</li></ul>
+<h2>Props</h2><div class="table" tabindex="0" role="region" aria-label="Name table"><table><thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type, value, placeholder, …</code></td><td><code>input attributes</code></td><td></td><td>Every native input attribute passes through.</td></tr></tbody></table></div>
+<h2>Keyboard and screen readers</h2>
+<dl class="facts"><dt>Role</dt><dd><code>textbox (a native &lt;input&gt;)</code></dd></dl>
+<div class="table" tabindex="0" role="region" aria-label="Keys table"><table><thead><tr><th scope="col">Keys</th><th scope="col">Action</th></tr></thead><tbody><tr><td><code>Tab</code></td><td>moves focus to it</td></tr></tbody></table></div>
+<ul class="plain"><li>Name it with a Label or aria-label.</li><li>aria-invalid draws the destructive border and ring.</li><li>With the software keyboard up, a bottom sheet lifts above it while a field in it has focus. For a panel you build, keyboard-inset publishes --kb and --vvh. Checked in WebKit only, with a simulated keyboard.</li></ul>
+<h2>States</h2><ul class="plain"><li>default</li><li>focus-visible</li><li>disabled</li><li>aria-invalid</li><li>placeholder</li></ul>
+<h2>What it needs</h2>
+<dl class="facts">
+<dt>File</dt><dd><a href="https://github.com/Laticent/kits/blob/main/ui/components/ui/input.tsx"><code>components/ui/input.tsx</code></a></dd>
+<dt>Exports</dt><dd><code>Input</code></dd>
+<dt>npm packages</dt><dd><code>react</code></dd>
+<dt>Kit files</dt><dd>none</dd>
+<dt>CSS variables</dt><dd><code>--ctl-disabled-opacity</code>, <code>--ctl-ring</code>, <code>--ctl-ring-width</code>, <code>--ctl-shadow-xs</code></dd>
+<dt>Theme colors</dt><dd><code>destructive</code>, <code>foreground</code>, <code>input</code>, <code>muted-foreground</code>, <code>primary</code>, <code>primary-foreground</code>, <code>ring</code></dd>
+</dl>
+<h2>Related</h2><ul class="plain"><li><a href="./textarea.html"><code>textarea</code></a>: for several lines</li><li><a href="./label.html"><code>label</code></a>: to name it</li></ul>
+</main>
+<footer class="site"><div>Apache-2.0. Published from <a href="https://github.com/Laticent/lattice">Laticent/lattice</a>.</div></footer>
+</body>
+</html>

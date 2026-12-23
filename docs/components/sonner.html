@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sonner · Lattice ui kit</title>
+<meta name="description" content="The Lattice ui kit: React components for application UI, themed from your palette.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Lattice ui kit</a><nav aria-label="Site"><a href="../guide.html">Guide</a><a href="../index.html#parts" aria-current="page">Components</a><a href="../license.html">License</a><a href="https://github.com/Laticent/kits/tree/main/ui">Source</a></nav></div></header>
+<main id="main" class="doc">
+<span class="kind">component</span>
+<h1><code>sonner</code></h1>
+<p class="lede">The toaster: brief messages that appear in a corner and leave on their own, themed from the palette. Call toast() from sonner to show one.</p>
+<h2>When to use it</h2><ul class="plain"><li><strong>Ambient feedback.</strong> Saved, copied, a background job finished; an Undo for something just done.</li></ul>
+<h2>What not to do</h2><ul class="plain"><li><strong>Something that needs an answer.</strong> Use Dialog.</li><li><strong>An error that blocks the task.</strong> Show it inline, next to what failed.</li></ul>
+<h2>Props</h2><div class="table" tabindex="0" role="region" aria-label="Name table"><table><thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>…ToasterProps</code></td><td><code>Sonner props</code></td><td></td><td>Every Sonner Toaster prop passes through. It opens bottom-right on desktop and tablet; on a phone, bottom-center, or top-center while the software keyboard is up. Three toasts show at once.</td></tr></tbody></table></div>
+<h2>Keyboard and screen readers</h2>
+<dl class="facts"><dt>Role</dt><dd><code>status region (Sonner), announced politely</code></dd></dl>
+<div class="table" tabindex="0" role="region" aria-label="Keys table"><table><thead><tr><th scope="col">Keys</th><th scope="col">Action</th></tr></thead><tbody><tr><td><code>Alt+T</code></td><td>moves focus to the toasts (Sonner)</td></tr></tbody></table></div>
+<ul class="plain"><li>An open menu or popup draws above toasts (--z-popup above the toaster).</li><li>Its theme and surface follow data-mode on &lt;html&gt;: set data-mode=&quot;dark&quot; for dark toasts.</li></ul>
+<h2>States</h2><ul class="plain"><li>entering</li><li>shown</li><li>leaving</li><li>success</li><li>error</li><li>info</li><li>warning</li><li>loading</li></ul>
+<h2>Motion</h2><p>Toasts slide in and stay expanded, one above another, not stacked; Sonner owns the motion.</p>
+<h2>What it needs</h2>
+<dl class="facts">
+<dt>File</dt><dd><a href="https://github.com/Laticent/kits/blob/main/ui/components/ui/sonner.tsx"><code>components/ui/sonner.tsx</code></a></dd>
+<dt>Exports</dt><dd><code>Toaster</code></dd>
+<dt>npm packages</dt><dd><code>lucide-react</code>, <code>react</code>, <code>sonner</code></dd>
+<dt>Kit files</dt><dd><a href="./keyboard-inset.html"><code>keyboard-inset</code></a>, <a href="./toast-reach.html"><code>toast-reach</code></a></dd>
+<dt>CSS variables</dt><dd><code>--accent</code>, <code>--bg</code>, <code>--bg-alt</code>, <code>--border</code>, <code>--border-radius</code>, <code>--fail</code>, <code>--info</code>, <code>--lift</code>, <code>--normal-bg</code>, <code>--normal-border</code>, <code>--normal-text</code>, <code>--offset</code>, <code>--on-accent</code>, <code>--text-heading</code>, <code>--text-muted</code>, <code>--vv-top</code>, <code>--y</code></dd>
+<dt>Theme colors</dt><dd>none</dd>
+</dl>
+<h2>Related</h2><ul class="plain"><li><a href="./dialog.html"><code>dialog</code></a>: for something that must be answered</li></ul>
+</main>
+<footer class="site"><div>Apache-2.0. Published from <a href="https://github.com/Laticent/lattice">Laticent/lattice</a>.</div></footer>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>keep-mounted · Lattice ui kit</title>
+<meta name="description" content="The Lattice ui kit: React components for application UI, themed from your palette.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Lattice ui kit</a><nav aria-label="Site"><a href="../guide.html">Guide</a><a href="../index.html#parts" aria-current="page">Components</a><a href="../license.html">License</a><a href="https://github.com/Laticent/kits/tree/main/ui">Source</a></nav></div></header>
+<main id="main" class="doc">
+<span class="kind">helper</span>
+<h1><code>keep-mounted</code></h1>
+<p class="lede">Helpers for a surface that stays mounted once shown and is only hidden after that: mount on first open, start the content fresh on each show, skip re-renders while hidden.</p>
+<h2>When to use it</h2><ul class="plain"><li><strong>A surface full of live previews or heavy frames.</strong> WebKit never frees a frame's document once the frame is destroyed, so a surface of previews that unmounts on close leaks memory on every reopen. Keep it mounted with useEverTrue, key its content on useShowCount, and wrap it in Frozen.</li></ul>
+<h2>What not to do</h2><ul class="plain"><li><strong>Keeping an ordinary dialog mounted.</strong> A plain form or menu is cheap to remount; keeping it alive only adds work on every keystroke. Use dialog or sheet.</li></ul>
+<h2>Props</h2><div class="table" tabindex="0" role="region" aria-label="Name table"><table><thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>useEverTrue(on)</code></td><td><code>hook</code></td><td></td><td>True from the first render where on is true, for the rest of the component's life.</td></tr><tr><td><code>useShowCount(on)</code></td><td><code>hook</code></td><td></td><td>Goes up each time on turns true; key the content on it so each show starts fresh.</td></tr><tr><td><code>Frozen</code></td><td><code>component</code></td><td></td><td>Renders its children but skips re-renders while active is false; it catches up when active turns true.</td></tr><tr><td><code>ScrollTopOnMount</code></td><td><code>component</code></td><td></td><td>Scrolls target to the top when it mounts; key it on the show count, inside the kept content.</td></tr></tbody></table></div>
+<h2>Keyboard and screen readers</h2>
+<dl class="facts"><dt>Role</dt><dd><code>none</code></dd></dl>
+<ul class="plain"><li>Hide the kept surface with the hidden attribute or display: none while closed, so assistive tech skips it.</li></ul>
+<h2>What it needs</h2>
+<dl class="facts">
+<dt>File</dt><dd><a href="https://github.com/Laticent/kits/blob/main/ui/components/ui/keep-mounted.tsx"><code>components/ui/keep-mounted.tsx</code></a></dd>
+<dt>Exports</dt><dd><code>Frozen</code>, <code>ScrollTopOnMount</code>, <code>useEverTrue</code>, <code>useShowCount</code></dd>
+<dt>npm packages</dt><dd><code>react</code></dd>
+<dt>Kit files</dt><dd>none</dd>
+<dt>CSS variables</dt><dd>none</dd>
+<dt>Theme colors</dt><dd>none</dd>
+</dl>
+<h2>Related</h2><ul class="plain"><li><a href="./persistent-surface.html"><code>persistent-surface</code></a>: a modal built on these helpers</li></ul>
+</main>
+<footer class="site"><div>Apache-2.0. Published from <a href="https://github.com/Laticent/lattice">Laticent/lattice</a>.</div></footer>
+</body>
+</html>

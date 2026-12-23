@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>resizable · Lattice ui kit</title>
+<meta name="description" content="The Lattice ui kit: React components for application UI, themed from your palette.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Lattice ui kit</a><nav aria-label="Site"><a href="../guide.html">Guide</a><a href="../index.html#parts" aria-current="page">Components</a><a href="../license.html">License</a><a href="https://github.com/Laticent/kits/tree/main/ui">Source</a></nav></div></header>
+<main id="main" class="doc">
+<span class="kind">component</span>
+<h1><code>resizable</code></h1>
+<p class="lede">Panels separated by a draggable divider: react-resizable-panels with a quiet hairline and three grip dots, faint at rest and full on hover, focus and drag.</p>
+<h2>When to use it</h2><ul class="plain"><li><strong>Side by side regions the reader sizes.</strong> An editor beside a preview, a list beside its detail.</li></ul>
+<h2>What not to do</h2><ul class="plain"><li><strong>On a phone.</strong> There is no room to split; stack the regions or switch between them.</li><li><strong>react-resizable-panels before v4.</strong> The kit uses the v4 API (Group, Panel, Separator). Install react-resizable-panels@^4; v2 or v3 breaks it.</li><li><strong>A group with no height.</strong> A horizontal group fills its parent's height, so the parent needs one: h-full inside a sized column, or a flex-1 min-h-0 child of a full-height flex column.</li></ul>
+<h2>Props</h2><div class="table" tabindex="0" role="region" aria-label="Name table"><table><thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>orientation (ResizablePanelGroup)</code></td><td><code>&quot;horizontal&quot; | &quot;vertical&quot;</code></td><td><code>horizontal</code></td><td>The split's direction. react-resizable-panels v4 calls it orientation (v2 and v3 called it direction).</td></tr><tr><td><code>minSize / maxSize / defaultSize / collapsedSize (ResizablePanel)</code></td><td><code>number (px) | string (percent)</code></td><td></td><td>Panel sizes: a bare number is pixels. A string is a percent with its sign: &quot;38%&quot;. A bare number is pixels.</td></tr><tr><td><code>withHandle (ResizableHandle)</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Shows the grip dots.</td></tr></tbody></table></div>
+<h2>Keyboard and screen readers</h2>
+<dl class="facts"><dt>Role</dt><dd><code>separator (focusable), from the library</code></dd></dl>
+<div class="table" tabindex="0" role="region" aria-label="Keys table"><table><thead><tr><th scope="col">Keys</th><th scope="col">Action</th></tr></thead><tbody><tr><td><code>Arrow keys</code></td><td>move the divider</td></tr><tr><td><code>Home / End</code></td><td>move it to a panel's minimum or maximum</td></tr><tr><td><code>Enter</code></td><td>collapses or expands the collapsible panel before the divider</td></tr><tr><td><code>F6</code></td><td>moves focus to the next divider (the library)</td></tr></tbody></table></div>
+<ul class="plain"><li>The hit area widens on a coarse pointer.</li></ul>
+<h2>States</h2><ul class="plain"><li>rest</li><li>hover</li><li>focus-visible</li><li>dragging</li></ul>
+<h2>What it needs</h2>
+<dl class="facts">
+<dt>File</dt><dd><a href="https://github.com/Laticent/kits/blob/main/ui/components/ui/resizable.tsx"><code>components/ui/resizable.tsx</code></a></dd>
+<dt>Exports</dt><dd><code>ResizableHandle</code>, <code>ResizablePanel</code>, <code>ResizablePanelGroup</code></dd>
+<dt>npm packages</dt><dd><code>react-resizable-panels</code></dd>
+<dt>Kit files</dt><dd>none</dd>
+<dt>CSS variables</dt><dd><code>--accent</code>, <code>--border</code></dd>
+<dt>Theme colors</dt><dd><code>border</code>, <code>muted-foreground</code></dd>
+</dl>
+<h2>Related</h2><ul class="plain"><li><a href="./scroll-area.html"><code>scroll-area</code></a>: to scroll inside a panel</li></ul>
+</main>
+<footer class="site"><div>Apache-2.0. Published from <a href="https://github.com/Laticent/lattice">Laticent/lattice</a>.</div></footer>
+</body>
+</html>

@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide · Lattice ui kit</title>
+<meta name="description" content="The Lattice ui kit: React components for application UI, themed from your palette.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="./index.html">Lattice ui kit</a><nav aria-label="Site"><a href="./guide.html" aria-current="page">Guide</a><a href="./index.html#parts">Components</a><a href="./license.html">License</a><a href="https://github.com/Laticent/kits/tree/main/ui">Source</a></nav></div></header>
+<main id="main" class="prose">
+<h1>The Lattice ui kit</h1>
+<p>React components for application UI: buttons, fields, menus, dialogs, tabs, toasts and the rest. They are
+built on Radix primitives and Tailwind v4 classes, and almost every color, size and ring reads a CSS variable,
+so your palette themes all of them at once. The few fixed values: the switch thumb is white, dialog and
+sheet overlays are black at 50%, and <code>kbd</code> text is 11px. You copy the files into your app and own them.</p>
+<p><strong>Every component has a manifest</strong> (<code>&lt;name&gt;.manifest.json</code>) beside its source. It gives:</p>
+<ul>
+<li>its purpose, when to use it, and what to use instead</li>
+<li>its exports and props</li>
+<li>the npm packages and sibling files it imports</li>
+<li>the CSS variables and theme colors it reads</li>
+<li>its keyboard contract and the states it draws</li>
+</ul>
+<p>Read the manifest before you use a component. Its exports, imports, CSS variables and theme colors are
+checked against the code; the rest is written by hand.</p>
+<h2>Set it up</h2>
+<ol>
+<li><strong>Copy the files.</strong> Copy the component files you need, plus every sibling file their manifests
+list under <code>dependencies.ui</code>, into one folder: <code>components/ui/</code>. They import a <code>cn</code> helper as
+<code>@/lib/utils</code> (<code>clsx</code> plus <code>tailwind-merge</code>), so add it, or change that one import. Import each
+component from its file: <code>import { Button } from &quot;@/components/ui/button&quot;</code>, and <code>Tip</code> from
+<code>@/components/ui/tooltip</code>.</li>
+<li><strong>Install the packages</strong> their manifests list under <code>dependencies.npm</code>: usually <code>radix-ui</code>,
+<code>class-variance-authority</code>, <code>lucide-react</code>, plus <code>cmdk</code>, <code>sonner</code> and <code>react-resizable-panels</code>
+for the components that use them (<code>react-resizable-panels</code> at v4 or later). You need React 19,
+Tailwind v4 and <code>tw-animate-css</code>: it supplies the <code>animate-in</code>, <code>fade-*</code>, <code>zoom-*</code> and
+<code>slide-in-from-*</code> classes every manifest's <code>motion</code> relies on. The kit's built <code>tokens.css</code> imports it.</li>
+<li><strong>Import <code>tokens.css</code></strong> after Tailwind. It holds the control layer (<code>--ctl-*</code>: sizes, radii,
+rings), the z scale (<code>--z-*</code>), the bridge from Tailwind theme colors to palette roles, and a
+reset scoped to <code>.lx-ui</code>. The reset stands in for Tailwind's Preflight: inside <code>.lx-ui</code>, headings,
+paragraphs, lists, <code>figure</code>, <code>blockquote</code>, <code>dl</code>, <code>dd</code>, <code>hr</code>, <code>fieldset</code> and <code>legend</code> have no margin
+or padding, and controls inherit the page font. Your layouts look the same with or without Preflight.
+It also retunes Tailwind for the kit: the spacing unit is the control layer's (<code>--ctl-space</code>), so
+<code>p-4</code> and <code>gap-2</code> follow it, and <code>text-sm</code> and <code>text-xs</code> are the control sizes. It does not paint
+the page: give <code>html, body</code> the background, text color and font yourself
+(<code>background: var(--bg); color: var(--text-body); font-family: var(--font-body)</code>), or the edges
+stay white in dark mode.
+It is one file: the kit's build inlines the control layer and adds the block-text reset. In this
+repository its source is <code>components/ui/tokens.css</code>, which the site imports too, so the Studio runs
+the same stylesheet the kit ships.</li>
+<li><strong>Put <code>class=&quot;lx-ui&quot;</code> on the root</strong> of every React tree that renders kit components: your app's
+root, or the element you mount a React island into on a page that is not a kit app. The page that
+mounts the tree adds it, never a component or panel you write. The kit's portaled surfaces (dialog,
+sheet, popover, tooltip, toaster) add it to their own portal; select and dropdown-menu portals sit
+outside it. The reset applies only inside it, so the rest of your page keeps its own styles.</li>
+<li><strong>Turn on dark mode with <code>data-mode=&quot;dark&quot;</code> on <code>&lt;html&gt;</code>.</strong> The <code>dark:</code> classes and the toaster's theme
+key on it, not on a <code>.dark</code> class or <code>prefers-color-scheme</code>. To follow the system and remember a
+choice without a flash, set it in an inline script in <code>&lt;head&gt;</code>, before the app renders: read your
+saved choice (inside <code>try</code>, since storage can throw), else
+<code>matchMedia(&quot;(prefers-color-scheme: dark)&quot;).matches</code>, then set the attribute.</li>
+</ol>
+<h2>Theme it</h2>
+<p>Set these palette roles on <code>:root</code> (or on any ancestor), once for light and once for dark:</p>
+<div class="table" tabindex="0" role="region" aria-label="Theme it table"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>What it colors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--bg</code>, <code>--bg-alt</code></td>
+<td><code>--bg</code>: the page, menus, popovers and tooltips; <code>--bg-alt</code>: cards, and toasts in dark</td>
+</tr>
+<tr>
+<td><code>--text-heading</code>, <code>--text-body</code>, <code>--text-muted</code></td>
+<td>strong, body and quiet text</td>
+</tr>
+<tr>
+<td><code>--accent</code>, <code>--accent-soft</code>, <code>--on-accent</code></td>
+<td>the brand fill, its pale wash, and text on the fill</td>
+</tr>
+<tr>
+<td><code>--border</code></td>
+<td>rules, field borders, dividers</td>
+</tr>
+<tr>
+<td><code>--fail</code>, <code>--fail-mark</code>, <code>--on-fail-mark</code></td>
+<td>errors and destructive actions</td>
+</tr>
+<tr>
+<td><code>--warn</code>, <code>--warn-mark</code>, <code>--on-warn-mark</code></td>
+<td>cautions: <code>text-warning</code>, and the filled <code>bg-warning-mark</code> under <code>text-warning-foreground</code></td>
+</tr>
+<tr>
+<td><code>--info</code></td>
+<td>informational toasts</td>
+</tr>
+<tr>
+<td><code>--font-body</code></td>
+<td>the controls' typeface (<code>--ctl-font</code>) and Tailwind's <code>font-sans</code>: set it</td>
+</tr>
+<tr>
+<td><code>--on-bg-inverse</code></td>
+<td>text on a dark fill in either mode (Tailwind <code>text-on-dark</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>For anything you draw yourself, use the Tailwind colors bridged to these roles, not
+<code>text-[var(--text-muted)]</code>: <code>text-foreground</code>, <code>text-muted-foreground</code>, <code>bg-card</code>, <code>border-border</code>,
+<code>bg-primary</code> with <code>text-primary-foreground</code>, <code>text-destructive</code>, <code>text-warning</code>, <code>text-heading</code> for strong
+headings and <code>bg-accent-soft</code> for the brand's pale wash. <strong><code>bg-accent</code> is not your <code>--accent</code>:</strong> in Tailwind's naming it is the hover surface (rows,
+ghost buttons); the brand fill is <code>bg-primary</code>.</p>
+<p>Every component derives the rest: hover surfaces, focus rings and disabled dimming come from the
+control layer, which mixes these roles. Charts that use the <code>chart-*</code> colors also read <code>--cat-1</code> to
+<code>--cat-5</code>. Check contrast in both modes: body text needs 4.5:1 on <code>--bg</code> and <code>--bg-alt</code>, and
+<code>--on-accent</code> needs 4.5:1 on <code>--accent</code>.</p>
+<h2>Pick the component</h2>
+<div class="table" tabindex="0" role="region" aria-label="Pick the component table"><table>
+<thead>
+<tr>
+<th>The job</th>
+<th>Use</th>
+<th>Not</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>An action</td>
+<td><code>button</code> (one <code>default</code> per view; <code>outline</code> or <code>ghost</code> beside it)</td>
+<td>a <code>badge</code>, a link styled as a button</td>
+</tr>
+<tr>
+<td>An action that must not run twice</td>
+<td><code>fire-once-button</code></td>
+<td><code>button</code> with your own guard</td>
+</tr>
+<tr>
+<td>Short text</td>
+<td><code>input</code></td>
+<td><code>textarea</code></td>
+</tr>
+<tr>
+<td>Several lines</td>
+<td><code>textarea</code> (<code>autosize</code> to grow)</td>
+<td><code>input</code></td>
+</tr>
+<tr>
+<td>One yes or no, saved later</td>
+<td><code>checkbox</code></td>
+<td><code>switch</code></td>
+</tr>
+<tr>
+<td>One yes or no, applied at once</td>
+<td><code>switch</code></td>
+<td><code>checkbox</code></td>
+</tr>
+<tr>
+<td>One of a few, all visible</td>
+<td><code>radio-group</code> (<code>chip</code> or <code>radio</code>)</td>
+<td><code>select</code></td>
+</tr>
+<tr>
+<td>One of many</td>
+<td><code>select</code>; with search, <code>command</code></td>
+<td><code>radio-group</code></td>
+</tr>
+<tr>
+<td>A mode or a filter</td>
+<td><code>toggle-group</code> (<code>segment</code>, or <code>chip</code> with <code>type=&quot;multiple&quot;</code>)</td>
+<td><code>radio-group</code></td>
+</tr>
+<tr>
+<td>Switching views the caller renders</td>
+<td><code>pill-tabs</code></td>
+<td><code>tabs</code></td>
+</tr>
+<tr>
+<td>Tabs that each own a panel</td>
+<td><code>tabs</code></td>
+<td><code>pill-tabs</code></td>
+</tr>
+<tr>
+<td>Several actions behind one button</td>
+<td><code>dropdown-menu</code></td>
+<td><code>select</code></td>
+</tr>
+<tr>
+<td>The app's main menu</td>
+<td><code>app-menu</code> (one definition: a dropdown from 768px up, a bottom drawer on a phone; rows drill in)</td>
+<td>two menus, side submenus</td>
+</tr>
+<tr>
+<td>A short task that needs an answer</td>
+<td><code>dialog</code> (<code>alert</code> to confirm a destructive step)</td>
+<td>a toast</td>
+</tr>
+<tr>
+<td>A longer task beside the page</td>
+<td><code>sheet</code></td>
+<td><code>dialog</code></td>
+</tr>
+<tr>
+<td>An app's settings</td>
+<td><code>settings-window</code> (sections beside the open one; a pushed section with Back on a phone)</td>
+<td><code>tabs</code>, one long page</td>
+</tr>
+<tr>
+<td>A modal of live previews that must survive close and reopen</td>
+<td><code>persistent-surface</code> (with <code>keep-mounted</code>'s helpers)</td>
+<td><code>dialog</code> kept open with CSS</td>
+</tr>
+<tr>
+<td>Content beside a control</td>
+<td><code>popover</code></td>
+<td><code>dialog</code></td>
+</tr>
+<tr>
+<td>A hint on an icon-only control</td>
+<td><code>tooltip</code> (<code>Tip</code>), plus <code>aria-label</code> on the button</td>
+<td><code>help-tip</code></td>
+</tr>
+<tr>
+<td>A paragraph of help beside a label</td>
+<td><code>help-tip</code></td>
+<td><code>tooltip</code></td>
+</tr>
+<tr>
+<td>Feedback that needs no answer</td>
+<td><code>sonner</code> (<code>toast()</code>)</td>
+<td><code>dialog</code></td>
+</tr>
+<tr>
+<td>A status or tag</td>
+<td><code>badge</code></td>
+<td><code>kbd</code></td>
+</tr>
+<tr>
+<td>A shortcut</td>
+<td><code>kbd</code></td>
+<td><code>badge</code></td>
+</tr>
+<tr>
+<td>A column, or a row, of things</td>
+<td><code>stack</code> (<code>direction=&quot;row&quot;</code> for a row)</td>
+<td>margins on children</td>
+</tr>
+<tr>
+<td>Equal columns: cards, tiles, a two-column form</td>
+<td><code>grid</code> (<code>cols</code>, or <code>min</code> to fit by width)</td>
+<td>a wrapping row</td>
+</tr>
+<tr>
+<td>A page's centered content column</td>
+<td><code>container</code></td>
+<td><code>mx-auto</code> with a max width</td>
+</tr>
+<tr>
+<td>A bar of controls</td>
+<td><code>toolbar</code>, with a vertical <code>separator</code> (<code>h-5</code>) between groups and <code>ToolbarSpacer</code> to push the last group to the end</td>
+<td>a plain <code>div</code>, a <code>flex-1</code> div</td>
+</tr>
+<tr>
+<td>A grouped topic</td>
+<td><code>card</code></td>
+<td>nested cards</td>
+</tr>
+<tr>
+<td>Rows with shared columns</td>
+<td><code>table</code></td>
+<td>a grid of <code>div</code>s</td>
+</tr>
+<tr>
+<td>Panels the reader sizes</td>
+<td><code>resizable</code></td>
+<td>your own drag code</td>
+</tr>
+<tr>
+<td>A scroll region with quiet bars</td>
+<td><code>scroll-area</code></td>
+<td>the page scroll</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Compose it</h2>
+<ul>
+<li><strong>Name every control.</strong> Put a <code>label</code> beside every field (<code>htmlFor</code> its <code>id</code>; on a <code>select</code>, the
+<code>id</code> goes on <code>SelectTrigger</code>). Give an icon-only button an <code>aria-label</code>. <code>Tip</code> shows a hint and
+adds it to the description; it does not name the button.</li>
+<li><strong>Name every group.</strong> For a visible caption, wrap the group in <code>&lt;Stack as=&quot;fieldset&quot;&gt;</code> with a
+<code>&lt;legend&gt;</code> that has the <code>label</code> look (<code>text-sm font-medium</code>). A legend sits outside the flex flow, so
+<code>gap</code> does not reach it: give it <code>pb-2</code>. Without a legend, give the <code>radio-group</code> or <code>toggle-group</code> an
+<code>aria-label</code>, or <code>pill-tabs</code> its <code>ariaLabel</code> prop.</li>
+<li><strong>A settings row</strong> is <code>&lt;Stack direction=&quot;row&quot; justify=&quot;between&quot; gap=&quot;4&quot;&gt;</code>: the <code>label</code> on the left
+(with any helper line under it, <code>text-sm text-muted-foreground</code>, tied to the control by
+<code>aria-describedby</code>), the control on the right.</li>
+<li><strong>A sheet's footer at the bottom.</strong> Give the body <code>flex-1 min-h-0</code> (a <code>ScrollArea</code> for a long body) and put
+<code>SheetFooter</code> after it; nothing needs a margin to push it down.</li>
+<li><strong>Space with <code>gap</code>, never margins.</strong> Use <code>stack</code> for a column or a row (<code>direction=&quot;row&quot;</code> centers the
+children across; <code>align=&quot;baseline&quot;</code> lines up text of different sizes), <code>grid</code> for equal columns, and
+<code>container</code> once around a page's content. Use <code>gap=&quot;2&quot;</code> inside a group and <code>gap=&quot;4&quot;</code> to <code>gap=&quot;6&quot;</code>
+between groups. A margin can lose to a reset the host page owns, so it comes out different from one
+page to the next; a gap cannot.</li>
+<li><strong>Know the defaults.</strong> An icon inside a <code>button</code> is 16px (12px at <code>xs</code> and <code>icon-xs</code>) unless it
+sets its own <code>size-*</code>; the other <code>icon</code> sizes set the button, not the icon. A <code>select</code> trigger is as wide as its value (<code>w-fit</code>);
+add <code>w-48</code> or similar for a column of fields. <code>CardHeader</code> puts a <code>CardAction</code> in a right-hand
+column. <code>CardFooter</code> is already a flex row: add <code>justify-end gap-2</code>, and put the primary
+action last, at the right.</li>
+<li><strong><code>Tip</code> wraps its trigger.</strong> Its one child is the control it describes, usually a <code>button</code>.</li>
+<li><strong>Props not in a manifest pass through.</strong> A manifest lists the props the kit adds. Every other
+prop goes to the Radix primitive or the HTML element underneath, so read the Radix docs for those,
+such as <code>value</code> and <code>onValueChange</code> on the groups.</li>
+<li><strong>A vertical <code>separator</code> needs a length.</strong> It sets only its thickness: give it <code>h-5</code> or <code>self-stretch</code>
+in a row, or it draws nothing.</li>
+<li><strong>One <code>.lx-ui</code> root, not one per component.</strong> The page or app that mounts the tree adds it (Set it up,
+step 4); your components never add it.</li>
+<li><strong><code>Tip</code> needs no provider:</strong> every tooltip brings its own. Change its delay with <code>delayDuration</code> on <code>Tip</code>.</li>
+<li><strong>One primary action per view.</strong> One <code>default</code> button; the rest <code>outline</code> or <code>ghost</code>, or <code>secondary</code>
+off a card. On a <code>card</code>, <code>secondary</code> fills with the card's own color and reads as plain text.</li>
+<li><strong>Let the z scale order the layers.</strong> Dialogs sit at <code>--z-modal</code> (sheets at the same value, <code>z-50</code>), every popup (menu,
+select, popover, tooltip) at <code>--z-popup</code>, above toasts. A new popup you write uses <code>--z-popup</code>.</li>
+<li><strong>A <code>segment</code> group in a column stretches.</strong> Inside a <code>stack</code> the group fills the width while its
+items stay at the left. Add <code>self-start</code> to keep it compact, or <code>flex-1</code> on each item to share the
+width evenly.</li>
+<li><strong>Keep the variants.</strong> Pick a <code>variant</code> or <code>size</code> before you add classes. Extra classes merge
+through <code>tailwind-merge</code>, so a caller's class wins over the component's own.</li>
+<li><strong>Do not wrap a <code>radio</code>-variant item around its label.</strong> It has no room for text: its children
+become a hidden name. Put the visible label beside it.</li>
+<li><strong>Lay out a sheet's body yourself.</strong> <code>SheetContent</code> is a flex column with <code>gap-4</code> and no padding;
+<code>SheetHeader</code> and <code>SheetFooter</code> pad themselves (<code>p-4</code>), and the footer sits at the bottom. Give the
+body <code>px-4 flex-1 min-h-0 overflow-y-auto</code> so it scrolls between them. On a phone, a bottom sheet
+(<code>side=&quot;bottom&quot;</code>) with <code>max-h-[92dvh]</code>.</li>
+<li><strong>Give a dialog a <code>DialogTitle</code>.</strong> It is the dialog's name. A description is optional.</li>
+<li><strong>Make a <code>CardTitle</code> a heading with <code>role=&quot;heading&quot;</code> and <code>aria-level</code>.</strong> That keeps its look; a
+nested <code>&lt;h2&gt;</code> takes your page's heading styles instead.</li>
+</ul>
+<h2>Keep the keyboard working</h2>
+<p>Each manifest's <code>a11y.keyboard</code> lists the keys that component answers. In short:</p>
+<ul>
+<li><strong>Activation:</strong> buttons, toggles and switches answer Enter and Space.</li>
+<li><strong>Arrow keys:</strong> they move through menus, selects, radio groups, toggle groups, tabs and pill tabs.</li>
+<li><strong>Escape:</strong> it closes dialogs, sheets, popovers, menus and selects, and focus goes back to what
+opened them: their Trigger, or, for a dialog or sheet opened from state, whatever held focus when it
+opened (<code>useFocusHandBack</code> in <code>focus-return</code>, for a surface of your own).</li>
+<li><strong>Focus rings:</strong> they show on keyboard focus only (<code>:focus-visible</code>). Do not remove them. Most draw
+in the <code>ring</code> color (<code>--ctl-ring-edge</code>); button, input and textarea also read <code>--ctl-ring</code> and
+<code>--ctl-ring-width</code>, checkbox and switch <code>--ctl-focus-width</code>, and slider and help-tip outline in
+<code>--accent</code>. <code>tokens.css</code> draws the rest: an outline on any button, tab or <code>[tabindex]</code> inside
+<code>.lx-ui</code> that has no ring of its own (pill-tabs), and an accent rule under the command input's
+wrapper.</li>
+<li><strong>Shortcuts:</strong> <code>useShortcut(&quot;mod+k&quot;, open)</code> (from <code>use-shortcut</code>) listens on the page; <code>mod</code> is ⌘ on
+Apple platforms and Ctrl elsewhere. A shortcut with a modifier fires even in a text field; a bare key
+(<code>&quot;/&quot;</code>) does not, so typing is never stolen. Show the keys with <code>kbd</code>.</li>
+<li><strong>Tooltips:</strong> they open on hover or keyboard focus, never on a tap. Help that a phone user needs
+goes in <code>help-tip</code>.</li>
+</ul>
+<h2>Phones</h2>
+<p>Each claim says where it was checked: in WebKit only (Playwright's iPhone profile), or on a real iPhone.</p>
+<ul>
+<li><strong>Inputs are 16px below 768px.</strong> <code>input</code> and <code>textarea</code> use <code>text-base md:text-sm</code>, because iPhone
+Safari zooms the page when a field under 16px takes focus. A <code>text-sm</code> or <code>text-xs</code> you add wins
+through <code>tailwind-merge</code> and brings the zoom back; use <code>md:text-sm</code> if you want smaller text on wide
+screens only. Checked in WebKit only.</li>
+<li><strong>The software keyboard.</strong> <code>useKeyboardInset(true)</code> (from <code>keyboard-inset</code>) publishes three variables
+on <code>&lt;html&gt;</code> while it is on: <code>--kb</code>, the keyboard's height; <code>--vvh</code>, the visible height; and <code>--vv-top</code>,
+where the visible area starts. Size a bottom panel from <code>--vvh</code> and lift it by <code>--kb</code>; <code>100dvh</code> still
+runs behind the keyboard on iOS. A bottom <code>sheet</code> and a <code>dialog</code> do this themselves. The sheet is the Studio's phone
+drawer, from the same definition (<code>PHONE_DRAWER</code> in <code>sheet</code>): full width on the bottom edge, rounded on
+top, standing on the keyboard while a field in it has focus, 16px under its last row, up to the screen
+less a 54px band of the page and scrolling past that. It lands in the same place every time it opens.
+The dialog is a card centered in the visible area (<code>visualViewport</code>), 16px from every edge, keyboard up
+or down, and it glides when the keyboard opens or closes. If you give a dialog with fields its
+own <code>max-h</code>, keep the visible area in it (<code>max-h-[min(90dvh,calc(var(--vvh)-2rem))]</code>), or its top goes off
+the screen above a keyboard. Pad a sheet's rows at the sides (<code>px-4</code>, as
+<code>SheetHeader</code> does). Checked in WebKit and Chromium with a simulated keyboard
+(<code>e2e/sheet-phone-fit.spec.ts</code>) and in Simulator Safari with the keyboard down.</li>
+<li><strong>A drawer you type in is never taller than what is visible.</strong> <code>tokens.css</code> caps it at <code>--vvh</code> while a field in it has
+focus, outside any cascade layer, so a <code>max-h</code> class of yours applies only at rest.</li>
+<li><strong>The page holds still while you type in a drawer or dialog.</strong> On a touch screen a tapped field in an open
+bottom <code>sheet</code> or <code>dialog</code> takes focus without iOS sliding the view to it, so nothing jumps as you move between
+fields. If typing moved the page behind anyway, it goes back when the surface closes. A scroll your
+app makes as it closes (a search result that jumps down the page) is kept; start a SMOOTH one after the close. Radix's scroll lock does
+neither. Call <code>useTouchHold(open, &quot;page&quot;)</code> (in <code>touch-overlay</code>) for an overlay of your own. Checked in WebKit on a long page
+(<code>e2e/sheet-phone-fit.spec.ts</code>).</li>
+<li><strong>No keyboard on open.</strong> On a touch screen a drawer or dialog with a text field
+focuses its box, not the field, so the keyboard comes up on the user's tap. A search field or combobox (the command menu) still takes focus, since typing is why it opened. With a mouse or a key, the
+field takes focus as before. Put the field last in a drawer, or in its footer, with a line of guide text
+above it, as the Studio's panels do; a phone drawer keeps the keyboard up through a tap on its chrome
+(<code>useTouchHold</code> in <code>touch-overlay</code>). Checked in WebKit only.</li>
+<li><strong>One focus ring on a field.</strong> <code>input</code> and <code>textarea</code> draw their own ring, so the site's global
+focus outline skips them by <code>data-slot</code>. Checked in WebKit and Chromium.</li>
+<li><strong>Tap targets are 44px on a phone.</strong> Most controls are 36px tall (<code>h-9</code>); <code>dialog</code>'s close button is
+the one that grows to 44px on a coarse pointer by itself. For a control a thumb taps often, add
+<code>pointer-coarse:min-h-11</code> (and <code>pointer-coarse:min-w-11</code> on an icon button). Checked in WebKit only.</li>
+<li><strong>Never put needed information in a <code>Tip</code>.</strong> A tap does not open a tooltip. Name icon-only buttons with
+<code>aria-label</code> and put the help a phone user needs in <code>help-tip</code>, which opens on a tap. Checked on a
+real iPhone, upright, 2026-12-20: a tap on a <code>Tip</code> button acts with no tooltip, and a tap on a
+<code>help-tip</code> opens its help.</li>
+<li><strong>One breakpoint: 768px (<code>md:</code>).</strong> Below it, a side-by-side split becomes a tap-through list with a
+Back button. A short form stays a <code>dialog</code> on a phone: a centered card that keeps to the middle of what
+you can see, above the keyboard. Menus, lists and pickers go in a bottom <code>sheet</code> (<code>side=&quot;bottom&quot;</code>), a
+drawer that rides the keyboard full width. A long form or settings is a full-height panel. Read it in
+React with <code>usePhone()</code> (from <code>use-phone</code>), which follows the window as it resizes.</li>
+<li><strong>One layout from 360px up.</strong> Wrap the page in <code>container</code> (16px gutter on a phone), use <code>grid</code> with
+<code>min</code> for card galleries, and <code>stack</code> with <code>wrap</code> for rows of chips, so nothing scrolls sideways.</li>
+</ul>
+
+</main>
+<footer class="site"><div>Apache-2.0. Published from <a href="https://github.com/Laticent/lattice">Laticent/lattice</a>.</div></footer>
+</body>
+</html>

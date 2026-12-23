@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sheet · Lattice ui kit</title>
+<meta name="description" content="The Lattice ui kit: React components for application UI, themed from your palette.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Lattice ui kit</a><nav aria-label="Site"><a href="../guide.html">Guide</a><a href="../index.html#parts" aria-current="page">Components</a><a href="../license.html">License</a><a href="https://github.com/Laticent/kits/tree/main/ui">Source</a></nav></div></header>
+<main id="main" class="doc">
+<span class="kind">component</span>
+<h1><code>sheet</code></h1>
+<p class="lede">A panel that slides in from an edge of the screen, for a longer task than a dialog holds. It is modal unless you pass overlay={false} with modal={false}.</p>
+<h2>When to use it</h2><ul class="plain"><li><strong>Settings or details beside the page.</strong> A filter panel, a settings drawer, a detail view on a phone.</li></ul>
+<h2>What not to do</h2><ul class="plain"><li><strong>A short confirmation.</strong> Use Dialog.</li></ul>
+<h2>Props</h2><div class="table" tabindex="0" role="region" aria-label="Name table"><table><thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>side (SheetContent)</code></td><td><code>&quot;top&quot; | &quot;right&quot; | &quot;bottom&quot; | &quot;left&quot;</code></td><td><code>right</code></td><td>The edge it comes from.</td></tr><tr><td><code>showCloseButton (SheetContent)</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Shows the close button.</td></tr><tr><td><code>overlay / overlayClassName (SheetContent)</code></td><td><code>boolean / string</code></td><td><code>true / none</code></td><td>Draw the dimmed overlay, and style it.</td></tr></tbody></table></div>
+<h2>Keyboard and screen readers</h2>
+<dl class="facts"><dt>Role</dt><dd><code>dialog</code></dd></dl>
+<div class="table" tabindex="0" role="region" aria-label="Keys table"><table><thead><tr><th scope="col">Keys</th><th scope="col">Action</th></tr></thead><tbody><tr><td><code>Escape</code></td><td>closes it</td></tr><tr><td><code>Tab / Shift+Tab</code></td><td>cycle focus inside it</td></tr></tbody></table></div>
+<ul class="plain"><li>A tap on the dimmed page closes it; a drag that started inside does not.</li><li>On close, focus returns to whatever opened it, Trigger or not.</li><li>It sets data-settled once its entrance has finished, for code or tests that must wait for it.</li></ul>
+<h2>States</h2><ul class="plain"><li>open</li><li>closed</li></ul>
+<h2>Motion</h2><p>Slides in from its edge on a transition that turns around if reversed mid-slide, over a fading overlay that leaves last. A bottom sheet closes on a swipe down from its header. Under reduced motion it fades.</p>
+<h2>What it needs</h2>
+<dl class="facts">
+<dt>File</dt><dd><a href="https://github.com/Laticent/kits/blob/main/ui/components/ui/sheet.tsx"><code>components/ui/sheet.tsx</code></a></dd>
+<dt>Exports</dt><dd><code>PHONE_DRAWER</code>, <code>Sheet</code>, <code>SheetClose</code>, <code>SheetContent</code>, <code>SheetDescription</code>, <code>SheetFooter</code>, <code>SheetHeader</code>, <code>SheetTitle</code>, <code>SheetTrigger</code>, <code>TOAST_ROOM_MOBILE</code>, <code>resetScrimPointers</code>, <code>sheetBox</code></dd>
+<dt>npm packages</dt><dd><code>lucide-react</code>, <code>radix-ui</code>, <code>react</code></dd>
+<dt>Kit files</dt><dd><a href="./focus-return.html"><code>focus-return</code></a>, <a href="./keyboard-inset.html"><code>keyboard-inset</code></a>, <a href="./persistent-surface.html"><code>persistent-surface</code></a>, <a href="./swipe-dismiss-hook.html"><code>swipe-dismiss-hook</code></a>, <a href="./touch-overlay.html"><code>touch-overlay</code></a></dd>
+<dt>CSS variables</dt><dd><code>--kb</code>, <code>--toast-reach</code></dd>
+<dt>Theme colors</dt><dd><code>background</code>, <code>foreground</code>, <code>muted-foreground</code>, <code>ring</code>, <code>secondary</code></dd>
+</dl>
+<h2>Related</h2><ul class="plain"><li><a href="./dialog.html"><code>dialog</code></a>: for a short task in the middle</li><li><a href="./popover.html"><code>popover</code></a>: for a small non-modal panel</li><li><a href="./swipe-dismiss-hook.html"><code>swipe-dismiss-hook</code></a>: a bottom sheet closes on a swipe down</li></ul>
+</main>
+<footer class="site"><div>Apache-2.0. Published from <a href="https://github.com/Laticent/lattice">Laticent/lattice</a>.</div></footer>
+</body>
+</html>
