@@ -8355,7 +8355,7 @@ ${decodeNumericRefs(text2)}` : text2;
       function deCollideLabels(boxes, { minGap = 1.5, maxShift = 24 } = {}) {
         const shifts = new Array(boxes.length).fill(0);
         const placed = [];
-        const settle = (b, dir) => {
+        const settle2 = (b, dir) => {
           let top3 = b.top;
           let bottom = b.bottom;
           let shift = 0;
@@ -8381,10 +8381,10 @@ ${decodeNumericRefs(text2)}` : text2;
             return;
           }
           const dir = b.dir === -1 ? -1 : 1;
-          const fwd = settle(b, dir);
+          const fwd = settle2(b, dir);
           let pick = fwd;
           if (Math.abs(fwd.shift) > maxShift) {
-            const back = settle(b, -dir);
+            const back = settle2(b, -dir);
             if (Math.abs(back.shift) <= maxShift) pick = back;
           }
           if (Math.abs(pick.shift) > maxShift) {
@@ -10299,11 +10299,11 @@ ${decodeNumericRefs(text2)}` : text2;
       var STAMPED = `<code ${RECORD_ATTR2}="">`;
       var STAMPED_CELL = new RegExp(`(<td\\b[^<>]*>)(\\s*)<code ${RECORD_ATTR2}="">(\\{[^<]*\\})</code>((?:\\s|&nbsp;|&#160;|&#xa0;)*)(</td>)`, "gi");
       var STAMPED_ROW = new RegExp(`<code ${RECORD_ATTR2}="">([^<]*)</code>`, "g");
-      function bridgeRecordsHtml(html, classTokens, { keep = false } = {}) {
+      function bridgeRecordsHtml(html, classTokens, { keep: keep2 = false } = {}) {
         if (!html.includes(STAMPED)) return html;
         const chart = recordChart2(classTokens);
         const schema = chart ? rowSchema2(chart) : null;
-        if (keep && chart && NATIVE_CHARTS.includes(chart)) return html;
+        if (keep2 && chart && NATIVE_CHARTS.includes(chart)) return html;
         let out = html;
         if (schema?.slot === "cell") {
           out = out.replace(STAMPED_CELL, (all, open, lead, code, trail, close) => {
@@ -10669,13 +10669,13 @@ ${decodeNumericRefs(text2)}` : text2;
           for (let i3 = 0; i3 + stride < n3 && ok; i3 += stride) ok = clears(i3, i3 + stride);
           if (ok) break;
         }
-        const keep = positions.map((_, i3) => i3 % stride === 0);
+        const keep2 = positions.map((_, i3) => i3 % stride === 0);
         const last = n3 - 1;
-        if (!keep[last]) {
-          keep[last] = true;
-          for (let k = last - last % stride; k >= 0 && !clears(k, last); k -= stride) keep[k] = false;
+        if (!keep2[last]) {
+          keep2[last] = true;
+          for (let k = last - last % stride; k >= 0 && !clears(k, last); k -= stride) keep2[k] = false;
         }
-        return keep;
+        return keep2;
       }
       function round6(n3) {
         return n3 === 0 || !Number.isFinite(n3) ? n3 : Number(n3.toPrecision(12));
@@ -10860,7 +10860,7 @@ ${decodeNumericRefs(text2)}` : text2;
         while (j > 0 && s3[j - 1] === "0") j--;
         return s3.slice(0, j > 0 && j < s3.length && s3[j - 1] === "." ? j - 1 : j);
       }
-      function parseSeries(ulInner, { maxSeries = 6, readLead = readLeadValue, settle = (html) => html } = {}) {
+      function parseSeries(ulInner, { maxSeries = 6, readLead = readLeadValue, settle: settle2 = (html) => html } = {}) {
         const items = parseTopLevelLis2(ulInner);
         if (!items.length) return null;
         const seriesOrder = [];
@@ -10877,7 +10877,7 @@ ${decodeNumericRefs(text2)}` : text2;
               points.push({ series: label, raw, num: parseValue(raw) });
               if (pointDesc) detail.push(`<strong>${escapeText(label)}</strong> ${pointDesc}`);
             } else {
-              const html = settle(child.trim());
+              const html = settle2(child.trim());
               if (plainText2(html).trim() || /<(?:svg|img)\b/.test(html)) detail.push(html);
             }
           }
@@ -14181,7 +14181,7 @@ ${decodeNumericRefs(text2)}` : text2;
       var STAR_INNER = 0.62;
       function markerShapes(ordered) {
         const used = /* @__PURE__ */ new Set();
-        const asked = ordered.map((e) => {
+        const asked2 = ordered.map((e) => {
           const s3 = SHAPE_OF_PLATE[e.plate];
           if (!s3 || used.has(s3)) return null;
           used.add(s3);
@@ -14189,7 +14189,7 @@ ${decodeNumericRefs(text2)}` : text2;
         });
         const free = MARKER_SHAPES.filter((s3) => !used.has(s3));
         let next = 0;
-        return asked.map((s3) => s3 || free[next++ % Math.max(free.length, 1)] || MARKER_SHAPES[0]);
+        return asked2.map((s3) => s3 || free[next++ % Math.max(free.length, 1)] || MARKER_SHAPES[0]);
       }
       function shapeOutline(shape, cx, cy, r) {
         const pts = (list2) => list2.map(([x, y]) => `${round(x)},${round(y)}`).join(" ");
@@ -14666,14 +14666,14 @@ ${decodeNumericRefs(text2)}` : text2;
         }
         return out;
       };
-      var decode = (s3) => String(s3 ?? "").replace(/&(amp|lt|gt|quot|#39);/g, (_, e) => ({ amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'" })[e]);
+      var decode2 = (s3) => String(s3 ?? "").replace(/&(amp|lt|gt|quot|#39);/g, (_, e) => ({ amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'" })[e]);
       function fromSvg(svg, { fontSize = 7.5 } = {}) {
         const dots = /* @__PURE__ */ new Map();
         for (const m of String(svg).matchAll(/<circle\b[^>]*>/g)) {
           const attr = (n3) => new RegExp(`\\s${n3}="([^"]*)"`).exec(m[0])?.[1];
           const mark = attr(attrName("mark"));
           if (mark === void 0) continue;
-          dots.set(Number(mark), { cx: Number(attr("cx")), cy: Number(attr("cy")), r: Number(attr("r")), label: decode(attr(attrName("label"))) });
+          dots.set(Number(mark), { cx: Number(attr("cx")), cy: Number(attr("cy")), r: Number(attr("r")), label: decode2(attr(attrName("label"))) });
         }
         const shapes = /* @__PURE__ */ new Map();
         const grow3 = (mark, b) => {
@@ -14685,7 +14685,7 @@ ${decodeNumericRefs(text2)}` : text2;
           const attr = (n3) => new RegExp(`\\s${n3}="([^"]*)"`).exec(tag)?.[1];
           const mark = attr(attrName("mark"));
           if (mark === void 0) continue;
-          const label = decode(attr(attrName("label")));
+          const label = decode2(attr(attrName("label")));
           let b = null;
           if (m[1] === "rect") {
             const x = Number(attr("x") ?? 0);
@@ -14728,7 +14728,7 @@ ${decodeNumericRefs(text2)}` : text2;
           const runs = spans.length ? spans.map((s3) => ({ x: own2(s3[1], "x") ?? own2(m[1], "x"), y: own2(s3[1], "y") ?? own2(m[1], "y"), text: s3[2] })) : [{ x: own2(m[1], "x"), y: own2(m[1], "y"), text: m[2] }];
           for (const r of runs) {
             if (r.x === void 0 || r.y === void 0) continue;
-            const text2 = decode(dropTags(r.text));
+            const text2 = decode2(dropTags(r.text));
             if (!text2) continue;
             const box2 = textBox({ x: Number(r.x), y: Number(r.y), text: text2, fontSize, anchor, vAlign: "middle" });
             texts.push(box2);
@@ -16770,7 +16770,7 @@ ${text2}`;
       // `{id}` goes in as it is (it matched its pattern); `{url}` is the parser's own re-serialization of the address;
       // `{watch}` is URL-encoded, because it lands inside another URL's query.
       watch: (id2, original) => row.watch === "{url}" ? original : fill(row.watch, "{id}", id2),
-      oembed: row.oembed && ((watch) => fill(row.oembed, "{watch}", encodeURIComponent(watch))),
+      oembed: row.oembed && ((watch2) => fill(row.oembed, "{watch}", encodeURIComponent(watch2))),
       embed: row.embed && ((id2) => fill(row.embed, "{id}", id2))
     };
   }
@@ -16805,13 +16805,13 @@ ${text2}`;
     if (!p) return null;
     const url = parsed.href;
     const id2 = p.id(parsed);
-    const watch = id2 ? p.watch(id2, url) : url;
+    const watch2 = id2 ? p.watch(id2, url) : url;
     return {
       key: p.key,
       label: p.label,
       id: id2,
-      url: watch,
-      oembedUrl: p.oembed ? p.oembed(watch) : null
+      url: watch2,
+      oembedUrl: p.oembed ? p.oembed(watch2) : null
     };
   }
   function embedSrc(href) {
@@ -17517,7 +17517,7 @@ ${cr}` : "";
         return out + html.slice(at);
       };
       var ENTITIES2 = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: "\xA0" };
-      var decode = (text2) => text2.replace(/&(?:#(\d{1,7})|#x([0-9a-f]{1,6})|([a-z]{2,5}));/gi, (m, d, h, n3) => {
+      var decode2 = (text2) => text2.replace(/&(?:#(\d{1,7})|#x([0-9a-f]{1,6})|([a-z]{2,5}));/gi, (m, d, h, n3) => {
         if (n3) return Object.hasOwn(ENTITIES2, n3.toLowerCase()) ? ENTITIES2[n3.toLowerCase()] : m;
         const cp = d ? Number(d) : Number.parseInt(h, 16);
         return cp > 1114111 || cp >= 55296 && cp <= 57343 ? m : String.fromCodePoint(cp);
@@ -17559,13 +17559,13 @@ ${cr}` : "";
             if (!isTexAnnotation(ann.tag)) continue;
             bare2 += body.slice(cursor, ann.at);
             cursor = ann.close;
-            tex ||= decode(body.slice(ann.start, ann.end)).trim();
+            tex ||= decode2(body.slice(ann.start, ann.end)).trim();
           }
           bare2 += body.slice(cursor);
-          const chars = decode(stripTags2(bare2)).replace(INVISIBLE, "").trim();
+          const chars = decode2(stripTags2(bare2)).replace(INVISIBLE, "").trim();
           return chars || tex || null;
         }
-        const visual = decode(stripTags2(s3)).replace(INVISIBLE, "").replace(/\s+/g, " ").trim();
+        const visual = decode2(stripTags2(s3)).replace(INVISIBLE, "").replace(/\s+/g, " ").trim();
         return visual || null;
       }
       var services = (_ctx) => Object.freeze({ plainText: plainText2 });
@@ -19705,14 +19705,14 @@ ${cr}` : "";
         const decade = (rp) => Number.isInteger(Math.log10(rp));
         const order = rps.map((_, i3) => i3).sort((a, b) => Number(!decade(rps[a].rp)) - Number(!decade(rps[b].rp)) || a - b);
         const placed = [];
-        const keep = rps.map(() => false);
+        const keep2 = rps.map(() => false);
         for (const i3 of order) {
           if (placed.every((j) => Math.abs(xs[i3] - xs[j]) >= (w(i3) + w(j)) / 2 + TICK_GAP)) {
-            keep[i3] = true;
+            keep2[i3] = true;
             placed.push(i3);
           }
         }
-        return keep;
+        return keep2;
       }
       function readAxes(html) {
         const decl = AXIS_CATALOG["ep-curve"];
@@ -19791,10 +19791,10 @@ ${cr}` : "";
         if (t.min >= 0) parts.push(cart.buildAxisRule({ plot }));
         const rpX = lay.gx;
         const labelX = lay.lx;
-        const keep = lay.kept;
+        const keep2 = lay.kept;
         rps.forEach((_p, i3) => {
           parts.push(`<line class="cart-grid ep-rp-grid" x1="${cart.round2(rpX[i3])}" y1="${cart.round2(plot.y0)}" x2="${cart.round2(rpX[i3])}" y2="${cart.round2(plot.y1)}"/>`);
-          if (keep[i3]) {
+          if (keep2[i3]) {
             parts.push(`<text class="cart-tick ep-rp" x="${cart.round2(labelX[i3])}" y="${cart.round2(plot.y1 + 8 * axis2)}" text-anchor="middle">${escAttr(rpText[i3])}</text>`);
           }
         });
@@ -24399,9 +24399,9 @@ ${cr}` : "";
           const half = String(e.raw).length * FS.tick * 0.31;
           return pos[i3] + half > view.w ? "end" : pos[i3] < half ? "start" : "middle";
         });
-        const keep = cart.thinEvenly(pos, edges.map((e) => e.raw), { fontSize: FS.tick, anchors });
+        const keep2 = cart.thinEvenly(pos, edges.map((e) => e.raw), { fontSize: FS.tick, anchors });
         edges.forEach((e, i3) => {
-          if (!keep[i3]) return;
+          if (!keep2[i3]) return;
           parts.push(`<line class="cart-axis" x1="${cart.round2(pos[i3])}" y1="${cart.round2(plot.y1)}" x2="${cart.round2(pos[i3])}" y2="${cart.round2(plot.y1 + 3)}"/><text class="cart-tick histogram-edge" x="${cart.round2(pos[i3])}" y="${cart.round2(plot.y1 + 8 * axis2)}" text-anchor="${anchors[i3]}">${escAttr(e.raw)}</text>`);
         });
         if (ax.name) {
@@ -25364,18 +25364,18 @@ ${cr}` : "";
         }
         const withVal = sp.filter((s3) => s3.value);
         const C = channelOf(model);
-        const asked = !mods.tiered && (mods.sized || mods.flow);
+        const asked2 = !mods.tiered && (mods.sized || mods.flow);
         const what = mods.flow ? `\`flow-${mods.flow}\` weight` : "`sized`";
         if (withVal.length && withVal.length < sp.length) {
           const missing = sp.length - withVal.length;
           add(
             "hub-spoke-missing-value",
             "warning",
-            asked ? `${missing} of ${sp.length} satellites have no value, so ${what} is off (the values that are there still print).` : `${missing} of ${sp.length} satellites have no value, so the figure prints numbers on some spokes and not others.`,
+            asked2 ? `${missing} of ${sp.length} satellites have no value, so ${what} is off (the values that are there still print).` : `${missing} of ${sp.length} satellites have no value, so the figure prints numbers on some spokes and not others.`,
             "Give every satellite a value, or none.",
             hub.line
           );
-        } else if (asked && !withVal.length) {
+        } else if (asked2 && !withVal.length) {
           add(
             "hub-spoke-missing-value",
             "warning",
@@ -25384,7 +25384,7 @@ ${cr}` : "";
             hub.line
           );
         }
-        if (asked && C.why === "nonpositive") {
+        if (asked2 && C.why === "nonpositive") {
           const bad = sp.filter((s3) => s3.value && !(s3.num > 0));
           add(
             "hub-spoke-nonpositive-value",
@@ -25395,7 +25395,7 @@ ${cr}` : "";
           );
         }
         const units = [...new Set(withVal.map((s3) => s3.unit))];
-        if (asked && units.length > 1) {
+        if (asked2 && units.length > 1) {
           add(
             "hub-spoke-mixed-units",
             "warning",
@@ -27231,17 +27231,17 @@ ${cr}` : "";
           let [u0, f0] = [unitPx, scaleOf(trial(unitPx))];
           let [u1, f1] = [f0, f0 > 0 ? scaleOf(trial(f0)) : 0];
           let best = f0 > 0 ? { u: u0, r: f0 / u0 } : null;
-          const keep = (u, f2) => {
+          const keep2 = (u, f2) => {
             if (f2 > 0 && (!best || f2 / u > best.r)) best = { u, r: f2 / u };
           };
-          keep(u1, f1);
+          keep2(u1, f1);
           for (let pass = 0; pass < 6 && f1 > 0 && Math.abs(f1 - u1) / u1 >= 5e-3; pass++) {
             const [g0, g1] = [f0 - u0, f1 - u1];
             let u2 = g1 !== g0 ? u1 - g1 * (u1 - u0) / (g1 - g0) : f1;
             if (!(u2 > 0) || u2 < Math.min(u1, f1) / 2 || u2 > Math.max(u1, f1) * 2) u2 = f1;
             [u0, f0, u1] = [u1, f1, u2];
             f1 = scaleOf(trial(u1));
-            keep(u1, f1);
+            keep2(u1, f1);
           }
           unitPx = f1 > 0 && Math.abs(f1 - u1) / u1 < 5e-3 ? u1 : best ? best.u : f0;
           const { value: value2, drops } = collectLabelDrops(() => withRoles(px, unitPx, draw, box2));
@@ -28580,9 +28580,9 @@ ${cr}` : "";
           const p = hits[0];
           return p ? { num: p.num, raw: p.raw } : null;
         }));
-        const keep = rows.map((r) => r.some(Boolean));
-        const keptSeries = series.filter((_, i3) => keep[i3]);
-        const keptRows = rows.filter((_, i3) => keep[i3]);
+        const keep2 = rows.map((r) => r.some(Boolean));
+        const keptSeries = series.filter((_, i3) => keep2[i3]);
+        const keptRows = rows.filter((_, i3) => keep2[i3]);
         if (!keptSeries.length) return null;
         const present = keptRows.reduce((n3, r) => n3 + r.filter(Boolean).length, 0);
         if (cats.length < 2 || present < 2) return null;
@@ -34888,11 +34888,11 @@ ${html.slice(h)}`;
         const rows = model.states.map((s3) => {
           const out = model.transitions.filter((t) => t.from === s3.index);
           const chips2 = out.map((t) => {
-            const self = t.to === s3.index && t.isSelf;
-            const dir = self ? "self" : t.to > s3.index ? "forward" : "back";
+            const self2 = t.to === s3.index && t.isSelf;
+            const dir = self2 ? "self" : t.to > s3.index ? "forward" : "back";
             const evt = t.event ? `<span class="state-chip-event">${escHtml(t.event)}</span>` : "";
-            const dest = `<span class="state-chip-mark" aria-hidden="true"></span>${self ? "" : `<span class="state-chip-to">${t.to}</span>`}`;
-            const said = self ? "to itself" : `to state ${t.to}`;
+            const dest = `<span class="state-chip-mark" aria-hidden="true"></span>${self2 ? "" : `<span class="state-chip-to">${t.to}</span>`}`;
+            const said = self2 ? "to itself" : `to state ${t.to}`;
             return `<span class="state-chip" data-dir="${dir}">${evt}<span class="state-chip-arrow" role="img" aria-label="${said}">${dest}</span></span>`;
           }).join("");
           const group = s3.parent ? byParent.get(s3.parent) : null;
@@ -35182,8 +35182,8 @@ ${html.slice(h)}`;
         const names = [];
         for (const l of layers) for (const s3 of l.shares) if (!names.includes(s3.name)) names.push(s3.name);
         const folded = names.length > CAP;
-        const keep = folded ? names.slice(0, CAP - 1) : names;
-        const slotOf = new Map(keep.map((n3, i3) => [n3, i3 + 1]));
+        const keep2 = folded ? names.slice(0, CAP - 1) : names;
+        const slotOf = new Map(keep2.map((n3, i3) => [n3, i3 + 1]));
         for (const l of layers) {
           const segs = [];
           const folds = [];
@@ -35199,7 +35199,7 @@ ${html.slice(h)}`;
           l.open = l.shares.length ? Math.max(0, round1(100 - placed)) : 0;
           l.over = round1(placed) > 100;
         }
-        const series = keep.map((n3, i3) => ({ name: n3, slot: i3 + 1 }));
+        const series = keep2.map((n3, i3) => ({ name: n3, slot: i3 + 1 }));
         if (folded) series.push({ name: OTHERS, slot: CAP });
         return { layers, series, affix: cart.affixOf(layers.flatMap((l) => [l.limitRaw, l.attachRaw].filter(Boolean))) };
       }
@@ -40212,7 +40212,7 @@ ${css.slice(end)}`;
             reg.runs.delete(entry);
             reg.notify();
           } };
-          const release = () => {
+          const release2 = () => {
             if (poll) view.clearInterval(poll);
             if (cap) view.clearTimeout(cap);
             poll = null;
@@ -40232,7 +40232,7 @@ ${css.slice(end)}`;
             if (bucket) section.setAttribute("data-img-bucket", bucket);
             section.setAttribute("data-img-composition", forced || resolveComposition(bucket, orientation));
             remember(view, url, bucket || null);
-            release();
+            release2();
             const after = `${section.getAttribute("data-img-bucket")}|${section.getAttribute("data-img-composition")}`;
             if (first && after !== before) morphFrom(panel, first, view);
             if (live && wasShowing && section.isConnected !== false && after !== before) {
@@ -40252,7 +40252,7 @@ ${css.slice(end)}`;
             section.setAttribute("data-img-unloaded", "");
             remember(view, url, null);
             sized = true;
-            release();
+            release2();
             if (live) paintStill(bgPanel(section));
             if (first) morphFrom(panel, first, view);
           };
@@ -40262,7 +40262,7 @@ ${css.slice(end)}`;
           if (live && !sized) {
             cap = view.setTimeout(() => {
               cap = null;
-              if (!sized) release();
+              if (!sized) release2();
             }, PENDING_CAP_MS);
             poll = view.setInterval(() => {
               if (probe.naturalWidth > 0 && probe.naturalHeight > 0) applySize(probe.naturalWidth, probe.naturalHeight);
@@ -47538,11 +47538,11 @@ ${css.slice(end)}`;
       var RATIO_RE = /^(\d{1,4}):(\d{1,4})$/;
       var RATIO_MAX = 1e3;
       var ENTITIES2 = Object.freeze({ amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", "#39": "'" });
-      function decode(s3) {
+      function decode2(s3) {
         return String(s3).replace(/&(amp|lt|gt|quot|apos|nbsp|#0*39);/g, (_m, n3) => ENTITIES2[n3.replace(/^#0+/, "#")] ?? " ");
       }
       function parseHints(text2) {
-        const words = decode(text2).split(",").map((w) => w.trim().toLowerCase());
+        const words = decode2(text2).split(",").map((w) => w.trim().toLowerCase());
         if (!words.length || words.some((w) => !w)) return null;
         const out = { hero: false, focal: null, ratio: null };
         for (const w of words) {
@@ -51208,7 +51208,7 @@ ${css.slice(end)}`;
           if (!pts) return;
           cands.push({ pts, sS, sT, offS, offT, lb: cheap(pts, r, sS, sT, offS, offT) });
         };
-        const settle = () => {
+        const settle2 = () => {
           cands.sort((u, v) => u.lb - v.lb);
           for (const k of cands) {
             if (k.lb >= bestCost) break;
@@ -51310,7 +51310,7 @@ ${css.slice(end)}`;
             for (const x of pick(lx1, aS.x, aT.x)) if (ahead(x, aS, nS, "x") && ahead(x, aT, nT, "x") && zBase + detour(x, aS.x, aT.x) < bestCost) tryOne(build(pS, nS, pT, nT, [aS, { x, y: aS.y }, { x, y: aT.y }, aT]), sS, sT, offS, offT);
             for (const y of pick(ly1, aS.y, aT.y)) if (ahead(y, aS, nS, "y") && ahead(y, aT, nT, "y") && zBase + detour(y, aS.y, aT.y) < bestCost) tryOne(build(pS, nS, pT, nT, [aS, { x: aS.x, y }, { x: aT.x, y }, aT]), sS, sT, offS, offT);
           }
-          settle();
+          settle2();
         }
         if (bestCost >= W.cross && !over()) {
           const nearest = (L, a, b) => {
@@ -51332,7 +51332,7 @@ ${css.slice(end)}`;
             }
           }
         }
-        settle();
+        settle2();
         return best ? { pts: best, cost: bestCost, port: sure(bestPort, "port") } : null;
       };
       const order = work.slice().sort((a, b) => a.loose - b.loose || b.heavy - a.heavy || a.index - b.index);
@@ -51565,8 +51565,8 @@ ${css.slice(end)}`;
           const got = route2(r, fixed, hold) || (hold ? route2(r, fixed, false) : null);
           if (got) {
             commit(r, got.pts);
-            const keep = (g, f2) => g.side === f2.side && f2.lock ? { ...g, off: f2.off, lock: true } : g;
-            port.set(r, { start: keep(got.port.start, fixed.start), end: keep(got.port.end, fixed.end) });
+            const keep2 = (g, f2) => g.side === f2.side && f2.lock ? { ...g, off: f2.off, lock: true } : g;
+            port.set(r, { start: keep2(got.port.start, fixed.start), end: keep2(got.port.end, fixed.end) });
             continue;
           }
           const slid = slideEnds(r, fixed, was);
@@ -52085,16 +52085,16 @@ ${css.slice(end)}`;
       }
       function reranked(geo, d, grown, reach) {
         if (!(geo.crossings > 0) || opts.grid != null || opts.positions != null) return geo;
-        let keep = geo;
+        let keep2 = geo;
         for (const ranker of ["tight-tree", "longest-path"]) {
           const raw = layoutOnce(model, sizes2, { ...opts, dir: d, ranker, ...grown ? {} : { grow: false } }, dagre);
           if (!raw) continue;
           const alt2 = scaled(raw);
           if (hard(alt2) > hard(geo) || soft(alt2) > soft(geo)) continue;
           if ((alt2.scale ?? 0) < (geo.scale ?? 0) * 0.97 || (alt2.scale ?? 0) > reach) continue;
-          if (cmp(rank(alt2), rank(keep)) < 0) keep = alt2;
+          if (cmp(rank(alt2), rank(keep2)) < 0) keep2 = alt2;
         }
-        return keep;
+        return keep2;
       }
       function wrapped(lazy) {
         let failed = false;
@@ -52946,7 +52946,7 @@ ${css.slice(end)}`;
         if (!D[key("Latest")]) D[key("Latest")] = /* @__PURE__ */ new Map();
         const token2 = D[key("Tokens")] = (D[key("Tokens")] || 0) + 1;
         D[key("Latest")].set(fitKey, token2);
-        const round = (r, search, via = W, settle = false) => {
+        const round = (r, search, via = W, settle2 = false) => {
           unlay();
           floorFor(kGuess);
           readVis(sec);
@@ -52962,7 +52962,7 @@ ${css.slice(end)}`;
             if (!geo && pin2) {
               D[key("Wrap")].delete(fitKey);
               last = null;
-              round(r, true, via, settle);
+              round(r, true, via, settle2);
               return;
             }
             if (!geo) {
@@ -52974,12 +52974,12 @@ ${css.slice(end)}`;
             }
             m2.geo = geo;
             if (r < ROUNDS - 1 && !settled(geo, m2)) {
-              if (!settle) finish(m2, false);
-              round(r + 1, search, via, settle);
+              if (!settle2) finish(m2, false);
+              round(r + 1, search, via, settle2);
               return;
             }
             finish(m2);
-            if (settle) return;
+            if (settle2) return;
             setTimeout(() => {
               if (D[key("Latest")].get(fitKey) !== token2 || !fig.isConnected || D[key("Worker")] !== W) return;
               kGuess = 1;
@@ -53058,8 +53058,8 @@ ${css.slice(end)}`;
       }
       function writeSvg(drawn, vb) {
         const S22 = svg;
-        const keep = (String(svg.innerHTML || "").match(/^\s*(?:<(?:title|desc)\b[\s\S]*?<\/(?:title|desc)>\s*)+/) || [""])[0];
-        const paint = keep + drawn;
+        const keep2 = (String(svg.innerHTML || "").match(/^\s*(?:<(?:title|desc)\b[\s\S]*?<\/(?:title|desc)>\s*)+/) || [""])[0];
+        const paint = keep2 + drawn;
         if (S22[key("Paint")] !== paint) {
           svg.innerHTML = paint;
           S22[key("Paint")] = paint;
@@ -53859,7 +53859,7 @@ ${css.slice(end)}`;
       var ROUTES_KEPT = 64;
       var ASKED = /* @__PURE__ */ new Map();
       var WORKERS = /* @__PURE__ */ new WeakMap();
-      function keep(key, geo) {
+      function keep2(key, geo) {
         ROUTES.delete(key);
         ROUTES.set(key, geo);
         while (ROUTES.size > ROUTES_KEPT) ROUTES.delete(ROUTES.keys().next().value);
@@ -53891,7 +53891,7 @@ ${css.slice(end)}`;
         const w = workerOf(list2.ownerDocument);
         ASKED.set(key, /* @__PURE__ */ new Set([list2]));
         const answered = (geo) => {
-          keep(key, geo);
+          keep2(key, geo);
           const lists = ASKED.get(key) || /* @__PURE__ */ new Set();
           ASKED.delete(key);
           for (const l of lists) {
@@ -54053,8 +54053,8 @@ ${css.slice(end)}`;
           const look = looks.get(Number(li.getAttribute("data-n"))) || "plain";
           if (li.getAttribute("data-look") !== look) li.setAttribute("data-look", look);
         }
-        const asked = model.callouts.map((c) => c.label);
-        const listLook = asked.length && asked.every((l) => l && l === asked[0]) ? asked[0] : "plate";
+        const asked2 = model.callouts.map((c) => c.label);
+        const listLook = asked2.length && asked2.every((l) => l && l === asked2[0]) ? asked2[0] : "plate";
         if (list2.getAttribute("data-look") !== listLook) list2.setAttribute("data-look", listLook);
         list2.__pcGiven = given;
         return { list: list2, section, panel, model, natural, doc, items, index, priorStyle, prior, art };
@@ -55883,10 +55883,10 @@ ${css.slice(end)}`;
       var { derivedFrom, resolveLabelSet } = require_label_set();
       var escText = (s3) => esc(s3).replace(/&#39;/g, "'");
       var ENTITY = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'" };
-      var decode = (s3) => String(s3).replace(/&(amp|lt|gt|quot|#39);/g, (e) => ENTITY[e]);
+      var decode2 = (s3) => String(s3).replace(/&(amp|lt|gt|quot|#39);/g, (e) => ENTITY[e]);
       function nameOf(el) {
         const src = el ? el.textContent : "";
-        const back = escText(decode(src));
+        const back = escText(decode2(src));
         return src && back === src ? back : null;
       }
       var PLAIN_WHO = /^[^,{}=[\]"'`\\]+$/;
@@ -56493,13 +56493,13 @@ ${source.join("\n")}`;
         if (printingCharts) return false;
         const target = keyFor(host, rec.shape);
         if (target.key === rec.drawn) return false;
-        const keep = () => {
+        const keep2 = () => {
           rec.refused.add(target.key);
           if (rec.drawn === rec.key) return false;
           restore(host, body, rec);
           return true;
         };
-        if (rec.refused.has(target.key)) return keep();
+        if (rec.refused.has(target.key)) return keep2();
         if (target.key === rec.key) {
           restore(host, body, rec);
           return true;
@@ -56508,11 +56508,11 @@ ${source.join("\n")}`;
         const scratch = inert.createElement("div");
         scratch.append(...rec.nodes.map((n3) => inert.importNode(n3, true)));
         const list2 = READERS[kind](scratch);
-        if (!list2) return keep();
+        if (!list2) return keep2();
         const exportedCls = [...host.classList].filter((c) => c !== "chart-frame" && !rec.added.includes(c)).concat(rec.removed);
         const cls = exportedCls.join(" ");
         const pane = host.tagName === "LAT-PANE";
-        if (!verified(rec, list2, cls, scratch, pane)) return keep();
+        if (!verified(rec, list2, cls, scratch, pane)) return keep2();
         const want = printed(scratch);
         let view = host.tagName === "LAT-PANE" ? canvasFor(host, target) : target.canvas;
         if (view === null) return false;
@@ -56524,12 +56524,12 @@ ${source.join("\n")}`;
           if (!fresh || !view || !lost(want, printed(fresh))) break;
           view = { w: snap2(view.w * 1.25), h: snap2(view.h * 1.25), fluid: true };
         }
-        if (!fresh) return keep();
-        if (lost(want, printed(fresh))) return keep();
+        if (!fresh) return keep2();
+        if (lost(want, printed(fresh))) return keep2();
         const outCls = String(out.cls || cls).trim().split(/\s+/).filter((c) => c && c !== "chart-frame");
         const added = outCls.filter((c) => !exportedCls.includes(c));
         const removed = exportedCls.filter((c) => !outCls.includes(c));
-        if (pane && (added.length || removed.length)) return keep();
+        if (pane && (added.length || removed.length)) return keep2();
         for (const t of fresh.querySelectorAll("template.chart-detail[data-mark]")) {
           const was = scratch.querySelector(`template.chart-detail[data-mark="${t.getAttribute("data-mark")}"]`);
           if (was) t.replaceWith(was);
@@ -56839,7 +56839,7 @@ ${source.join("\n")}`;
   function installHydrateHost(win, hydrators, opts) {
     const doc = win.document;
     const fromBase642 = opts.fromBase64;
-    const release = opts.releaseFigure;
+    const release2 = opts.releaseFigure;
     const loads = /* @__PURE__ */ Object.create(null);
     const waiting = /* @__PURE__ */ Object.create(null);
     const drawnByRuntime = opts.runtimeDrawn || [];
@@ -56867,7 +56867,7 @@ ${source.join("\n")}`;
       memory.set(key, Array.from(el.childNodes, (n3) => n3.cloneNode(true)));
       if (memory.size > MEMORY_MAX) memory.delete(memory.keys().next().value);
     }
-    function settle(el, state) {
+    function settle2(el, state) {
       if (isFinal(el)) return;
       el.setAttribute("data-lattice-settle", state);
     }
@@ -56954,7 +56954,7 @@ ${source.join("\n")}`;
           if (typeof markup === "string" && !isFinal(el)) target.innerHTML = markup;
         }) } : {},
         decodeConfig: (node2) => fromBase642(node2.getAttribute("data-lattice-config") || ""),
-        settle,
+        settle: settle2,
         token: (node2, name) => win.getComputedStyle(node2).getPropertyValue(name).trim(),
         // THE DESIGN VOICE's type half for the placeholder's slide (#3666 S5): each text role's px at the slide's
         // orientation and venue, and `slidePx`, the section's px per reference px (lib/plugins/host-voice.js `typeVoiceOf`).
@@ -56964,16 +56964,16 @@ ${source.join("\n")}`;
         }
       };
       const done = () => {
-        if (isFinal(el)) release(el, fromBase642, true);
+        if (isFinal(el)) release2(el, fromBase642, true);
         else if (stateOf(el) === "hydrating") {
-          settle(el, "rendered");
+          settle2(el, "rendered");
           remember(h, el);
         }
       };
       const fail4 = (e) => {
         if (isFinal(el)) return;
         el.textContent = `${h.name} error: ${e?.message ? e.message : String(e)}`;
-        settle(el, "error");
+        settle2(el, "error");
       };
       let result;
       try {
@@ -56984,7 +56984,7 @@ ${source.join("\n")}`;
       }
       if (result && typeof result.then === "function") {
         const timer = win.setTimeout(() => {
-          if (stateOf(el) === "hydrating") release(el, fromBase642, true);
+          if (stateOf(el) === "hydrating") release2(el, fromBase642, true);
         }, h.budgetMs);
         result.then(
           () => {
@@ -57034,7 +57034,7 @@ ${source.join("\n")}`;
     }
     function run() {
       for (const el of doc.querySelectorAll('[data-lattice-hydrate][data-lattice-settle="pending"]:not([data-lattice-final])')) {
-        if (!known.has(el.getAttribute("data-lattice-hydrate")) && !ownedElsewhere(el)) release(el, fromBase642, false);
+        if (!known.has(el.getAttribute("data-lattice-hydrate")) && !ownedElsewhere(el)) release2(el, fromBase642, false);
       }
       for (const h of hydrators) {
         if (h.drawnByHost) continue;
@@ -57052,7 +57052,7 @@ ${source.join("\n")}`;
         if (!ready) {
           const state = loads[h.payload.file];
           if (state === "failed" || !opts.baseUrl && state !== "loading") {
-            for (const el of els) if (stateOf(el) !== "unavailable") release(el, fromBase642, false);
+            for (const el of els) if (stateOf(el) !== "unavailable") release2(el, fromBase642, false);
           } else {
             ensurePayload(h.payload, () => libReady(h), run);
           }
@@ -57071,7 +57071,7 @@ ${source.join("\n")}`;
           if (!kept) continue;
           el.removeAttribute("data-lattice-held");
           el.replaceChildren(...kept.map((n3) => n3.cloneNode(true)));
-          settle(el, "rendered");
+          settle2(el, "rendered");
         }
       }
       if (swapKind !== "in-place" || !records) return;
@@ -59454,13 +59454,13 @@ ${source.join("\n")}`;
         const GANTT_SOURCE = /gantt/i;
         let ganttTail = Promise.resolve();
         function takeGanttTurn() {
-          let release;
+          let release2;
           const mine = new Promise((r) => {
-            release = r;
+            release2 = r;
           });
           const ready = ganttTail;
           ganttTail = ganttTail.then(() => mine);
-          return { ready, release };
+          return { ready, release: release2 };
         }
         function renderDiagramJob(mermaid, scopeKey, { preEl, target, source }) {
           const overlong = overlongLabelText(source);
@@ -59857,7 +59857,7 @@ ${source.join("\n")}`;
       t.textContent = text2;
       return copyBySelection(t);
     }
-    function settle(button, ok, label) {
+    function settle2(button, ok, label) {
       const svg = button.querySelector("svg");
       button.setAttribute("data-copied", ok ? "yes" : "no");
       button.setAttribute("aria-label", ok ? "Copied" : "Copy blocked by the browser");
@@ -59876,7 +59876,7 @@ ${source.join("\n")}`;
       const k = KINDS3.find((x) => x.kind === button.getAttribute("data-kind"));
       if (!pre || !k) return false;
       const ok = await write(pre, k.kind, nav);
-      settle(button, ok, k.label);
+      settle2(button, ok, k.label);
       return ok;
     }
     function install() {
@@ -59912,6 +59912,732 @@ ${source.join("\n")}`;
   }
   var init_code_copy = __esm({
     "lib/core/code-copy.mjs"() {
+    }
+  });
+
+  // docs/src/lib/lastra/dist/index.mjs
+  function crc32(bytes, start = 0, end = bytes.length) {
+    let c = 4294967295;
+    for (let i3 = start; i3 < end; i3++) c = CRC_TABLE[(c ^ bytes[i3]) & 255] ^ c >>> 8;
+    return (c ^ 4294967295) >>> 0;
+  }
+  function deflateSink(Deflate) {
+    const cs = new Deflate("deflate");
+    const writer = cs.writable.getWriter();
+    const pieces = [];
+    const reading = (async () => {
+      const r = cs.readable.getReader();
+      for (; ; ) {
+        const { done, value: value2 } = await r.read();
+        if (done) return;
+        pieces.push(value2);
+      }
+    })();
+    return {
+      write: (bytes) => writer.write(bytes),
+      abort() {
+        writer.abort().catch(() => {
+        });
+        reading.catch(() => {
+        });
+      },
+      async finish() {
+        await writer.close();
+        await reading;
+        return concat(pieces);
+      }
+    };
+  }
+  function chunk(type, data) {
+    const b = new Uint8Array(12 + data.length);
+    const dv = new DataView(b.buffer);
+    dv.setUint32(0, data.length);
+    for (let i3 = 0; i3 < 4; i3++) b[4 + i3] = type.charCodeAt(i3);
+    b.set(data, 8);
+    dv.setUint32(8 + data.length, crc32(b, 4, 8 + data.length));
+    return b;
+  }
+  function pngFile(W, H, colorType, extra, idat) {
+    const ihdr = new Uint8Array(13);
+    const dv = new DataView(ihdr.buffer);
+    dv.setUint32(0, W);
+    dv.setUint32(4, H);
+    ihdr[8] = 8;
+    ihdr[9] = colorType;
+    return concat([new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]), chunk("IHDR", ihdr), ...extra, chunk("IDAT", idat), chunk("IEND", new Uint8Array(0))]);
+  }
+  function concat(parts) {
+    const out = new Uint8Array(parts.reduce((n3, p) => n3 + p.length, 0));
+    for (let i3 = 0, at = 0; i3 < parts.length; at += parts[i3++].length) out.set(parts[i3], at);
+    return out;
+  }
+  async function encodeIndexedPng(width, height, palette, readRows, { alpha } = {}) {
+    const Deflate = globalThis.CompressionStream;
+    if (typeof Deflate !== "function") throw new TypeError("png: this platform has no CompressionStream");
+    if (palette.length === 0 || palette.length % 3 !== 0 || palette.length > 768) throw new RangeError(`png: a palette is 3 to 768 bytes in steps of 3, not ${palette.length}`);
+    const colors = palette.length / 3;
+    if (alpha && (alpha.length === 0 || alpha.length > colors)) throw new RangeError(`png: ${alpha.length} alpha values for a ${colors}-color palette`);
+    const sink = deflateSink(Deflate);
+    for (let y0 = 0; y0 < height; y0 += PNG_BAND) {
+      const rows = Math.min(PNG_BAND, height - y0);
+      const d = readRows(y0, rows);
+      const out = new Uint8Array((width + 1) * rows);
+      for (let r = 0; r < rows; r++) {
+        const row = d.subarray(r * width, (r + 1) * width);
+        for (let x = 0; x < width; x++) if (row[x] >= colors) {
+          sink.abort();
+          throw new RangeError(`png: index ${row[x]} at (${x}, ${y0 + r}) is past the ${colors}-color palette`);
+        }
+        out.set(row, r * (width + 1) + 1);
+      }
+      await sink.write(out);
+    }
+    return pngFile(width, height, 3, alpha ? [chunk("PLTE", palette), chunk("tRNS", alpha)] : [chunk("PLTE", palette)], await sink.finish());
+  }
+  var CRC_TABLE, PNG_BAND, IMAGE_MIME, CLEAN_ICC_SIGNATURE, CLEAN_SLICE_BYTES, CLEAN_SLICE_BLOCKS;
+  var init_dist5 = __esm({
+    "docs/src/lib/lastra/dist/index.mjs"() {
+      CRC_TABLE = (() => {
+        const t = new Uint32Array(256);
+        for (let n3 = 0; n3 < 256; n3++) {
+          let c = n3;
+          for (let k = 0; k < 8; k++) c = c & 1 ? 3988292384 ^ c >>> 1 : c >>> 1;
+          t[n3] = c >>> 0;
+        }
+        return t;
+      })();
+      PNG_BAND = 64;
+      IMAGE_MIME = Object.freeze({
+        png: "image/png",
+        jpeg: "image/jpeg",
+        gif: "image/gif",
+        webp: "image/webp",
+        avif: "image/avif",
+        svg: "image/svg+xml"
+      });
+      CLEAN_ICC_SIGNATURE = Array.from("ICC_PROFILE", (c) => c.charCodeAt(0));
+      CLEAN_SLICE_BYTES = 1 << 20;
+      CLEAN_SLICE_BLOCKS = 1 << 14;
+    }
+  });
+
+  // lib/runtime/glow-first-paint.mjs
+  function glowBakeAllowed({ live = null, dpr = 1, deviceMemory = 0 } = {}) {
+    return live !== null && live !== "still" && dpr < 2 && !(deviceMemory > 0 && deviceMemory <= 2);
+  }
+  function storeHost(win) {
+    let host = null;
+    try {
+      host = win.top;
+      const opener = host.opener;
+      if (opener && opener !== host && opener.location.origin === win.location.origin) host = opener.top;
+    } catch {
+      host = host || win;
+    }
+    return host;
+  }
+  function findStore(win) {
+    try {
+      return storeHost(win)?.__latticeGlowStore || null;
+    } catch {
+      return null;
+    }
+  }
+  function glowKey(bd, view) {
+    const cs = view.getComputedStyle(bd);
+    const spec = cs.getPropertyValue("--fin-bake").trim();
+    if (!spec || spec === "none") return "";
+    const edge = spec.includes(";e ") || spec.startsWith('"e ');
+    const w = bd.offsetWidth;
+    const h = bd.offsetHeight;
+    const aspect = w > 0 && h > 0 ? (w / h).toFixed(1) : "1.8";
+    return `${spec}|${cs.getPropertyValue("--fin-bake-accent").trim()}|${edge ? cs.getPropertyValue("--fin-bake-ink").trim() : ""}|${aspect}`;
+  }
+  function local(win) {
+    if (!win.__latticeGlowLocal) {
+      win.__latticeGlowLocal = { decoded: /* @__PURE__ */ new Set(), images: /* @__PURE__ */ new Map(), painted: /* @__PURE__ */ new WeakSet(), unpainted: /* @__PURE__ */ new Set(), holds: /* @__PURE__ */ new WeakSet() };
+    }
+    return win.__latticeGlowLocal;
+  }
+  function showBaked(bd, key, pic) {
+    bd.style.setProperty("--fin-wash-baked", `url("${pic.glow}")`);
+    if (pic.edge) {
+      bd.style.setProperty("--fin-edge-baked", `url("${pic.edge}")`);
+      bd.setAttribute("data-glow-baked-edge", "");
+    } else {
+      bd.style.removeProperty("--fin-edge-baked");
+      bd.removeAttribute("data-glow-baked-edge");
+    }
+    bd.setAttribute("data-glow-baked", key);
+  }
+  function meet2(win, here, bd) {
+    if (here.painted.has(bd)) return false;
+    if (!here.unpainted.has(bd)) {
+      here.unpainted.add(bd);
+      if (!here.frameQueued) {
+        here.frameQueued = true;
+        const frame = win.requestAnimationFrame?.bind(win) || ((fn) => win.setTimeout(fn, 0));
+        let hidden = !frameShown(win);
+        const settle2 = () => frame(() => {
+          if (!frameShown(win)) {
+            hidden = true;
+            return settle2();
+          }
+          here.frameQueued = false;
+          for (const b of here.unpainted) here.painted.add(b);
+          here.unpainted.clear();
+          if (hidden) here.onShown?.();
+        });
+        settle2();
+      }
+    }
+    return true;
+  }
+  function frameShown(win) {
+    try {
+      if (win.document?.visibilityState === "hidden") return false;
+      const el = win.frameElement;
+      return !el || typeof el.checkVisibility !== "function" || el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+    } catch {
+      return true;
+    }
+  }
+  function applyAtFirstPaint(doc, inPlace = false) {
+    const win = doc.defaultView;
+    if (!win) return false;
+    const store = findStore(win);
+    const here = local(win);
+    let asks = false;
+    for (const bd of doc.querySelectorAll("section.finish > .finish-layer")) asks = firstPaint(doc, win, here, store, bd, inPlace) || asks;
+    return asks || here.images.size > 0;
+  }
+  function firstPaint(doc, win, here, store, bd, inPlace) {
+    const fresh = meet2(win, here, bd);
+    if (fresh && inPlace && !here.onShown) here.holds.add(bd);
+    const key = glowKey(bd, win);
+    if (!key) return false;
+    const pic = store?.pics.get(key);
+    if (!pic) return true;
+    for (const url of [pic.glow, pic.edge]) decode(win, url, () => here.onShown ? here.onShown() : applyAtFirstPaint(doc));
+    const ready = here.decoded.has(pic.glow) && (!pic.edge || here.decoded.has(pic.edge));
+    if (fresh && !inPlace && !here.holds.has(bd) && ready && bd.getAttribute("data-glow-baked") !== key) showBaked(bd, key, pic);
+    return true;
+  }
+  function decode(win, url, done) {
+    const here = local(win);
+    if (!url || here.decoded.has(url) || here.images.has(url)) return;
+    const img = new win.Image();
+    img.src = url;
+    here.images.set(url, img);
+    const ready = () => {
+      if (!here.images.has(url)) return;
+      here.decoded.add(url);
+      done();
+    };
+    img.decode().then(ready, () => {
+      if (img.complete && img.naturalWidth > 0) return ready();
+      img.onload = ready;
+      img.onerror = () => here.images.delete(url);
+    });
+  }
+  var init_glow_first_paint = __esm({
+    "lib/runtime/glow-first-paint.mjs"() {
+    }
+  });
+
+  // lib/runtime/glow-apply.mjs
+  function glowStore(win) {
+    const host = storeHost(win);
+    if (!host) return null;
+    try {
+      if (!host.__latticeGlowStore) {
+        const store = new host.Object();
+        store.tier = "";
+        store.pics = new host.Map();
+        store.listeners = new host.Set();
+        store.host = host;
+        host.__latticeGlowStore = store;
+      }
+      return host.__latticeGlowStore;
+    } catch {
+      return null;
+    }
+  }
+  function local2(win) {
+    const here = local(win);
+    here.waiting ||= /* @__PURE__ */ new Map();
+    return here;
+  }
+  function showCss(bd) {
+    for (const p of ["--fin-wash-baked", "--fin-edge-baked"]) bd.style.removeProperty(p);
+    bd.removeAttribute("data-glow-baked");
+    bd.removeAttribute("data-glow-baked-edge");
+  }
+  function onScreen(bd, win) {
+    if (typeof bd.checkVisibility === "function" && !bd.checkVisibility()) return false;
+    const r = bd.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0 && r.top < win.innerHeight && r.left < win.innerWidth;
+  }
+  function watch(win, bd, key) {
+    const here = local2(win);
+    if (here.waiting.get(bd) === key) return;
+    here.waiting.set(bd, key);
+    if (!here.observer && typeof win.IntersectionObserver === "function") {
+      here.observer = new win.IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) continue;
+          here.observer.unobserve(e.target);
+          release(win, e.target);
+        }
+      });
+    }
+    here.observer?.observe(bd);
+  }
+  function release(win, bd) {
+    const here = local2(win);
+    const key = here.waiting.get(bd);
+    here.waiting.delete(bd);
+    if (key === void 0 || !bd.isConnected) return;
+    if (!key) return showCss(bd);
+    const pic = glowStore(win)?.pics.get(key);
+    if (pic && here.decoded.has(pic.glow) && (!pic.edge || here.decoded.has(pic.edge))) showBaked(bd, key, pic);
+  }
+  function applyReadyGlows(doc, inPlace = false) {
+    const win = doc.defaultView;
+    const missing = /* @__PURE__ */ new Set();
+    const store = win && glowStore(win);
+    if (!store) return missing;
+    const here = local2(win);
+    const again = () => applyReadyGlows(doc);
+    here.onShown = again;
+    listen(store, here, doc);
+    const held2 = inheritedHolds(here, inPlace);
+    for (const bd of doc.querySelectorAll("section.finish > .finish-layer")) {
+      const fresh = meet2(win, here, bd);
+      const key = glowKey(bd, win);
+      const pic = key ? store.pics.get(key) : null;
+      if (pic) touch(store, key, pic);
+      if (key && bd.getAttribute("data-glow-baked") === key) continue;
+      const unseen = fresh && !holding(win, here, bd, key, held2);
+      if (pic) settle(win, here, bd, key, pic, unseen, again);
+      else {
+        if (key) missing.add(key);
+        toCss(win, bd, unseen);
+      }
+    }
+    warmAndPrune(win, store, doc, again);
+    if (frameShown(win)) tell(store, "prune", here.listener);
+    return missing;
+  }
+  function holding(win, here, bd, key, held2) {
+    if (held2.has(key) && onScreen(bd, win)) here.holds.add(bd);
+    return here.holds.has(bd);
+  }
+  function listen(store, here, doc) {
+    if (here.listening === store) return;
+    here.listening = store;
+    here.listener = (kind) => {
+      const win = doc.defaultView;
+      if (!win) return false;
+      if (kind === "prune") warmAndPrune(win, store, doc, () => applyReadyGlows(doc));
+      else applyReadyGlows(doc);
+      return true;
+    };
+    store.listeners.add(here.listener);
+  }
+  function announce(store) {
+    tell(store, "pictures", null);
+  }
+  function tell(store, kind, except) {
+    for (const fn of [...store.listeners]) {
+      if (fn === except) continue;
+      try {
+        if (fn(kind) === false) store.listeners.delete(fn);
+      } catch {
+        store.listeners.delete(fn);
+      }
+    }
+  }
+  function toCss(win, bd, unseen) {
+    if (!bd.hasAttribute("data-glow-baked")) return;
+    if (unseen || !onScreen(bd, win)) showCss(bd);
+    else watch(win, bd, "");
+  }
+  function inheritedHolds(here, inPlace) {
+    const held2 = /* @__PURE__ */ new Set();
+    for (const [bd, key] of here.waiting) {
+      if (bd.isConnected) continue;
+      here.waiting.delete(bd);
+      here.observer?.unobserve(bd);
+      if (inPlace && key) held2.add(key);
+    }
+    return held2;
+  }
+  function touch(store, key, pic) {
+    store.pics.delete(key);
+    store.pics.set(key, pic);
+  }
+  function settle(win, here, bd, key, pic, unseen, again) {
+    if (!here.decoded.has(pic.glow) || pic.edge && !here.decoded.has(pic.edge)) {
+      decode(win, pic.glow, again);
+      decode(win, pic.edge, again);
+    } else if (unseen || !onScreen(bd, win)) showBaked(bd, key, pic);
+    else watch(win, bd, key);
+  }
+  function asked(win, store, doc) {
+    const keep2 = /* @__PURE__ */ new Set();
+    const suffixes = /* @__PURE__ */ new Set();
+    for (const bd of doc.querySelectorAll("section.finish > .finish-layer")) {
+      for (const key of [bd.getAttribute("data-glow-baked"), glowKey(bd, win)]) {
+        if (!key) continue;
+        suffixes.add(colorsOf(key));
+        const pic = store.pics.get(key);
+        if (pic) {
+          for (const u of [pic.glow, pic.edge]) if (u) keep2.add(u);
+        }
+      }
+    }
+    return { keep: keep2, suffixes };
+  }
+  function warmAndPrune(win, store, doc, again) {
+    const here = local2(win);
+    const { keep: keep2, suffixes } = asked(win, store, doc);
+    let warmed = 0;
+    const cap = frameShown(win) ? PREDECODE_CAP : 0;
+    for (const [key, pic] of store.pics) {
+      if (warmed >= cap) break;
+      if (!suffixes.has(colorsOf(key))) continue;
+      warmed++;
+      for (const u of [pic.glow, pic.edge]) if (u) keep2.add(u);
+    }
+    for (const url of [...here.images.keys()]) {
+      if (keep2.has(url)) continue;
+      here.images.delete(url);
+      here.decoded.delete(url);
+    }
+    for (const url of keep2) decode(win, url, again);
+  }
+  var PREDECODE_CAP, colorsOf;
+  var init_glow_apply = __esm({
+    "lib/runtime/glow-apply.mjs"() {
+      init_glow_first_paint();
+      init_glow_first_paint();
+      PREDECODE_CAP = 6;
+      colorsOf = (key) => {
+        const [, accent, , aspect] = key.split("|");
+        return `${accent}|${aspect}`;
+      };
+    }
+  });
+
+  // lib/runtime/glow-bake.mjs
+  var glow_bake_exports = {};
+  __export(glow_bake_exports, {
+    BAKE_LONG_EDGE: () => BAKE_LONG_EDGE,
+    GRAIN_BUDGET_MS: () => GRAIN_BUDGET_MS,
+    STORE_PICTURE_CAP: () => STORE_PICTURE_CAP,
+    applyAtFirstPaint: () => applyAtFirstPaint,
+    bakeGlows: () => bakeGlows,
+    bakeInkIndices: () => bakeInkIndices,
+    bakeInkPng: () => bakeInkPng,
+    bakeLayer: () => bakeLayer,
+    chooseGrain: () => chooseGrain,
+    edgeOpacity: () => edgeOpacity,
+    glowBakeAllowed: () => glowBakeAllowed,
+    glowOpacity: () => glowOpacity,
+    parseBakeSpec: () => parseBakeSpec,
+    parseCssColor: () => parseCssColor
+  });
+  function parseBakeSpec(text2) {
+    const t = String(text2 || "").trim().replace(/^["']|["']$/g, "");
+    if (!t || t === "none") return null;
+    const blooms = [];
+    let edge = null;
+    for (const part2 of t.split(";")) {
+      const [kind, ...rest] = part2.trim().split(/\s+/);
+      const n3 = rest.map(Number);
+      if (n3.some((v) => !Number.isFinite(v))) return null;
+      if (kind === "w" && n3.length === 6) blooms.push({ rx: n3[0], ry: n3[1], x: n3[2], y: n3[3], pct: n3[4], end: n3[5] });
+      else if (kind === "e" && n3.length === 6) edge = { rx: n3[0], ry: n3[1], x: n3[2], y: n3[3], from: n3[4], pct: n3[5] };
+      else return null;
+    }
+    return blooms.length ? { blooms, edge } : null;
+  }
+  function thresholdFor(dither) {
+    switch (dither) {
+      case "grain":
+        return thGrain;
+      case "grain2":
+        return thGrain2;
+      default:
+        return th2;
+    }
+  }
+  function bakeInkIndices({ width: W, height: H, ink, opacityAt, dither = "ordered" }) {
+    const indices = new Uint8Array(W * H);
+    const top3 = fillRows(indices, W, 0, H, opacityAt, thresholdFor(dither));
+    return finishInk(indices, top3, ink);
+  }
+  function fillRows(indices, W, y0, y1, opacityAt, th = th2) {
+    let top3 = 0;
+    for (let y = y0; y < y1; y++)
+      for (let x = 0; x < W; x++) {
+        const o = opacityAt(x + 0.5, y + 0.5);
+        const level = o === 0 ? 0 : Math.min(255, Math.max(0, Math.floor(o * 255 + 0.5 + th(x, y))));
+        indices[y * W + x] = level;
+        if (level > top3) top3 = level;
+      }
+    return top3;
+  }
+  function finishInk(indices, top3, ink) {
+    const levels = top3 + 1;
+    const palette = new Uint8Array(levels * 3);
+    const alpha = new Uint8Array(levels);
+    const rgb = ink.map((v) => Math.min(255, Math.max(0, Math.round(v))));
+    for (let i3 = 0; i3 < levels; i3++) {
+      palette.set(rgb, i3 * 3);
+      alpha[i3] = i3;
+    }
+    return { palette, alpha, indices };
+  }
+  function glowOpacity(spec, W, H) {
+    const blooms = spec.blooms.map((b) => ({ cx: b.x / 100 * W, cy: b.y / 100 * H, irx: 1 / (b.rx / 100 * W), iry: 1 / (b.ry / 100 * H), a: b.pct / 100, iend: 100 / b.end }));
+    return (px, py) => {
+      let clear = 1;
+      for (const k of blooms) {
+        const dx = (px - k.cx) * k.irx;
+        const dy = (py - k.cy) * k.iry;
+        const t = Math.sqrt(dx * dx + dy * dy) * k.iend;
+        if (t < 1) clear *= 1 - k.a * (1 - t);
+      }
+      return 1 - clear;
+    };
+  }
+  function edgeOpacity(spec, W, H) {
+    const e = spec.edge;
+    const cx = e.x / 100 * W;
+    const cy = e.y / 100 * H;
+    const irx = 1 / (e.rx / 100 * W);
+    const iry = 1 / (e.ry / 100 * H);
+    const from = e.from / 100;
+    const top3 = e.pct / 100;
+    return (px, py) => {
+      const dx = (px - cx) * irx;
+      const dy = (py - cy) * iry;
+      const t = Math.sqrt(dx * dx + dy * dy);
+      return t > from ? top3 * Math.min(1, (t - from) / (1 - from)) : 0;
+    };
+  }
+  async function bakeInkPng({ width: W, height: H, ink, opacityAt, breathe: breathe2 = null, dither = "ordered" }) {
+    const indices = new Uint8Array(W * H);
+    let top3 = 0;
+    const BAND = 96;
+    for (let y0 = 0; y0 < H; y0 += BAND) {
+      top3 = Math.max(top3, fillRows(indices, W, y0, Math.min(H, y0 + BAND), opacityAt, thresholdFor(dither)));
+      if (breathe2) await breathe2();
+    }
+    const baked = finishInk(indices, top3, ink);
+    return encodeIndexedPng(W, H, baked.palette, (y0, rows) => indices.subarray(y0 * W, (y0 + rows) * W), { alpha: baked.alpha });
+  }
+  function bakeLayer({ specText, layer, width, height, ink, dither = "grain" }, breathe2 = null) {
+    const size = (n3) => Number.isInteger(n3) && n3 > 0 && n3 <= MAX_EDGE;
+    if (!size(width) || !size(height) || !Array.isArray(ink) || ink.length !== 3 || !ink.every(Number.isFinite)) {
+      return Promise.reject(new Error("glow-bake: a bad job"));
+    }
+    const spec = parseBakeSpec(String(specText));
+    if (!spec || layer === "edge" && !spec.edge) return Promise.reject(new Error("glow-bake: nothing to draw"));
+    const opacityAt = layer === "edge" ? edgeOpacity(spec, width, height) : glowOpacity(spec, width, height);
+    return bakeInkPng({ width, height, ink, opacityAt, breathe: breathe2, dither });
+  }
+  function parseCssColor(text2) {
+    const c = colorCall(text2);
+    if (!c) return null;
+    const srgb = c.fn === "color" && c.parts[0] === "srgb";
+    if (!srgb && c.fn !== "rgb" && c.fn !== "rgba") return null;
+    const nums = (srgb ? c.parts.slice(1, 4) : c.parts.slice(0, 3)).map((v) => Number(v) * (srgb ? 255 : 1));
+    const alpha = c.slash ?? (c.fn === "rgba" ? c.parts[3] : void 0);
+    return nums.length === 3 && nums.every(Number.isFinite) && Number.parseFloat(alpha ?? "1") !== 0 ? nums : null;
+  }
+  function colorCall(text2) {
+    const s3 = String(text2 || "").trim().toLowerCase();
+    const open = s3.indexOf("(");
+    const close = s3.lastIndexOf(")");
+    if (open < 0 || close < open) return null;
+    const [body, slash] = s3.slice(open + 1, close).split("/");
+    return { fn: s3.slice(0, open).trim(), parts: body.split(" ").join(",").split(",").filter(Boolean), slash };
+  }
+  function keep(store, key, glowBytes, edgeBytes) {
+    if (store.pics.has(key)) return;
+    const host = store.host;
+    const url = (bytes) => bytes ? host.URL.createObjectURL(new host.Blob([bytes], { type: "image/png" })) : "";
+    const pic = new host.Object();
+    pic.glow = url(glowBytes);
+    pic.edge = url(edgeBytes);
+    store.pics.set(key, pic);
+    while (store.pics.size > STORE_PICTURE_CAP) {
+      const [oldest, old] = store.pics.entries().next().value;
+      store.pics.delete(oldest);
+      for (const u of [old.glow, old.edge]) if (u) host.URL.revokeObjectURL(u);
+    }
+    announce(store);
+  }
+  function layerBaker(win, workerSrc) {
+    const here = win.__latticeGlowWorker ||= { worker: null, broken: !workerSrc || typeof win.Worker !== "function", next: 0, waiting: /* @__PURE__ */ new Map() };
+    const onPage = (job) => bakeLayer(job, breathe);
+    if (here.broken) return onPage;
+    if (!here.worker) {
+      try {
+        here.worker = new win.Worker(workerSrc);
+      } catch {
+        here.broken = true;
+        return onPage;
+      }
+      here.worker.onmessage = (e) => {
+        const { id: id2, png } = e.data || {};
+        const w = here.waiting.get(id2);
+        if (!w) return;
+        here.waiting.delete(id2);
+        if (png) w.resolve(png);
+        else onPage(w.job).then(w.resolve, w.reject);
+      };
+      here.worker.onerror = () => {
+        here.broken = true;
+        for (const w of here.waiting.values()) onPage(w.job).then(w.resolve, w.reject);
+        here.waiting.clear();
+      };
+    }
+    return (job) => here.broken ? onPage(job) : new Promise((resolve, reject) => {
+      const id2 = ++here.next;
+      here.waiting.set(id2, { job, resolve, reject });
+      here.worker.postMessage({ id: id2, job });
+    });
+  }
+  function chooseGrain({ saveData = false, deviceMemory = 0, projectedMs = 0 } = {}) {
+    if (saveData || deviceMemory > 0 && deviceMemory <= 2) return "grain2";
+    return projectedMs > GRAIN_BUDGET_MS ? "grain2" : "grain";
+  }
+  function projectFineMs(W, H, opacityAt, now) {
+    const scratch = new Uint8Array(W * PROBE_ROWS);
+    let best = Number.POSITIVE_INFINITY;
+    for (let run = 0; run < 2; run++) {
+      const t0 = now();
+      fillRows(scratch, W, 0, PROBE_ROWS, opacityAt, thGrain);
+      best = Math.min(best, now() - t0);
+    }
+    return best * (H / PROBE_ROWS) * FINE_COST_PER_FILL;
+  }
+  function machine(win) {
+    const nav = win.navigator || {};
+    return { saveData: Boolean(nav.connection?.saveData), deviceMemory: Number(nav.deviceMemory) || 0 };
+  }
+  async function bakeGlows(doc, { longEdge = BAKE_LONG_EDGE, tier = "", workerSrc = "", inPlace = false } = {}) {
+    const win = doc.defaultView;
+    const store = glowStore(win);
+    if (!store) return;
+    applyReadyGlows(doc, inPlace);
+    if (idleQueued.has(win)) return;
+    idleQueued.add(win);
+    await new Promise((go) => win.requestIdleCallback ? win.requestIdleCallback(go, { timeout: 1e3 }) : win.setTimeout(go, 50));
+    idleQueued.delete(win);
+    const missing = [...applyReadyGlows(doc)];
+    const wanted = [...missing, ...siblingKeys(doc, missing)].filter((key) => !store.pics.has(key));
+    if (!wanted.length) return;
+    const draw = layerBaker(win, workerSrc);
+    for (const key of wanted) {
+      if (store.pics.has(key) || inFlight.has(key)) continue;
+      const ask = readKey(key, longEdge);
+      if (!ask) continue;
+      const { spec, accent, ink, width, height } = ask;
+      const opacityAt = glowOpacity(spec, width, height);
+      if (!store.tier) store.tier = tier || chooseGrain({ ...machine(win), projectedMs: projectFineMs(width, height, opacityAt, () => win.performance.now()) });
+      const dither = store.tier;
+      const specText = key.slice(0, key.indexOf("|"));
+      const job = Promise.all([
+        draw({ specText, layer: "glow", width, height, ink: accent, dither }),
+        spec.edge ? draw({ specText, layer: "edge", width, height, ink, dither }) : null
+      ]).then(([g, e]) => keep(store, key, g, e)).catch(() => {
+      }).finally(() => inFlight.delete(key));
+      inFlight.set(key, job);
+      await job;
+    }
+  }
+  function siblingKeys(doc, keys) {
+    if (!keys.length) return [];
+    const specs = /* @__PURE__ */ new Set();
+    const walk = (rules) => {
+      for (const rule of rules) {
+        if (specs.size >= SIBLING_CAP) return;
+        const v = rule.style?.getPropertyValue("--fin-bake").trim();
+        if (v && v !== "none") specs.add(v);
+        if (rule.cssRules) walk(rule.cssRules);
+      }
+    };
+    for (const sheet of doc.styleSheets || []) {
+      try {
+        walk(sheet.cssRules);
+      } catch {
+      }
+    }
+    const first = doc.querySelector?.("section.finish > .finish-layer");
+    const ink = first ? doc.defaultView.getComputedStyle(first).getPropertyValue("--fin-bake-ink").trim() : "";
+    const out = [];
+    for (const key of keys) {
+      const [, accent, , aspect] = key.split("|");
+      for (const spec of specs) {
+        const edge = spec.includes(";e ") || spec.startsWith('"e ');
+        out.push(`${spec}|${accent}|${edge ? ink : ""}|${aspect}`);
+      }
+    }
+    return out;
+  }
+  function readKey(key, longEdge) {
+    const [specText, accentText, inkText, aspectText] = key.split("|");
+    const spec = parseBakeSpec(specText);
+    if (!spec) return null;
+    const accent = parseCssColor(accentText);
+    const ink = spec.edge ? parseCssColor(inkText) : null;
+    if (!accent || spec.edge && !ink) return null;
+    const aspect = Number(aspectText) > 0 ? Number(aspectText) : 16 / 9;
+    const width = aspect >= 1 ? longEdge : Math.round(longEdge * aspect);
+    const height = aspect >= 1 ? Math.round(longEdge / aspect) : longEdge;
+    return { spec, accent, ink, width, height };
+  }
+  var BAKE_LONG_EDGE, BAYER, th2, hash01, thGrain, thGrain2, MAX_EDGE, STORE_PICTURE_CAP, inFlight, breathe, GRAIN_BUDGET_MS, FINE_COST_PER_FILL, PROBE_ROWS, idleQueued, SIBLING_CAP;
+  var init_glow_bake = __esm({
+    "lib/runtime/glow-bake.mjs"() {
+      init_dist5();
+      init_glow_apply();
+      init_glow_first_paint();
+      BAKE_LONG_EDGE = 1920;
+      BAYER = Float32Array.from([0, 2, 3, 1], (v) => (v + 0.5) / 4 - 0.5);
+      th2 = (x, y) => BAYER[(y & 1) << 1 | x & 1];
+      hash01 = (x, y, s3) => {
+        let h = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ Math.imul(s3, 1442695041);
+        h = Math.imul(h ^ h >>> 13, 1274126177);
+        return ((h ^ h >>> 16) >>> 0) / 4294967296;
+      };
+      thGrain = (x, y) => hash01(x, y, 1) + hash01(x, y, 2) - 1;
+      thGrain2 = (x, y) => thGrain(x >> 1, y >> 1);
+      MAX_EDGE = 4096;
+      if (typeof WorkerGlobalScope !== "undefined" && self instanceof WorkerGlobalScope) {
+        self.onmessage = async (e) => {
+          const { id: id2, job } = e.data || {};
+          try {
+            const png = await bakeLayer(job);
+            self.postMessage({ id: id2, png }, [png.buffer]);
+          } catch (err4) {
+            self.postMessage({ id: id2, error: String(err4) });
+          }
+        };
+      }
+      STORE_PICTURE_CAP = 24;
+      inFlight = /* @__PURE__ */ new Map();
+      breathe = () => new Promise((r) => setTimeout(r, 0));
+      GRAIN_BUDGET_MS = 1500;
+      FINE_COST_PER_FILL = 5.5;
+      PROBE_ROWS = 96;
+      idleQueued = /* @__PURE__ */ new WeakSet();
+      SIBLING_CAP = 8;
     }
   });
 
@@ -60226,11 +60952,11 @@ ${source.join("\n")}`;
       var EXPORT_SETTINGS_TYPE = "application/lattice-export-settings";
       var BLOCK = dataBlock(EXPORT_SETTINGS_TYPE);
       function exportSettingsBlock(settings) {
-        const keep = {};
+        const keep2 = {};
         for (const [k, v] of Object.entries(settings || {})) {
-          if (v !== void 0 && v !== null && v !== "") keep[k] = v;
+          if (v !== void 0 && v !== null && v !== "") keep2[k] = v;
         }
-        return Object.keys(keep).length ? BLOCK.write(keep) : "";
+        return Object.keys(keep2).length ? BLOCK.write(keep2) : "";
       }
       function withoutExportSettingsBlock(deckSource) {
         return BLOCK.strip(deckSource);
@@ -62923,8 +63649,8 @@ ${body}
         if (answer === void 0) return cur;
         if (answer !== false && cur.includes("no-spectrum")) return cur;
         const forced = answer === false ? ["no-spectrum"] : [spectrumStyleClass(answer)].filter(Boolean);
-        const keep = cur.filter((c) => !isSpectrumStyleToken(c) && !(answer === false && spectrumTokenAxis2(c).startsWith("spectrum:")));
-        const next = [...keep, ...forced.filter((t) => !keep.includes(t))];
+        const keep2 = cur.filter((c) => !isSpectrumStyleToken(c) && !(answer === false && spectrumTokenAxis2(c).startsWith("spectrum:")));
+        const next = [...keep2, ...forced.filter((t) => !keep2.includes(t))];
         return next.length === cur.length && next.every((t, i3) => t === cur[i3]) ? cur : next;
       }
       module.exports = { applyLayoutSpectrum: applyLayoutSpectrum2 };
@@ -66841,6 +67567,7 @@ ${src}`;
   var { HYDRATORS } = require_hydrate_generated();
   var { PASSES } = require_passes_generated();
   var { codeCopy: codeCopy2 } = (init_code_copy(), __toCommonJS(code_copy_exports));
+  var { applyAtFirstPaint: applyAtFirstPaint2, bakeGlows: bakeGlows2, glowBakeAllowed: glowBakeAllowed2 } = (init_glow_bake(), __toCommonJS(glow_bake_exports));
   var { runtimeDebug, vscodeWebview } = require_runtime_debug();
   var { RUNTIME_DRAWN: RUNTIME_DRAWN2 } = (init_drawn_generated(), __toCommonJS(drawn_generated_exports));
   var { markPluginsOff: markPluginsOff2 } = (init_mark_off(), __toCommonJS(mark_off_exports));
@@ -67503,11 +68230,11 @@ ${fm}
     }
     function settleChartFinish() {
       if (typeof document === "undefined") return;
-      const settle = (fm) => {
+      const settle2 = (fm) => {
         if (deckChartFinish === null) deckChartFinish = chartFinishClasses(chartFinishFromFrontMatter(fm || "") || "");
         for (const s3 of document.querySelectorAll(SLIDE_SECTIONS)) stampChartFinish(s3);
       };
-      deckFrontMatterSource().then(settle, () => settle(null));
+      deckFrontMatterSource().then(settle2, () => settle2(null));
     }
     let swapMicrotaskPass = false;
     function runAllContentTransforms() {
@@ -67544,6 +68271,7 @@ ${fm}
       settleRecordStamps();
       applyLayoutSpectrumToSections();
       injectFinishLayers();
+      scheduleGlowBake();
       injectSlideBars();
       progressTile.applyToDom(document);
       watermarkTile.applyToDom(document);
@@ -67888,8 +68616,8 @@ ${fm}
       if (typeof document === "undefined") return;
       if (!cfg) {
         for (const section of document.querySelectorAll("section")) {
-          const keep = laptopKeepingToken([...section.className.split(/\s+/), ...authoredClassOf(section)].filter(Boolean));
-          if (keep) section.classList.add(keep);
+          const keep2 = laptopKeepingToken([...section.className.split(/\s+/), ...authoredClassOf(section)].filter(Boolean));
+          if (keep2) section.classList.add(keep2);
         }
         return;
       }
@@ -67984,6 +68712,7 @@ ${fm}
       }
       applyLayoutSpectrumToSections();
       injectFinishLayers();
+      scheduleGlowBake();
       injectSlideBars();
     }
     function injectFinishLayers() {
@@ -68000,6 +68729,18 @@ ${fm}
         mask.className = "finish-layer-mask";
         bd.appendChild(mask);
         section.insertBefore(bd, section.firstChild);
+      }
+    }
+    let glowSwapInPlace = false;
+    function scheduleGlowBake() {
+      if (typeof document === "undefined" || typeof window === "undefined") return;
+      const live = document.documentElement.getAttribute("data-lattice-live-media");
+      if (!glowBakeAllowed2({ live, dpr: window.devicePixelRatio || 1, deviceMemory: Number(navigator.deviceMemory) || 0 })) return;
+      try {
+        const inPlace = glowSwapInPlace;
+        if (applyAtFirstPaint2(document, inPlace)) bakeGlows2(document, { src: OWN_SCRIPT?.src, inPlace }).catch(() => {
+        });
+      } catch {
       }
     }
     function settleSwitchesOn() {
@@ -68148,6 +68889,7 @@ ${fm}
       refuseOtherLfmVersion();
       applyLayoutSpectrumToSections();
       injectFinishLayers();
+      scheduleGlowBake();
       injectSlideBars();
       if (typeof document !== "undefined") {
         for (const s3 of document.querySelectorAll("section")) stampOrientation(s3);
@@ -68208,11 +68950,13 @@ ${fm}
           }
           if (hostSwap && !vscodeRewrite) {
             swapMicrotaskPass = true;
+            glowSwapInPlace = swapKind === "in-place";
             try {
               runAllContentTransforms();
             } catch (_e) {
             } finally {
               swapMicrotaskPass = false;
+              glowSwapInPlace = false;
             }
           }
           drawFreshStateCharts();
@@ -68545,13 +69289,13 @@ ${fm}
             }
             const clip2 = over || clipSuspect ? probeContentClipped(s3, IGNORED_CLIP_SELECTOR, TOL, IGNORED_BEARER_SELECTOR) : { cut: false, first: null, chromeOnly: false };
             const readerCut = clip2.cut && !clip2.chromeOnly;
-            const tell = policy.authorTags ? over || clip2.cut : over && squeezed > TOL || readerCut;
-            const clipMarked = policy.mark && tell;
+            const tell2 = policy.authorTags ? over || clip2.cut : over && squeezed > TOL || readerCut;
+            const clipMarked = policy.mark && tell2;
             if (s3.classList.contains("clip-marked") !== clipMarked) {
               s3.classList.toggle("clip-marked", clipMarked);
             }
             const tab = fitBerth.berth(s3, "overflow-tab");
-            const drawTab = policy.mark && tell;
+            const drawTab = policy.mark && tell2;
             const tabText = drawTab ? policy.authorTags && !over ? policy.tabTextCut : policy.tabText : "";
             if (tab && tab.textContent !== tabText) tab.textContent = tabText;
             const leg = policy.legibility ? probeFigureLegibility(s3, FIGURE_TEXT_FLOOR_RATIO) : null;

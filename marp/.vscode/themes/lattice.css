@@ -68,6 +68,8 @@ h1 .lat-cont,h2 .lat-cont{vertical-align:middle}
 section.lat-split-cover{display:flex}
 .qr-figure{display:flex}
 section.mark-asterisks:where(:not(*>.lat-never)):after{width:9cqi;height:3.4cqi;background:color-mix(in srgb,var(--accent) 28%,transparent);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+@property --fin-bake-accent{syntax:"<color>";inherits:false;initial-value:transparent}
+@property --fin-bake-ink{syntax:"<color>";inherits:false;initial-value:transparent}
 @property --rough-ink-inset{syntax:"<length>";inherits:false;initial-value:0px}
 section .lat-media{display:flex}
 section .lat-media-frame{display:block}
