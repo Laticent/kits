@@ -27,7 +27,7 @@ anything is found.
 { "partial": false, "files": [ { "file": "deck.md", "findings": [ … ] } ] }
 ```
 
-`partial` is `true` when `../reference/components.json` was not found beside the
+`partial` is `true` when `../reference/layouts.json` was not found beside the
 checker — half the rules are skipped without it, so an empty `findings` in that
 state does NOT mean clean. Keep the kit together and it stays `false`.
 
@@ -48,7 +48,7 @@ It runs TWO passes and merges them, because they answer different questions.
 **The linter asks whether the deck is valid.** An invented layout, a card written
 as one inline line when the layout needs nested bullets, a front-matter key that does
 not exist. Reported as `error` / `warning` and listed first — these are the ones that
-stop a deck rendering the way you meant, and an invented component name is the single
+stop a deck rendering the way you meant, and an invented layout name is the single
 most likely mistake a model makes here.
 
 **The reviewer asks whether the deck is any good** — the falsifiable half of that:
@@ -63,8 +63,8 @@ against `../authoring/deck-canon.md`.
 
 ## Files
 
-- `check.mjs` — the checker (2193 KB, self-contained, needs Node 18+)
+- `check.mjs` — the checker (2209 KB, self-contained, needs Node 18+)
 - `rubric.md` — the same checks in plain form, for reading or for a human pass
 
-The checker reads `../reference/components.json` for per-element word budgets. Keep the
+The checker reads `../reference/layouts.json` for per-element word budgets. Keep the
 kit together and it just works; move `check.mjs` alone and it still runs, minus that check.

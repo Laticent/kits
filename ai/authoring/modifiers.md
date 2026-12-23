@@ -14,7 +14,7 @@ This page lists the 62 core tokens, in 11 groups; a layout never has to declare 
 They are not the whole vocabulary: card tags (`card-tag-*`), card lift and rows, stage alignment,
 motion and the front-matter registers add more, each acting only on a layout that has the part
 it styles. The complete list, with the part of the slide each group acts on, is
-`vocabularies.modifierGroups` in [`reference/components.json`](../reference/components.json).
+`vocabularies.modifierGroups` in [`reference/layouts.json`](../reference/layouts.json).
 
 | Group | Tokens | What it is for |
 |---|---|---|
@@ -53,9 +53,9 @@ component file is the authority for its own:
 
 `compact` · `accent` · `claim-bleed`
 
-Per-layout variants are listed in each `../components/<name>.md`.
+Per-layout variants are listed in each `../layouts/<name>.md`.
 
 ---
 
-Generated from `UNIVERSAL_GROUPS` in the component index — the same source the
+Generated from `UNIVERSAL_GROUPS` in the layout index — the same source the
 engine composes against, so this list cannot drift from what actually renders.

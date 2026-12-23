@@ -11438,10 +11438,10 @@ var init_video_syntax = __esm({
 // lib/plugins/grammar.generated.mjs
 var grammar_generated_exports = {};
 __export(grammar_generated_exports, {
-  COMPONENT_PLUGINS: () => COMPONENT_PLUGINS,
+  LAYOUT_PLUGINS: () => LAYOUT_PLUGINS,
   PLUGIN_GRAMMAR: () => PLUGIN_GRAMMAR
 });
-var PLUGIN_GRAMMAR, COMPONENT_PLUGINS;
+var PLUGIN_GRAMMAR, LAYOUT_PLUGINS;
 var init_grammar_generated = __esm({
   "lib/plugins/grammar.generated.mjs"() {
     init_avatars_syntax();
@@ -11725,7 +11725,7 @@ var init_grammar_generated = __esm({
         detect: detect9
       })
     ]);
-    COMPONENT_PLUGINS = Object.freeze({ "code": ["code"], "compare-code": ["code"], "diagram": ["mermaid"], "collage": ["image"], "image": ["image"], "scene": ["anima"], "video": ["video"], "math": ["math"], "bar": ["chart-family"], "bullet": ["chart-family"], "ep-curve": ["chart-family"], "flowchart": ["chart-family"], "funnel": ["chart-family"], "gantt": ["chart-family"], "heatmap": ["chart-family"], "histogram": ["chart-family"], "hub-spoke": ["chart-family"], "journey": ["chart-family"], "kanban": ["chart-family"], "line": ["chart-family"], "map": ["chart-family"], "matrix-grid": ["chart-family"], "piechart": ["chart-family"], "progress": ["chart-family"], "quadrant": ["chart-family"], "radar": ["chart-family"], "risk-matrix": ["chart-family"], "roadmap": ["chart-family"], "scatter": ["chart-family"], "slope": ["chart-family"], "stacked-bar": ["chart-family"], "state-chart": ["chart-family"], "timeline-list": ["chart-family"], "tower": ["chart-family"], "waterfall": ["chart-family"], "word-cloud": ["chart-family"] });
+    LAYOUT_PLUGINS = Object.freeze({ "code": ["code"], "compare-code": ["code"], "diagram": ["mermaid"], "collage": ["image"], "image": ["image"], "scene": ["anima"], "video": ["video"], "math": ["math"], "bar": ["chart-family"], "bullet": ["chart-family"], "ep-curve": ["chart-family"], "flowchart": ["chart-family"], "funnel": ["chart-family"], "gantt": ["chart-family"], "heatmap": ["chart-family"], "histogram": ["chart-family"], "hub-spoke": ["chart-family"], "journey": ["chart-family"], "kanban": ["chart-family"], "line": ["chart-family"], "map": ["chart-family"], "matrix-grid": ["chart-family"], "piechart": ["chart-family"], "progress": ["chart-family"], "quadrant": ["chart-family"], "radar": ["chart-family"], "risk-matrix": ["chart-family"], "roadmap": ["chart-family"], "scatter": ["chart-family"], "slope": ["chart-family"], "stacked-bar": ["chart-family"], "state-chart": ["chart-family"], "timeline-list": ["chart-family"], "tower": ["chart-family"], "waterfall": ["chart-family"], "word-cloud": ["chart-family"] });
   }
 });
 
@@ -12729,7 +12729,7 @@ var require_segno_slots = __commonJS({
       }
       return s3;
     }
-    function componentSlot(component, name) {
+    function layoutSlot(component, name) {
       const key = `${component}:${name}`;
       if (cache2.has(key)) return cache2.get(key);
       const spec = CATALOG[component]?.[name];
@@ -12737,17 +12737,17 @@ var require_segno_slots = __commonJS({
       cache2.set(key, s3);
       return s3;
     }
-    function componentReads(component, text3) {
+    function layoutReads(component, text3) {
       const slots = CATALOG[component];
       if (!slots) return false;
       for (const name of Object.keys(slots)) {
         const rows = slots[name]?.rows;
         if (rows && rows.legacy !== "record") continue;
-        if (componentSlot(component, name)?.read(text3).ok) return true;
+        if (layoutSlot(component, name)?.read(text3).ok) return true;
       }
       return false;
     }
-    module.exports = { coreSlot, componentSlot, componentReads, CORE: CORE3, PLATE_SHAPES, LEGEND_MARKS };
+    module.exports = { coreSlot, layoutSlot, layoutReads, CORE: CORE3, PLATE_SHAPES, LEGEND_MARKS };
   }
 });
 
@@ -14627,7 +14627,7 @@ var init_layout_names = __esm({
 var META_FIELDS, META_MARKERS, META_COMMENTS, META_NOTES, META_REGISTERS, META_HOST_REGISTERS;
 var init_meta_generated = __esm({
   "lib/plugins/meta.generated.mjs"() {
-    META_FIELDS = /* @__PURE__ */ Object.freeze({ "theme": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "deck", "applied": true }), "pagination": /* @__PURE__ */ Object.freeze({ "type": "enum", "values": /* @__PURE__ */ Object.freeze(["true", "false", "skip", "hold"]), "local": true, "applied": true }), "header": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "slide", "local": true, "applied": true, "complete": true }), "footer": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "slide", "local": true, "applied": true, "complete": true }), "hide": /* @__PURE__ */ Object.freeze({ "type": "text", "bare": true, "scope": "slide", "complete": true }), "class": /* @__PURE__ */ Object.freeze({ "type": "classes", "local": true, "applied": true, "complete": true }), "backgroundColor": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true, "complete": true }), "backgroundImage": /* @__PURE__ */ Object.freeze({ "type": "url", "local": true, "applied": true }), "backgroundPosition": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true }), "backgroundRepeat": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true }), "backgroundSize": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true }), "color": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true, "complete": true }), "size": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "deck" }), "style": /* @__PURE__ */ Object.freeze({ "type": "css" }), "lang": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "deck", "applied": true }), "marp": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "deck" }), "logo": /* @__PURE__ */ Object.freeze({ "type": "url" }), "focus": /* @__PURE__ */ Object.freeze({ "type": "text", "applied": true, "complete": true }), "focusStyle": /* @__PURE__ */ Object.freeze({ "type": "enum", "values": /* @__PURE__ */ Object.freeze(["spotlight", "blur", "ring", "list-fill", "highlight"]), "applied": true, "complete": true }), "focusSteps": /* @__PURE__ */ Object.freeze({ "type": "steps", "scope": "slide", "applied": true, "customProp": false, "complete": true }), "build": /* @__PURE__ */ Object.freeze({ "type": "text", "bare": true, "applied": true, "customProp": false }), "debug": /* @__PURE__ */ Object.freeze({ "type": "text", "bare": true, "applied": true, "customProp": false }), "lens": /* @__PURE__ */ Object.freeze({ "type": "words", "bare": true }), "title": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "slide" }), "track": /* @__PURE__ */ Object.freeze({ "type": "text", "applied": true, "customProp": false }) });
+    META_FIELDS = /* @__PURE__ */ Object.freeze({ "palette": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "deck", "applied": true }), "pagination": /* @__PURE__ */ Object.freeze({ "type": "enum", "values": /* @__PURE__ */ Object.freeze(["true", "false", "skip", "hold"]), "local": true, "applied": true }), "header": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "slide", "local": true, "applied": true, "complete": true }), "footer": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "slide", "local": true, "applied": true, "complete": true }), "hide": /* @__PURE__ */ Object.freeze({ "type": "text", "bare": true, "scope": "slide", "complete": true }), "class": /* @__PURE__ */ Object.freeze({ "type": "classes", "local": true, "applied": true, "complete": true }), "backgroundColor": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true, "complete": true }), "backgroundImage": /* @__PURE__ */ Object.freeze({ "type": "url", "local": true, "applied": true }), "backgroundPosition": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true }), "backgroundRepeat": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true }), "backgroundSize": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true }), "color": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true, "complete": true }), "size": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "deck" }), "style": /* @__PURE__ */ Object.freeze({ "type": "css" }), "lang": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "deck", "applied": true }), "marp": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "deck" }), "logo": /* @__PURE__ */ Object.freeze({ "type": "url" }), "focus": /* @__PURE__ */ Object.freeze({ "type": "text", "applied": true, "complete": true }), "focusStyle": /* @__PURE__ */ Object.freeze({ "type": "enum", "values": /* @__PURE__ */ Object.freeze(["spotlight", "blur", "ring", "list-fill", "highlight"]), "applied": true, "complete": true }), "focusSteps": /* @__PURE__ */ Object.freeze({ "type": "steps", "scope": "slide", "applied": true, "customProp": false, "complete": true }), "build": /* @__PURE__ */ Object.freeze({ "type": "text", "bare": true, "applied": true, "customProp": false }), "debug": /* @__PURE__ */ Object.freeze({ "type": "text", "bare": true, "applied": true, "customProp": false }), "lens": /* @__PURE__ */ Object.freeze({ "type": "words", "bare": true }), "title": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "slide" }), "track": /* @__PURE__ */ Object.freeze({ "type": "text", "applied": true, "customProp": false }) });
     META_MARKERS = /* @__PURE__ */ Object.freeze(["stress-slide"]);
     META_COMMENTS = /* @__PURE__ */ Object.freeze({ "pane": /* @__PURE__ */ Object.freeze({ "kind": "structure" }), "panes": /* @__PURE__ */ Object.freeze({ "kind": "structure" }) });
     META_NOTES = /* @__PURE__ */ Object.freeze(["note", "say", "alt", "handout"]);
@@ -18722,7 +18722,7 @@ var init_front_matter_keys = __esm({
 var require_front_matter_key = __commonJS({
   "lib/core/front-matter-key.js"(exports, module) {
     var { frontMatterKeys: frontMatterKeys2, topLevelKey: topLevelKey2, looseKey: looseKey2 } = (init_front_matter_keys(), __toCommonJS(front_matter_keys_exports));
-    var PRESET_KEYS = Object.freeze([
+    var THEME_KEYS = Object.freeze([
       "finish",
       "spectrum",
       "card-spectrum",
@@ -18733,14 +18733,13 @@ var require_front_matter_key = __commonJS({
       "card-lift",
       "slide-corners",
       "typography",
-      "theme",
+      "palette",
       "color-mode",
       "drawing",
       "chart-finish",
-      "color-intensity",
-      "backdrop"
+      "color-intensity"
     ]);
-    var PRESET_DEFAULTS = Object.freeze({
+    var THEME_DEFAULTS = Object.freeze({
       finish: "none",
       spectrum: "rainbow",
       "card-spectrum": "off",
@@ -18751,39 +18750,39 @@ var require_front_matter_key = __commonJS({
       "card-lift": "off",
       "slide-corners": "square",
       typography: "classic",
-      theme: "",
+      palette: "",
       "color-mode": "",
       drawing: "clean",
       "chart-finish": "pigment",
-      "color-intensity": "muted",
-      backdrop: ""
+      "color-intensity": "muted"
     });
-    var PRESETS = Object.freeze({
+    var THEME_PALETTE = "cuoio";
+    var DECK_THEMES = Object.freeze({
       classic: Object.freeze({
         label: "Classic",
         desc: "The house default \u2014 centered title, rainbow bar, a hairline rule, flat cards.",
-        values: Object.freeze({})
+        values: Object.freeze({ palette: THEME_PALETTE })
       }),
       editorial: Object.freeze({
         label: "Editorial",
-        desc: "Left-aligned, a ruled ledger backdrop with a rail, a short rule and lifted cards.",
-        values: Object.freeze({ finish: "ledger", "headline-align": "left", "heading-rule": "short", eyebrow: "stroke", "trim-spectrum": "mono", "card-lift": "on", typography: "editorial" })
+        desc: "Left-aligned, a ruled ledger finish with a rail, a short rule and lifted cards.",
+        values: Object.freeze({ palette: THEME_PALETTE, finish: "ledger", "headline-align": "left", "heading-rule": "short", eyebrow: "stroke", "trim-spectrum": "mono", "card-lift": "on", typography: "editorial" })
       }),
       brand: Object.freeze({
         label: "Brand-forward",
         desc: "Centered, the accent everywhere \u2014 solid bar, card rails, full trim, corner marks.",
-        values: Object.freeze({ finish: "strata", "headline-align": "center", spectrum: "solid", "card-spectrum": "solid", "trim-spectrum": "solid", "heading-rule": "accent", eyebrow: "dot", "card-lift": "on", typography: "condensed" })
+        values: Object.freeze({ palette: THEME_PALETTE, finish: "strata", "headline-align": "center", spectrum: "solid", "card-spectrum": "solid", "trim-spectrum": "solid", "heading-rule": "accent", eyebrow: "dot", "card-lift": "on", typography: "condensed" })
       }),
       minimal: Object.freeze({
         label: "Minimal",
         desc: "Left-aligned, no bar, no rule, rounded corners \u2014 the content and nothing else.",
-        values: Object.freeze({ "headline-align": "left", spectrum: "off", "heading-rule": "none", "slide-corners": "rounded" })
+        values: Object.freeze({ palette: THEME_PALETTE, "headline-align": "left", spectrum: "off", "heading-rule": "none", "slide-corners": "rounded" })
       })
     });
-    var PRESET_NAMES = Object.freeze(Object.keys(PRESETS));
-    var PRESET_KEY_SET = new Set(PRESET_KEYS);
-    var activeTable = PRESETS;
-    function withPresetTable(table3, fn) {
+    var THEME_NAMES = Object.freeze(Object.keys(DECK_THEMES));
+    var THEME_KEY_SET = new Set(THEME_KEYS);
+    var activeTable = DECK_THEMES;
+    function withThemeTable(table3, fn) {
       const saved = activeTable;
       activeTable = table3;
       try {
@@ -18792,21 +18791,25 @@ var require_front_matter_key = __commonJS({
         activeTable = saved;
       }
     }
-    function isPresetKey(key) {
-      return PRESET_KEY_SET.has(key);
+    function isThemeKey(key) {
+      return THEME_KEY_SET.has(key);
     }
-    function isKnownPreset(value2) {
+    function isDeckTheme(value2) {
       return typeof value2 === "string" && Object.hasOwn(activeTable, value2.trim().toLowerCase());
     }
-    function presetValue(name, key) {
-      if (!isKnownPreset(name) || !isPresetKey(key)) return null;
+    function themeValue(name, key) {
+      if (!isDeckTheme(name) || !isThemeKey(key)) return null;
       const v = activeTable[name.trim().toLowerCase()].values[key];
       return v === void 0 ? null : v;
     }
-    function presetEffective(name, key) {
-      return presetValue(name, key) ?? PRESET_DEFAULTS[key] ?? null;
+    function themeValueOverSite(name, key) {
+      const v = themeValue(name, key);
+      return key === "palette" && v === THEME_PALETTE ? null : v;
     }
-    function presetTable() {
+    function themeEffective(name, key) {
+      return themeValue(name, key) ?? THEME_DEFAULTS[key] ?? null;
+    }
+    function themeTable() {
       return activeTable;
     }
     function frontMatterScalar(raw) {
@@ -18848,19 +18851,23 @@ var require_front_matter_key = __commonJS({
     }
     function frontMatterValue(fm, key) {
       const own2 = ownFrontMatterValue(fm, key);
-      if (own2 !== null && (own2 !== "" && !own2.startsWith("#") || !isPresetKey(key))) return own2;
-      if (!isPresetKey(key)) return own2;
-      return presetFallback(fm, key, own2);
+      if (own2 !== null && (own2 !== "" && !own2.startsWith("#") || !isThemeKey(key))) return own2;
+      if (!isThemeKey(key)) return own2;
+      return themeFallback(fm, key, own2);
     }
-    function presetFallback(fm, key, own2) {
-      const preset = topLevelFrontMatterValue(fm, "preset");
-      return preset === null ? own2 : presetValue(preset, key);
+    function themeFallback(fm, key, own2) {
+      const theme = topLevelFrontMatterValue(fm, "theme");
+      return theme === null || !isDeckTheme(theme) ? own2 : themeValue(theme, key);
+    }
+    function deckThemeValue(fm, key) {
+      const theme = topLevelFrontMatterValue(fm, "theme");
+      return theme === null || !isDeckTheme(theme) ? null : themeValue(theme, key);
     }
     function topLevelRegisterValue(fm, key) {
       const own2 = topLevelFrontMatterValue(fm, key);
-      if (!isPresetKey(key)) return own2;
+      if (!isThemeKey(key)) return own2;
       if (own2 !== null && own2 !== "" && !own2.startsWith("#")) return own2;
-      return presetFallback(fm, key, own2);
+      return themeFallback(fm, key, own2);
     }
     function topLevelFrontMatterValue(fm, key) {
       const line = topLevelKey2(keysOf(fm), key);
@@ -18879,16 +18886,18 @@ var require_front_matter_key = __commonJS({
       topLevelRegisterValue,
       frontMatterScalar,
       frontMatterName: frontMatterName2,
-      PRESETS,
-      PRESET_NAMES,
-      PRESET_KEYS,
-      PRESET_DEFAULTS,
-      isPresetKey,
-      isKnownPreset,
-      presetValue,
-      presetEffective,
-      presetTable,
-      withPresetTable
+      deckThemeValue,
+      DECK_THEMES,
+      THEME_NAMES,
+      THEME_KEYS,
+      THEME_DEFAULTS,
+      isThemeKey,
+      isDeckTheme,
+      themeValue,
+      themeValueOverSite,
+      themeEffective,
+      themeTable,
+      withThemeTable
     };
   }
 });
@@ -21168,7 +21177,7 @@ var init_switches = __esm({
       "treatment",
       //     tints and marks (the atmospheric treatments)
       "finish",
-      //        the finish (backdrop preset)
+      //        the finish (a built-in finish)
       "rail",
       //          an agenda's section rail (by default one lit dot on each row's rule; `with-rail`, the full rail)
       "pages"
@@ -23099,56 +23108,56 @@ var require_shape_glyphs = __commonJS({
         name: "BLACK RIGHT-POINTING TRIANGLE",
         role: "control",
         token: "--shape-triangle-right",
-        authorFix: "Let the component draw it: `scene` draws play controls, and charts draw axis arrows."
+        authorFix: "Let the layout draw it: `scene` draws play controls, and charts draw axis arrows."
       },
       {
         glyph: "\u25B8",
         name: "BLACK RIGHT-POINTING SMALL TRIANGLE",
         role: "control",
         token: "--shape-triangle-right",
-        authorFix: "Layout chrome \u2014 let the component draw it."
+        authorFix: "Layout chrome \u2014 let the layout draw it."
       },
       {
         glyph: "\u25BA",
         name: "BLACK RIGHT-POINTING POINTER",
         role: "control",
         token: "--shape-triangle-right",
-        authorFix: "Layout chrome \u2014 let the component draw it."
+        authorFix: "Layout chrome \u2014 let the layout draw it."
       },
       {
         glyph: "\u25C0",
         name: "BLACK LEFT-POINTING TRIANGLE",
         role: "control",
         token: null,
-        authorFix: "Layout chrome \u2014 let the component draw it."
+        authorFix: "Layout chrome \u2014 let the layout draw it."
       },
       {
         glyph: "\u25C4",
         name: "BLACK LEFT-POINTING POINTER",
         role: "control",
         token: null,
-        authorFix: "Layout chrome \u2014 let the component draw it."
+        authorFix: "Layout chrome \u2014 let the layout draw it."
       },
       {
         glyph: "\u25BC",
         name: "BLACK DOWN-POINTING TRIANGLE",
         role: "control",
         token: null,
-        authorFix: "Layout chrome \u2014 let the component draw it."
+        authorFix: "Layout chrome \u2014 let the layout draw it."
       },
       {
         glyph: "\u25BE",
         name: "BLACK DOWN-POINTING SMALL TRIANGLE",
         role: "control",
         token: null,
-        authorFix: "Layout chrome \u2014 let the component draw it."
+        authorFix: "Layout chrome \u2014 let the layout draw it."
       },
       {
         glyph: "\u25B2",
         name: "BLACK UP-POINTING TRIANGLE",
         role: "control",
         token: null,
-        authorFix: "Layout chrome \u2014 let the component draw it."
+        authorFix: "Layout chrome \u2014 let the layout draw it."
       },
       {
         glyph: "\u23F8",
@@ -23240,7 +23249,7 @@ var require_shape_glyphs = __commonJS({
         name: "WHITE DIAMOND",
         role: "status",
         token: null,
-        authorFix: "Write the status word and let the component draw the marker."
+        authorFix: "Write the status word and let the layout draw the marker."
       },
       {
         glyph: "\u25A0",
@@ -25122,7 +25131,7 @@ var require_crosswalk = __commonJS({
     ];
     var DROPPED_1_0 = [
       "bg-warm-mid",
-      // The dark-scheme inputs: a theme writes its dark values inside `light-dark()` (spec/THEME-1.0.md §4.2).
+      // The dark-scheme inputs: a theme writes its dark values inside `light-dark()` (spec/PALETTE-1.0.md §4.2).
       ...["bg", "bg-alt", "border", "text-heading", "text-body", "text-display", "text-secondary", "text-label", "text-muted", "muted-mark"].map((t) => `scheme-dark-${t}`),
       // The old ten-stop ramp the base derived from --seq-500 (its anchor became --seq-text-1, PAIRS_1_0) and its poles.
       ...[50, 100, 200, 300, 400, 600, 700, 800, 900].map((n3) => `seq-${n3}`),
@@ -25221,10 +25230,10 @@ var require_front_matter_groups = __commonJS({
   }
 });
 
-// lib/core/settings-block-fold.js
-var require_settings_block_fold = __commonJS({
-  "lib/core/settings-block-fold.js"(exports, module) {
-    var { keyGroups, classTokensOf } = require_front_matter_groups();
+// lib/core/settings-block-at.js
+var require_settings_block_at = __commonJS({
+  "lib/core/settings-block-at.js"(exports, module) {
+    "use strict";
     var SETTINGS_OPEN = '<script type="application/lattice-settings">';
     var FRONT_MATTER_RE = /^---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/;
     function settingsBlockAt(deckSource) {
@@ -25244,6 +25253,15 @@ var require_settings_block_fold = __commonJS({
       return end < lines.length ? { lines, close, open, end } : null;
     }
     var EXPORT_MARK = '\n<script type="application/lattice-export-settings">';
+    module.exports = { FRONT_MATTER_RE, settingsBlockAt, EXPORT_MARK };
+  }
+});
+
+// lib/core/settings-block-fold.js
+var require_settings_block_fold = __commonJS({
+  "lib/core/settings-block-fold.js"(exports, module) {
+    var { keyGroups, classTokensOf } = require_front_matter_groups();
+    var { FRONT_MATTER_RE, settingsBlockAt, EXPORT_MARK } = require_settings_block_at();
     function paginateBack(lines, from, to) {
       let at = -1;
       for (let i3 = from; i3 < to; i3++) {
@@ -25254,6 +25272,16 @@ var require_settings_block_fold = __commonJS({
       if (at >= 0) lines[at] = `pagination${lines[at].slice(8)}`;
       return at;
     }
+    function paletteBack(lines, from, to) {
+      const at = [];
+      for (let i3 = from; i3 < to; i3++) {
+        const l = lines[i3];
+        if (l.startsWith("palette") && l.slice(7).trimStart().startsWith(":")) return 0;
+        if (l.startsWith("theme") && l.slice(5).trimStart().startsWith(":")) at.push(i3);
+      }
+      for (const i3 of at) lines[i3] = `palette${lines[i3].slice(5)}`;
+      return at.length;
+    }
     function foldSettingsBlock(deckSource) {
       const src = String(deckSource || "");
       const at = settingsBlockAt(src);
@@ -25261,9 +25289,12 @@ var require_settings_block_fold = __commonJS({
         if (!src.includes(EXPORT_MARK) || !FRONT_MATTER_RE.test(src)) return src;
         const lines2 = src.split("\n");
         const close2 = 1 + lines2.slice(1).findIndex((l) => /^---[ \t]*\r?$/.test(l));
-        return close2 > 0 && paginateBack(lines2, 1, close2) >= 0 ? lines2.join("\n") : src;
+        if (close2 <= 0) return src;
+        const paged = paginateBack(lines2, 1, close2) >= 0;
+        return paletteBack(lines2, 1, close2) > 0 || paged ? lines2.join("\n") : src;
       }
       const { lines, close, open, end } = at;
+      paletteBack(lines, 1, close);
       const ranges = (from, to) => {
         let at2 = from;
         return keyGroups(lines.slice(from, to).join("\n")).groups.map((g) => {
@@ -25297,7 +25328,112 @@ var require_settings_block_fold = __commonJS({
       out[end] = "---";
       return out.join("\n");
     }
-    module.exports = { FRONT_MATTER_RE, settingsBlockAt, foldSettingsBlock, paginateBack, EXPORT_MARK };
+    module.exports = { FRONT_MATTER_RE, settingsBlockAt, foldSettingsBlock, paginateBack, paletteBack, EXPORT_MARK };
+  }
+});
+
+// lib/core/edit-distance.js
+var require_edit_distance = __commonJS({
+  "lib/core/edit-distance.js"(exports, module) {
+    "use strict";
+    function editDistance(a, b, max = 2) {
+      const m = a.length;
+      const n3 = b.length;
+      if (Math.abs(m - n3) > max) return max + 1;
+      let prev = new Array(n3 + 1);
+      let curr = new Array(n3 + 1);
+      for (let j = 0; j <= n3; j++) prev[j] = j;
+      for (let i3 = 1; i3 <= m; i3++) {
+        curr[0] = i3;
+        let rowMin = curr[0];
+        for (let j = 1; j <= n3; j++) {
+          const cost = a.charCodeAt(i3 - 1) === b.charCodeAt(j - 1) ? 0 : 1;
+          curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+          if (curr[j] < rowMin) rowMin = curr[j];
+        }
+        if (rowMin > max) return max + 1;
+        [prev, curr] = [curr, prev];
+      }
+      return prev[n3];
+    }
+    var nearBound = (word) => word.length <= 4 ? 1 : word.length <= 8 ? 2 : 3;
+    function nearestName(name, candidates) {
+      const q = String(name).toLowerCase();
+      const max = nearBound(q);
+      let best = null;
+      let bestD = max + 1;
+      for (const c of candidates) {
+        const d = editDistance(q, String(c).toLowerCase(), max);
+        if (d < bestD) {
+          bestD = d;
+          best = c;
+          if (d === 0) break;
+        }
+      }
+      return bestD <= max ? best : null;
+    }
+    module.exports = { editDistance, nearBound, nearestName };
+  }
+});
+
+// lib/core/stale-palette-key.js
+var require_stale_palette_key = __commonJS({
+  "lib/core/stale-palette-key.js"(exports, module) {
+    "use strict";
+    var { isDeckTheme, THEME_NAMES, frontMatterScalar } = require_front_matter_key();
+    var { nearestName } = require_edit_distance();
+    var { FRONT_MATTER_RE, settingsBlockAt, EXPORT_MARK } = require_settings_block_at();
+    var isTopKey = (line, key) => line.startsWith(key) && line.slice(key.length).trimStart().startsWith(":");
+    var topScalar = (line) => {
+      const raw = line.slice(line.indexOf(":") + 1);
+      return raw.trimStart().startsWith("#") ? "" : frontMatterScalar(raw);
+    };
+    function themeLineKind(value2, paletteNames = []) {
+      const v = String(value2 ?? "").trim();
+      if (isDeckTheme(v)) return "theme";
+      const low = v.toLowerCase();
+      for (const n3 of paletteNames || []) if (String(n3).toLowerCase() === low) return "palette";
+      return v && nearestName(v, THEME_NAMES) ? "typo" : "palette";
+    }
+    function stalePaletteEdits(lines, paletteNames = []) {
+      const names2 = [...paletteNames || []];
+      const old = [];
+      lines.forEach((l, i3) => {
+        if (isTopKey(l, "theme") && themeLineKind(topScalar(l), names2) === "palette") old.push(i3);
+      });
+      if (!old.length) return { edits: [], stuck: [], decides: false };
+      const palette = lines.findLast((l) => isTopKey(l, "palette"));
+      if (palette !== void 0 && topScalar(palette) === "") return { edits: [], stuck: old, decides: false };
+      const keep = palette === void 0 ? old[old.length - 1] : -1;
+      return { edits: old.map((at) => ({ at, to: at === keep ? paletteLine(lines[at], names2) : null })), stuck: [], decides: palette !== void 0 };
+    }
+    function paletteLine(line, paletteNames = []) {
+      const rest = line.slice("theme".length);
+      const value2 = topScalar(line);
+      const low = value2.toLowerCase();
+      const name = value2 && paletteNames.find((n3) => String(n3).toLowerCase() === low && n3 !== value2);
+      if (!name) return `palette${rest}`;
+      const colon = rest.indexOf(":") + 1;
+      return `palette${rest.slice(0, colon)}${rest.slice(colon).replace(value2, name)}`;
+    }
+    function renameStalePaletteKey(source, paletteNames = []) {
+      const src = String(source ?? "");
+      const m = src.match(FRONT_MATTER_RE);
+      if (!m) return source;
+      if (src.includes(EXPORT_MARK) || settingsBlockAt(src)) return source;
+      const lines = m[1].split("\n");
+      const { edits } = stalePaletteEdits(lines, paletteNames);
+      if (!edits.length) return source;
+      const to = new Map(edits.map((e) => [e.at, e.to]));
+      const out = [];
+      lines.forEach((l, i3) => {
+        if (!to.has(i3)) out.push(l);
+        else if (to.get(i3) !== null) out.push(to.get(i3));
+      });
+      const open = src.slice(0, src.indexOf("\n") + 1);
+      return open + out.join("\n") + src.slice(open.length + m[1].length);
+    }
+    module.exports = { renameStalePaletteKey, stalePaletteEdits, themeLineKind };
   }
 });
 
@@ -25677,7 +25813,7 @@ var require_notes_core = __commonJS({
     }
     var COLOR_VALUE = /^(#[0-9A-Fa-f]{3,8}|[A-Za-z][A-Za-z0-9-]*|[A-Za-z-]+\([\s\S]*\))$/;
     var DIRECTIVE_VALUE_SHAPES = {
-      theme: /^[A-Za-z0-9_-]+$/,
+      palette: /^[A-Za-z0-9_-]+$/,
       size: /^[A-Za-z0-9_:.-]+$/,
       lang: /^[A-Za-z0-9-]+$/,
       marp: /^(true|false)$/i,
@@ -27903,7 +28039,7 @@ var require_bg_image = __commonJS({
       // "is there any prose?" guard rather than merely keep it out of the panel.
       "lattice-bg",
       "image-scrim",
-      "backdrop",
+      "finish-layer",
       "deck-logo",
       "cell-coda",
       "lat-pagination",
@@ -28241,7 +28377,7 @@ var require_resolve_color_mode = __commonJS({
       // B&W-safe ink-on-white print band (section.print; base.modifiers.css), for
       // paper handouts. Mutually exclusive with the scheme values (a printed deck is
       // ink, not light/dark) — that exclusivity rides COLOR_MODE_TOKENS for free. It
-      // maps to the bare `print` class (no component collision), and is the authoring
+      // maps to the bare `print` class (no layout collision), and is the authoring
       // sibling of the engine `--print` export flag.
       print: "print"
     });
@@ -28254,7 +28390,7 @@ var require_resolve_color_mode = __commonJS({
     function deckColorModeValue(fmBody) {
       const own2 = topLevelFrontMatterValue(fmBody, "color-mode");
       if (own2 !== null && own2 !== "" && !own2.startsWith("#")) return own2;
-      if (/-dark$/.test(topLevelFrontMatterValue(fmBody, "theme") || "")) return own2;
+      if (/-dark$/.test(topLevelFrontMatterValue(fmBody, "palette") || "")) return own2;
       return topLevelRegisterValue(fmBody, "color-mode");
     }
     function classTokens(value2) {
@@ -28344,27 +28480,27 @@ var require_resolve_component = __commonJS({
   "lib/core/resolve-component.js"(exports, module) {
     var STAGE_CATALOG2 = require_stage_catalog_generated();
     var PANE_CATALOG = require_pane_catalog_generated();
-    var COMPONENT_NAMES = Object.freeze(Object.keys(STAGE_CATALOG2).sort());
-    var COMPONENT_SET = new Set(COMPONENT_NAMES);
-    var DEFAULT_COMPONENT = "content";
+    var LAYOUT_NAMES2 = Object.freeze(Object.keys(STAGE_CATALOG2).sort());
+    var LAYOUT_SET = new Set(LAYOUT_NAMES2);
+    var DEFAULT_LAYOUT = "content";
     var PANES_HOST = "lat-pane-host";
     var HOSTS = new Set(Object.keys(PANE_CATALOG).filter((n3) => PANE_CATALOG[n3].host));
-    function isComponentToken(token) {
-      return COMPONENT_SET.has(token);
+    function isLayoutToken(token) {
+      return LAYOUT_SET.has(token);
     }
-    function hasComponent(tokens) {
-      for (const t of tokens) if (COMPONENT_SET.has(t) && !HOSTS.has(t) || t === PANES_HOST) return true;
+    function hasLayout(tokens) {
+      for (const t of tokens) if (LAYOUT_SET.has(t) && !HOSTS.has(t) || t === PANES_HOST) return true;
       return false;
     }
-    function withDefaultComponent(tokens) {
-      return hasComponent(tokens) ? tokens : [...tokens, DEFAULT_COMPONENT];
+    function withDefaultLayout(tokens) {
+      return hasLayout(tokens) ? tokens : [...tokens, DEFAULT_LAYOUT];
     }
     module.exports = {
-      COMPONENT_NAMES,
-      DEFAULT_COMPONENT,
-      isComponentToken,
-      hasComponent,
-      withDefaultComponent
+      LAYOUT_NAMES: LAYOUT_NAMES2,
+      DEFAULT_LAYOUT,
+      isLayoutToken,
+      hasLayout,
+      withDefaultLayout
     };
   }
 });
@@ -28374,11 +28510,11 @@ var require_deck_class_register = __commonJS({
   "lib/core/deck-class-register.js"(exports, module) {
     var { COLOR_MODE_TOKENS } = require_color_mode();
     var { classTokens } = require_resolve_color_mode();
-    var { isComponentToken } = require_resolve_component();
+    var { isLayoutToken } = require_resolve_component();
     var { topLevelFrontMatterValue } = require_front_matter_key();
     var COLOR_AXIS = new Set(COLOR_MODE_TOKENS);
     function deckClassRefusal(token) {
-      if (isComponentToken(token)) return "component";
+      if (isLayoutToken(token)) return "layout";
       if (COLOR_AXIS.has(token)) return "color-mode";
       return null;
     }
@@ -28680,12 +28816,12 @@ var require_resolve_venue = __commonJS({
     function isVenueToken(token) {
       return VENUE_TOKENS.includes(String(token || ""));
     }
-    var LAPTOP_KEEPING_COMPONENTS = Object.freeze(["code", "compare-code", "math"]);
+    var LAPTOP_KEEPING_LAYOUTS = Object.freeze(["code", "compare-code", "math"]);
     var KEEPS_LAPTOP_CLASS = "keeps-laptop";
     function laptopKeepingToken(classTokens) {
       const tokens = Array.isArray(classTokens) ? classTokens : String(classTokens || "").trim().split(/\s+/);
       if (tokens.includes(KEEPS_LAPTOP_CLASS) || tokens.some((t) => isVenueToken(t))) return null;
-      return tokens.some((t) => LAPTOP_KEEPING_COMPONENTS.includes(t)) ? KEEPS_LAPTOP_CLASS : null;
+      return tokens.some((t) => LAPTOP_KEEPING_LAYOUTS.includes(t)) ? KEEPS_LAPTOP_CLASS : null;
     }
     function readFrontMatterVenue(md) {
       if (!md) return null;
@@ -28720,7 +28856,7 @@ var require_resolve_venue = __commonJS({
       VENUE_BACK_ROW,
       venueOfTokens,
       isVenueToken,
-      LAPTOP_KEEPING_COMPONENTS,
+      LAPTOP_KEEPING_LAYOUTS,
       KEEPS_LAPTOP_CLASS,
       laptopKeepingToken,
       readFrontMatterVenue,
@@ -28940,7 +29076,7 @@ var require_deck_settings = __commonJS({
     var DECK_SETTINGS = Object.freeze([
       { key: "title", label: "Title", kind: "text", group: "general", default: "the first heading" },
       { key: "lfm", label: "LFM Version", kind: "text", rule: "lfm-version", group: "developer", default: "1.0" },
-      { key: "theme", label: "Theme", kind: "register", vocab: "themeNames", rule: "unknown-theme", generic: true, caseSensitive: true, onUnknown: "every surface renders in the default palette; the command line also warns and names the install command", group: "look", default: DEFAULT_PALETTE },
+      { key: "palette", label: "Palette", kind: "register", vocab: "paletteNames", rule: "unknown-palette", generic: true, caseSensitive: true, onUnknown: "every surface renders in the default palette; the command line also warns and names the install command", group: "look", default: DEFAULT_PALETTE },
       { key: "author", label: "Author", kind: "text", group: "general", default: "none" },
       { key: "lang", label: "Language", kind: "text", group: "general", default: "en" },
       { key: "ai-lang", label: "AI Language", kind: "text", group: "general", default: "follows lang" },
@@ -28951,13 +29087,12 @@ var require_deck_settings = __commonJS({
       { key: "glossary", label: "Glossary", kind: "register", values: ["auto", "off"], rule: "unknown-glossary", generic: true, group: "general", default: "off" },
       { key: "class", label: "Class", kind: "list", group: "general", default: "none" },
       { key: "validate", label: "Validate", kind: "flag", complete: ["on", "off"], group: "developer", default: "on" },
-      { key: "preset", label: "Preset", kind: "register", rule: "unknown-preset", spec: "4.2", vocab: "presetNames", group: "look", default: "classic" },
-      { key: "color-mode", label: "Color Mode", kind: "register", rule: "unknown-color-mode", spec: "4.2", vocab: "colorModeNames", group: "look", default: "the theme\u2019s own" },
+      { key: "theme", label: "Theme", kind: "register", rule: "unknown-theme", nearOnly: true, spec: "4.2", vocab: "themeNames", group: "look", default: "classic" },
+      { key: "color-mode", label: "Color Mode", kind: "register", rule: "unknown-color-mode", spec: "4.2", vocab: "colorModeNames", group: "look", default: "the palette\u2019s own" },
       { key: "drawing", label: "Drawing", kind: "register", rule: "unknown-drawing", spec: "4.2", vocab: "drawingNames", group: "look", default: "clean" },
-      { key: "finish", label: "Finish", kind: "register", rule: "unknown-finish", spec: "4.2", vocab: "finishNames", group: "look", default: "none" },
+      { key: "finish", label: "Finish", axisLabels: { name: "Name", strength: "Strength", mask: "Mask" }, kind: "axis", rule: "unknown-finish", spec: "4.2", vocab: "finishWords", group: "look", default: "none" },
       { key: "finish-override", label: "Finish Override", kind: "map", group: "look", default: "none" },
-      { key: "backdrop", label: "Backdrop", axisLabels: { strength: "Strength", mask: "Mask" }, kind: "axis", rule: "unknown-backdrop", spec: "4.2", vocab: "backdropNames", group: "look", default: "the finish's own" },
-      { key: "card-tag", label: "Card Tags", axisLabels: { color: "Color", size: "Size", placement: "Placement", align: "Text" }, kind: "axis", rule: "unknown-card-tag", spec: "4.2", vocab: "cardTagNames", group: "look", default: "the component's own" },
+      { key: "card-tag", label: "Card Tags", axisLabels: { color: "Color", size: "Size", placement: "Placement", align: "Text" }, kind: "axis", rule: "unknown-card-tag", spec: "4.2", vocab: "cardTagNames", group: "look", default: "the layout's own" },
       { key: "image-card", label: "Image Card", axisLabels: { placement: "Placement", backing: "Backing", ink: "Ink", size: "Size", density: "Density", shape: "Shape" }, kind: "axis", rule: "unknown-image-card", spec: "4.2", vocab: "imageCardNames", group: "look", default: "bottom-left solid md regular" },
       { key: "cover-layout", label: "Cover Layout", axisLabels: { surface: "Surface", composition: "Composition" }, kind: "axis", rule: "unknown-cover-layout", spec: "4.2", vocab: "coverLayoutNames", group: "look", default: "inverse centered" },
       { key: "agenda", label: "Agenda", axisLabels: { style: "Style", pages: "Page Numbers" }, kind: "axis", rule: "unknown-agenda", spec: "4.2", vocab: "agendaNames", group: "look", default: "contents pages" },
@@ -28966,7 +29101,7 @@ var require_deck_settings = __commonJS({
       { key: "color-intensity", label: "Color Intensity", kind: "register", rule: "unknown-color-intensity", spec: "4.2", vocab: "colorIntensityNames", group: "look", default: "muted" },
       { key: "venue", label: "Venue", kind: "register", rule: "unknown-venue", spec: "4.2", vocab: "venueNames", group: "look", default: "laptop (16:9), phone (square, tall)" },
       { key: "typography", label: "Typography", kind: "register", rule: "unknown-typography", generic: true, spec: "4.2", vocab: "typographyNames", group: "look", default: "classic" },
-      { key: "align", label: "Align", axisLabels: { vertical: "Vertical", horizontal: "Horizontal" }, kind: "axis", rule: "unknown-align", spec: "4.2", vocab: "alignNames", group: "look", default: "each component decides" },
+      { key: "align", label: "Align", axisLabels: { vertical: "Vertical", horizontal: "Horizontal" }, kind: "axis", rule: "unknown-align", spec: "4.2", vocab: "alignNames", group: "look", default: "each layout decides" },
       { key: "slide-corners", label: "Slide Corners", kind: "register", rule: "unknown-slide-corners", spec: "4.2", vocab: "slideCornersNames", group: "look", default: "square" },
       { key: "claim", label: "Claim", kind: "register", rule: "unknown-claim", spec: "4.2", vocab: "claimNames", group: "look", default: "framed" },
       { key: "fit", label: "Fit", kind: "register", rule: "unknown-fit", spec: "4.2", vocab: "fitNames", group: "look", default: "pack" },
@@ -29014,7 +29149,7 @@ var require_deck_settings = __commonJS({
       { key: "build", label: "Build", kind: "directive", offer: false, group: "raw", default: "none", docs: "lib/base/base.docs.md" },
       { key: "focus", label: "Focus", kind: "directive", offer: false, group: "raw", default: "none", docs: "lib/base/base.docs.md" },
       { key: "focusStyle", label: "Focus Style", kind: "directive", offer: false, group: "raw", default: "none", docs: "lib/base/base.docs.md" },
-      { key: "track", label: "Track", kind: "directive", offer: false, group: "raw", default: "none", docs: "lib/components/anchor/topic/topic.docs.md" },
+      { key: "track", label: "Track", kind: "directive", offer: false, group: "raw", default: "none", docs: "lib/layouts/anchor/topic/topic.docs.md" },
       { key: "lenses", label: "Lenses", kind: "map", offer: false, group: "developer", default: "none", docs: "design/skills/lens.md" },
       { key: "lens-default", label: "Lens Default", kind: "text", offer: false, group: "developer", default: "none", docs: "design/skills/lens.md" },
       { key: "lens-defaults", label: "Lens Defaults", kind: "text", offer: false, group: "developer", default: "on", docs: "design/skills/lens.md" },
@@ -29103,6 +29238,7 @@ var require_retired_deck_keys = __commonJS({
       { key: "acronyms", replacement: "terms", rule: "terms-key-renamed" },
       { key: "say", replacement: "@say", rule: "note-key-retired" },
       { key: "paginate", replacement: "pagination", rule: "key-renamed" },
+      { key: "preset", replacement: "theme", rule: "key-renamed" },
       { key: "guards", replacement: "fit", rule: "key-renamed" },
       { key: "tag", replacement: "card-tag", rule: "key-renamed" },
       { key: "lift", replacement: "card-lift", rule: "key-renamed" },
@@ -29118,6 +29254,7 @@ var require_retired_deck_keys = __commonJS({
       { key: "captions", replacement: "@say", rule: "note-key-retired" },
       { key: "fonts", replacement: "font-embedding", rule: "key-renamed" },
       { key: "cover", replacement: "cover-layout", rule: "key-renamed" },
+      { key: "backdrop", replacement: "finish", rule: "key-renamed" },
       { key: "form", rule: "retired-form-key" },
       { key: "overflow-marker", rule: "stray-overflow-marker" }
     ]);
@@ -29127,6 +29264,177 @@ var require_retired_deck_keys = __commonJS({
       return RETIRED_DIRECTIVE_BODY.test(String(body ?? ""));
     }
     module.exports = { RETIRED_DECK_KEYS, RETIRED_DIRECTIVE_KEYS, isRetiredDirectiveComment: isRetiredDirectiveComment2 };
+  }
+});
+
+// lib/finishes/finish-axes.js
+var require_finish_axes = __commonJS({
+  "lib/finishes/finish-axes.js"(exports, module) {
+    var FINISH_STRENGTH_NAMES = Object.freeze(["20", "40", "60", "80", "full"]);
+    var FINISH_SPOT_POSITIONS = Object.freeze(["tl", "t", "tr", "l", "c", "r", "bl", "b", "br"]);
+    var FINISH_MASK_NAMES = Object.freeze(["clear", "open", ...FINISH_SPOT_POSITIONS.map((p) => `spot-${p}`), "clear-footer", "clear-hero"]);
+    var RESERVED_FINISH_AXIS_WORDS = Object.freeze([...FINISH_STRENGTH_NAMES, ...FINISH_MASK_NAMES, "layer", "layer-mask"]);
+    function finishValueWords(value2) {
+      if (typeof value2 !== "string") return [];
+      return value2.trim().toLowerCase().split(/[\s,[\]]+/).filter(Boolean).map((w) => (w.endsWith("%") ? w.slice(0, -1) : w).split("=").join("-")).filter(Boolean);
+    }
+    var STRENGTHS = new Set(FINISH_STRENGTH_NAMES);
+    var MASKS = new Set(FINISH_MASK_NAMES);
+    function splitFinishValue(value2, names2) {
+      const out = { name: "", strength: "", mask: "" };
+      const known = names2 ? new Set(names2) : null;
+      let other = "";
+      for (const w of finishValueWords(value2)) {
+        if (STRENGTHS.has(w)) out.strength ||= w;
+        else if (MASKS.has(w)) out.mask ||= w;
+        else if (known?.has(w)) out.name ||= w;
+        else other ||= w;
+      }
+      out.name ||= other;
+      return out;
+    }
+    module.exports = { FINISH_STRENGTH_NAMES, FINISH_SPOT_POSITIONS, FINISH_MASK_NAMES, RESERVED_FINISH_AXIS_WORDS, finishValueWords, splitFinishValue };
+  }
+});
+
+// lib/finishes/finish-key-merge.js
+var require_finish_key_merge = __commonJS({
+  "lib/finishes/finish-key-merge.js"(exports, module) {
+    var { FINISH_STRENGTH_NAMES, FINISH_MASK_NAMES } = require_finish_axes();
+    var STRENGTH = new Set(FINISH_STRENGTH_NAMES);
+    var MASK = new Set(FINISH_MASK_NAMES);
+    function axisOf(word) {
+      const w = String(word).toLowerCase();
+      const bare3 = w.endsWith("%") ? w.slice(0, -1) : w;
+      return STRENGTH.has(bare3) ? "strength" : MASK.has(w) ? "mask" : "";
+    }
+    var wordsOf2 = (value2) => String(value2 ?? "").trim().split(/[\s,[\]]+/).filter(Boolean);
+    function mergeFinishWords(finishValue, backdropValue) {
+      const have = String(finishValue ?? "").trim();
+      const filled = new Set(wordsOf2(have).map(axisOf).filter(Boolean));
+      const add2 = { strength: "", mask: "" };
+      for (const word of wordsOf2(backdropValue)) {
+        const axis = axisOf(word);
+        if (!axis || filled.has(axis) || add2[axis]) continue;
+        const low = word.toLowerCase();
+        add2[axis] = low.endsWith("%") ? low.slice(0, -1) : low;
+      }
+      const extra = [add2.strength, add2.mask].filter(Boolean);
+      if (!extra.length) return have;
+      if (have.startsWith("[") && have.endsWith("]")) return `${have.slice(0, -1).trimEnd()}${have.length > 2 ? ", " : ""}${extra.join(", ")}]`;
+      return [have, ...extra].filter(Boolean).join(" ");
+    }
+    function isTopKey(line, key) {
+      return line.startsWith(key) && line.slice(key.length).trimStart().startsWith(":");
+    }
+    function commentStart(line) {
+      const colon = line.indexOf(":") + 1;
+      for (let i3 = colon; i3 < line.length; i3++) if (line[i3] === "#" && (i3 === colon || line[i3 - 1] === " " || line[i3 - 1] === "	")) return i3;
+      return -1;
+    }
+    function topScalar(line) {
+      const c = commentStart(line);
+      const v = line.slice(line.indexOf(":") + 1, c < 0 ? line.length : c).trim();
+      const q = v[0];
+      return v.length >= 2 && (q === '"' || q === "'") && v.endsWith(q) ? v.slice(1, -1).trim() : v;
+    }
+    function keyLine(key, value2, from) {
+      const c = commentStart(from);
+      return `${key}: ${value2}${c < 0 ? "" : ` ${from.slice(c).trim()}`}`;
+    }
+    var isMapHeader = (lines, at) => topScalar(lines[at]) === "" && /^[ \t]+\S/.test(lines[at + 1] ?? "");
+    function retiredBackdropEdits(lines) {
+      const old = [];
+      lines.forEach((l, i3) => {
+        if (isTopKey(l, "backdrop")) old.push(i3);
+      });
+      if (!old.length) return { edits: [], stuck: [] };
+      if (old.some((at) => isMapHeader(lines, at))) return { edits: [], stuck: old };
+      const last = old[old.length - 1];
+      const value2 = topScalar(lines[last]);
+      const earlier = old.slice(0, -1).map((at) => ({ at, to: null }));
+      const finishAt = lines.findLastIndex((l) => isTopKey(l, "finish"));
+      if (finishAt < 0) {
+        const moved = mergeFinishWords("", value2);
+        return { edits: [...earlier, { at: last, to: moved ? keyLine("finish", moved, lines[last]) : null }], stuck: [] };
+      }
+      const have = topScalar(lines[finishAt]);
+      if (have === "") return { edits: [], stuck: old };
+      const merged = mergeFinishWords(have, value2);
+      const drop = [...earlier, { at: last, to: null }];
+      return { edits: merged === have ? drop : [{ at: finishAt, to: keyLine("finish", merged, lines[finishAt]) }, ...drop], stuck: [] };
+    }
+    var FRONT_MATTER_RE = /^---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/;
+    function foldRetiredBackdropKey(source) {
+      const src = String(source ?? "");
+      const m = src.match(FRONT_MATTER_RE);
+      if (!m) return source;
+      const raw = m[1].split("\n");
+      const { edits } = retiredBackdropEdits(raw.map((l) => l.endsWith("\r") ? l.slice(0, -1) : l));
+      if (!edits.length) return source;
+      const to = new Map(edits.map((e) => [e.at, e.to]));
+      const lines = [];
+      raw.forEach((l, i3) => {
+        if (!to.has(i3)) lines.push(l);
+        else if (to.get(i3) !== null) lines.push(to.get(i3) + (l.endsWith("\r") ? "\r" : ""));
+      });
+      if (lines.every((l) => l.trim() === "")) return src.slice(m[0].length);
+      const end = lines.length - 1;
+      if (lines[end].endsWith("\r")) lines[end] = lines[end].slice(0, -1);
+      const open = src.slice(0, src.indexOf("\n") + 1);
+      return open + lines.join("\n") + src.slice(open.length + m[1].length);
+    }
+    module.exports = { mergeFinishWords, retiredBackdropEdits, foldRetiredBackdropKey };
+  }
+});
+
+// lib/authoring/rules/front-matter/finish-words.js
+var require_finish_words = __commonJS({
+  "lib/authoring/rules/front-matter/finish-words.js"(exports, module) {
+    var { drawingFromFinish } = require_resolve_drawing();
+    var { nearestName } = require_edit_distance();
+    function finishValueOf(raw) {
+      const text3 = String(raw ?? "").trim();
+      const q = text3[0];
+      if ((q === '"' || q === "'") && text3.indexOf(q, 1) > 0) return text3.slice(1, text3.indexOf(q, 1)).trim();
+      for (let i3 = 0; i3 < text3.length; i3++) if (text3[i3] === "#" && (i3 === 0 || text3[i3 - 1] === " " || text3[i3 - 1] === "	")) return text3.slice(0, i3).trim();
+      return text3;
+    }
+    var isStrength = (w) => w === "full" || w !== "" && [...w].every((c) => c >= "0" && c <= "9");
+    function finishWordIssues(value2, finishNames, axisNames) {
+      const nameList = [...finishNames].map(String);
+      const axisList = [...axisNames].map(String);
+      const names2 = new Set(nameList.map((n3) => n3.toLowerCase()));
+      const axes = new Set(axisList.map((n3) => n3.toLowerCase()));
+      const strengths = axisList.filter(isStrength);
+      const masks = axisList.filter((n3) => !isStrength(n3));
+      const words = String(value2 ?? "").toLowerCase().split(/[\s,[\]]+/).filter(Boolean);
+      const named2 = words.some((w) => names2.has(w));
+      const seen = { name: false, strength: false, mask: false };
+      const out = [];
+      for (const word of words) {
+        const bare3 = word.endsWith("%") ? word.slice(0, -1) : word;
+        const axis = names2.has(word) ? "name" : axes.has(bare3) ? isStrength(bare3) ? "strength" : "mask" : "";
+        if (!axis) {
+          const drawing = drawingFromFinish(word);
+          const near = nearestName(word, [...nameList, ...axisList]);
+          out.push({
+            word,
+            message: `'${word}' isn't a valid \`finish:\` value \u2014 the deck ignores it${named2 ? "" : " and draws no finish"}.` + (drawing ? ` '${word}' moved to \`drawing:\`.` : ""),
+            hint: drawing ? `Write \`drawing: ${drawing}\` instead.` : words.length === 1 || !axisList.length ? `Use one of: ${nameList.join(", ")}.` : `Use a finish (${nameList.join(", ")}), then a strength (${strengths.join(", ")}) and/or a mask (${masks.join(", ")}).`,
+            near: near && near !== word ? near : null
+          });
+          continue;
+        }
+        if (seen[axis]) {
+          const what = axis === "name" ? "finish name" : `${axis} value`;
+          out.push({ word, message: `\`finish:\` has two ${axis === "name" ? "finish names" : `${axis} values`}; only the first is used, so '${word}' is ignored.`, hint: `Keep one ${what}.`, near: null });
+        }
+        seen[axis] = true;
+      }
+      return out;
+    }
+    module.exports = { finishValueOf, finishWordIssues };
   }
 });
 
@@ -29553,7 +29861,7 @@ var require_lfm_version = __commonJS({
       if (!fm) return null;
       const v = readLfmVersion(frontMatterValue(fm, "lfm"));
       if (v.ok) return null;
-      return { message: lfmVersionMessage(v), theme: frontMatterValue(fm, "theme"), problem: v.problem };
+      return { message: lfmVersionMessage(v), theme: frontMatterValue(fm, "palette"), problem: v.problem };
     }
     module.exports = { LFM_MAJOR, readLfmVersion, lfmVersionMessage, lfmRefusalOf };
   }
@@ -30694,7 +31002,7 @@ function titleGuess(text3, { layout = "", taken = /* @__PURE__ */ new Set(), fal
   };
   return candidates.find(good) ?? fallback ?? null;
 }
-var import_pane_spec2, isPillLine, pillText, MAX_WORDS, OPENING_WORDS, wordsOf, contentLines, itemText, isTableRule, componentName, titleFallback;
+var import_pane_spec2, isPillLine, pillText, MAX_WORDS, OPENING_WORDS, wordsOf, contentLines, itemText, isTableRule, layoutName, titleFallback;
 var init_title_guess = __esm({
   "lib/authoring/title-guess.mjs"() {
     import_pane_spec2 = __toESM(require_pane_spec(), 1);
@@ -30720,11 +31028,11 @@ var init_title_guess = __esm({
       const t = String(l).trim();
       return t.includes("-") && [...t].every((c) => c === "|" || c === ":" || c === "-" || c === " " || c === "	");
     };
-    componentName = (cls) => {
+    layoutName = (cls) => {
       const w = String(cls || "").trim().replace(/-/g, " ");
       return w ? w[0].toUpperCase() + w.slice(1) : "Slide";
     };
-    titleFallback = (cls, slide, pane = null) => `${componentName(cls)} \xB7 slide ${slide}${pane === null ? "" : `, pane ${pane + 1}`}`;
+    titleFallback = (cls, slide, pane = null) => `${layoutName(cls)} \xB7 slide ${slide}${pane === null ? "" : `, pane ${pane + 1}`}`;
   }
 });
 
@@ -31305,12 +31613,12 @@ var require_resolve_align = __commonJS({
       if (list4.includes("align-center") && !own2.has("v")) own2.add("v");
       return deckTokens.filter((t) => !own2.has(alignTokenAxis(t)));
     }
-    function governedComponent(classes) {
+    function governedLayout(classes) {
       if (!Array.isArray(classes)) return null;
       for (const c of classes) if (ALIGN_CATALOG[c]) return c;
       return null;
     }
-    function componentAlign(component, { family, hasCoda, classes } = {}) {
+    function layoutAlign(component, { family, hasCoda, classes } = {}) {
       const entry = ALIGN_CATALOG[component];
       if (!entry) return null;
       if (hasCoda && entry.withCoda) return entry.withCoda;
@@ -31322,13 +31630,13 @@ var require_resolve_align = __commonJS({
     }
     function resolveAlign({ classes, family, hasCoda, splitBody } = {}) {
       const list4 = expandAlignClasses(classes || []);
-      const component = governedComponent(list4);
+      const component = governedLayout(list4);
       if (!component) return null;
       const v = list4.find((c) => alignTokenAxis(c) === "v");
       if (v) return v.slice("align-".length);
       if (list4.includes("align-center")) return "middle";
       if (splitBody) return "middle";
-      return componentAlign(component, { family: family || "wide", hasCoda, classes: list4 });
+      return layoutAlign(component, { family: family || "wide", hasCoda, classes: list4 });
     }
     module.exports = {
       VERTICAL,
@@ -31345,8 +31653,8 @@ var require_resolve_align = __commonJS({
       expandAlignClasses,
       alignTokenAxis,
       deckAlignTokensFor,
-      governedComponent,
-      componentAlign,
+      governedLayout,
+      layoutAlign,
       resolveAlign
     };
   }
@@ -32339,7 +32647,7 @@ var require_table_shape = __commonJS({
 // lib/core/panes.js
 var require_panes = __commonJS({
   "lib/core/panes.js"(exports, module) {
-    var { isComponentToken } = require_resolve_component();
+    var { isLayoutToken } = require_resolve_component();
     var { hideToken: hideToken2, tokensHideState: tokensHideState2 } = require_hidden_slides();
     var { groupOnSlideRule } = require_slide_rule();
     var spec = require_pane_spec();
@@ -32421,7 +32729,7 @@ var require_panes = __commonJS({
       return (h >>> 0).toString(36);
     }
     function markHost(open) {
-      const keep = (list4) => list4.split(/\s+/).filter(Boolean).filter((c) => !isComponentToken(c));
+      const keep = (list4) => list4.split(/\s+/).filter(Boolean).filter((c) => !isLayoutToken(c));
       open.attrSet("class", [...keep(open.attrGet("class") || "").filter((c) => c !== HOST_CLASS), HOST_CLASS].join(" "));
       const data = open.attrGet("data-class");
       if (data != null) {
@@ -32799,7 +33107,7 @@ var require_panes = __commonJS({
           const isSpot = (t) => t.type === "html_block" && t.level === 0 && SPOT_DIRECTIVE_RE.test(t.content.trim());
           const spots = group.filter(isSpot);
           const classSpot = spots.map((t) => t.content.trim().match(SPOT_CLASS_RE)).filter(Boolean).pop();
-          const extra = classSpot ? classSpot[1].split(/\s+/).filter((c) => c && !isComponentToken(c)).join(" ") : "";
+          const extra = classSpot ? classSpot[1].split(/\s+/).filter((c) => c && !isLayoutToken(c)).join(" ") : "";
           const otherSpots = spots.filter((t) => !SPOT_CLASS_RE.test(t.content.trim()));
           const lead = group.slice(0, cut[0]).filter((t) => !isLayout(t) && !isSpot(t));
           const hide = tokensHideState2(group);
@@ -34596,7 +34904,7 @@ var require_literal_spans = __commonJS({
 var require_chart_rows = __commonJS({
   "lib/core/chart-rows.js"(exports, module) {
     var CATALOG = require_segno_slots_generated();
-    var { componentSlot } = require_segno_slots();
+    var { layoutSlot } = require_segno_slots();
     var { parse: parseSpan } = (init_read(), __toCommonJS(read_exports));
     var { isValueSlot } = require_chart_value_slot();
     var { literalSpans } = require_literal_spans();
@@ -34630,7 +34938,7 @@ var require_chart_rows = __commonJS({
     function readRecord2(cls, text3) {
       const s3 = rowSchema(cls);
       if (!s3 || !isRecordText(text3)) return null;
-      const slot = componentSlot(cls, s3.slot);
+      const slot = layoutSlot(cls, s3.slot);
       return slot ? slot.read(String(text3).trim()) : null;
     }
     function legacySpans(cls, text3) {
@@ -37103,11 +37411,12 @@ var require_plugin_services = __commonJS({
 // lib/core/flowchart-grammar.js
 var require_flowchart_grammar = __commonJS({
   "lib/core/flowchart-grammar.js"(exports, module) {
-    var { componentSlot } = require_segno_slots();
+    var { layoutSlot } = require_segno_slots();
     var { escapedText } = require_inline_code_directives();
     var rowParser = require_flowchart_row_generated();
     var { MAX_NODES } = require_flowchart_row_limit();
     var { service } = require_plugin_services();
+    var { editDistance } = require_edit_distance();
     var SHAPES = Object.freeze(["box", "square", "pill", "diamond", "circle", "cylinder", "io", "doc"]);
     var STATUS_WORDS = Object.freeze(["on-track", "done", "live", "at-risk", "warn", "blocked", "fail", "pilot", "decision", "deferred"]);
     var HEADS = Object.freeze(["open", "dot", "cross"]);
@@ -37146,21 +37455,6 @@ var require_flowchart_grammar = __commonJS({
         } else dash = true;
       }
       return out || "shape";
-    }
-    function editDistance(a, b, max = 2) {
-      if (Math.abs(a.length - b.length) > max) return max + 1;
-      let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
-      for (let i3 = 1; i3 <= a.length; i3++) {
-        const cur = [i3];
-        let rowMin = i3;
-        for (let j = 1; j <= b.length; j++) {
-          cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i3 - 1] === b[j - 1] ? 0 : 1));
-          if (cur[j] < rowMin) rowMin = cur[j];
-        }
-        if (rowMin > max) return max + 1;
-        prev = cur;
-      }
-      return prev[b.length];
     }
     var ROW_KIND = Object.fromEntries(rowParser.parse("").tree.kinds.map((k, i3) => [k, i3]));
     function arrowAt(s3, buf3, k) {
@@ -37254,7 +37548,7 @@ var require_flowchart_grammar = __commonJS({
       const out = { id: null, shape: {}, line: {}, unknown: [], why: "" };
       const text3 = String(span2).trim();
       if (!text3) return out;
-      const b = componentSlot(host, "style").read(text3);
+      const b = layoutSlot(host, "style").read(text3);
       if (!b.ok) {
         out.unknown.push(text3);
         out.why = b.diagnostics[0]?.message || "";
@@ -37937,7 +38231,7 @@ var require_hub_spoke_grammar = __commonJS({
     var { parseValue, isValuePill, unitKey } = require_chart_values();
     var { chartStatus } = require_chart_status();
     var { firstListTree, trailingPills } = require_first_list_tree();
-    var { componentSlot } = require_segno_slots();
+    var { layoutSlot } = require_segno_slots();
     var { service } = require_plugin_services();
     var { dispatches } = require_inline_code_directives();
     var LIMITS = Object.freeze({
@@ -37985,7 +38279,7 @@ var require_hub_spoke_grammar = __commonJS({
             continue;
           }
           record2 = true;
-          const b = componentSlot("hub-spoke", "style").read(p);
+          const b = layoutSlot("hub-spoke", "style").read(p);
           if (!b.ok) {
             out.issues.push({ kind: "bad-record", pill: p, why: b.diagnostics[0]?.message || "" });
             continue;
@@ -41358,48 +41652,6 @@ var init_meta_migrate = __esm({
   }
 });
 
-// lib/authoring/nearest-name.js
-var require_nearest_name = __commonJS({
-  "lib/authoring/nearest-name.js"(exports, module) {
-    function editDistance(a, b, max) {
-      const m = a.length;
-      const n3 = b.length;
-      if (Math.abs(m - n3) > max) return max + 1;
-      let prev = new Array(n3 + 1);
-      let curr = new Array(n3 + 1);
-      for (let j = 0; j <= n3; j++) prev[j] = j;
-      for (let i3 = 1; i3 <= m; i3++) {
-        curr[0] = i3;
-        let rowMin = curr[0];
-        for (let j = 1; j <= n3; j++) {
-          const cost = a.charCodeAt(i3 - 1) === b.charCodeAt(j - 1) ? 0 : 1;
-          curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
-          if (curr[j] < rowMin) rowMin = curr[j];
-        }
-        if (rowMin > max) return max + 1;
-        [prev, curr] = [curr, prev];
-      }
-      return prev[n3];
-    }
-    function nearestName(name, candidates) {
-      const q = name.toLowerCase();
-      const max = q.length <= 4 ? 1 : q.length <= 8 ? 2 : 3;
-      let best = null;
-      let bestD = max + 1;
-      for (const c of candidates) {
-        const d = editDistance(q, c.toLowerCase(), max);
-        if (d < bestD) {
-          bestD = d;
-          best = c;
-          if (d === 0) break;
-        }
-      }
-      return bestD <= max ? best : null;
-    }
-    module.exports = { editDistance, nearestName };
-  }
-});
-
 // lib/authoring/pill-fit.js
 var require_pill_fit = __commonJS({
   "lib/authoring/pill-fit.js"(exports, module) {
@@ -41453,6 +41705,7 @@ var require_lint_core = __commonJS({
     var { migrate: migrateTokens } = require_migrate();
     var { RETIRED_SPECTRUM_CLASSES: RETIRED_SPECTRUM_CLASSES2, RETIRED_FOLLOWING_CLASSES: RETIRED_FOLLOWING_CLASSES2, retiredSpectrumClass: retiredSpectrumClass2, RETIRED_SPECTRUM_KEYS: RETIRED_SPECTRUM_KEYS2, RETIRED_SPECTRUM_VALUES: RETIRED_SPECTRUM_VALUES2, DECK_STYLE: DECK_STYLE2 } = (init_spectrum_retired(), __toCommonJS(spectrum_retired_exports));
     var { foldSettingsBlock, settingsBlockAt } = require_settings_block_fold();
+    var { stalePaletteEdits, themeLineKind } = require_stale_palette_key();
     var { NOTE_NAMES: NOTE_NAMES2, noteShape: noteShape2 } = (init_note_grammar(), __toCommonJS(note_grammar_exports));
     var { CommentScan, isPrivateComment, noteOf } = require_notes_core();
     var { readLegend, legendBody, spanKind, gridTarget, targetText, calloutsOff, CALLOUT_READERS, MAX_ANCHORED, LAYOUTS: LEGEND_LAYOUTS } = require_legend();
@@ -41480,6 +41733,9 @@ var require_lint_core = __commonJS({
     var LINT_DIRECTIVE_VOCAB = Object.freeze({ known: /* @__PURE__ */ new Set([...ENGINE_DIRECTIVE_KEYS, ...RETIRED_DIRECTIVE_KEYS]), flags: ENGINE_FLAG_KEYS });
     var PREFIXED_KEY_RE = new RegExp(PREFIXED_KEY);
     var { LOGO_REGISTER, splitLogoValue, commentAt } = require_resolve_logo();
+    var { mergeFinishWords } = require_finish_key_merge();
+    var { RESERVED_FINISH_AXIS_WORDS, FINISH_STRENGTH_NAMES, FINISH_MASK_NAMES } = require_finish_axes();
+    var { finishValueOf, finishWordIssues } = require_finish_words();
     var { TINTS, MARKS, PLACEMENT_REQUIRED, TINT_PLACEMENTS } = require_treatments();
     var ACCENT_AXES = [
       ["heading-rule", "headingRuleNames", "heading-rule", "heading-rule-"],
@@ -41505,7 +41761,7 @@ var require_lint_core = __commonJS({
     var { PLUGIN_REGISTERS: SHIPPED_PLUGIN_REGISTERS } = require_registers_generated();
     var { deckPluginList: deckPluginList2, isPluginName: isPluginName2 } = (init_deck_plugins(), __toCommonJS(deck_plugins_exports));
     var { PLUGIN_NAMES: PLUGIN_NAMES2, PLUGIN_FENCES: PLUGIN_FENCES2 } = (init_blocks_generated(), __toCommonJS(blocks_generated_exports));
-    var { topLevelFrontMatterValue, frontMatterScalar, frontMatterName: frontMatterName2, presetValue } = require_front_matter_key();
+    var { topLevelFrontMatterValue, frontMatterScalar, frontMatterName: frontMatterName2, themeValue, isDeckTheme } = require_front_matter_key();
     var { scanMetaSource: scanMetaSource2, hasMarker: hasMarker2, META_MIGRATE_KIT: META_MIGRATE_KIT2 } = (init_meta_scan(), __toCommonJS(meta_scan_exports));
     var { classDirectivesOf: classDirectivesOf2 } = (init_class_directive_scan(), __toCommonJS(class_directive_scan_exports));
     var { resolveSplitMode: resolveSplitMode2 } = (init_resolve_split(), __toCommonJS(resolve_split_exports));
@@ -41621,15 +41877,15 @@ var require_lint_core = __commonJS({
     var META_KEYS = require_meta_keys();
     var { parseFrontMatter } = require_directives();
     var { readGlobalStyle } = require_front_matter_style();
-    var STYLE_DIRECTIVE_KEYS = new Set([...META_KEYS.APPLIED_KEYS].filter((k) => !META_KEYS.NO_CUSTOM_PROP_KEYS.has(k) && !["paginate", "pagination", "theme", "header", "footer", "class"].includes(k)));
+    var STYLE_DIRECTIVE_KEYS = new Set([...META_KEYS.APPLIED_KEYS].filter((k) => !META_KEYS.NO_CUSTOM_PROP_KEYS.has(k) && !["paginate", "pagination", "palette", "header", "footer", "class"].includes(k)));
     var CHART_ROWS = require_chart_rows();
     var CHART_VALUES = require_chart_values();
     var CELL_NOTE = require_cell_note();
     var { ownedRecordSites } = require_chart_sites();
     var STAGE_CATALOG2 = require_stage_catalog_generated();
-    var SOVEREIGN_COMPONENTS = Object.keys(STAGE_CATALOG2).filter((k) => STAGE_CATALOG2[k] === "sovereign").sort();
+    var SOVEREIGN_LAYOUTS = Object.keys(STAGE_CATALOG2).filter((k) => STAGE_CATALOG2[k] === "sovereign").sort();
     function sovereignList() {
-      const t = SOVEREIGN_COMPONENTS.map((n3) => `\`${n3}\``);
+      const t = SOVEREIGN_LAYOUTS.map((n3) => `\`${n3}\``);
       return t.length > 1 ? `${t.slice(0, -1).join(", ")} or ${t[t.length - 1]}` : t[0] || "";
     }
     var { supportsBlock, readsInsightLabel, codaFor } = require_authoring_blocks();
@@ -41642,7 +41898,7 @@ var require_lint_core = __commonJS({
     var { readGanttPill } = require_gantt_pill();
     var { CHART_STATUS } = require_chart_status();
     var { ownedRowDepth, ownsFirstListOnly } = require_resolve_inline_code();
-    var { componentReads } = require_segno_slots();
+    var { layoutReads } = require_segno_slots();
     var { scanFences, shellFenceFindings } = require_fence_languages();
     var codeRecord = require_record();
     var PANE_COLUMNS = require_code_pane_columns();
@@ -41683,7 +41939,7 @@ var require_lint_core = __commonJS({
       }
       return null;
     }
-    var MODIFIER_PREFIXES = ["tint-", "mark-", "with-", "at-", "no-", "tone-", "treatment-", "checks-", "fill-", "finish", "backdrop"];
+    var MODIFIER_PREFIXES = ["tint-", "mark-", "with-", "at-", "no-", "tone-", "treatment-", "checks-", "fill-", "finish"];
     var RETIRED_WITH_OWN_RULE = Object.freeze(/* @__PURE__ */ new Set(["form", "no-form"]));
     var RENAMED_CLASSES = Object.freeze(new Map([
       // RETIRED 2026-11 with the `marks:` key (renames decision Q4): the per-slide classes follow the two keys it split
@@ -41761,6 +42017,18 @@ var require_lint_core = __commonJS({
         message: `'${from}' is now '${to}'; the old name does nothing.`,
         loses: "Until then the slide wears the deck's own drawing."
       }]),
+      // RETIRED 2026-12 with the `backdrop:` key (vocabulary rename §3.3): a finish's strength and mask are words on
+      // `finish:`, so the per-slide classes are `finish-<word>` (`finish-40`, `finish-clear`, `finish-spot-tr`). The engine
+      // no longer reads the old names, and the fix rewrites the token in place. // rename-vocabulary: keep
+      ...[...FINISH_STRENGTH_NAMES, ...FINISH_MASK_NAMES].map((w) => [`backdrop-${w}`, {
+        // rename-vocabulary: keep
+        to: `finish-${w}`,
+        autofix: true,
+        severity: "error",
+        message: `'backdrop-${w}' is now 'finish-${w}'; the old name does nothing.`,
+        // rename-vocabulary: keep
+        loses: "Until then the slide wears the deck's own finish strength and mask."
+      }]),
       // Retired 2026-11-06 with the `cards:` register: one `align:` key now places content on both axes
       // (lib/core/resolve-align.js, engineering/decisions/2026-11-06-unified-align.md). The engine reads
       // only the new words, so a kept old class falls back to the layout's own placement.
@@ -41787,7 +42055,7 @@ var require_lint_core = __commonJS({
         // An old spectrum switch renders nothing now, like every other old spectrum class below: an error.
         .../spectrum/.test(from) ? { severity: "error" } : {},
         // A switch's old name does nothing on its own; the slide still renders its layout. The generic
-        // "renders as a plain slide" message is about a renamed COMPONENT and was false here (red team).
+        // "renders as a plain slide" message is about a renamed LAYOUT and was false here (red team).
         message: `'${from}' was renamed to '${to}', and the old name now does nothing.`,
         loses: /spectrum/.test(from) ? "The spectrum classes follow the keys `spectrum:`, `card-spectrum:` and `trim-spectrum:` now." : "Every switch is spelled `no-X` (off) / `with-X` (back on for one slide) now."
       }]),
@@ -42095,7 +42363,7 @@ var require_lint_core = __commonJS({
             rule: "pagination-comment-retired",
             severity: "warning",
             line,
-            message: `${c.record ? `A record's \`${c.key}\` field` : `\`<!-- ${key}: \u2026 -->\``} does nothing: a slide's page number is set by class, not by a comment.${on && optsOut && !meant ? " This component drops its number unless the slide says `with-pagination`." : ""}`,
+            message: `${c.record ? `A record's \`${c.key}\` field` : `\`<!-- ${key}: \u2026 -->\``} does nothing: a slide's page number is set by class, not by a comment.${on && optsOut && !meant ? " This layout drops its number unless the slide says `with-pagination`." : ""}`,
             fix: fix2,
             ...meant && once ? { autofixable: true } : {}
           });
@@ -42112,7 +42380,7 @@ var require_lint_core = __commonJS({
       return `<!-- @meta{${isLayoutWord2(first) ? first : `layout=${first}`}${more}${carry ? ", carry" : ""}} -->`;
     }
     var LEGACY_META_SEVERITY = "error";
-    var metaComponents = null;
+    var metaLayouts = null;
     var META_RECORD_FIX = {
       "meta-unknown-key": "Use a record field (`layout`, `variant`, `footer`, `finish`, \u2026); the editor completes them after `<!-- @meta{`.",
       "meta-field-value": "Use one of the values the message lists.",
@@ -42141,7 +42409,7 @@ var require_lint_core = __commonJS({
       const lines = normalizeSource2(memo2.source).split("\n");
       const fm = fmChunks2(memo2.source);
       const readLines = /* @__PURE__ */ new Set();
-      if (vocab?.names) metaComponents = vocab.names;
+      if (vocab?.names) metaLayouts = vocab.names;
       memo2.scan.slides.forEach(({ comments }, idx) => {
         if (idx < fm) return;
         const slide = idx - fm + 1;
@@ -42189,7 +42457,7 @@ var require_lint_core = __commonJS({
               const to = old && Object.hasOwn(RENAMED_RECORD_FIELDS, old) ? RENAMED_RECORD_FIELDS[old] : "";
               const raw = (lines[c.line - 1] ?? "").replace(/\r$/, "");
               const bareWord = d.code === "meta-unknown-key" && d.message.endsWith("is not a record field or flag") ? old : "";
-              const local = bareWord && metaComponents?.has?.(bareWord) && !isLayoutWord2(bareWord) ? `layout=${bareWord}` : "";
+              const local = bareWord && metaLayouts?.has?.(bareWord) && !isLayoutWord2(bareWord) ? `layout=${bareWord}` : "";
               const near = bareWord && !local ? nearestRegion(bareWord, [...LAYOUT_NAMES2]) : null;
               const swap = local || near;
               if (swap) {
@@ -42200,7 +42468,7 @@ var require_lint_core = __commonJS({
                   severity: "error",
                   classToken: d.code,
                   line,
-                  message: local ? `\`${bareWord}\` is a local component, and only a catalog layout is named by its bare word; the engine skips it.` : `\`${bareWord}\` is not a layout or a record field; the engine skips it.`,
+                  message: local ? `\`${bareWord}\` is a local layout, and only a catalog layout is named by its bare word; the engine skips it.` : `\`${bareWord}\` is not a layout or a record field; the engine skips it.`,
                   fix: local ? `Write \`layout=${bareWord}\`.` : `Did you mean \`${near}\`?`,
                   ...near ? { didYouMean: near } : {},
                   ...raw.trim() === whole && item.test(raw) ? { autofixable: true, replaceLine: raw.replace(item, (_m, pre) => `${pre}${swap}`) } : {}
@@ -43069,8 +43337,11 @@ var require_lint_core = __commonJS({
     function isKnownModifier(token, vocab) {
       if (vocab.modifiers.has(token)) return true;
       if (DRAWING_TOKENS.includes(token)) return true;
-      if (token.startsWith("backdrop-")) return false;
-      return token === "finish" || token.startsWith("finish-");
+      if (token === "finish") return true;
+      if (!token.startsWith("finish-")) return false;
+      const rest = token.slice("finish-".length);
+      const axisShaped = rest[0] >= "0" && rest[0] <= "9" || rest.startsWith("spot-") || rest.startsWith("clear-");
+      return !axisShaped || (vocab.finishNames || []).includes(rest) || (vocab.finishNames || []).includes(token);
     }
     function autofixNestedTitle(line) {
       if (!line) return null;
@@ -43285,7 +43556,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       }
       if (finding.rewrite === "migrate-meta") {
         const migrate = metaMigration();
-        const out = migrate ? migrate(String(source), { components: vocab?.names || metaComponents, kit: META_MIGRATE_KIT2 }).text : source;
+        const out = migrate ? migrate(String(source), { components: vocab?.names || metaLayouts, kit: META_MIGRATE_KIT2 }).text : source;
         return out === source ? null : out;
       }
       const lines = source.split("\n");
@@ -43388,7 +43659,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       }
       throw new Error("lint-core: await loadFixDriver() first");
     }
-    var { editDistance, nearestName: nearestRegion } = require_nearest_name();
+    var { editDistance, nearestName: nearestRegion } = require_edit_distance();
     var layoutWords = (l) => `${l.direction === "stack" ? "rows" : "columns"}${l.a === 50 ? "" : ` ratio-${l.a}-${l.b}`}${l.rule ? "" : " no-spine"}`;
     var ratioWords = (text3) => String(text3).replace(/\b(\d+)\/(\d+)\b/g, "ratio-$1-$2");
     var CHROME_NAMES = [["eyebrow", "eyebrow"], ["subtitle", "subtitle"], ["insight", "Key Insight"], ["note", "note"]];
@@ -43474,7 +43745,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
               classToken: "panes",
               line: classLine.trim(),
               message: "This slide names a pane layout but has fewer than two panes, so it shows as a normal slide.",
-              fix: "Start each pane with a `### title`, or with `<!-- @meta{pane=component} -->` when it holds a component."
+              fix: "Start each pane with a `### title`, or with `<!-- @meta{pane=layout} -->` when it holds a layout."
             });
           }
           return;
@@ -43561,7 +43832,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
             severity: "warning",
             classToken: t,
             line: (classLine || paneLine(split.panes[0])).trim(),
-            message: `'${t}' in this slide's class is ignored; each pane names its own component.`,
+            message: `'${t}' in this slide's class is ignored; each pane names its own layout.`,
             fix: `Move it to a pane: \`<!-- @meta{pane=${t}} -->\`.`
           });
         }
@@ -43573,8 +43844,8 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
               severity: "warning",
               classToken: p.host,
               line: paneLine(p),
-              message: `'${p.host}' is a slide layout, not a component, so this pane shows as plain content.`,
-              fix: `Name a component in the marker, e.g. \`<!-- @meta{pane=list} -->\`, or give '${p.host}' its own slide.`
+              message: `'${p.host}' is a host layout that holds panes, so this pane shows as plain content.`,
+              fix: `Name a layout in the marker, e.g. \`<!-- @meta{pane=list} -->\`, or give '${p.host}' its own slide.`
             });
           }
           const unknown = (p.modifiers || []).filter((t) => !isKnownModifier(t, vocab) && !vocab.names.has(t));
@@ -43628,7 +43899,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
             line: paneLine(split.panes[0]),
             message: arranged.as === "reoriented" ? `These panes will show ${l.direction === "stack" ? "stacked" : "side by side"}, not as written: ${arranged.why}.` : `This slide will split into one slide per pane: ${arranged.why}.`,
             // "at any share" means no share helps, so only then is a share change left out.
-            fix: arranged.as === "reoriented" ? `Write \`${slideRecord(layoutWords(l))}\` to match, or ${/at any share/.test(arranged.why) ? "use a different component for that pane" : "give that pane a bigger share"}.` : /at any share/.test(arranged.why) ? "Use a different component for the pane that doesn't fit, or give it its own slide." : "Give the pane that doesn't fit a bigger share, or use a different component."
+            fix: arranged.as === "reoriented" ? `Write \`${slideRecord(layoutWords(l))}\` to match, or ${/at any share/.test(arranged.why) ? "use a different layout for that pane" : "give that pane a bigger share"}.` : /at any share/.test(arranged.why) ? "Use a different layout for the pane that doesn't fit, or give it its own slide." : "Give the pane that doesn't fit a bigger share, or use a different layout."
           });
         }
         if (arranged.as === "split") {
@@ -44113,8 +44384,8 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
     }
     function findStrayBracketAfterQuote(source, vocab) {
       const lone = (line, span2) => line.replace(/^\s*(?:>\s*)*/, "").trim() === span2.raw;
-      const onComponent = (tokens) => tokens.some((t) => vocab?.names?.has(t));
-      return renderedInlineSpans(source, viaAlias(strayBracketAfterQuote)).filter(({ line, span: span2, tokens }) => lone(line, span2) && onComponent(tokens)).map(({ slide, classToken, line, span: span2, payload }) => ({
+      const onLayout = (tokens) => tokens.some((t) => vocab?.names?.has(t));
+      return renderedInlineSpans(source, viaAlias(strayBracketAfterQuote)).filter(({ line, span: span2, tokens }) => lone(line, span2) && onLayout(tokens)).map(({ slide, classToken, line, span: span2, payload }) => ({
         slide,
         rule: "bracket-list-closed-early",
         severity: "warning",
@@ -44262,7 +44533,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
         if (!quoted) return null;
         return { why: quoted.why, fix: quoted.icon ? `Quote the label and use one of the icon names, or write \`\\${text3}\` if you meant the literal text.` : QUOTE_FIX(text3) };
       };
-      return renderedInlineSpans(source, viaAlias(why)).filter((h) => !(h.classToken && componentReads(h.classToken, h.span.text))).map(({ slide, classToken, line, span: span2, payload }) => ({
+      return renderedInlineSpans(source, viaAlias(why)).filter((h) => !(h.classToken && layoutReads(h.classToken, h.span.text))).map(({ slide, classToken, line, span: span2, payload }) => ({
         slide,
         rule: "pill-literal",
         severity: "warning",
@@ -44347,7 +44618,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
         if (reader && liftedAlone(source, slide, lineIdx, line)) out.push(...pastTheCap(read.legend, source, slide, at, drawnOn, reader));
         if (!reader) {
           const prefix = `@${read.kind || "legend"}`;
-          out.push({ ...at, message: `\`${prefix}{\u2026}\` renders as code here: no component on this slide reads one yet (today: ${CALLOUT_READERS.join(", ")})`, fix: `Move it onto a slide whose component reads one, or write \`\\${prefix}{\u2026}\` to show it as text.` });
+          out.push({ ...at, message: `\`${prefix}{\u2026}\` renders as code here: no layout on this slide reads one yet (today: ${CALLOUT_READERS.join(", ")})`, fix: `Move it onto a slide whose layout reads one, or write \`\\${prefix}{\u2026}\` to show it as text.` });
         }
         return out;
       });
@@ -44986,7 +45257,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
     }
     function labelSetKeyNote() {
       const names2 = labelSetNames();
-      if (!names2.length) return "No component has a key.";
+      if (!names2.length) return "No layout has a key.";
       if (names2.length === 1) return `Only ${names2[0]} has a key.`;
       return `Only ${names2.slice(0, -1).join(", ")} and ${names2[names2.length - 1]} have a key.`;
     }
@@ -45031,13 +45302,13 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
               severity: "warning",
               classToken: component,
               line: line.trim(),
-              // Over the component's axis count the render does NOT read it as the
+              // Over the layout's axis count the render does NOT read it as the
               // axis (`axisAcceptor`) — it stays on the slide as text — so saying
               // it "will name axes" would be false there.
               message: parseBracketList2(m[1]).length > axis.members.length ? `This bracketed list is above the ${axis.body} and has too many items for axes, so it shows as text.` : axis.keyBelow === false ? `\`${component}\` has no key, so this bracketed list above the ${axis.body} names the axes instead.` : `This bracketed list is above the ${axis.body}, so it names the axes instead of relabeling the key.`,
-              // `keyBelow: false` means the component draws NO key, so "move it
+              // `keyBelow: false` means the layout draws NO key, so "move it
               // below" is not just useless there — it puts a bracketed paragraph
-              // exactly where that component's CODA lives. Telling a scatter author
+              // exactly where that layout's CODA lives. Telling a scatter author
               // to do that while the very next finding tells them to delete the
               // span is two instructions that contradict each other.
               fix: axis.keyBelow === false ? `Delete it, or write axis names (${axis.members.join(", ")}) instead of key entries.` : `Move it below the ${axis.body} to relabel the key; above it, a list names the axes (${axis.members.join(", ")}).`
@@ -45052,7 +45323,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
               classToken: component,
               line: line.trim(),
               message: `\`${component}\` has no key, so this bracketed list does nothing.`,
-              // The component list comes from the CATALOG, never a string here. A
+              // The layout list comes from the CATALOG, never a string here. A
               // hand-maintained list is the drift the manifest field was bought to
               // prevent, and writing one into this very function's advice would
               // reintroduce it one layer down.
@@ -45120,7 +45391,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       const deckClaimName = deckClaimRaw ? deckClaimRaw.trim().toLowerCase() : "";
       const deckClaimToken = ["quiet", "hero", "bleed"].includes(deckClaimName) ? `claim-${deckClaimName}` : null;
       const deckVenueToken = fmClaimBlock ? venueClassFromFrontMatter(fmClaimBlock[1]) : null;
-      const rowsDeck = !fmClaimBlock || fmClaimBlock[1].split(/\r?\n/).every((l) => !/^[A-Za-z]/.test(l) || /^(marp|theme|pagination|header|footer|size|venue|class|acronyms|terms|color-mode|profile|pace|motion|glossary|lexicon|player|lang|say|present|delivery|greeting|closing|debug|title|author|description|fit|plugins):/.test(l));
+      const rowsDeck = !fmClaimBlock || fmClaimBlock[1].split(/\r?\n/).every((l) => !/^[A-Za-z]/.test(l) || /^(marp|palette|pagination|header|footer|size|venue|class|acronyms|terms|color-mode|profile|pace|motion|glossary|lexicon|player|lang|say|present|delivery|greeting|closing|debug|title|author|description|fit|plugins):/.test(l));
       const deckClassTokens2 = [
         ...fmClaimBlock ? deckClassTokensFromFrontMatter(fmClaimBlock[1]) : [],
         ...deckVenueToken ? [deckVenueToken] : []
@@ -45343,7 +45614,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
             severity: "warning",
             classToken: t,
             line: m[0],
-            message: `'${t}' is not a known component or modifier.`,
+            message: `'${t}' is not a known layout or modifier.`,
             fix: "Check the spelling."
           }, [...vocab.names, ...vocab.modifiers || []]);
           if (unknown.didYouMean) unknown.fix = `Did you mean \`${unknown.didYouMean}\`?`;
@@ -45364,7 +45635,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
             });
           }
         }
-        const finishHits = tokens.filter((t) => /^finish-.+/.test(t) && t !== "finish-preview" || t === "no-finish");
+        const finishHits = tokens.filter((t) => /^finish-.+/.test(t) && t !== "finish-preview" && !RESERVED_FINISH_AXIS_WORDS.includes(t.slice(7)) || t === "no-finish");
         if (finishHits.length > 1) {
           findings.push({
             slide: idx - fm + 1,
@@ -45612,7 +45883,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
                 line: m[0],
                 // Past the DESIGNED-size budget too, a smaller room size does not save it either, so
                 // that case says to split rather than offering the smaller size.
-                // A component with no `capacity` block (venueOnly) has no designed-size count to stand
+                // A layout with no `capacity` block (venueOnly) has no designed-size count to stand
                 // behind that claim, and its rows are the rig's shape, not the author's: say what the
                 // venue does, never that it clips at 1x (#2361 P2 — the talk's compare-prose slides).
                 // Nor on a `compact` slide its compact budget holds at 1x: the venue rows are measured
@@ -45983,19 +46254,19 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
             fix: "Author the number as the first list item (optionally with a nested caption):\n    - 92%\n      - of the audience remembers one number."
           });
         }
-        const componentToken = tokens.find((t) => vocab.names.has(t));
-        if (componentToken) {
+        const layoutToken = tokens.find((t) => vocab.names.has(t));
+        if (layoutToken) {
           const inert = [];
           const anatomyTakesQuote = (codaFor(tokens)?.anatomy || []).includes("blockquote");
-          if (tokens.some((t) => /^insight-/.test(t)) && !readsInsightLabel(componentToken) && (!supportsBlock(componentToken, "key-insight") || anatomyTakesQuote && topBlocks(slide).filter((b) => b.k === "q").length < 2)) {
+          if (tokens.some((t) => /^insight-/.test(t)) && !readsInsightLabel(layoutToken) && (!supportsBlock(layoutToken, "key-insight") || anatomyTakesQuote && topBlocks(slide).filter((b) => b.k === "q").length < 2)) {
             inert.push({ token: tokens.find((t) => /^insight-/.test(t)), block: "key-insight", what: "the Key Insight callout" });
           }
-          if (tokens.includes("no-note") && !supportsBlock(componentToken, "below-note")) {
+          if (tokens.includes("no-note") && !supportsBlock(layoutToken, "below-note")) {
             inert.push({ token: "no-note", block: "below-note", what: "the below-note footnote" });
           }
-          const ownSlots = Object.values(SLOT_CONTRACT2[componentToken]?.slots || {});
+          const ownSlots = Object.values(SLOT_CONTRACT2[layoutToken]?.slots || {});
           const quotesItself = ownSlots.some((sl) => String(sl).startsWith("q") || String(sl).startsWith("m"));
-          if (!supportsBlock(componentToken, "key-insight") && !supportsBlock(componentToken, "below-note") && !readsInsightLabel(componentToken) && !quotesItself && Object.hasOwn(SLOT_CONTRACT2, componentToken)) {
+          if (!supportsBlock(layoutToken, "key-insight") && !supportsBlock(layoutToken, "below-note") && !readsInsightLabel(layoutToken) && !quotesItself && Object.hasOwn(SLOT_CONTRACT2, layoutToken)) {
             const bq = topBlocks(slide).find((b) => b.k === "q" && b.t[0] === ">" && b.t.slice(1).trim())?.t;
             if (bq) {
               findings.push({
@@ -46003,12 +46274,12 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
                 rule: "block-unsupported",
                 severity: "warning",
                 line: bq,
-                message: `${componentToken} takes no key insight or note, so this \`>\` is not one.`,
+                message: `${layoutToken} takes no key insight or note, so this \`>\` is not one.`,
                 fix: "Move the takeaway to the content slide it sums up."
               });
             }
           }
-          const blocks = componentToken === "quote" && !tokens.includes("no-note") ? topBlocks(slide) : [];
+          const blocks = layoutToken === "quote" && !tokens.includes("no-note") ? topBlocks(slide) : [];
           const q = blocks.findIndex((b) => b.k === "q");
           const afterQuote = q < 0 ? [] : blocks.slice(q + 1).filter((b) => b.k === "p").map((b) => b.t);
           if (afterQuote.length === 2 && blocks.at(-1).k === "p" && readsAsRoleLine(afterQuote[1])) {
@@ -46028,8 +46299,8 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
               severity: "warning",
               classToken: token,
               line: m[0],
-              message: `\`${token}\` does nothing here: ${componentToken} doesn't show ${what}.`,
-              fix: `Remove \`${token}\`. It has no effect on ${componentToken}.`
+              message: `\`${token}\` does nothing here: ${layoutToken} doesn't show ${what}.`,
+              fix: `Remove \`${token}\`. It has no effect on ${layoutToken}.`
             });
           }
         }
@@ -46070,7 +46341,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       if (vocab.mapRegions) findings.push(...findUnknownMapRegions(source, vocab.mapRegions));
       findings.push(...findAgendaIssues(source));
       findings.push(...findPaneIssues(source, vocab));
-      if (vocab.finishNames) findings.push(...findUnknownFinish(source, vocab.finishNames));
+      if (vocab.finishNames) findings.push(...findUnknownFinish(source, vocab.finishNames, vocab.finishAxisNames || []));
       findings.push(...findUnknownPlugins(source, vocab));
       findings.push(...findPluginFenceAttributes(source, vocab));
       if (vocab.drawingNames) findings.push(...findUnknownDrawing(source, vocab.drawingNames));
@@ -46097,7 +46368,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       if (vocab.chartFinishNames) findings.push(...findUnknownChartFinish(source, [...vocab.chartFinishNames, ...vocab.colorIntensityNames || []], vocab.chartFinishAxes));
       findings.push(...findMarksSplit(source, vocab.chartFinishAxes));
       findings.push(...findSpotScale(source));
-      if (vocab.presetNames) findings.push(...findUnknownPreset(source, vocab.presetNames));
+      if (vocab.themeNames) findings.push(...findUnknownTheme(source, vocab.themeNames, vocab.paletteNames));
       if (vocab.alignNames) findings.push(...findUnknownAxisRegister(source, "align", vocab.alignNames, vocab.alignAxes, "layouts"));
       if (vocab.slideCornersNames) findings.push(...findUnknownSlideCorners(source, vocab.slideCornersNames));
       if (vocab.fitNames) findings.push(...findFitRegister(source, vocab.fitNames));
@@ -46106,8 +46377,6 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       findings.push(...findBookendIssues(source));
       findings.push(...findBadRenderTargetValues(source));
       findings.push(...findNestedRenderTargetKeys(source));
-      findings.push(...findRetiredBackdrop(source));
-      if (vocab.backdropNames) findings.push(...findUnknownBackdrop(source, vocab.backdropNames));
       if (vocab.cardTagNames) findings.push(...findUnknownCardTag(source, vocab.cardTagNames, vocab.cardTagAxes));
       for (const r of vocab.pluginRegisters || []) findings.push(...findUnknownAxisRegister(source, r.key, r.names, r.axes));
       if (vocab.imageCardNames) findings.push(...findUnknownAxisRegister(source, "image-card", vocab.imageCardNames, vocab.imageCardAxes));
@@ -46122,6 +46391,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       findings.push(...findUnknownImagesWords(source));
       findings.push(...findUnknownFontsWords(source));
       findings.push(...findRenamedKeys(source));
+      findings.push(...findStalePaletteKeys(source, vocab));
       findings.push(...findDeckClassTreatments(source));
       findings.push(...findLegacyTermKeys(source));
       findings.push(...findIgnoredTerms(source));
@@ -48097,23 +48367,22 @@ ${item[1]}  > ${prose}` });
       });
       return findings;
     }
-    function findUnknownFinish(source, finishNames) {
+    function findUnknownFinish(source, finishNames, axisNames = []) {
       const fmBlock = source.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
       if (!fmBlock) return [];
-      const fmFinish = lastFrontMatterMatch(fmBlock[1], /^\s*finish:\s*["']?([A-Za-z0-9_-]+)["']?\s*$/m);
-      if (!fmFinish) return [];
-      const value2 = fmFinish[1].trim();
-      const known = new Set([...finishNames].map((n3) => String(n3).toLowerCase()));
-      if (known.has(value2.toLowerCase())) return [];
-      return [withTokenSuggestion({
+      const m = lastFrontMatterMatch(fmBlock[1], /^[ \t]*finish:[ \t]*(.*)$/m);
+      if (!m) return [];
+      const line = m[0].trim();
+      return finishWordIssues(finishValueOf(m[1]), finishNames, axisNames).map(({ word, message, hint, near }) => ({
         slide: 0,
         rule: "unknown-finish",
         severity: "warning",
-        classToken: value2,
-        line: fmFinish[0].trim(),
-        message: `'${value2}' isn't a valid \`finish:\` value \u2014 the deck ignores it and draws no backdrop.` + (drawingFromFinish(value2) ? ` '${value2}' moved to \`drawing:\`.` : ""),
-        fix: drawingFromFinish(value2) ? `Write \`drawing: ${drawingFromFinish(value2)}\` instead.` : `Use one of: ${[...finishNames].join(", ")}.`
-      }, finishNames)];
+        classToken: word,
+        line,
+        message,
+        fix: hint,
+        ...near ? { autofixable: true, didYouMean: near, replace: { from: word, to: near } } : {}
+      }));
     }
     function findPluginFenceAttributes(source, vocab) {
       const owned = vocab?.externalFenceOf && typeof vocab.externalFenceOf === "object" ? vocab.externalFenceOf : {};
@@ -48401,14 +48670,14 @@ ${item[1]}  > ${prose}` });
       const mode = topLevelFrontMatterValue(body, "color-mode");
       const line = cm[0].trim();
       return deckClassRefusalsFromFrontMatter(body).filter(({ token }) => !Object.hasOwn(PANE_LAYOUTS, token)).map(({ token, reason }) => {
-        if (reason === "component") {
+        if (reason === "layout") {
           return {
             slide: 0,
-            rule: "deck-wide-component",
+            rule: "deck-wide-layout",
             severity: "warning",
             classToken: token,
             line,
-            message: `\`class: ${token}\` names a COMPONENT deck-wide \u2014 every slide would be a ${token} slide. It is ignored.`,
+            message: `\`class: ${token}\` names a LAYOUT deck-wide \u2014 every slide would be a ${token} slide. It is ignored.`,
             fix: `Name the layout per slide with \`${slideRecord(token)}\`, or once for a run with \`${slideRecord(token, { carry: true })}\`.`
           };
         }
@@ -48692,8 +48961,8 @@ ${item[1]}  > ${prose}` });
         const styles = axesByKey.spectrum?.style || [];
         const renames = RETIRED_SPECTRUM_VALUES2.spectrum || {};
         const styleOf = (value2) => String(value2 || "").toLowerCase().split(/[\s,[\]]+/).map((w) => Object.hasOwn(renames, w) ? renames[w] : w).find((w) => styles.includes(w));
-        const preset = topLevelFrontMatterValue(fm[1], "preset");
-        const word = styleOf(target.spectrum ? clean2(target.spectrum.replace(/^[^:]*:/, "")) : "") || (preset ? styleOf(presetValue(preset, "spectrum")) : "");
+        const theme = topLevelFrontMatterValue(fm[1], "theme");
+        const word = styleOf(target.spectrum ? clean2(target.spectrum.replace(/^[^:]*:/, "")) : "") || (theme ? styleOf(themeValue(theme, "spectrum")) : "");
         return word && word !== "off" ? word : "rainbow";
       })();
       for (const key of Object.keys(axesByKey)) {
@@ -49057,79 +49326,22 @@ ${item[1]}  > ${prose}` });
       }
       return out;
     }
-    function findUnknownPreset(source, presetNames) {
+    function findUnknownTheme(source, themeNames, paletteNames = []) {
       const fmBlock = source.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
       if (!fmBlock) return [];
-      const value2 = topLevelFrontMatterValue(fmBlock[1], "preset");
+      const value2 = topLevelFrontMatterValue(fmBlock[1], "theme");
       if (!value2) return [];
-      const line = (lastFrontMatterMatch(fmBlock[1], /^preset:.*$/m) || [`preset: ${value2}`])[0];
-      const known = new Set([...presetNames].map((n3) => String(n3).toLowerCase()));
-      if (known.has(value2.toLowerCase())) return [];
+      const line = (lastFrontMatterMatch(fmBlock[1], /^theme:.*$/m) || [`theme: ${value2}`])[0];
+      if (themeLineKind(value2, paletteNames || []) !== "typo") return [];
       return [withTokenSuggestion({
         slide: 0,
-        rule: "unknown-preset",
+        rule: "unknown-theme",
         severity: "warning",
         classToken: value2,
         line: line.trim(),
-        message: `'${value2}' isn't a valid \`preset:\` value \u2014 the deck ignores it, and no preset is applied.`,
-        fix: `Use one of: ${[...presetNames].join(", ")}.`
-      }, presetNames)];
-    }
-    function findRetiredBackdrop(source) {
-      const fmBlock = String(source || "").match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
-      if (!fmBlock) return [];
-      if (!/^backdrop:\s*$/m.test(fmBlock[1])) return [];
-      return [{
-        slide: 0,
-        rule: "retired-backdrop-key",
-        severity: "warning",
-        classToken: "backdrop",
-        line: "backdrop:",
-        message: "This multi-line `backdrop:` block is no longer read, so its settings do nothing.",
-        fix: "Write it on one line, e.g. `backdrop: 40 clear`."
-      }];
-    }
-    function findUnknownBackdrop(source, backdropNames) {
-      const fmBlock = String(source || "").match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
-      if (!fmBlock) return [];
-      const m = lastFrontMatterMatch(fmBlock[1], /^backdrop:[ \t]*(\S.*)$/m);
-      if (!m) return [];
-      const raw = m[1].trim();
-      const quoted = /^(["'])(.*?)\1/.exec(raw);
-      const value2 = (quoted ? quoted[2] : raw.replace(/(^|[ \t])#.*$/, "")).trim();
-      const known = new Set([...backdropNames].map((n3) => String(n3).toLowerCase()));
-      const isStrength = (w) => /^(\d+|full)$/.test(w);
-      const out = [];
-      const seen = { strength: false, mask: false };
-      for (const raw2 of value2.toLowerCase().split(/[\s,[\]]+/).filter(Boolean)) {
-        const word = raw2.endsWith("%") ? raw2.slice(0, -1) : raw2;
-        if (!known.has(word)) {
-          out.push(withTokenSuggestion({
-            slide: 0,
-            rule: "unknown-backdrop",
-            severity: "warning",
-            classToken: word,
-            line: m[0].trim(),
-            message: `'${raw2}' isn't a valid \`backdrop:\` value, so the finish ignores it.`,
-            fix: `Use a strength (${[...backdropNames].filter(isStrength).join(", ")}) and/or a mask (${[...backdropNames].filter((n3) => !isStrength(n3)).join(", ")}).`
-          }, backdropNames));
-          continue;
-        }
-        const axis = isStrength(word) ? "strength" : "mask";
-        if (seen[axis]) {
-          out.push({
-            slide: 0,
-            rule: "unknown-backdrop",
-            severity: "warning",
-            classToken: word,
-            line: m[0].trim(),
-            message: `\`backdrop:\` has two ${axis} values; only the first is used, so '${raw2}' is ignored.`,
-            fix: `Keep one ${axis} value.`
-          });
-        }
-        seen[axis] = true;
-      }
-      return out;
+        message: `'${value2}' isn't a theme, but it is close to one \u2014 the deck ignores it, and no theme is applied.`,
+        fix: `Use one of: ${[...themeNames].join(", ")}.`
+      }, themeNames)];
     }
     var CARD_TAG_AXIS_LABELS = Object.freeze({ color: "color", size: "size", placement: "placement", align: "text alignment" });
     function findUnknownCardTag(source, cardTagNames, axes) {
@@ -49294,6 +49506,14 @@ ${item[1]}  > ${prose}` });
     }
     var KEY_RENAMES = [
       ["paginate", "pagination"],
+      // The deck's colors are its palette, `theme:` before the vocabulary rename (§3.1): not a row here, because a `theme:`
+      // line may be the live look, a typo of one, or the old key, and one decision says which (`findStalePaletteKeys`).
+      // The whole look was `preset:` (engineering/decisions/2026-12-16-vocabulary-rename.md §3.2): same values, new key.
+      // A `theme:` line decides only when it names a theme: one that names a palette is the old key `findStalePaletteKeys`
+      // moves, so the `preset:` line waits for that fix (to `palette:`) and is then renamed, never deleted, and the look
+      // survives. A value that is neither a theme nor close to one applied nothing, so the line goes rather than chain into
+      // `palette:` (`preset: nosuch`); a near miss is renamed and then `unknown-theme` fixes it (`preset: editoral`).
+      ["preset", "theme", (v) => isDeckTheme(v) || themeLineKind(v) === "typo" ? void 0 : "", (v) => isDeckTheme(v)],
       // A `font-embedding:` line decides only when it names a tier; unknown words alone would lose the old line's words.
       ["fonts", "font-embedding", null, (v) => {
         const p = parseFontsSetting(v);
@@ -49315,6 +49535,12 @@ ${item[1]}  > ${prose}` });
       // The logo's words join its file on the one `logo:` line (renames decision Q6). The fifth element MERGES: when
       // `logo:` is set, its file stays, the old words fill each axis it leaves empty, and then the old line goes.
       ["logo-finish", "logo", null, null, mergeLogoWords],
+      // The finish's restraint joins its name on the one `finish:` line (engineering/decisions/2026-12-16-vocabulary-rename.md
+      // §3.3): `finish: atrium` + `backdrop: 40 clear` is `finish: atrium 40 clear`. The merge is the one the Studio makes
+      // when a deck arrives (lib/finishes/finish-key-merge.js): the strength and mask fill each axis `finish:` leaves empty,
+      // a word `finish:` already sets on that axis decides, and a word on no axis (it never rendered) is dropped.
+      ["backdrop", "finish", null, null, mergeFinishWords],
+      // rename-vocabulary: keep, the retired key
       // Q5: `mode:` is `drawing:`; `boardroom` is `clean` and `sketch-clean` is `sketch-headings` (`sketch` stays).
       ["mode", "drawing", { boardroom: "clean", "sketch-clean": "sketch-headings" }],
       // Q3: `tone:` is `status-shape:`, and Q1's `rail` is `stripe` (`stripe`, `edge` and `glow` stay).
@@ -49336,6 +49562,7 @@ ${item[1]}  > ${prose}` });
     ];
     function renamedValue(values, value2) {
       if (!values) return void 0;
+      if (typeof values === "function") return values(String(value2));
       const whole = String(value2).toLowerCase();
       if (Object.hasOwn(values, whole)) return values[whole];
       if (Object.hasOwn(values, "*")) return values["*"];
@@ -49368,6 +49595,68 @@ ${item[1]}  > ${prose}` });
     }
     function oldLogoFinishWords(value2) {
       return String(value2 ?? "").trim().toLowerCase().split(/[\s,[\]]+/).filter(Boolean).map((w) => w.split("=").join("-")).filter((w) => LOGO_REGISTER.tokenAxis(`logo-${w}`));
+    }
+    function mergingRowFindings({ from, to, merge, scan, raw, at, oldLine, next, words, value: value2 }) {
+      const out = [];
+      const olds = [];
+      for (let i3 = 0; i3 < scan.length; i3++) if (scan[i3].startsWith(from) && scan[i3].slice(from.length).trimStart().startsWith(":")) olds.push(i3);
+      const isMapForm = (i3) => {
+        const l = raw[i3].replace(/\r$/, "");
+        const c = commentAt(l);
+        return l.slice(l.indexOf(":") + 1, c < 0 ? l.length : c).trim() === "" && /^[ \t]+\S/.test(scan[i3 + 1] ?? "");
+      };
+      const mapAt = olds.find(isMapForm);
+      const block2 = mapAt !== void 0;
+      if (block2 || next !== null && words.trim() === "") {
+        const shown = block2 ? mapAt : at;
+        out.push({
+          slide: 0,
+          rule: "key-renamed",
+          severity: "error",
+          classToken: from,
+          line: raw[shown].replace(/\r$/, "").trim(),
+          chunkLine: shown,
+          replacement: { from, to },
+          autofixable: false,
+          message: block2 ? `\`${from}:\` is now part of \`${to}:\`, and this multi-line \`${from}:\` block was never read, so its settings do nothing.` : `\`${from}:\` is now part of \`${to}:\`; the deck ignores the old key.`,
+          fix: `Write its words on the \`${to}:\` line, then delete the \`${from}:\` ${block2 ? "block" : "line"}.`
+        });
+        return out;
+      }
+      for (const i3 of olds.slice(0, -1)) {
+        out.push({
+          slide: 0,
+          rule: "key-renamed",
+          severity: "error",
+          classToken: from,
+          line: raw[i3].replace(/\r$/, "").trim(),
+          chunkLine: i3,
+          autofixable: true,
+          replaceLine: "",
+          message: `\`${from}:\` is now part of \`${to}:\`, and a later \`${from}:\` line overrode this one, so it never applied.`,
+          fix: `Delete this \`${from}:\` line.`
+        });
+      }
+      if (next !== null) {
+        out.push(...mergedRenameFindings({ from, to, merge, scan, raw, at, oldLine, words, value: value2 }));
+        return out;
+      }
+      const moved = merge("", value2);
+      const comment2 = commentAt(oldLine) < 0 ? "" : oldLine.slice(commentAt(oldLine)).trim();
+      const newLine = moved ? `${to}: ${moved}${comment2 ? ` ${comment2}` : ""}` : "";
+      out.push({
+        slide: 0,
+        rule: "key-renamed",
+        severity: "error",
+        classToken: from,
+        line: oldLine.trim(),
+        chunkLine: at,
+        autofixable: true,
+        replaceLine: newLine,
+        message: `\`${from}:\` is now part of \`${to}:\`; the deck ignores the old key.`,
+        fix: newLine ? `Write \`${newLine}\` instead.` : `Delete the \`${from}:\` line: it carries no word \`${to}:\` knows.`
+      });
+      return out;
     }
     function mergedRenameFindings({ from, to, merge, scan, raw, at, oldLine, words, value: value2 }) {
       let toAt = -1;
@@ -49419,7 +49708,7 @@ ${item[1]}  > ${prose}` });
         const oldLine = raw[at].replace(/\r$/, "");
         const sameKey = from === to;
         if (sameKey && renamedValue(values, String(frontMatterValue(block2[1], from) ?? "")) === void 0) continue;
-        const next = sameKey ? null : frontMatterValue(block2[1], to);
+        const next = sameKey ? null : merge ? topLevelFrontMatterValue(block2[1], to) : ownFrontMatterValue(block2[1], to);
         let words = next === null ? "" : String(next);
         for (let i3 = 0; i3 < words.length; i3++) if (words[i3] === "#" && (i3 === 0 || words[i3 - 1] === " " || words[i3 - 1] === "	")) {
           words = words.slice(0, i3);
@@ -49432,26 +49721,8 @@ ${item[1]}  > ${prose}` });
         const value2 = String(frontMatterValue(block2[1], from) ?? "");
         const to2 = renamedValue(values, value2);
         if (to2) rest = rest.slice(0, colon) + rest.slice(colon).replace(value2, to2);
-        if (merge && next !== null) {
-          out.push(...mergedRenameFindings({ from, to, merge, scan, raw, at, oldLine, words, value: value2 }));
-          continue;
-        }
         if (merge) {
-          const moved = merge("", value2);
-          const comment2 = commentAt(oldLine) < 0 ? "" : oldLine.slice(commentAt(oldLine)).trim();
-          const newLine = moved ? `${to}: ${moved}${comment2 ? ` ${comment2}` : ""}` : "";
-          out.push({
-            slide: 0,
-            rule: "key-renamed",
-            severity: "error",
-            classToken: from,
-            line: oldLine.trim(),
-            chunkLine: at,
-            autofixable: true,
-            replaceLine: newLine,
-            message: `\`${from}:\` is now part of \`${to}:\`; the deck ignores the old key.`,
-            fix: newLine ? `Write \`${newLine}\` instead.` : `Delete the \`${from}:\` line: it carries no word \`${to}:\` knows.`
-          });
+          out.push(...mergingRowFindings({ from, to, merge, scan, raw, at, oldLine, next, words, value: value2 }));
           continue;
         }
         out.push({
@@ -49465,8 +49736,37 @@ ${item[1]}  > ${prose}` });
           chunkLine: at,
           autofixable: !!(next === null || decides),
           ...stuck ? {} : { replaceLine: decides || to2 === "" ? "" : `${to}${rest}` },
-          message: sameKey ? `\`${from}: ${value2}\` is now \`${to}: ${to2}\`; the deck ignores the old word.` : decides ? `\`${from}:\` is now \`${to}:\`, and this deck sets both: \`${to}:\` decides.` : `\`${from}:\` is now \`${to}:\`; the deck ignores the old key.`,
+          message: sameKey ? `\`${from}: ${value2}\` is now \`${to}: ${to2}\`; the deck ignores the old word.` : to2 === "" && !decides ? `\`${from}:\` is now \`${to}:\`, and \`${value2}\` names nothing \`${to}:\` knows, so the line applied nothing and goes.` : decides ? `\`${from}:\` is now \`${to}:\`, and this deck sets both: \`${to}:\` decides.` : `\`${from}:\` is now \`${to}:\`; the deck ignores the old key.`,
           fix: decides || to2 === "" ? `Delete the \`${from}:\` line.` : stuck ? `Move the value onto the \`${to}:\` line, then delete the \`${from}:\` line.` : `Write \`${(to + rest).trim()}\` instead.`
+        });
+      }
+      return out;
+    }
+    function findStalePaletteKeys(source, vocab) {
+      const block2 = String(source || "").match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
+      if (!block2) return [];
+      const raw = block2[1].split("\n");
+      const scan = withoutBlockScalarBodies(block2[1]).split("\n").map((l) => l.replace(/\r$/, ""));
+      const { edits, stuck, decides } = stalePaletteEdits(scan, vocab?.paletteNames || []);
+      const base = { slide: 0, rule: "key-renamed", severity: "error", classToken: "theme", replacement: { from: "theme", to: "palette" } };
+      const out = stuck.map((at) => ({
+        ...base,
+        line: raw[at].replace(/\r$/, "").trim(),
+        chunkLine: at,
+        autofixable: false,
+        message: "`theme:` is now `palette:`; the deck ignores the old key.",
+        fix: "Move the value onto the `palette:` line, then delete the `theme:` line."
+      }));
+      for (const { at, to } of edits) {
+        const oldLine = raw[at].replace(/\r$/, "");
+        out.push({
+          ...base,
+          line: oldLine.trim(),
+          chunkLine: at,
+          autofixable: true,
+          replaceLine: to ?? "",
+          message: to ? "`theme:` is now `palette:`; the deck ignores the old key." : decides ? "`theme:` is now `palette:`, and this deck sets both: `palette:` decides." : "`theme:` is now `palette:`, and a later `theme:` line names the palette the deck renders: this one does nothing.",
+          fix: to ? `Write \`${to.trim()}\` instead.` : "Delete the `theme:` line."
         });
       }
       return out;
@@ -49850,7 +50150,7 @@ ${item[1]}  > ${prose}` });
             shapeChange: true,
             line: `class: ${dk[1].trim()}`,
             message: "`no-form` no longer works; every slide now shows the title band and progress bar.",
-            fix: `Delete it from \`class:\`. To hide the progress bar, use \`class: no-progress\`; for a chrome-free slide, use ${SOVEREIGN_COMPONENTS.slice(0, 2).map((n3) => `\`${n3}\``).join(", ")} or another chrome-free layout.`
+            fix: `Delete it from \`class:\`. To hide the progress bar, use \`class: no-progress\`; for a chrome-free slide, use ${SOVEREIGN_LAYOUTS.slice(0, 2).map((n3) => `\`${n3}\``).join(", ")} or another chrome-free layout.`
           });
         }
       }
@@ -50329,8 +50629,8 @@ var SLOT_CONTRACT = "actors|title=h2! rows=l1a!;agenda|title=h2!|progress-1 prog
 function catalogLookups() {
   try {
     const here = dirname(fileURLToPath(import.meta.url));
-    const raw = readFileSync(join(here, "..", "reference", "components.json"), "utf8");
-    const all = JSON.parse(raw).components;
+    const raw = readFileSync(join(here, "..", "reference", "layouts.json"), "utf8");
+    const all = JSON.parse(raw).layouts;
     const byName = new Map(all.map((c) => [c.name, c]));
     return {
       bucketOf: (n3) => byName.get(n3)?.bucket || null,
@@ -50347,12 +50647,12 @@ function catalogLookups() {
   }
 }
 function kitPaths(text3) {
-  return String(text3).replace(/dist\/docs\/components\.json/g, "reference/components.json").replace(/design\/design-system\.md §6\.5/g, "authoring/modifiers.md");
+  return String(text3).replace(/dist\/docs\/layouts\.json/g, "reference/layouts.json").replace(/design\/design-system\.md §6\.5/g, "authoring/modifiers.md");
 }
 function kitFix(f) {
   const fix2 = f.fix ? kitPaths(f.fix) : f.fix;
   if (f.rule !== "unknown-class") return fix2;
-  return (fix2 ? fix2 + " " : "") + "The full list is in reference/components.json.";
+  return (fix2 ? fix2 + " " : "") + "The full list is in reference/layouts.json.";
 }
 function review(source) {
   const { bucketOf, densityOf, vocab } = catalogLookups();
@@ -50430,7 +50730,7 @@ if (invoked) {
     }
     if (!found) {
       console.log("");
-      console.log("  note: reference/components.json was not found beside this file, so");
+      console.log("  note: reference/layouts.json was not found beside this file, so");
       console.log("        per-element word budgets were NOT checked. Keep check.mjs inside");
       console.log("        the kit for the full set.");
     }

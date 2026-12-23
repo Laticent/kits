@@ -11,7 +11,7 @@ Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 FILE SHAPE — every deck opens with exactly this, then the slides:
 ```
 ---
-theme: cuoio
+palette: cuoio
 pagination: true
 ---
 ```
@@ -20,7 +20,7 @@ Every slide opens with `<!-- @meta{NAME} -->` where NAME is one layout.
 A three-slide deck, whole, so the shape is unambiguous:
 ```markdown
 ---
-theme: cuoio
+palette: cuoio
 pagination: true
 ---
 

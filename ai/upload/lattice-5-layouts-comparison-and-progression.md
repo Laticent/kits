@@ -16,7 +16,7 @@ Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > Two prose options side-by-side with a labeled corner tag on each.
 
-**Function** comparison · **Form** split · **Substance** structure
+**Purpose** comparison · **Frame** split · **Content** structure
 
 **Tags** `tradeoff` · `contrast` · `recommendation` · `transformation` · `retrospective`
 
@@ -104,7 +104,7 @@ Under a variant, a slot changes shape:
 └─────────────────────────────────────────┘
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `transition` — transition
 
@@ -230,9 +230,9 @@ The verb is one axis — how you think. **Reach** is the other — how far what 
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - `compare-code` — the columns are code, not prose
 - [`split-compare`](#split-compare) — the verdict needs a bottom recommendation bar
@@ -242,14 +242,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/comparison/compare-prose>
+<https://lattice.style/layouts/comparison/compare-prose>
 
 
 ## decision
 
 > The verdict slide — one chosen path, named explicitly.
 
-**Function** comparison · **Form** canvas · **Substance** structure
+**Purpose** comparison · **Frame** canvas · **Content** structure
 
 **Tags** `recommendation` · `tradeoff` · `strategy`
 
@@ -320,7 +320,7 @@ Use after a comparison slide to land the decision. The justifications render as 
 └─────────────────────────────────────────┘
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `card-tag-band` — card-tag-band
 
@@ -339,9 +339,9 @@ Headlines each card with its camp.
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`compare-prose`](#compare-prose) — the comparison slide that should precede decision
 - [`split-compare`](#split-compare) — comparison and verdict on one slide instead of two
@@ -351,14 +351,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/comparison/decision>
+<https://lattice.style/layouts/comparison/decision>
 
 
 ## matrix-2x2
 
 > Static 2×2 quadrant grid with author-placed items per cell.
 
-**Function** comparison · **Form** matrix · **Substance** structure
+**Purpose** comparison · **Frame** matrix · **Content** structure
 
 **Tags** `two-by-two` · `prioritize` · `strategy` · `risk`
 
@@ -440,9 +440,9 @@ Use for categorical 2×2 reasoning when the items are fixed and you control whic
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - `quadrant` — items have continuous x/y coordinates rather than discrete quadrant labels
 - [`verdict-grid`](#verdict-grid) — options scored across more than two dimensions
@@ -453,14 +453,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/comparison/matrix-2x2>
+<https://lattice.style/layouts/comparison/matrix-2x2>
 
 
 ## pricing
 
 > Side-by-side plan tiers with prices, feature checklists, and one recommended column.
 
-**Function** comparison · **Form** grid · **Substance** structure
+**Purpose** comparison · **Frame** grid · **Content** structure
 
 **Tags** `pitch` · `tradeoff` · `recommendation`
 
@@ -542,7 +542,7 @@ Use for the plans / packages slide — two to four tiers compared on price and f
 └─────────────────────────────────────────┘
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `two` — two
 
@@ -592,9 +592,9 @@ The whole ladder, compact.
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`table`](#table) — a dense feature-by-plan matrix with many rows, not a few highlighted features
 - [`verdict-grid`](#verdict-grid) — options scored on shared criteria, not priced tiers
@@ -605,14 +605,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/comparison/pricing>
+<https://lattice.style/layouts/comparison/pricing>
 
 
 ## redline
 
 > Clause-by-clause comparison — verbatim language with inline `<ins>`/`<del>` tracking the amendment.
 
-**Function** comparison · **Form** canvas · **Substance** prose
+**Purpose** comparison · **Frame** canvas · **Content** prose
 
 **Tags** `contract` · `contrast` · `compliance` · `transformation`
 
@@ -692,7 +692,7 @@ Use when an amendment's diff is the slide. The blockquote carries the redlined t
 └─────────────────────────────────────────┘
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `annotated` — annotated
 
@@ -778,9 +778,9 @@ Prior text struck above the current.
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - `compare-code` — the diff is source code, not natural language
 - [`compare-prose`](#compare-prose) — two narrative alternatives, not verbatim amendments
@@ -790,14 +790,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/comparison/redline>
+<https://lattice.style/layouts/comparison/redline>
 
 
 ## split-compare
 
 > Two options + verdict — dark frame on the left, 2-column option grid + a recommendation card on the right.
 
-**Function** comparison · **Form** split · **Substance** structure
+**Purpose** comparison · **Frame** split · **Content** structure
 
 **Tags** `tradeoff` · `recommendation` · `contrast`
 
@@ -828,7 +828,7 @@ Use when a decision frames a binary choice and the recommendation must be unambi
 - **Leaving the frame label unwrapped in backticks.** The frame label is reassembled to the top of the dark panel regardless of its source position — placement doesn't matter. It must be backtick-wrapped, though: unwrapped plain text is instead captured as the intro paragraph, not the frame label.
 - **Writing a second context paragraph, or a note under the options, and expecting it in the dark panel.** The dark panel takes the frame label, the heading and ONE context paragraph. Any other block (a second paragraph, a note, a table, a second blockquote) renders in the options zone, after the two cards and before the verdict, in source order; when the slide splits into pages, it follows the verdict on the closing page. Fold the extra context into the one paragraph, or keep it as a note under the options on purpose.
 - **Setting a long deck-level `header:` or `footer:` on a deck that uses this layout.** The running header and footer stay on the dark rail they start on. Each holds one line; past that it ends in an ellipsis and the export reports it as a chrome cut (author-only, no reader pill). Measured at 16:9 the rail holds about 37 characters of header and 39 of footer; `panel-narrow` scales the rail and its chrome to about 30 and 31, `panel-wide` to about 49 and 50. Shorten it, or set a shorter one on these slides with `<!-- @meta{header="…"} -->` / `<!-- @meta{footer="…"} -->`.
-- **Expecting a split-compare slide to drop the deck's `finish:`, or to show it on one side only.** The finish covers both sides. The options side has no fill, so the slide's finish shows under the cards, as on any other slide, and the rail is finished like an anchor slide: its solid dark field with the finish mixed for it, in screen and PDF alike. `backdrop: clear` clears behind the content on both sides and leaves the finish in their margins. The finish's corner mark is left off, since a split slide has no frame margin for it. `no-finish` keeps both sides plain.
+- **Expecting a split-compare slide to drop the deck's `finish:`, or to show it on one side only.** The finish covers both sides. The options side has no fill, so the slide's finish shows under the cards, as on any other slide, and the rail is finished like an anchor slide: its solid dark field with the finish mixed for it, in screen and PDF alike. The `clear` mask (`finish: atrium clear`) clears behind the content on both sides and leaves the finish in their margins. The finish's corner mark is left off, since a split slide has no frame margin for it. `no-finish` keeps both sides plain.
 
 ### When to use
 
@@ -878,7 +878,7 @@ One-sentence context paragraph explaining the stakes.
 └─────────────────────────────────────────┘
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `panel-narrow` — panel-narrow
 
@@ -926,11 +926,11 @@ Use it when the framing is the argument and each option is short.
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
 On this layout, modifiers that style the **eyebrow** and **heading** have no effect: measured by `npm run check:modifier-effects` (`lib/core/modifier-effects.generated.json`).
 
-### Related components
+### Related layouts
 
 - [`compare-prose`](#compare-prose) — the comparison is undecided — no verdict bar yet
 - [`decision`](#decision) — the verdict slide that follows a separate comparison
@@ -940,14 +940,14 @@ On this layout, modifiers that style the **eyebrow** and **heading** have no eff
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/comparison/split-compare>
+<https://lattice.style/layouts/comparison/split-compare>
 
 
 ## table
 
-> The table component — a GFM pipe table with a row capacity, autosplit, and the portrait card reshape.
+> The table layout — a GFM pipe table with a row capacity, autosplit, and the portrait card reshape.
 
-**Function** comparison · **Form** ledger · **Substance** prose
+**Purpose** comparison · **Frame** ledger · **Content** prose
 
 **Tags** `tradeoff` · `ranking` · `assessment` · `reference`
 
@@ -977,7 +977,7 @@ Use when the table IS the slide. A plain markdown table on any slide already get
 
 ### When to use
 
-- **The table IS the slide.** A plain markdown table on any slide already gets the house treatment — same type, rails, hairlines and zebra. Reach for `table` when the rows need what only a component can declare: a capacity budget, autosplit, the portrait card reshape, and the `row`/`col`/`cell` focus axes.
+- **The table IS the slide.** A plain markdown table on any slide already gets the house treatment — same type, rails, hairlines and zebra. Reach for `table` when the rows need what only a layout can declare: a capacity budget, autosplit, the portrait card reshape, and the `row`/`col`/`cell` focus axes.
 - **Three or more columns, or four or more rows.** `compare-prose` maxes out at two options with prose bodies. A table scales past that, as long as the cells stay short.
 - **Cells are short phrases.** Each cell is a value, a phrase, or a state marker — not a paragraph. If the cells need sentences, use `verdict-grid` or `cards-stack`.
 - **Stable column meaning.** Every row reads the same way across columns. Mixing column meanings row-to-row breaks the table's scannability.
@@ -986,7 +986,7 @@ Use when the table IS the slide. A plain markdown table on any slide already get
 
 - **Cells full of prose.** Long sentences in a cell wrap awkwardly and force the column wider. Move to `verdict-grid` for criteria with body text, or `cards-stack` for full prose rows.
 - **More than 6 rows.** Past 6 rows the table crowds the slide. Split across two slides or summarize the rows that don't differentiate.
-- **A table that only supports the prose around it.** Then it does not need this class at all — write the pipe table on a `content` or un-classed slide and the universal treatment styles it. The component is for a table that owns the slide.
+- **A table that only supports the prose around it.** Then it does not need this class at all — write the pipe table on a `content` or un-classed slide and the universal treatment styles it. The layout is for a table that owns the slide.
 - **Reaching for it when a specialist fits better.** Mostly pass/fail badges is `obligation-matrix` or `verdict-grid`; term/definition pairs are `glossary`; a dated plan is `roadmap`.
 
 ### Authoring
@@ -1026,9 +1026,9 @@ Use when the table IS the slide. A plain markdown table on any slide already get
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`compare-prose`](#compare-prose) — exactly two options with prose bodies
 - [`verdict-grid`](#verdict-grid) — options scored against criteria with pass/partial/fail badges
@@ -1038,14 +1038,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/comparison/table>
+<https://lattice.style/layouts/comparison/table>
 
 
 ## verdict-grid
 
 > Options scored against criteria as a verdict matrix.
 
-**Function** comparison · **Form** grid · **Substance** structure
+**Purpose** comparison · **Frame** grid · **Content** structure
 
 **Tags** `scorecard` · `ranking` · `prioritize` · `assessment`
 
@@ -1130,9 +1130,9 @@ Use to evaluate 2–4 options against the same set of criteria, with a check per
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`compare-prose`](#compare-prose) — exactly two options with prose bodies
 - [`split-compare`](#split-compare) — two options with a bottom verdict bar
@@ -1143,14 +1143,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/comparison/verdict-grid>
+<https://lattice.style/layouts/comparison/verdict-grid>
 
 
 ## cycle
 
 > A closed loop of 3-6 stages that returns to its start — for a process with no beginning or end, where the last stage feeds the first.
 
-**Function** progression · **Form** timeline · **Substance** structure
+**Purpose** progression · **Frame** timeline · **Content** structure
 
 **Tags** `process` · `workflow` · `retrospective`
 
@@ -1209,9 +1209,9 @@ Use when the sequence is CIRCULAR: a natural cycle, a feedback loop, a recurring
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`list-steps`](#list-steps) — the process is linear — a real start and finish, not a loop
 - `timeline-list` — events fixed to dates rather than a repeating cycle
@@ -1220,14 +1220,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/progression/cycle>
+<https://lattice.style/layouts/progression/cycle>
 
 
 ## list-steps
 
 > Horizontal row of ordered step cards, each with a full description body (the `vertical` variant stacks them instead).
 
-**Function** progression · **Form** timeline · **Substance** structure
+**Purpose** progression · **Frame** timeline · **Content** structure
 
 **Tags** `process` · `walkthrough` · `planning`
 
@@ -1317,7 +1317,7 @@ Use for richer sequential processes where each step needs a paragraph rather tha
 └─────────────────────────────────────────┘
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `vertical` — vertical
 
@@ -1561,9 +1561,9 @@ The same cards, with no step number.
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - `split-panel` — phase label + heading on the left, steps on the right
 - `roadmap` — phased grid across multiple workstreams
@@ -1573,6 +1573,6 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/progression/list-steps>
+<https://lattice.style/layouts/progression/list-steps>
 
 

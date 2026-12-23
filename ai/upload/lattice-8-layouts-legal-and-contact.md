@@ -16,7 +16,7 @@ Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > Provenance chain — statute to regulation to guidance to case, walked in order.
 
-**Function** progression · **Form** timeline · **Substance** structure
+**Purpose** progression · **Frame** timeline · **Content** structure
 
 **Tags** `regulation` · `citation` · `sequence`
 
@@ -100,7 +100,7 @@ Use when the audience needs to see how a rule descends: what the statute says, h
 └─────────────────────────────────────────┘
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `branching` — branching
 
@@ -190,9 +190,9 @@ Tiers grouped by actor.
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`regulatory-update`](#regulatory-update) — period-bounded changelog rather than a single rule's lineage
 - `list` — `list takeaway`: flat enumeration of requirements without tier hierarchy
@@ -201,14 +201,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/legal/authority-chain>
+<https://lattice.style/layouts/legal/authority-chain>
 
 
 ## citation-card
 
 > Single authoritative reference — heading + citation + verbatim quote + plain-English gloss.
 
-**Function** evidence · **Form** canvas · **Substance** prose
+**Purpose** evidence · **Frame** canvas · **Content** prose
 
 **Tags** `citation` · `quotation` · `contract`
 
@@ -285,7 +285,7 @@ Use when one citation IS the slide. The blockquote carries the verbatim language
 └─────────────────────────────────────────┘
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `pull-quote` — pull-quote
 
@@ -359,9 +359,9 @@ Three authorities abreast.
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`statute-stack`](#statute-stack) — two or three citations need to land on one slide
 - `quote` — the source is a person, not a document
@@ -371,14 +371,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/legal/citation-card>
+<https://lattice.style/layouts/legal/citation-card>
 
 
 ## obligation-matrix
 
 > Regulation × obligation grid — state-marker cells encode applies / partial / exempt at a glance.
 
-**Function** comparison · **Form** matrix · **Substance** structure
+**Purpose** comparison · **Frame** matrix · **Content** structure
 
 **Tags** `compliance` · `regulation` · `stoplight`
 
@@ -408,7 +408,7 @@ Use when many regimes need comparing across the same obligations. Cells carry th
 #### Common mistakes
 
 - **Keying a label set on the marker's NAME rather than the marker.** `[{applies, In force}]` binds to nothing and the row is dropped. A key is the marker exactly as a cell spells it — `[x]`, `[-]`, `[!]`, `[?]`, `[ ]`, `[/]` — brackets included. The brackets are load-bearing: a bare space key collapses to empty under the parser's whitespace tidy and would take the `[ ]` row with it.
-- **Explicitly left-aligning table columns (`:---`) instead of leaving alignment unspecified or writing `:---:`.** The matrix unconditionally centers every cell, so a plain column with no alignment markers still centers state-marker glyphs fine. Only an EXPLICIT `:---` left-align syntax breaks it — that emits an inline left-align style, which (being inline) overrides the component's own centering rule regardless of specificity.
+- **Explicitly left-aligning table columns (`:---`) instead of leaving alignment unspecified or writing `:---:`.** The matrix unconditionally centers every cell, so a plain column with no alignment markers still centers state-marker glyphs fine. Only an EXPLICIT `:---` left-align syntax breaks it — that emits an inline left-align style, which (being inline) overrides the layout's own centering rule regardless of specificity.
 
 ### When to use
 
@@ -456,7 +456,7 @@ Use when many regimes need comparing across the same obligations. Cells carry th
 └─────────────────────────────────────────┘
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `heat` — heat
 
@@ -541,9 +541,9 @@ Each lane stripe signals that the row is its own regime, not a rank.
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - `table` — cells are textual values, not state markers
 - `verdict-grid` — options scored against criteria with a per-card layout instead of a table
@@ -554,14 +554,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/legal/obligation-matrix>
+<https://lattice.style/layouts/legal/obligation-matrix>
 
 
 ## policy-recommendation
 
 > A legislative recommendation — a stance verdict beside the recommendation, its evidence, and the specific ask to lawmakers.
 
-**Function** statement · **Form** panel · **Substance** structure
+**Purpose** statement · **Frame** panel · **Content** structure
 
 **Tags** `recommendation` · `regulation` · `risk` · `takeaway`
 
@@ -630,7 +630,7 @@ One line naming the problem or the stakes.
 > The specific legislative ask — sponsor, vote, or amend, with the section.
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `adopt` — adopt
 
@@ -718,9 +718,9 @@ Error rates for the proposed system are unpublished for the populations it would
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - `split-compare` — two options weighed before a verdict card
 - `decision` — naming a chosen path among options already presented
@@ -730,14 +730,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/legal/policy-recommendation>
+<https://lattice.style/layouts/legal/policy-recommendation>
 
 
 ## regulatory-update
 
 > Change log against a baseline — numbered list of statutes/cases/rules with citation, summary, and effective date.
 
-**Function** progression · **Form** ledger · **Substance** structure
+**Purpose** progression · **Frame** ledger · **Content** structure
 
 **Tags** `changelog` · `compliance` · `regulation`
 
@@ -770,7 +770,7 @@ Use when a quarter's regulatory motion needs a single-slide digest. Each row car
 
 #### Common mistakes
 
-- **Placing the scope label BEFORE the heading instead of after it, or leaving it unwrapped in plain text.** Immediately after the heading (the documented placement) the scope label stays in the flow and gets the component's own dedicated styling. Before the heading, it's captured as the shared masthead eyebrow instead — a different, generic treatment. It must also be backtick-wrapped, or it isn't recognized as a label at all. Keep it after the heading, matching the skeleton.
+- **Placing the scope label BEFORE the heading instead of after it, or leaving it unwrapped in plain text.** Immediately after the heading (the documented placement) the scope label stays in the flow and gets the layout's own dedicated styling. Before the heading, it's captured as the shared masthead eyebrow instead — a different, generic treatment. It must also be backtick-wrapped, or it isn't recognized as a label at all. Keep it after the heading, matching the skeleton.
 - **Using `diff-bands` without grouping items under `### ` category subheadings.** `diff-bands` expects the items split into separate ordered lists, each preceded by an `### Added`/`### Amended`/`### Repealed`/`### Enforced` subheading — a single flat list under `diff-bands` has no band to shade into.
 
 ### When to use
@@ -823,7 +823,7 @@ Use when a quarter's regulatory motion needs a single-slide digest. Each row car
 └─────────────────────────────────────────┘
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `timeline` — timeline
 
@@ -944,9 +944,9 @@ Changed versus stayed.
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - `timeline-list` — dated entries with a status read and a sentence each, but no citation per row
 - [`authority-chain`](#authority-chain) — single rule walked from statute to regulation to guidance to case
@@ -957,14 +957,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/legal/regulatory-update>
+<https://lattice.style/layouts/legal/regulatory-update>
 
 
 ## statute-stack
 
 > Citation hierarchy — federal / state / local rows with citation, headline obligation, and status.
 
-**Function** inventory · **Form** ledger · **Substance** structure
+**Purpose** inventory · **Frame** ledger · **Content** structure
 
 **Tags** `citation` · `reference` · `compliance`
 
@@ -1050,7 +1050,7 @@ Under a variant, a slot changes shape:
 └─────────────────────────────────────────┘
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `hierarchy` — hierarchy
 
@@ -1121,9 +1121,9 @@ One column stack.
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - `list-tabular` — the rows are citation-only references, no obligation prose
 - [`obligation-matrix`](#obligation-matrix) — obligations cross-tab against actors or controls
@@ -1133,14 +1133,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/legal/statute-stack>
+<https://lattice.style/layouts/legal/statute-stack>
 
 
 ## contact
 
 > An identity card that encodes a vCard: name, title and contact lines beside a QR that saves the presenter to a phone.
 
-**Function** statement · **Form** panel · **Substance** structure
+**Purpose** statement · **Frame** panel · **Content** structure
 
 **Tags** `reference` · `onboarding` · `kickoff`
 
@@ -1192,25 +1192,25 @@ Use as the "scan to add me" close or a speaker-intro slide. The QR encodes a vCa
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
 On this layout, modifiers that style the **eyebrow**, **heading** and **table** have no effect: measured by `npm run check:modifier-effects` (`lib/core/modifier-effects.generated.json`).
 
-### Related components
+### Related layouts
 
 - [`wifi`](#wifi) — the card is a network to join rather than a person
 
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/connect/contact>
+<https://lattice.style/layouts/connect/contact>
 
 
 ## gift-card
 
 > A business card whose QR opens a Lattice gift link: a warm line, the code, and a PIN when the link is locked.
 
-**Function** statement · **Form** panel · **Substance** structure
+**Purpose** statement · **Frame** panel · **Content** structure
 
 **Tags** `onboarding` · `reference` · `pitch`
 
@@ -1259,25 +1259,25 @@ Printed QR gift card. `tools/gift-cards.mjs` writes one card per slide at the `c
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
 On this layout, modifiers that style the **eyebrow**, **heading** and **table** have no effect: measured by `npm run check:modifier-effects` (`lib/core/modifier-effects.generated.json`).
 
-### Related components
+### Related layouts
 
 - [`contact`](#contact) — the card is a person's identity, not a gift
 
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/connect/gift-card>
+<https://lattice.style/layouts/connect/gift-card>
 
 
 ## wifi
 
 > A network join card: readable Wi-Fi credentials beside a QR a phone scans to connect in one tap.
 
-**Function** statement · **Form** panel · **Substance** structure
+**Purpose** statement · **Frame** panel · **Content** structure
 
 **Tags** `reference` · `onboarding` · `kickoff`
 
@@ -1328,17 +1328,17 @@ Use to get a room onto the Wi-Fi without reading a password aloud. The QR encode
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
 On this layout, modifiers that style the **eyebrow**, **heading** and **table** have no effect: measured by `npm run check:modifier-effects` (`lib/core/modifier-effects.generated.json`).
 
-### Related components
+### Related layouts
 
 - [`contact`](#contact) — the card is a person's identity rather than a network
 
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/connect/wifi>
+<https://lattice.style/layouts/connect/wifi>
 
 

@@ -5,7 +5,7 @@ Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 FILE SHAPE — every deck opens with exactly this, then the slides:
 ```
 ---
-theme: cuoio
+palette: cuoio
 pagination: true
 ---
 ```
@@ -14,7 +14,7 @@ Every slide opens with `<!-- @meta{NAME} -->` where NAME is one layout.
 A three-slide deck, whole, so the shape is unambiguous:
 ```markdown
 ---
-theme: cuoio
+palette: cuoio
 pagination: true
 ---
 
@@ -100,7 +100,7 @@ TRAPS THE REVIEWER FLAGS — avoid these up front, it is cheaper than being told
 - a chrome slot (eyebrow, subtitle, key-insight) over its word budget → tighten the slot toward its soft budget — chrome frames the slide, it doesn’t carry it
 
 FRONT MATTER YOU MAY SET
-- `theme:` the palette. `cuoio` is the default; `indaco` and `onyx` are two others.
+- `palette:` the colors. `cuoio` is the default; `indaco` and `onyx` are two others.
 - `color-mode: dark` for the dark version of the palette.
 - `pagination: true` numbers the slides.
 - `size:` defaults to `hd` (1280x720). Leave it alone unless asked.

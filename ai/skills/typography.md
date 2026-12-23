@@ -1,6 +1,6 @@
 ---
 name: typography
-description: "Use when choosing or checking type on a deck or a component: the 12 size roles, a typography: set, venue, measure, and the concepts (hierarchy, tension, contrast) with their numbers."
+description: "Use when choosing or checking type on a deck or a layout: the 12 size roles, a typography: set, venue, measure, and the concepts (hierarchy, tension, contrast) with their numbers."
 kind: operate
 studio: true
 ---
@@ -15,7 +15,7 @@ Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 **Read this when** an author asks for "better type", a different font, bigger or smaller text, a
 deck for a big room, or when a slide's text looks crowded, flat or the wrong size. Also read it
 before you write CSS that sets a `font-size`, a `font-family` or a `max-width` on text.
-**You'll produce** front-matter choices (`typography:`, `venue:`), slide edits, or component CSS
+**You'll produce** front-matter choices (`typography:`, `venue:`), slide edits, or layout CSS
 bound to `--fs-*` tokens, plus a render you have looked at.
 
 ---
@@ -48,7 +48,7 @@ A 10/10 page of type:
    | `condensed` | Barlow Condensed over Inter | launches, sales, brand |
    | `festival` | Fraunces over Inter | culture, nonprofit, donor decks |
 
-   A `preset:` may already carry a set (`editorial` carries `editorial`, `brand` carries `condensed`).
+   A `theme:` may already carry a set (`editorial` carries `editorial`, `brand` carries `condensed`).
    Full reference: `lattice layouts docs registers` § `typography:`.
 3. **Pick the venue from the room**, not the screen:
 
@@ -68,7 +68,7 @@ Example front matter and slide:
 
 ```md
 ---
-theme: indaco
+palette: indaco
 typography: editorial
 venue: conference
 ---
@@ -97,14 +97,14 @@ The eyebrow (`` `Finance` ``) speaks the heading face's italic. The `##` gets `-
 | Numbers in a column don't line up | Voice | Data text needs tabular figures. Chart text already uses `tabular-nums lining-nums`. |
 | Symbols render in a system font | — | The symbols fallback covers arrows and math. CJK falls back to the system font, and the lint warns about it. |
 
-## Recipe: writing component CSS
+## Recipe: writing layout CSS
 
 1. **Bind every `font-size` to a role token.** Reading text uses `var(--fs-body)`.
 2. **Take faces from tokens:** `var(--font-display)`, `var(--font-body)`, and for chart text
    `var(--chart-text-face)` and `var(--chart-figure-face)`. Never name a family. The set re-points them.
 3. **Write a measure in `em`.** Never cap a line in `cqi`. Use
    `text-wrap: balance` on any heading that can wrap.
-4. **Don't style chrome.** The header, footer and page number belong to the frame. A component never
+4. **Don't style chrome.** The header, footer and page number belong to the frame. A layout never
    restyles them.
 
 ## Finish

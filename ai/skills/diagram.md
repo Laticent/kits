@@ -30,7 +30,7 @@ produce** a `diagram` slide holding a fenced ` ```mermaid ` block, or a native
 - **The diagram fills at least half the slide.** If prose dominates, it is a `content`
   slide that happens to hold a picture.
 - **No hand-set color, anywhere.** The engine feeds Mermaid the palette. A hex in a
-  diagram freezes one palette and breaks dark slides, print and theme switches.
+  diagram freezes one palette and breaks dark slides, print and palette switches.
 - **It draws.** A Mermaid parse error exports as raw source. Render and look.
 
 Mediocre looks like: a twenty-node hairball, a "flow" that is five boxes in a row, a
@@ -65,7 +65,7 @@ see the `chart-from-data` skill) or positions on two scores (`quadrant`).
 
 ## Where it lives
 
-- **Layout:** `lattice layouts docs diagram` (the only component in
+- **Layout:** `lattice layouts docs diagram` (the only layout in
   the `diagram` bucket).
 - **The Mermaid plugin:** `lattice layouts docs plugin/mermaid` (where it draws, failure
   behavior).
@@ -237,8 +237,8 @@ still, and a viewer who asks the OS to reduce motion sees it settled.
 ## Common mistakes
 
 1. **A diagram for a sequence.** Boxes in a line read slower than `list-steps`.
-2. **Hand-copying theme variables into `%%{init}%%`.** That freezes one palette's
-   snapshot; the diagram stops following theme, dark slides and print.
+2. **Hand-copying palette variables into `%%{init}%%`.** That freezes one palette's
+   snapshot; the diagram stops following palette, dark slides and print.
 3. **Coloring a node.** `var()` in a `classDef` is a parse error, and a hex breaks the
    palette. Emphasis belongs in the heading.
 4. **Plain-text eyebrow.** Wrap it in backticks so it reaches the eyebrow slot.

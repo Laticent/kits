@@ -10,7 +10,7 @@ Start every file with these lines, then the slides:
 
 ```
 ---
-theme: cuoio
+palette: cuoio
 pagination: true
 ---
 ```
@@ -338,7 +338,7 @@ Four slides. Note the blank lines around each `---`.
 
 ```markdown
 ---
-theme: cuoio
+palette: cuoio
 pagination: true
 ---
 

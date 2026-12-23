@@ -16,7 +16,7 @@ Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > Roster of responsibilities owned by named actors.
 
-**Function** inventory · **Form** ledger · **Substance** structure
+**Purpose** inventory · **Frame** ledger · **Content** structure
 
 **Tags** `ownership` · `onboarding` · `reference`
 
@@ -87,9 +87,9 @@ Use to show 'who owns what' across a process, scoring policy, or org chart. Two-
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`list-tabular`](#list-tabular) — rows are reference entries, not owners
 - [`cards-stack`](#cards-stack) — each item needs two sentences of body text
@@ -99,14 +99,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/inventory/actors>
+<https://lattice.style/layouts/inventory/actors>
 
 
 ## agenda
 
 > Auto-numbered table of contents for the deck.
 
-**Function** inventory · **Form** stack · **Substance** structure
+**Purpose** inventory · **Frame** stack · **Content** structure
 
 **Tags** `agenda-setting` · `overview` · `onboarding` · `kickoff`
 
@@ -184,7 +184,7 @@ Use as the second slide of any multi-section deck. Numbers are generated; author
 └─────────────────────────────────────────┘
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `progress-1` — progress-1
 
@@ -322,9 +322,9 @@ Done gets a tick, current an arrow.
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - `divider` — marking a section boundary without restating the menu
 - [`list`](#list) — single-line takeaways — the `takeaway` variant
@@ -333,14 +333,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/inventory/agenda>
+<https://lattice.style/layouts/inventory/agenda>
 
 
 ## cards-grid
 
 > 2–4 parallel items, similar weight, scannable in a grid.
 
-**Function** inventory · **Form** grid · **Substance** structure
+**Purpose** inventory · **Frame** grid · **Content** structure
 
 **Tags** `overview` · `showcase` · `summary`
 
@@ -428,7 +428,7 @@ Use when the audience needs to compare or scan a small set of options at a glanc
 └─────────────────────────────────────────┘
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `four` — Four columns
 
@@ -485,9 +485,9 @@ Ordered source stamps corner tags.
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - `list-steps` — items carry an explicit sequence
 - [`cards-stack`](#cards-stack) — items stack vertically as full-width rows
@@ -497,14 +497,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/inventory/cards-grid>
+<https://lattice.style/layouts/inventory/cards-grid>
 
 
 ## cards-stack
 
 > Parallel items stacked vertically, full-width cards.
 
-**Function** inventory · **Form** stack · **Substance** structure
+**Purpose** inventory · **Frame** stack · **Content** structure
 
 **Tags** `overview` · `summary` · `reference`
 
@@ -583,7 +583,7 @@ Use when the items want vertical reading order — sequential exploration rather
 └─────────────────────────────────────────┘
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `horizontal` — Horizontal cards
 
@@ -621,9 +621,9 @@ Corner numbers make rank explicit.
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`cards-grid`](#cards-grid) — three or four parallel items in a scannable grid
 - `compare-prose` — exactly two items, side by side
@@ -632,14 +632,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/inventory/cards-stack>
+<https://lattice.style/layouts/inventory/cards-stack>
 
 
 ## checklist
 
 > Items with state markers — done, partial, failed, unknown, to do, skipped.
 
-**Function** inventory · **Form** stack · **Substance** structure
+**Purpose** inventory · **Frame** stack · **Content** structure
 
 **Tags** `status` · `stoplight` · `process` · `requirements`
 
@@ -710,9 +710,9 @@ Use for completion reports, readiness audits, or pre-flight checks. State marker
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`list`](#list) — items have no state — just bullets
 - [`list-tabular`](#list-tabular) — rows need a label-plus-description structure, not state
@@ -721,14 +721,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/inventory/checklist>
+<https://lattice.style/layouts/inventory/checklist>
 
 
 ## glossary
 
 > Two-column term/definition table with auto-derived alphabetic range pill.
 
-**Function** inventory · **Form** ledger · **Substance** structure
+**Purpose** inventory · **Frame** ledger · **Content** structure
 
 **Tags** `definition` · `reference` · `onboarding`
 
@@ -799,9 +799,9 @@ Use for jargon-heavy decks where the audience needs a reference page. The runtim
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`list-tabular`](#list-tabular) — rows are key/value reference, not term/definition
 - `divider` — lighter mid-section orientation — the bright-canvas `light` variant
@@ -811,14 +811,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/inventory/glossary>
+<https://lattice.style/layouts/inventory/glossary>
 
 
 ## inventory
 
 > A parallel set of related items of similar weight — one content shape, four interchangeable looks.
 
-**Function** inventory · **Form** ledger · **Substance** structure
+**Purpose** inventory · **Frame** ledger · **Content** structure
 
 **Tags** `overview` · `summary` · `showcase`
 
@@ -865,7 +865,7 @@ Use for a small register of related items where each carries similar weight. Aut
 
 - **More than five items.** Past five rows at 16:9 the looks lose scannability (cards and timeline past four). Escalate to list-tabular or split across slides.
 - **Ordered steps.** If sequence carries meaning, use list-steps or `list principles`. inventory entries are parallel, of similar weight.
-- **An inline bold lead.** inventory reads the nested `- Lead` / `  - detail` shape that card-style components use. `- **Lead.** detail` on one line renders as one title run: bold is emphasis, never the entry name (`lattice lint --fix` rewrites it).
+- **An inline bold lead.** inventory reads the nested `- Lead` / `  - detail` shape that card-style layouts use. `- **Lead.** detail` on one line renders as one title run: bold is emphasis, never the entry name (`lattice lint --fix` rewrites it).
 - **Lopsided density.** Equalize the prose when one entry has three sentences and the rest have one — uneven density unbalances every look.
 
 ### Authoring
@@ -909,7 +909,7 @@ Use for a small register of related items where each carries similar weight. Aut
 └─────────────────────────────────────────┘
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `cards` — Cards
 
@@ -978,9 +978,9 @@ A magazine split with a sidebar takeaway.
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`cards-grid`](#cards-grid) — you want a fixed cards grid with nested-bullet authoring
 - `list-steps` — the items carry an explicit sequence
@@ -990,14 +990,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/inventory/inventory>
+<https://lattice.style/layouts/inventory/inventory>
 
 
 ## list
 
 > A list under a heading — plain pills, hairline takeaways (a nested gloss line makes criteria), or display-weight principles.
 
-**Function** inventory · **Form** stack · **Substance** prose
+**Purpose** inventory · **Frame** stack · **Content** prose
 
 **Tags** `overview` · `summary` · `takeaway` · `walkthrough` · `requirements`
 
@@ -1046,9 +1046,9 @@ Under a variant, a slot changes shape:
 - **Genuinely a list.** Five to six short points, each under twelve words. No internal structure per item — just a heading and the bullets.
 - **Numbered when order matters.** Use `ol` (`1.` source) when sequence is load-bearing; `ul` when order is interchangeable. Numbers render as a tabular leading column.
 - **Pills via inline code.** Inline code at the end of a row becomes a pill (status tag, metric, owner). Lets the list double as a lightweight ledger without changing layout.
-- **Takeaways at a section close.** The `takeaway` variant renders each item as a hairline-ruled single line at message weight — the deck or section's headline points. It never counts, whether written `-` or `1.`; to number the rows, use `principles`. (Absorbed the standalone `tldr` component on 2026-06-07.)
-- **Criteria a decision must meet.** `takeaway` with a nested `- gloss` under each item stacks a bold lead over a muted reason line, with no counter. Order still reads as priority: put the criterion most likely to veto first. (Absorbed the standalone `list-criteria` component on 2026-09-25.)
-- **Declared principles or tenets.** The `principles` variant renders single-sentence declarations at display weight with a large accent counter. Compose `lettered`, `roman`, or `bullet` to switch the counter format; a `-` list sets a dot instead of a counter. (Absorbed the standalone `principles` component on 2026-06-07.)
+- **Takeaways at a section close.** The `takeaway` variant renders each item as a hairline-ruled single line at message weight — the deck or section's headline points. It never counts, whether written `-` or `1.`; to number the rows, use `principles`. (Absorbed the standalone `tldr` layout on 2026-06-07.)
+- **Criteria a decision must meet.** `takeaway` with a nested `- gloss` under each item stacks a bold lead over a muted reason line, with no counter. Order still reads as priority: put the criterion most likely to veto first. (Absorbed the standalone `list-criteria` layout on 2026-09-25.)
+- **Declared principles or tenets.** The `principles` variant renders single-sentence declarations at display weight with a large accent counter. Compose `lettered`, `roman`, or `bullet` to switch the counter format; a `-` list sets a dot instead of a counter. (Absorbed the standalone `principles` layout on 2026-06-07.)
 
 ### When NOT to use
 
@@ -1086,7 +1086,7 @@ Under a variant, a slot changes shape:
 └─────────────────────────────────────────┘
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `takeaway` — takeaway
 
@@ -1162,9 +1162,9 @@ Dots replace the counters.
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`cards-stack`](#cards-stack) — each item has a title plus body sentence
 - [`list-tabular`](#list-tabular) — five or more rows with label-plus-description
@@ -1173,14 +1173,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/inventory/list>
+<https://lattice.style/layouts/inventory/list>
 
 
 ## list-tabular
 
 > Hairline-ruled ledger of items — name on the left, body on the right.
 
-**Function** inventory · **Form** ledger · **Substance** structure
+**Purpose** inventory · **Frame** ledger · **Content** structure
 
 **Tags** `reference` · `overview` · `status`
 
@@ -1269,7 +1269,7 @@ Use for compact reference tables: glossary-style entries, key/value pairs, specs
 └─────────────────────────────────────────┘
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `def` — Editorial (def)
 
@@ -1491,9 +1491,9 @@ The pre-responsive fixed-width tracks.
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`glossary`](#glossary) — term/definition pairs with auto-derived range pill
 - [`cards-stack`](#cards-stack) — two or three richer items, not a ledger
@@ -1503,14 +1503,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/inventory/list-tabular>
+<https://lattice.style/layouts/inventory/list-tabular>
 
 
 ## logo-wall
 
 > A grid of customer, partner, or funder logos as social proof.
 
-**Function** inventory · **Form** grid · **Substance** prose
+**Purpose** inventory · **Frame** grid · **Content** prose
 
 **Tags** `visual` · `showcase` · `pitch`
 
@@ -1591,7 +1591,7 @@ Use for the credibility slide — the 'trusted by' / 'our funders' / 'participat
 └─────────────────────────────────────────┘
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `color` — color
 
@@ -1641,9 +1641,9 @@ Six columns for the long roster.
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`actors`](#actors) — each named entity owns a responsibility, not just lends its logo
 - [`cards-grid`](#cards-grid) — each item needs a line of body text, not just a mark
@@ -1654,14 +1654,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/inventory/logo-wall>
+<https://lattice.style/layouts/inventory/logo-wall>
 
 
 ## q-and-a
 
 > Anticipated questions paired with prepared answers — the end-of-pitch 'what we expect to be asked' slide.
 
-**Function** inventory · **Form** stack · **Substance** structure
+**Purpose** inventory · **Frame** stack · **Content** structure
 
 **Tags** `pitch` · `board-deck` · `recommendation`
 
@@ -1742,7 +1742,7 @@ Use to pre-empt the room: line up the three or four hardest questions the audien
 └─────────────────────────────────────────┘
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `spine` — spine
 
@@ -1829,9 +1829,9 @@ One pair, the whole slide.
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`list-tabular`](#list-tabular) — many terse question/answer look-ups to flip back to, not a few weighty defenses
 - [`glossary`](#glossary) — term/definition reference pairs rather than question/answer pairs
@@ -1842,14 +1842,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/inventory/q-and-a>
+<https://lattice.style/layouts/inventory/q-and-a>
 
 
 ## team-profile
 
 > A roster of named people, each under a portrait, with the role they own.
 
-**Function** inventory · **Form** grid · **Substance** structure
+**Purpose** inventory · **Frame** grid · **Content** structure
 
 **Tags** `org-chart` · `onboarding` · `kickoff` · `pitch`
 
@@ -1932,7 +1932,7 @@ Use for the people slide — 'meet the leaders', 'your account team', the QBR ro
 └─────────────────────────────────────────┘
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `lead` — lead
 
@@ -2069,11 +2069,11 @@ One person per row, with room for a real sentence.
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/inventory/team-profile>
+<https://lattice.style/layouts/inventory/team-profile>
 
 

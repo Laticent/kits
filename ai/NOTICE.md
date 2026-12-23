@@ -5,7 +5,7 @@
 Copyright (c) 2025-2026 Laticent. Licensed under the **GNU Affero General
 Public License, version 3** — the full text is in `LICENSE`, beside this file.
 
-Most of this kit is documentation: the component references, the authoring
+Most of this kit is documentation: the layout references, the authoring
 canon, the skills and the catalogs describe Lattice rather than being it. Decks
 you write from them are yours, and were never covered either way.
 

@@ -6,7 +6,7 @@ All 80 layouts: [layouts.md](./layouts.md).
 
 ```markdown
 ---
-theme: cuoio
+palette: cuoio
 pagination: true
 ---
 
@@ -39,7 +39,7 @@ One-line subtitle that frames the deck.
 `Optional eyebrow`
 ```
 
-`theme:` picks the palette; `color-mode: dark` goes dark. Slides open with a @meta{NAME} record: `<!-- @meta{NAME} -->`.
+`palette:` picks the palette; `color-mode: dark` goes dark. Slides open with a @meta{NAME} record: `<!-- @meta{NAME} -->`.
 
 ## 2. What a good deck is
 
@@ -78,7 +78,7 @@ One-line subtitle that frames the deck.
 - split-panel: one claim plus the points that back it
 - agenda: what the deck covers
 
-Skeletons: components/NAME.md. Nothing fits? `content` or `list`; never invent a name.
+Skeletons: layouts/NAME.md. Nothing fits? `content` or `list`; never invent a name.
 
 ## 5. Modifiers
 

@@ -35,7 +35,7 @@ No kit on disk? Fetch the checker and the catalog it reads, side by side as in t
 ```sh
 mkdir -p lattice/review lattice/reference
 curl -fsSL https://lattice.style/agents/review/check.mjs -o lattice/review/check.mjs
-curl -fsSL https://lattice.style/agents/reference/components.json -o lattice/reference/components.json
+curl -fsSL https://lattice.style/agents/reference/layouts.json -o lattice/reference/layouts.json
 node lattice/review/check.mjs deck.md
 ```
 
@@ -54,8 +54,8 @@ Gem) that hands back a file rather than running a command.
 
 | What you see | What to fix |
 |---|---|
-| The render stops with `unknown palette` | `theme:` names a palette that does not exist. The message lists the real ones |
-| A layout comes out as a plain list | The slide is not in that layout's Markdown shape. Copy the skeleton from its file in `components/` again; `check.mjs` names the slide |
+| The render stops with `unknown palette` | `palette:` names a palette that does not exist. The message lists the real ones |
+| A layout comes out as a plain list | The slide is not in that layout's Markdown shape. Copy the skeleton from its file in `layouts/` again; `check.mjs` names the slide |
 | `⚠ OVERFLOW` in the output | A slide holds more than fits. Split it, or cut words; the layout's file gives its capacity |
 
 ## Handing the deck to someone who uses Marp

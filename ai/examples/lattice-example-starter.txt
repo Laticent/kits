@@ -1,6 +1,6 @@
 ---
 # Each slide opens with its record, @meta{NAME}, written inside an HTML comment.
-theme: cuoio
+palette: cuoio
 pagination: true
 ---
 

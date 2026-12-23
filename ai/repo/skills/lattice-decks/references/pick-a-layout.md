@@ -9,7 +9,7 @@ variants, budgets, common mistakes and data shape.
 ### How to pick
 
 1. Find your intent in the families below. Each entry says what it is **for**, what it
-   is **not for**, and which component to use **instead** when yours is the wrong fit.
+   is **not for**, and which layout to use **instead** when yours is the wrong fit.
 2. Read its docs with `npx @laticent/lattice layouts docs <name>`, and start from
    `npx @laticent/lattice layouts skeleton <name>`.
 3. Author the slide against those docs, plus the rules in `writing-a-deck.md` § The mechanics.
@@ -139,7 +139,7 @@ anti-pattern, not the purpose.
   - *not for:* Three or more options
   - *use `compare-prose` when* the comparison is undecided — no verdict bar yet
   - *use `decision` when* the verdict slide that follows a separate comparison
-- **`table`** — The table component — a GFM pipe table with a row capacity, autosplit, and the portrait card reshape.
+- **`table`** — The table layout — a GFM pipe table with a row capacity, autosplit, and the portrait card reshape.
   - *not for:* Cells full of prose
   - *use `compare-prose` when* exactly two options with prose bodies
   - *use `verdict-grid` when* options scored against criteria with pass/partial/fail badges
@@ -303,7 +303,7 @@ anti-pattern, not the purpose.
   - *not for:* Precise comparisons
   - *use `progress` when* the weights need precise visual comparison
   - *use `stats` when* the headline metrics are independent numbers, not a corpus
-- **`_chart-family.md`** — the shared contract every chart component wraps in. Read it too.
+- **`_chart-family.md`** — the shared contract every chart layout wraps in. Read it too.
 
 #### diagram — graph-substance network visuals (external renderer).
 
@@ -369,20 +369,20 @@ anti-pattern, not the purpose.
   - *not for:* Not for secrets that outlive the room
   - *use `contact` when* the card is a person's identity rather than a network
 
-#### layout — layout
+#### arrangement — two layouts on one slide, side by side or stacked.
 
-- **`columns`** — Two components side by side on one slide, at a ratio you choose.
+- **`columns`** — Two layouts side by side on one slide, at a ratio you choose.
   - *not for:* Two unrelated points
-  - *use `rows` when* the two components are wide and read better stacked
-  - *use `split-panel` when* one featured element beside supporting points, not two components
-- **`rows`** — Two components stacked on one slide, one above the other.
+  - *use `rows` when* the two layouts are wide and read better stacked
+  - *use `split-panel` when* one featured element beside supporting points, not two layouts
+- **`rows`** — Two layouts stacked on one slide, one above the other.
   - *not for:* Two unrelated points
-  - *use `columns` when* the two components read better side by side
+  - *use `columns` when* the two layouts read better side by side
   - *use `cards-stack` when* three or more parallel items, stacked
 
 ---
 
-_Generated from the component manifests. Every line here is derived; nothing is restated by hand._
+_Generated from the layout manifests. Every line here is derived; nothing is restated by hand._
 
 
 ---
@@ -392,27 +392,27 @@ _Generated from the component manifests. Every line here is derived; nothing is 
 
 Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
-One line per component: enough to CHOOSE one, and nothing more.
+One line per layout: enough to CHOOSE one, and nothing more.
 
-**How to use this table.** Skim or search it, pick a component, then print its docs with
+**How to use this table.** Skim or search it, pick a layout, then print its docs with
 `npx @laticent/lattice layouts docs <name>` for slots, skeleton, variants and anti-patterns — always
 read them before you write the slide. `npx @laticent/lattice layouts --json` is the machine record.
 
-**Two components on one slide: `columns` or `rows`.** They are HOST components (bucket
-`layout`): their body is two other components. Write `<!-- @meta{columns, class=ratio-60-40} -->` (side
-by side) or `<!-- @meta{rows} -->` (stacked) and start each pane with `<!-- @meta{pane=<component>} -->` and a `### title` (a short label), as a slide one
-heading level down; a pane with no marker is `content`. Pick each pane's component from
-this table; `npx @laticent/lattice layouts docs base` § "Two components on one slide — pane layouts"
+**Two layouts on one slide: `columns` or `rows`.** They are HOSTS (bucket
+`arrangement`): their body is two other layouts. Write `<!-- @meta{columns, class=ratio-60-40} -->` (side
+by side) or `<!-- @meta{rows} -->` (stacked) and start each pane with `<!-- @meta{pane=<layout>} -->` and a `### title` (a short label), as a slide one
+heading level down; a pane with no marker is `content`. Pick each pane's layout from
+this table; `npx @laticent/lattice layouts docs base` § "Two layouts on one slide — pane layouts"
 is the contract.
 
-**A zero-hit `grep` means read the 80 rows, not that no component fits.** Rows carry
-names, tags and a one-line purpose — not the full `whenToUse` prose — so a search for
-`swot`, `screenshot` or `bullet` can miss a component that handles it. Skimming the
+**A zero-hit `grep` means read the 80 rows, not that no layout fits.** Rows carry
+names, tags and a one-line lead — not the full `whenToUse` prose — so a search for
+`swot`, `screenshot` or `bullet` can miss a layout that handles it. Skimming the
 whole table is the fallback.
 
-**Every `purpose` here is the FIRST SENTENCE of the manifest’s.** Manifest prose is
+**Every `lead` here is the FIRST SENTENCE of the manifest’s lead line** (its untitled first `whenToUse` entry). Manifest prose is
 written head-first ("Use for X…") and tail-last ("…for Y, use `Z` instead"), so the
-half telling you when NOT to use a component is deliberately not on this surface — it
+half telling you when NOT to use a layout is deliberately not on this surface — it
 is in its docs (`npx @laticent/lattice layouts docs <name>`), which you should always read
 before writing the slide anyway. Check the `see also` column before committing. A `…` marks
 a first sentence long enough to be cut as well.
@@ -423,33 +423,33 @@ the render reports it — and `optional x` is one it uses when present. Empty fo
 
 **`capacity`** is `axis:sweet/soft/hard` — the ideal count, the count past which it
 crowds, and the count past which it overflows. **Count your content before committing
-to a component**: if your count exceeds `hard`, pick something from *escalates to* or
+to a layout**: if your count exceeds `hard`, pick something from *escalates to* or
 split across slides. `lattice lint` flags it after the fact (`capacity-crowd`
 suggests, `capacity-overflow` warns); this column is how you avoid the rework.
 
 **A `*` means the budget VARIES BY DECK SIZE**, and the number shown is the wide
 (16:9) one. A `mobile`/`strip` deck holds fewer, a `tall` deck often more — `list` is
 5/6/6 wide but crowds at 5 on mobile. For any deck that is not wide, read the
-per-family numbers in the component's `.docs.md` before counting.
+per-family numbers in the layout's `.docs.md` before counting.
 
-A `—` capacity means **no count budget is published** for this component — not that it
+A `—` capacity means **no count budget is published** for this layout — not that it
 holds unlimited items. Where the budget is a prose length rather than a count (a title,
-a big number), the component's `.docs.md` is the record.
+a big number), the layout's `.docs.md` is the record.
 
-**`by venue`** is how many elements the component holds at each `venue:` —
+**`by venue`** is how many elements the layout holds at each `venue:` —
 `laptop/huddle/conference/hall`, at the words per element its `density` asks for, at a
 wide @size, never above the `capacity` max. **Pick for the room before you write**: a
 slide past its venue's number still renders at the venue's size and clips (a venue is a
 fixed size, never shrunk to fit), and `lattice lint`, the Studio and the export name it. A `+` means the rig tried that many and it
 still fit. A `—` means no count
-budget exists — the component's `.docs.md` says why (a chart scales to its box; a
+budget exists — the layout's `.docs.md` says why (a chart scales to its box; a
 title has nothing to count).
 
 **`escalates to`** is where to go when your count blows the budget; **`see also`** is
-where to go when the SHAPE is wrong — the components this one is most often confused
-with. Each relation's `when` clause is in this component's `.docs.md`.
+where to go when the SHAPE is wrong — the layouts this one is most often confused
+with. Each relation's `when` clause is in this layout's `.docs.md`.
 
-| component | bucket | form/function/substance | capacity | by venue | escalates to | tags | see also | plugins | purpose |
+| layout | bucket | frame/purpose/content | capacity | by venue | escalates to | tags | see also | plugins | lead |
 |---|---|---|---|---|---|---|---|---|---|
 | closing | anchor | bookend/anchor/prose | — | — |  | summary takeaway board-deck | title divider big-number |  | Last slide of every deck. |
 | divider | anchor | divider/anchor/prose | — | — |  | section-break agenda-setting walkthrough | title closing |  | Marks the start of a major section. |
@@ -529,6 +529,6 @@ with. Each relation's `when` clause is in this component's `.docs.md`.
 | contact | connect | panel/statement/structure | — | — |  | reference onboarding kickoff | wifi |  | Use as the "scan to add me" close or a speaker-intro slide. |
 | gift-card | connect | panel/statement/structure | — | — |  | onboarding reference pitch | contact |  | Printed QR gift card. |
 | wifi | connect | panel/statement/structure | — | — |  | reference onboarding kickoff | contact |  | Use to get a room onto the Wi-Fi without reading a password aloud. |
-| columns | layout | split/layout/mixed | — | — |  | contrast transformation overview summary | rows split-panel split-compare compare-prose |  | Use when two components make one point together: a chart and what it means, before and after, a list beside a table. |
-| rows | layout | split/layout/mixed | — | — |  | overview summary dashboard status | columns cards-stack split-panel |  | Use when two wide components make one point together: progress over the table behind it, a line of context over a chart. |
+| columns | arrangement | split/arrangement/mixed | — | — |  | contrast transformation overview summary | rows split-panel split-compare compare-prose |  | Use when two layouts make one point together: a chart and what it means, before and after, a list beside a table. |
+| rows | arrangement | split/arrangement/mixed | — | — |  | overview summary dashboard status | columns cards-stack split-panel |  | Use when two wide layouts make one point together: progress over the table behind it, a line of context over a chart. |
 

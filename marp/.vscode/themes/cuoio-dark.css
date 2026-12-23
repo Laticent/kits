@@ -25,7 +25,7 @@
  * native CSS color-scheme cascade — no class surgery, no engine plugin,
  * no per-slide annotation.
  *
- * Equivalent to authoring `theme: cuoio` plus the front-matter directive
+ * Equivalent to authoring `palette: cuoio` plus the front-matter directive
  *   style: ":root{color-scheme:dark}"
  * in a single deck. Use whichever feels cleaner for the deck. The variant
  * theme is convenient when the entire deck is always dark; the inline

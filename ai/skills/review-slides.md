@@ -65,7 +65,7 @@ second look.
      to see the capacity finding.
    - Empty half: pick a layout that matches the content count
      (`npx @laticent/lattice layouts`).
-   - Unreadable in dark mode: a color the author set by hand. Remove it, so the theme's
+   - Unreadable in dark mode: a color the author set by hand. Remove it, so the palette's
      tokens apply.
 5. **Render again and look again**, at every slide you changed and the slides next to
    it. Stop when every slide scores 9 or above, or after three rounds. Then report what

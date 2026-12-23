@@ -1,7 +1,7 @@
 ---
 # Each slide opens with its record, @meta{NAME}, written inside an HTML comment.
 size: 4k
-theme: indaco
+palette: indaco
 pagination: true
 header: "Dept. of Transit · FY28 Budget Proposal"
 ---

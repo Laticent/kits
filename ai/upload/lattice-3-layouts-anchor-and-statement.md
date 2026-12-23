@@ -14,7 +14,7 @@
 
 > Final slide. Dark canvas mirror of title.
 
-**Function** anchor · **Form** bookend · **Substance** prose
+**Purpose** anchor · **Frame** bookend · **Content** prose
 
 **Tags** `summary` · `takeaway` · `board-deck`
 
@@ -43,14 +43,14 @@ Last slide of every deck. Restates the takeaway or call-to-action. Drops the pag
 - **`cover-column`.** An accent column at the right edge, clear of the chrome bands; the title is set left and wraps short of it. Usually set deck-wide with `cover-layout: column`, so the front cover matches.
 - **`cover-label`.** A gallery wall label: the title in the slide-title size, low on the left, under a hairline, with a quiet caption. Usually set deck-wide with `cover-layout: label`, so the front cover matches.
 - **`cover-stage`.** The title at stage size, centered: the display role, for a keynote room. Usually set deck-wide with `cover-layout: stage`, so the front cover matches.
-- **`cover-frame`.** The title boxed in a keyline that follows the preset's rule weight and style. Usually set deck-wide with `cover-layout: frame`, so the front cover matches.
+- **`cover-frame`.** The title boxed in a keyline that follows the theme's rule weight and style. Usually set deck-wide with `cover-layout: frame`, so the front cover matches.
 - **`cover-poster`.** A giant title set left, heavy and tight: the poster cover. Usually set deck-wide with `cover-layout: poster`, so the front cover matches.
 
 #### Common mistakes
 
 - **Eyebrow written as bold or plain text instead of inline code.** The eyebrow match is `h2 + p:has(> code:only-child)` — wrap it in backticks immediately after the heading; without the code span it falls through to the general italic subtitle rule instead of the eyebrow lifted above the heading.
 - **The subtitle paragraph is authored before the eyebrow paragraph instead of after it.** The eyebrow match is an immediate-next-ELEMENT-sibling selector (`h2 + p:has(> code:only-child)`) — keep the source order heading → eyebrow → subtitle.
-- **In the `index` variant, the leading reference key isn't wrapped in inline code, e.g. `docs — the component catalog` instead of leading with a backtick-wrapped key.** The `index` variant's mono reference-key styling (`section.closing.index :is(ul,ol) li code`) only applies to an actual `<code>` element — wrap the leading key in backticks so it renders as a mono chip, not plain text.
+- **In the `index` variant, the leading reference key isn't wrapped in inline code, e.g. `docs — the layout catalog` instead of leading with a backtick-wrapped key.** The `index` variant's mono reference-key styling (`section.closing.index :is(ul,ol) li code`) only applies to an actual `<code>` element — wrap the leading key in backticks so it renders as a mono chip, not plain text.
 - **A `qr` closing with a long heading and a subtitle on a wide slide at `venue: hall`, or with `cover-poster` on a square.** The dock takes about a quarter of the slide's width, and the code never shrinks below its venue floor, so a three-line heading plus a subtitle overflows at hall and the export reports it. Keep a `qr` closing to a short heading and the caption, or drop the subtitle.
 - **A `> …` key insight or a below-note on this slide.** Anchors take no closing beat (2026-11-20): a `> …` here is not drawn as a Key Insight panel, and `lattice lint` flags it (`block-unsupported`). Put the takeaway on the content slide it sums up.
 
@@ -91,7 +91,7 @@ Last slide of every deck. Restates the takeaway or call-to-action. Drops the pag
 └─────────────────────────────────────────┘
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `qr` — qr
 
@@ -119,7 +119,7 @@ Ends on a reference list — see also, next steps.
 
 `Next steps`
 
-- `docs` — the component catalog and authoring contracts
+- `docs` — the layout catalog and authoring contracts
 - `gallery` — every layout rendered in light and dark
 - `studio` — compose and preview a deck in the browser
 ```
@@ -222,9 +222,9 @@ A giant title set left.
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`title`](#title) — opens the deck — same dark-bookend chrome
 - [`divider`](#divider) — mid-deck section breaks — same dark canvas
@@ -233,14 +233,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/anchor/closing>
+<https://lattice.style/layouts/anchor/closing>
 
 
 ## divider
 
 > Section boundary slide. Dark canvas with a single heading.
 
-**Function** anchor · **Form** divider · **Substance** prose
+**Purpose** anchor · **Frame** divider · **Content** prose
 
 **Tags** `section-break` · `agenda-setting` · `walkthrough`
 
@@ -276,7 +276,7 @@ Marks the start of a major section. Use sparingly — every divider is a context
 - **Major section starts.** Marks the boundary between two themed sections of the deck. The dark canvas is a strong context-switch signal — use it when the audience needs to re-orient.
 - **Sparingly.** A 30-slide deck typically has 3-5 dividers. More becomes navigation noise; the signal weakens if every third slide is a divider.
 - **With an eyebrow.** An inline-code paragraph above the heading stamps a section number or category label. Useful for serialized decks where the audience needs to remember which section they're in.
-- **Light variant: the same section start on the bright canvas.** The `light` variant keeps the bright body-slide canvas and centers the heading at h2 weight. It changes how the divider looks, not what it does: a light divider opens a section like a dark one, and the rail, the agenda and the numbers count it. (Absorbed the standalone `subtopic` component on 2026-06-07.)
+- **Light variant: the same section start on the bright canvas.** The `light` variant keeps the bright body-slide canvas and centers the heading at h2 weight. It changes how the divider looks, not what it does: a light divider opens a section like a dark one, and the rail, the agenda and the numbers count it. (Absorbed the standalone `subtopic` layout on 2026-06-07.)
 
 ### When NOT to use
 
@@ -309,7 +309,7 @@ Marks the start of a major section. Use sparingly — every divider is a context
 └─────────────────────────────────────────┘
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `numbered` — numbered
 
@@ -352,9 +352,9 @@ The payload bullet becomes a code.
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`title`](#title) — opens the deck — same dark-bookend chrome
 - [`closing`](#closing) — closes the deck — completes the bookend trio
@@ -362,14 +362,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/anchor/divider>
+<https://lattice.style/layouts/anchor/divider>
 
 
 ## title
 
 > Opening slide. Dark canvas, centered, no chrome.
 
-**Function** anchor · **Form** bookend · **Substance** prose
+**Purpose** anchor · **Frame** bookend · **Content** prose
 
 **Tags** `pitch` · `board-deck` · `showcase` · `kickoff`
 
@@ -433,7 +433,7 @@ One-line subtitle that frames the deck.
 └─────────────────────────────────────────┘
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `spectrum` — spectrum
 
@@ -446,7 +446,7 @@ A generated gradient bar below the subtitle, in the theme's own six-step palette
 
 `Six stages, six colors`
 
-The title echoes the same six-step story the deck's own components carry.
+The title echoes the same six-step story the deck's own layouts carry.
 ```
 
 #### `cover-masthead` — cover-masthead
@@ -549,9 +549,9 @@ A poster headline, heavy, tight and set left.
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`divider`](#divider) — mid-deck section breaks — same dark-bookend chrome
 - [`closing`](#closing) — the final slide — closes the bookend pair
@@ -559,14 +559,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/anchor/title>
+<https://lattice.style/layouts/anchor/title>
 
 
 ## topic
 
 > Topic anchor inside a section. A horizontal cut: the topic above, the section's topics as a scale below.
 
-**Function** anchor · **Form** split · **Substance** prose
+**Purpose** anchor · **Frame** split · **Content** prose
 
 **Tags** `walkthrough` · `agenda-setting` · `board-deck`
 
@@ -599,7 +599,7 @@ Marks a topic WITHIN a section, where `divider` marks the boundary BETWEEN secti
 - **A long single-word topic name in a section at or near the nine-topic ceiling.** The track's columns are equal by construction, so at nine a word longer than about eleven characters breaks rather than widening its column (the gallery's stress slide sets `Postmortems`, which is at the edge and fits). Either shorten the name — the heading register is two to four short words anyway — or split the section, which is what a nine-topic section usually wants.
 - **Writing the override as a markdown list, the way it used to work.** A list on a `topic` slide is content now, not the track: the slide renders your list AND derives its own track below it. Move the labels into `<!-- @meta{track="Cost to win | Lifetime value | [Payback]"} -->` and delete the list. The bracketed label is the topic this slide is on — bold does nothing, and an override that marks none draws with no column lit. `lattice lint` flags both shapes.
 - **Putting `track` on a `topic fact` slide.** `fact` is one flat canvas and drops the track, so the directive draws NOTHING there — and it still opts the slide out of derivation, which quietly removes this topic's name from every sibling's scale. Measured: a three-topic section whose `fact` slide carries `_track` leaves its two siblings showing a two-topic track. Drop the directive and the slide goes back to contributing its heading; drop `fact` if what you wanted was the scale. `lattice lint` flags it.
-- **Expecting the two-band composition under `color-mode: dark` or in a dark-mode export.** It flattens, and that is the whole anchor family's behavior rather than this component's quirk: the deck-wide `dark` canvas replaces a sovereign anchor's own field, so `divider` loses its spectrum rail and `title` and `closing` lose `--bg-inverse` in exactly the same way (measured in Chromium; the committed `divider.gallery.dark.pdf` shows it). The track still draws and still lights the current topic, so the slide keeps saying where you are — it says it on one flat field instead of across a cut. If you need the cut, that is light mode.
+- **Expecting the two-band composition under `color-mode: dark` or in a dark-mode export.** It flattens, and that is the whole anchor family's behavior rather than this layout's quirk: the deck-wide `dark` canvas replaces a sovereign anchor's own field, so `divider` loses its spectrum rail and `title` and `closing` lose `--bg-inverse` in exactly the same way (measured in Chromium; the committed `divider.gallery.dark.pdf` shows it). The track still draws and still lights the current topic, so the slide keeps saying where you are — it says it on one flat field instead of across a cut. If you need the cut, that is light mode.
 - **A `> …` key insight or a below-note on this slide.** Anchors take no closing beat (2026-11-20): a `> …` here is not drawn as a Key Insight panel, and `lattice lint` flags it (`block-unsupported`). Put the takeaway on the content slide it sums up.
 
 ### When to use
@@ -643,7 +643,7 @@ Fourteen months blended, against a nine-month plan.
 └─────────────────────────────────────────┘
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `fact` — fact
 
@@ -663,9 +663,9 @@ Fourteen months blended, against a nine-month plan.
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`divider`](#divider) — the boundary BETWEEN sections, rather than a topic inside one
 - `agenda` — the deck's sections, listed once, as a contents page
@@ -674,14 +674,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/anchor/topic>
+<https://lattice.style/layouts/anchor/topic>
 
 
 ## big-number
 
 > Single oversized number as the focal claim.
 
-**Function** statement · **Form** canvas · **Substance** prose
+**Purpose** statement · **Frame** canvas · **Content** prose
 
 **Tags** `hero-number` · `metric` · `pitch`
 
@@ -747,9 +747,9 @@ Use to make one metric land. The number should be the headline — supporting te
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - `stats` — row of 2-3 metrics, comparable visual weight
 - `kpi` — grid of 4-6 metrics with status indicators
@@ -759,18 +759,18 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/statement/big-number>
+<https://lattice.style/layouts/statement/big-number>
 
 
 ## content
 
 > Generic prose slide — heading plus paragraphs or a short list.
 
-**Function** statement · **Form** canvas · **Substance** prose
+**Purpose** statement · **Frame** canvas · **Content** prose
 
 **Tags** `walkthrough` · `overview` · `summary`
 
-The catch-all for explanatory content that doesn't fit a more structured layout. Resist using it when a more specific component (cards-grid, stats, compare-prose) would shape the content better. **`content` is also the DEFAULT**: a slide that names no component at all resolves to it (#1292), so writing nothing and writing `@meta{content}` are the same thing. That is why its prose reads at the body tier rather than the slide-statement tier — it has to sit correctly beside a Key Insight, a below-note and a table, all of which are body-tier.
+The catch-all for explanatory content that doesn't fit a more structured layout. Resist using it when a more specific layout (cards-grid, stats, compare-prose) would shape the content better. **`content` is also the DEFAULT**: a slide that names no layout at all resolves to it (#1292), so writing nothing and writing `@meta{content}` are the same thing. That is why its prose reads at the body tier rather than the slide-statement tier — it has to sit correctly beside a Key Insight, a below-note and a table, all of which are body-tier.
 
 ### Agent contract
 
@@ -833,9 +833,9 @@ The explanatory paragraph that develops the heading goes here. Keep the slide un
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`quote`](#quote) — the prose IS a quote — let the quotation chrome carry it
 - [`big-number`](#big-number) — the prose IS a metric — let the number carry it
@@ -846,14 +846,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/statement/content>
+<https://lattice.style/layouts/statement/content>
 
 
 ## premise
 
 > A framing claim beside a vertically centered ledger of parallel rows — a number, a term, a description, and a right-aligned note, each row colored by its own categorical hue.
 
-**Function** statement · **Form** split · **Substance** series
+**Purpose** statement · **Frame** split · **Content** series
 
 **Tags** `onboarding` · `ranking` · `definition` · `overview`
 
@@ -934,11 +934,11 @@ One or two sentences naming the axes the rows below walk.
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
 On this layout, modifiers that style the **eyebrow** have no effect: measured by `npm run check:modifier-effects` (`lib/core/modifier-effects.generated.json`).
 
-### Related components
+### Related layouts
 
 - [`split-panel`](#split-panel) — the featured element deserves its own colored panel, not a shared background
 - `list-tabular` — the rows need MORE than four fields, or a header row naming the columns
@@ -948,14 +948,14 @@ On this layout, modifiers that style the **eyebrow** have no effect: measured by
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/statement/premise>
+<https://lattice.style/layouts/statement/premise>
 
 
 ## quote
 
 > A pulled quotation, centered, with attribution.
 
-**Function** statement · **Form** canvas · **Substance** prose
+**Purpose** statement · **Frame** canvas · **Content** prose
 
 **Tags** `pull-quote` · `quotation` · `showcase`
 
@@ -1015,7 +1015,7 @@ Use to land a phrase verbatim — customer voice, expert claim, mission statemen
 └─────────────────────────────────────────┘
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `bare` — bare
 
@@ -1031,9 +1031,9 @@ No card, no quotation marks — a plain display-scale line.
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`split-panel`](#split-panel) — the quote needs implications spelled out alongside it
 - [`content`](#content) — the language is paraphrasable — let prose carry it
@@ -1042,14 +1042,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/statement/quote>
+<https://lattice.style/layouts/statement/quote>
 
 
 ## split-panel
 
 > Featured left panel + supporting right zone — one prominent claim beside the points that substantiate it.
 
-**Function** statement · **Form** panel · **Substance** structure
+**Purpose** statement · **Frame** panel · **Content** structure
 
 **Tags** `summary` · `board-deck` · `hero-number` · `pull-quote` · `takeaway`
 
@@ -1098,7 +1098,7 @@ Under a variant, a slot changes shape:
 - **Under `proof`, authoring more or fewer than exactly two checkpoint items.** The two-column card grid assumes a pair. One item leaves an empty column; three crowds a third card half-width.
 - **Applying the same `cat-N` to every slide in a sequence, or picking numbers out of order (`cat-1`, `cat-4`, `cat-2`).** The point of `cat-1`…`cat-8` is that each slide in the SET reads as its own step — assign them in order, one number per slide, not the same number repeated or shuffled.
 - **Setting a long deck-level `header:` or `footer:` on a deck that uses this layout.** The running header and footer stay on the field they start on — the panel, or the supporting zone under `mirror`. Each holds one line; past that it ends in an ellipsis and the export reports it as a chrome cut (author-only, no reader pill). Measured at 16:9, the default panel holds about 46 characters of header and 49 of footer; `steps` about 37 and 39, `pullquote` about 61 and 65, and `mirror`'s supporting zone about 63 and 67. The width modifiers scale the panel, and its chrome with it: `panel-narrow` holds about 39 of each (a 54-character confidentiality line loses its date), `panel-wide` about 63 and 64. Shorten it, or set a shorter one on these slides with `<!-- @meta{header="…"} -->` / `<!-- @meta{footer="…"} -->`. On a portrait deck the panels stack: the header takes the top field's ink and the footer the bottom field's, so each stays legible whichever field it lands on. The portrait footer spans the page and still holds one line: about 48 characters at the `portrait` size, and fewer on a page split into a run, where it stops before the k-of-N pills (about 41 beside a three-page rail).
-- **Expecting a split-panel slide to drop the deck's `finish:`, or to show it on one side only.** The finish covers both sides. The supporting side has no fill, so the slide's finish shows under its content, as on any other slide. The feature panel is finished like an anchor slide: it keeps its solid field (dark, accent or category color) and the finish is painted on it, mixed for that field, in screen and PDF alike. On `metric` the finished field is the dark right-hand panel. `backdrop: clear` clears behind the content on both sides and leaves the finish in their margins (a `pullquote` panel keeps its finish, since its opening quote holds that layer). The finish's corner mark is left off, since a split slide has no frame margin for it. A finish whose CSS a deck wrote itself before this change shows on the supporting side and leaves the panel plain. `no-finish` keeps both sides plain.
+- **Expecting a split-panel slide to drop the deck's `finish:`, or to show it on one side only.** The finish covers both sides. The supporting side has no fill, so the slide's finish shows under its content, as on any other slide. The feature panel is finished like an anchor slide: it keeps its solid field (dark, accent or category color) and the finish is painted on it, mixed for that field, in screen and PDF alike. On `metric` the finished field is the dark right-hand panel. The `clear` mask (`finish: atrium clear`) clears behind the content on both sides and leaves the finish in their margins (a `pullquote` panel keeps its finish, since its opening quote holds that layer). The finish's corner mark is left off, since a split slide has no frame margin for it. A finish whose CSS a deck wrote itself before this change shows on the supporting side and leaves the panel plain. `no-finish` keeps both sides plain.
 
 ### When to use
 
@@ -1147,7 +1147,7 @@ One-sentence framing paragraph explaining what the points cover.
 └─────────────────────────────────────────┘
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `metric` — metric
 
@@ -1199,7 +1199,7 @@ The panel anchors a numbered phase.
 The left panel anchors a phase; the column numbers its moves.
 
 1. Watermark the phase
-   - The inline-code number becomes the panel's backdrop.
+   - The inline-code number becomes the panel's watermark.
 2. Number the column
    - An ordered list reads as sequence — three steps fit.
 3. Keep steps parallel
@@ -1477,11 +1477,11 @@ Use it when the heading is the argument and the support is brief.
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
 On this layout, modifiers that style the **eyebrow** and **heading** have no effect: measured by `npm run check:modifier-effects` (`lib/core/modifier-effects.generated.json`).
 
-### Related components
+### Related layouts
 
 - `split-compare` — a binary decision with a recommendation card
 - `compare-prose` — two co-equal options side by side
@@ -1491,6 +1491,6 @@ On this layout, modifiers that style the **eyebrow** and **heading** have no eff
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/statement/split-panel>
+<https://lattice.style/layouts/statement/split-panel>
 
 

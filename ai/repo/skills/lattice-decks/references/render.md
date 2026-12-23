@@ -45,7 +45,7 @@ Gem) that hands back a file rather than running a command.
 
 | What you see | What to fix |
 |---|---|
-| The render stops with `unknown palette` | `theme:` names a palette that does not exist. The message lists the real ones |
+| The render stops with `unknown palette` | `palette:` names a palette that does not exist. The message lists the real ones |
 | A layout comes out as a plain list | The slide is not in that layout's Markdown shape. Print its skeleton again with `npx @laticent/lattice layouts skeleton <name>`; `lattice lint` names the slide |
 | `⚠ OVERFLOW` in the output | A slide holds more than fits. Split it, or cut words; `npx @laticent/lattice layouts` gives its capacity |
 

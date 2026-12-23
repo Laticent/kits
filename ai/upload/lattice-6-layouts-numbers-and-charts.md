@@ -16,7 +16,7 @@ Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > Executive KPI system — one base, five layout modifiers.
 
-**Function** evidence · **Form** ledger · **Substance** structure
+**Purpose** evidence · **Frame** ledger · **Content** structure
 
 **Tags** `dashboard` · `scorecard` · `metric` · `okr`
 
@@ -98,7 +98,7 @@ Use for KPI dashboards with status framing — current value, target, trend, att
 └─────────────────────────────────────────┘
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `attention` — attention
 
@@ -214,9 +214,9 @@ One tile earns double width.
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`stats`](#stats) — metric row without targets or status pills
 - `big-number` — a single number is the whole argument
@@ -227,14 +227,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/evidence/kpi>
+<https://lattice.style/layouts/evidence/kpi>
 
 
 ## stats
 
 > Row of 3–5 stat tiles, each with a big number and a label.
 
-**Function** evidence · **Form** stack · **Substance** structure
+**Purpose** evidence · **Frame** stack · **Content** structure
 
 **Tags** `dashboard` · `metric` · `percentage`
 
@@ -313,9 +313,9 @@ Use for at-a-glance metric rows — quarterly results, headline KPIs. Each tile 
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - `big-number` — one number is enough to carry the slide
 - [`kpi`](#kpi) — metrics need targets, trends, and status pills
@@ -326,7 +326,7 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/evidence/stats>
+<https://lattice.style/layouts/evidence/stats>
 
 
 ## chart-family
@@ -350,8 +350,8 @@ was retired in favor of the real skeleton.
 
 | File | What it implements |
 |---|---|
-| `lib/plugins/chart-family/chart-family.styles.css` (the chart family plugin's `styles`) | The `.chart-frame` skeleton + `.chart-status` pill vocabulary that every chart component wraps its content in. |
-| `lib/plugins/chart-family/chart-family.dispatch.js` (the plugin's module) | The dispatcher and the `.chart-frame` wrap, and nothing per-chart: no layout list, no kernel `require`, no adapter, no figure-class alternation. Every chart's kernel lives in its own component folder. |
+| `lib/plugins/chart-family/chart-family.styles.css` (the chart family plugin's `styles`) | The `.chart-frame` skeleton + `.chart-status` pill vocabulary that every chart layout wraps its content in. |
+| `lib/plugins/chart-family/chart-family.dispatch.js` (the plugin's module) | The dispatcher and the `.chart-frame` wrap, and nothing per-chart: no layout list, no kernel `require`, no adapter, no figure-class alternation. Every chart's kernel lives in its own layout folder. |
 | `lib/plugins/chart-family/shared/chart-registry.generated.js` | The frozen dispatch table — layout tokens, figure classes, kernel entrypoints — generated from every chart manifest's `kernel` block by `tools/build-chart-registry.js`. Never hand-edited. |
 | `transform-utils.js` | The shared string/list toolkit each kernel imports, plus the section-kernel helpers (`spliceFirstList`, `stripTrailingPills`, `readsHandBody`) and the family's `CHART_STATUS` vocabulary. |
 
@@ -365,7 +365,7 @@ The dispatcher runs in both render paths:
 
 ### The `.chart-frame` skeleton
 
-Every chart component renders into the same outer DOM shape:
+Every chart layout renders into the same outer DOM shape:
 
 ```html
 <section class="<layout> chart-frame">
@@ -422,8 +422,8 @@ prose, so the eyebrow rule (`p:has(> code:only-child)`) never restyles its
 chip.
 
 CSS in `chart-family.styles.css` styles the skeleton (header padding, body
-flex layout, status pill chrome). Per-component CSS in
-`lib/components/<chart-layout>/<chart-layout>.styles.css` styles the
+flex layout, status pill chrome). Per-layout CSS in
+`lib/layouts/<chart-layout>/<chart-layout>.styles.css` styles the
 chart's interior.
 
 ---
@@ -448,7 +448,7 @@ So: **size the SVG's box in container units** (`cqi`, or `100%` of a
 container-sized parent), and leave everything drawn inside it in user units.
 
 Where a member needs a named size, it goes through a token on the chart root so a
-theme or variant can retune it in one place — e.g. `--radar-mini-size`, the edge
+palette or variant can retune it in one place — e.g. `--radar-mini-size`, the edge
 of one radar small-multiple.
 
 Calibrating such a token is a **measurement**, not an estimate: `cqi` resolves
@@ -766,7 +766,7 @@ rather than placing text itself. Every rule below names the code that enforces i
 
 ### Membership
 
-The set of layouts wrapped by chart-family is **declared by the components
+The set of layouts wrapped by chart-family is **declared by the layouts
 themselves**. A chart's manifest carries a `kernel` block:
 
 ```jsonc
@@ -797,21 +797,21 @@ of the word "chart", plus a fourth for the bucket folder; `design/design-system.
 §5.5 lays all four side by side.
 
 **A chart's DISPATCH AND FRAMING are a folder drop.** Create
-`lib/components/chart/<name>/` with a manifest carrying a `kernel` block and a
+`lib/layouts/chart/<name>/` with a manifest carrying a `kernel` block and a
 `<name>.transform.js` exporting `transformSection`, then `npm run build`. No
 edit to the dispatch, no array entry, no adapter, no figure-class
 alternation. `test/unit/components/chart-folder-drop.test.js` performs exactly
 that drop against a scratch copy of `lib/` and renders it through the real
 engine, so the claim is executed rather than asserted.
 
-**That is the dispatch, not the whole component.** A chart still has to be added
+**That is the dispatch, not the whole layout.** A chart still has to be added
 by hand to several rosters elsewhere in the tree, none of which goes red when you
 miss it — the accessible prose projection
 (`lib/transformers/prose-projection.mjs`), the image-set / standalone-SVG export
 (`lib/export/image-set.js`, `tools/export-chart-svg.js`), the Studio export's
 clean-SVG list, the scorecard's data layouts (`lib/authoring/scorecard.js`) and
 the docs family picker (`docs/src/lib/families.mjs`). The checklist in
-`design/skills/chart-component.md` names them. Folding them into the manifest is
+`design/skills/chart-kind.md` names them. Folding them into the manifest is
 follow-up work, not something this change did.
 
 `roadmap` is the one member whose body is a `<table>` (or a transposed
@@ -892,7 +892,7 @@ per-viewer pause. When that matters for a particular audience, send them the sti
 
 The Motion column above is a consequence, not a cause: a member gets a scene when
 it has an `<svg>`, and gets none when it doesn't. That underlying fact — SVG,
-HTML, or both — is declared per component as `render`, with a `renderNote`
+HTML, or both — is declared per layout as `render`, with a `renderNote`
 justifying it, and is **derived from the rendered export and gated**
 (`npm run check:render-nature`; the coverage half runs inside `build:check`). Read
 it there rather than inferring it here: the manifest is checked against reality
@@ -1075,7 +1075,7 @@ a fifth of one down. A mark wholly under a label counts (a dot printed under a
 name). A label wholly inside a mark is an in-mark label (a funnel stage's name, a
 stacked segment's share) and passes; so does a small index set against its name
 (`Closed¹⁰`). Untagged or unfilled marks are not seen: a slope's dots and lines,
-a bullet's target tick; slope's collisions are caught by the label arm. Backdrops are
+a bullet's target tick; slope's collisions are caught by the label arm. Finish layers are
 not marks (a bullet's qualitative band, a heatmap cell, a map region, a
 quadrant's tinted quarter), nor are strokes, translucent washes, or Mermaid
 diagrams, which place their own labels. The CLI prints
@@ -1209,7 +1209,7 @@ A chart is read by three things that cannot see it. Every member owes all three,
 The rules that cost a measured miss when broken:
 
 - **Lead with the name.** The Guide matches a mark whose `data-label` opens the sentence as whole
-  words. "Two terms tie at the top: component and manifest" named no mark; "Component and
+  words. "Two terms tie at the top: layout and manifest" named no mark; "Component and
   manifest tie at the top" does.
 - **Stamp the name, not the fitted text.** A `data-label` of "Receip…" matches nothing the voice
   says.
@@ -1261,7 +1261,7 @@ The dispatcher runs identically in three places:
 | VS Code preview | `lattice-runtime.js` → DOM mirror that recreates the same wrappers at runtime |
 
 Editorial guarantee: every chart slide renders identically across the
-three paths. Drift between them is a bug; the per-component
+three paths. Drift between them is a bug; the per-layout
 integration tests at `test/integration/components/component-galleries.test.js`
 assert page counts to catch transforms that silently change topology.
 
@@ -1288,9 +1288,9 @@ preview and the export pipelines see the same DOM.
 
 The kernels used to be split two ways: `radar` / `quadrant` / `state-chart` /
 `funnel` / `map` / `journey` / `word-cloud` / `roadmap` lived in their own
-component folders, while `progress` / `timeline-list` / `piechart` / `gantt` /
+layout folders, while `progress` / `timeline-list` / `piechart` / `gantt` /
 `kanban` / `matrix-grid` were inlined in `chart-family.js` — historical, because
-the inline ones were written before per-component transforms were a pattern.
+the inline ones were written before per-layout transforms were a pattern.
 Every kernel now lives in its own folder and the dispatch is manifest-driven.
 See `engineering/decisions/2026-09-01-manifest-driven-chart-dispatch.md` (and
 `2026-05-17-chart-family-refactor.md` for the original design).
@@ -1299,17 +1299,17 @@ See `engineering/decisions/2026-09-01-manifest-driven-chart-dispatch.md` (and
 
 ### See also
 
-- `./<name>.md` — per-component contracts and variant catalogs.
+- `./<name>.md` — per-layout contracts and variant catalogs.
 - `lib/shared/shared.docs.md` — the contrast: small composable
   modifiers (`compact`, `loose`, `accent`) that compose with all
-  layouts, not just chart components.
+  layouts, not just chart layouts.
 
 
 ## bar
 
 > Bars from a zero baseline that compare magnitude across categories — as columns, rows, side-by-side groups, or signed off a centered zero.
 
-**Function** evidence · **Form** canvas · **Substance** series
+**Purpose** evidence · **Frame** canvas · **Content** series
 
 **Drawn with** `svg` — Bars, grid, axis, category labels and the printed values are one `<svg>`. A bar chart is a claim about LENGTH measured from a shared zero, so every mark and every label has to be placed in one coordinate system — assembled boxes would let the baseline drift and the comparison would quietly stop being true.
 
@@ -1398,7 +1398,7 @@ Use when the claim is that these categories differ in size: revenue by region, h
 └─────────────────────────────────────────┘
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `row`
 
@@ -1455,9 +1455,9 @@ Signed values off a centered zero rule, both sides on one scale — the variance
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`progress`](#progress) — attainment against 100% rather than magnitude against each other
 - [`piechart`](#piechart) — parts of a single whole, where the shares sum to one total
@@ -1468,14 +1468,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/chart/bar>
+<https://lattice.style/layouts/chart/bar>
 
 
 ## bullet
 
 > Actual against target inside a qualitative band — one dense row per KPI.
 
-**Function** evidence · **Form** canvas · **Substance** series
+**Purpose** evidence · **Frame** canvas · **Content** series
 
 **Drawn with** `svg` — One SVG because three of the four marks in a row share one scale: the target is a tick at a VALUE, the qualitative zones tile that same value axis, and the measure is read against both. HTML boxes can express one bar against an implicit 0-100 domain; they cannot put a threshold and a banded scale in the same coordinate system.
 
@@ -1545,7 +1545,7 @@ Use when the question is 'are we on plan'. Each row carries a measure bar, a per
 - Third KPI `1.1M` `2.4M`
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `shared-axis` — shared-axis
 
@@ -1577,9 +1577,9 @@ Forces per-row scales, so every target tick lands on one x and the bars are read
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`progress`](#progress) — percent-complete with a status verdict and no target or range — HTML bars, so no marker and no band, but the row carries a status pill and a note the bullet has no room for
 - [`bar`](#bar) — magnitudes compared against each other rather than against a plan
@@ -1590,14 +1590,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/chart/bullet>
+<https://lattice.style/layouts/chart/bullet>
 
 
 ## ep-curve
 
 > An exceedance-probability curve: the loss to expect once every N years, with return periods across on a log scale and up to four curves (OEP and AEP, gross and net).
 
-**Function** evidence · **Form** canvas · **Substance** series
+**Purpose** evidence · **Frame** canvas · **Content** series
 
 **Drawn with** `svg` — The curves, their points, the return-period and loss axes and the curve names are one `<svg>`. The return period runs across on a log scale, so 1-in-10, 1-in-100 and 1-in-1,000 are evenly spaced, and the loss climbs a linear axis from zero.
 
@@ -1670,9 +1670,9 @@ Use when the question is how big a loss to plan for: a reinsurance program's 1-i
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`histogram`](#histogram) — how often each band of loss happens, rather than the loss at each return period
 - [`tower`](#tower) — the reinsurance program the curve is priced against
@@ -1681,14 +1681,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/chart/ep-curve>
+<https://lattice.style/layouts/chart/ep-curve>
 
 
 ## flowchart
 
 > A free-form flowchart: shapes, groups and lines, written as a list.
 
-**Function** progression · **Form** canvas · **Substance** graph
+**Purpose** progression · **Frame** canvas · **Content** graph
 
 **Drawn with** `hybrid` — Shapes, line labels and group titles are authored as a list and emitted as an HTML measuring harness; the browser pass measures it in the deck's own fonts, lays the chart out with Trama (the graph-chart library the state chart shares) and paints every mark into the `<svg>`. Once painted the harness leaves layout, so a drawn slide is SVG in practice; it is hybrid because the harness is what shows until the pass runs, or where it cannot.
 
@@ -1769,7 +1769,7 @@ Use for a process or decision flow, an org chart, a data flow or a system map: a
 └─────────────────────────────────────────┘
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `lr` — Left-to-right
 
@@ -1841,9 +1841,9 @@ Shapes may leave their written order when that draws a cleaner chart.
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`state-chart`](#state-chart) — a finite-state machine: states, the events between them, a start and an end
 - `diagram` — you need Mermaid's full grammar: sequence, class or entity diagrams, or a flowchart with subgraph directions and styles this grammar does not cover
@@ -1853,14 +1853,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/chart/flowchart>
+<https://lattice.style/layouts/chart/flowchart>
 
 
 ## funnel
 
 > Tapering stages that show where a flow drops off, with the conversion rate between each.
 
-**Function** evidence · **Form** canvas · **Substance** series
+**Purpose** evidence · **Frame** canvas · **Content** series
 
 **Drawn with** `svg` — Bands, labels, values and the conversion percentages are all one `<svg>`. A funnel is a geometric claim — each band's width IS the conversion rate — so the taper has to be drawn in one coordinate system rather than assembled from boxes that happen to line up.
 
@@ -1933,9 +1933,9 @@ Use for a pipeline that narrows — a sales / conversion funnel, a hiring or gra
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`progress`](#progress) — independent metrics as labeled bars, not a narrowing pipeline
 - [`stats`](#stats) — a row of headline figures with no drop-off relationship
@@ -1946,14 +1946,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/chart/funnel>
+<https://lattice.style/layouts/chart/funnel>
 
 
 ## gantt
 
 > Gantt chart — task bars across a date axis.
 
-**Function** progression · **Form** timeline · **Substance** series
+**Purpose** progression · **Frame** timeline · **Content** series
 
 **Drawn with** `svg` — Bars, milestones, the date axis and every caption are one `<svg>`. A bar's start and length are positions on a shared time axis, so axis and bars must be solved together; CSS boxes would re-derive the same scale per row and drift.
 
@@ -2043,9 +2043,9 @@ Use for project plans with overlapping or staggered tasks. Each task is a bar on
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`roadmap`](#roadmap) — phased grid of deliverables across workstreams without continuous spans
 - [`kanban`](#kanban) — current state by stage rather than schedule by lane
@@ -2054,14 +2054,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/chart/gantt>
+<https://lattice.style/layouts/chart/gantt>
 
 
 ## heatmap
 
 > A numeric matrix read as intensity — where the value concentrates across two dimensions.
 
-**Function** evidence · **Form** canvas · **Substance** series
+**Purpose** evidence · **Frame** canvas · **Content** series
 
 **Drawn with** `svg` — One SVG because the grid is one scale: every cell's intensity is only readable against the same minimum and maximum, so the cells, the row names and the column heads have to be laid out and measured together. Split across two elements and a row name drifts from the row it names the moment the box changes shape.
 
@@ -2128,7 +2128,7 @@ Use when the question is 'where does this concentrate', not 'how do these compar
 | Second row | 21 | 43 |
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `scale`
 
@@ -2170,9 +2170,9 @@ Colors a SIGNED matrix by sign around zero on the theme's diverging ramp — bel
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`matrix-grid`](#matrix-grid) — the cells are qualitative — a verb, an owner, a status — rather than a number
 - [`map`](#map) — the two dimensions are geographic; same ramp, spatial placement
@@ -2182,14 +2182,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/chart/heatmap>
+<https://lattice.style/layouts/chart/heatmap>
 
 
 ## histogram
 
 > One quantity cut into bands that join end to end: each bar is as wide as its band and its area is the band's share, with an optional log axis for bands that widen toward the tail.
 
-**Function** evidence · **Form** canvas · **Substance** series
+**Purpose** evidence · **Frame** canvas · **Content** series
 
 **Drawn with** `svg` — The bands, their values, the edge ticks and the axis captions are one `<svg>`. A band is as wide as its range on the x axis and as tall as its value per unit of range, so its area is its value; bands of one width draw exactly as a gapless bar chart would.
 
@@ -2262,9 +2262,9 @@ Use when the question is how a quantity is spread: annual losses, claim sizes, d
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`bar`](#bar) — separate categories compared by size, not bands of one quantity
 - [`ep-curve`](#ep-curve) — the chance of a loss above each amount, read as a return period
@@ -2273,14 +2273,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/chart/histogram>
+<https://lattice.style/layouts/chart/histogram>
 
 
 ## hub-spoke
 
 > Hub and spoke — one center, its satellites, and what flows between them.
 
-**Function** evidence · **Form** canvas · **Substance** series
+**Purpose** evidence · **Frame** canvas · **Content** series
 
 **Drawn with** `svg` — The hub, the satellites, the connectors, the arrowheads, the halos, the labels and the group key are all one `<svg>`. Connectors are filled bands rather than strokes, so a flow class can step their width without a finish or an export flattening it, and the key band sits inside the same viewBox so a swatch can never drift from the satellites it names.
 
@@ -2374,7 +2374,7 @@ Use bar or stacked-bar instead when the claim is a ranking or a share: a length 
 └─────────────────────────────────────────┘
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `sized` — sized
 
@@ -2485,9 +2485,9 @@ Branches, with leaves off each one.
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`bar`](#bar) — the claim is a ranking — lengths compare better than areas
 - [`stacked-bar`](#stacked-bar) — the claim is how one total splits into shares
@@ -2498,14 +2498,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/chart/hub-spoke>
+<https://lattice.style/layouts/chart/hub-spoke>
 
 
 ## journey
 
 > Native user-journey chart — sections of tasks, each tagged with actor(s) and a 1-5 mood. Renders as section bars, task chips, plumb lines, and mood faces.
 
-**Function** progression · **Form** timeline · **Substance** structure
+**Purpose** progression · **Frame** timeline · **Content** structure
 
 **Drawn with** `hybrid` — The board — stages, lanes, actors and task labels — is an HTML/CSS grid, because a journey map is fundamentally a table of text that must wrap and reflow. Drawn across it in inline `<svg>`: the mood curve and the mood faces, the only parts with real geometry. Neither side animates today — journey emits no motion roles, so chart-motion skips it.
 
@@ -2586,7 +2586,7 @@ Use when a process or experience needs charting as a horizontal sequence of mome
 └─────────────────────────────────────────┘
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `heatmap` — heatmap
 
@@ -2670,9 +2670,9 @@ Stage size carries weight.
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - `list-steps` — process needs descriptive body per step, no chart
 - [`gantt`](#gantt) — schedule of overlapping tasks across lanes
@@ -2681,14 +2681,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/chart/journey>
+<https://lattice.style/layouts/chart/journey>
 
 
 ## kanban
 
 > Kanban board — columns of cards by stage.
 
-**Function** progression · **Form** timeline · **Substance** series
+**Purpose** progression · **Frame** timeline · **Content** series
 
 **Drawn with** `html` — Columns and cards are HTML/CSS boxes. A board is a set of text cards in named columns with no geometry to draw, and HTML gives it real text selection, wrapping and reflow that an SVG rewrite would have to reimplement badly.
 
@@ -2723,7 +2723,7 @@ Use for status snapshots: what's in each lane (todo/doing/done or similar). Each
 
 - **Naming a column something other than Done/Completed/Shipped/Closed, expecting the finished-work dimming treatment anyway.** The dimmed treatment for completed work triggers off the COLUMN TITLE TEXT matching Done/Completed/Shipped/Closed exactly — a column named e.g. 'Finished' or 'Live' won't dim even if it functionally means the same thing.
 - **Placing the status pill on the card's title line instead of its nested lane-label bullet.** Size badges (S/M/L/XL) trail the card TITLE; the status pill trails the nested lane-label bullet one level deeper (`- platform \`at-risk\``) — a status pill on the title line instead just becomes an unrecognized trailing code left in the title.
-- **Reaching for `card-lift-off` to remove the card shadows.** A kanban card's shadow is INTRINSIC — the component is cards on a board, so the separation is part of its identity and is drawn directly rather than through the `--elevation-card` register that `card-lift-on`/`card-lift-off` switch. `<!-- @meta{kanban, class=card-lift-off} -->` still shows card shadows. To flatten a board, use `keyline`, which rules the lanes apart with hairlines instead.
+- **Reaching for `card-lift-off` to remove the card shadows.** A kanban card's shadow is INTRINSIC — the layout is cards on a board, so the separation is part of its identity and is drawn directly rather than through the `--elevation-card` register that `card-lift-on`/`card-lift-off` switch. `<!-- @meta{kanban, class=card-lift-off} -->` still shows card shadows. To flatten a board, use `keyline`, which rules the lanes apart with hairlines instead.
 
 #### Data shape
 
@@ -2779,7 +2779,7 @@ Use for status snapshots: what's in each lane (todo/doing/done or similar). Each
 └─────────────────────────────────────────┘
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `keyline` — keyline
 
@@ -2821,9 +2821,9 @@ Each lane takes a colored wash.
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`gantt`](#gantt) — schedule of overlapping tasks across lanes, not current state
 - [`roadmap`](#roadmap) — phased grid of deliverables across workstreams
@@ -2833,14 +2833,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/chart/kanban>
+<https://lattice.style/layouts/chart/kanban>
 
 
 ## line
 
 > A measure plotted across an ordered axis, so the movement is the read — one line or several, optionally filled, stacked, or stepped.
 
-**Function** evidence · **Form** canvas · **Substance** series
+**Purpose** evidence · **Frame** canvas · **Content** series
 
 **Drawn with** `svg` — The plot, the grid, the axis, every label and every series is one `<svg>`. A line is a claim about SHAPE — the reader compares the slope of one series against another and against the gridline behind both — so the marks and the scale they are read against have to live in one coordinate system, not in boxes that happen to line up.
 
@@ -2935,7 +2935,7 @@ Use when the claim is that something MOVED: revenue by quarter, headcount throug
 └─────────────────────────────────────────┘
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `area` — area
 
@@ -3000,9 +3000,9 @@ A value that HOLDS and then JUMPS — a headcount, a price tier, a rate — draw
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`bar`](#bar) — the categories are unordered and the claim is magnitude, not movement
 - [`slope`](#slope) — there are exactly two points and the story is which entities changed rank
@@ -3013,14 +3013,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/chart/line>
+<https://lattice.style/layouts/chart/line>
 
 
 ## map
 
 > A world-countries (or US-states) basemap that fills regions by value (choropleth) or category (highlight) so the audience leaves knowing where.
 
-**Function** evidence · **Form** spatial · **Substance** series
+**Purpose** evidence · **Frame** spatial · **Content** series
 
 **Drawn with** `svg` — The projected basemap, region fills, highlight rings and place labels are one `<svg>`. The geography IS path data — nothing but SVG draws a coastline — and labels have to sit in the same projected space as the regions they name.
 
@@ -3086,7 +3086,7 @@ Use when the story is geographic — program reach, service territories, where t
 - Brazil `2.2`
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `us` — us
 
@@ -3195,9 +3195,9 @@ Whole blocs fill as one.
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`progress`](#progress) — the regions are really a ranking — labeled bars compare magnitudes faster than shades
 - [`stats`](#stats) — a few headline figures with no geography to place them on
@@ -3207,14 +3207,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/chart/map>
+<https://lattice.style/layouts/chart/map>
 
 
 ## matrix-grid
 
 > Two ordered axes as an N×M chart-family grid — each cell marks a position (filled / reachable / not applicable), colored by its row's category from the theme's chart palette.
 
-**Function** comparison · **Form** matrix · **Substance** structure
+**Purpose** comparison · **Frame** matrix · **Content** structure
 
 **Drawn with** `html` — HTML/CSS all the way down, no `<svg>` anywhere: a real `<table>` whose cells carry the positional grammar (filled/outlined/empty spans), colored via CSS custom properties per row. Nothing is positioned by numeric value — the grid is text and color in a semantic table, same reasoning as roadmap.
 
@@ -3301,9 +3301,9 @@ Your position is the diagonal — depth and reach meet at one cell.
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - `obligation-matrix` — rows × columns of pass/partial/exempt status, not a single position
 - [`roadmap`](#roadmap) — phases × workstreams delivery status
@@ -3313,14 +3313,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/chart/matrix-grid>
+<https://lattice.style/layouts/chart/matrix-grid>
 
 
 ## piechart
 
 > Pie or donut chart with legend — proportional wedges.
 
-**Function** evidence · **Form** canvas · **Substance** series
+**Purpose** evidence · **Frame** canvas · **Content** series
 
 **Drawn with** `svg` — Wedges, their radial gradients, the percentages and the legend are all one `<svg>`. A wedge is an arc path, and keeping the legend inside the same drawing means a swatch hue can never drift from the slice it names.
 
@@ -3399,7 +3399,7 @@ Use for part-to-whole breakdowns with three to six slices. Add the `donut` modif
 └─────────────────────────────────────────┘
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `donut` — donut
 
@@ -3425,9 +3425,9 @@ Refreshed weekly · figures from the time-tracking export
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`progress`](#progress) — comparable parts but precise differences matter
 - [`stats`](#stats) — the values are independent metrics, not a partition
@@ -3437,14 +3437,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/chart/piechart>
+<https://lattice.style/layouts/chart/piechart>
 
 
 ## progress
 
 > Horizontal progress bars — one row per item, percentage filled.
 
-**Function** evidence · **Form** canvas · **Substance** series
+**Purpose** evidence · **Frame** canvas · **Content** series
 
 **Drawn with** `html` — Each bar is an HTML box whose width is its percentage. One number per row needs no shared coordinate system, and keeping the label as prose lets it wrap and stay selectable — an SVG bar would buy nothing but a text-wrapping problem.
 
@@ -3513,9 +3513,9 @@ Use for status-tracking across multiple parallel items (project readiness, OKR p
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`kpi`](#kpi) — value + target + status tiles, not a single percent
 - [`stats`](#stats) — independent headline metrics, no completion scale
@@ -3526,14 +3526,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/chart/progress>
+<https://lattice.style/layouts/chart/progress>
 
 
 ## quadrant
 
 > Native 2×2 scatter chart — items plotted on two continuous axes.
 
-**Function** evidence · **Form** scatter · **Substance** series
+**Purpose** evidence · **Frame** scatter · **Content** series
 
 **Drawn with** `svg` — Axes, cell tints, bubbles, trails and every label — including the corner names that sit outside the plot — are one `<svg>`. Points are placed by value on two axes, and the placement engine that keeps labels off each other and off the marks needs all of it in one coordinate system. A name the engine had to move away from its own dot is joined back to it by a hairline leader, because on a crowded plot "beside" stops meaning "nearest" — and a quadrant has no axis, no value pill and no other channel to say which dot a name belongs to.
 
@@ -3628,7 +3628,7 @@ Effort estimated in story-points; reach as percent of addressable teams.
 └─────────────────────────────────────────┘
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `bubble` — bubble
 
@@ -3767,9 +3767,9 @@ Just the points.
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - `matrix-2x2` — the 2×2 is categorical, not coordinate-based
 - [`radar`](#radar) — items rated across more than two criteria
@@ -3780,14 +3780,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/chart/quadrant>
+<https://lattice.style/layouts/chart/quadrant>
 
 
 ## radar
 
 > Native radar / spider chart — items rated across multiple axes.
 
-**Function** evidence · **Form** scatter · **Substance** series
+**Purpose** evidence · **Frame** scatter · **Content** series
 
 **Drawn with** `svg` — The web, spokes, area polygons, axis labels, the key and — since the 2026-07-27 conversion — the small-multiples captions are all one `<svg>`. Each mini carries its series name in a fixed caption band inside its own viewBox, so a standalone SVG export of a small-multiples radar names its four shapes instead of shipping them blank, and chart-motion moves a mini's caption with the mini rather than leaving it behind. In a PANE the radar lays out for the pane's box: the kernel picks the key's side and a type scale for the rim labels, ticks and sector names, scored by the size the rim labels print, which grows toward a title-only radar slide's (14px on a 1280px page) and stops there, while the web gives up to a quarter of its size. The ticks stop growing before they crowd a ring. The scales ride the root as `--radar-type-scale` and `--radar-tick-scale`, which the stylesheet multiplies into the theme's own sizes. The 14px holds to the accuracy of the engine's pane-height estimate, which runs short under a long wrapped note. An ordinary radar slide is unchanged. Demo: `examples/panes-radar.md`.
 
@@ -3881,7 +3881,7 @@ Use to compare 2–4 options across the same 4–8 criteria. Each option becomes
 └─────────────────────────────────────────┘
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `target` — target
 
@@ -4068,9 +4068,9 @@ Rings stripped to the shape.
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`quadrant`](#quadrant) — two axes are enough — the other six dimensions drop out
 - `verdict-grid` — the criteria are categorical (pass/fail), not graded
@@ -4081,14 +4081,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/chart/radar>
+<https://lattice.style/layouts/chart/radar>
 
 
 ## risk-matrix
 
 > A 5 × 5 likelihood × impact grid shaded by severity, with each risk as a numbered marker and a key that lists them worst first.
 
-**Function** evidence · **Form** canvas · **Substance** series
+**Purpose** evidence · **Frame** canvas · **Content** series
 
 **Drawn with** `svg` — The grid, the markers, the arrows and the key are one `<svg>`. A risk is placed by two whole numbers, so the grid is drawn in one coordinate system and the key reads its numbers off the same markers.
 
@@ -4158,9 +4158,9 @@ Use for a risk register a board or risk committee reviews: enterprise risk, a pr
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`heatmap`](#heatmap) — a grid of numbers shaded by value, not a register of named risks
 - [`quadrant`](#quadrant) — items placed on two continuous axes with four named zones
@@ -4169,14 +4169,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/chart/risk-matrix>
+<https://lattice.style/layouts/chart/risk-matrix>
 
 
 ## roadmap
 
 > Phased multi-workstream grid — phases across the top, workstreams down the side.
 
-**Function** progression · **Form** matrix · **Substance** structure
+**Purpose** progression · **Frame** matrix · **Content** structure
 
 **Drawn with** `html` — HTML/CSS all the way down, with no `<svg>` anywhere: a real `<table>` of cells carrying state markers by default, or a transposed `.horizons` grid for that variant. The layout is a grid of text and nothing is positioned by value, so the semantic table is both the right structure for assistive tech and the right layout engine for the cells.
 
@@ -4261,7 +4261,7 @@ The key under the grid names each marker the cells carry.
 └─────────────────────────────────────────┘
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `horizons` — horizons
 
@@ -4336,9 +4336,9 @@ The dated path, pinned.
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`gantt`](#gantt) — continuous task bars across a date axis rather than discrete phase cells
 - [`kanban`](#kanban) — current state by stage rather than phased schedule
@@ -4349,14 +4349,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/chart/roadmap>
+<https://lattice.style/layouts/chart/roadmap>
 
 
 ## scatter
 
 > An XY plot with real units on both axes — one dot per entity, showing how two measures relate.
 
-**Function** evidence · **Form** canvas · **Substance** series
+**Purpose** evidence · **Frame** canvas · **Content** series
 
 **Drawn with** `svg` — Grid, both tick ladders, the two axis captions, every dot, every point name and the bubble size key are one `<svg>`. The label engine tries eight positions around each dot against the marks, the plot bounds and the labels already placed, and draws a leader when a name still cannot sit against its dot — none of that works unless all of it shares one coordinate system.
 
@@ -4445,7 +4445,7 @@ Use when the argument is that two measures move together (or against each other)
 └─────────────────────────────────────────┘
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `bubble` — bubble
 
@@ -4489,9 +4489,9 @@ A least-squares line through the cloud.
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`quadrant`](#quadrant) — the axes are unitless scores and the read is which of four named zones
 - `matrix-2x2` — items are placed by category, not by coordinate
@@ -4502,14 +4502,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/chart/scatter>
+<https://lattice.style/layouts/chart/scatter>
 
 
 ## slope
 
 > Two labeled columns joined by one line per entity, so a change in ranking reads as a crossing.
 
-**Function** evidence · **Form** canvas · **Substance** series
+**Purpose** evidence · **Frame** canvas · **Content** series
 
 **Drawn with** `svg` — Lines, endpoint dots, entity names, both values, the leader lines and the two column headers are one `<svg>`. A slopegraph is a geometric claim — a change in ranking IS a crossing — so every element has to sit in one coordinate system rather than be assembled from boxes that happen to line up, and the de-collision pass that keeps two close names apart needs every label's box in those same units.
 
@@ -4527,7 +4527,7 @@ Use when the claim is that the ORDER changed between two points — market share
 |---|---|---|---|
 | `title` | a `## ` heading | yes | Slide heading — name the change, not the chart ('Two suppliers swapped places on unit cost', not 'Slope chart'). |
 | `entities` | a list | yes | One li per entity, and the entity's own name is the lead text. It carries NO value of its own — the values live in the nested sublist, so a slope is always authored two levels deep. |
-| `points` | a list nested 1 level under an item | yes | Two nested items per entity: lead text = the point's name, trailing inline-code = its value — `2024 \`31%\``. The point NAMES become the two column headers, so every entity must name its points the same way; name them differently and the chart falls back to reading them positionally. Commas, currency and magnitude suffixes are tolerated (`$1.2M` is 1 200 000). A third point renders as a third column, but past two, `line` is the better component. |
+| `points` | a list nested 1 level under an item | yes | Two nested items per entity: lead text = the point's name, trailing inline-code = its value — `2024 \`31%\``. The point NAMES become the two column headers, so every entity must name its points the same way; name them differently and the chart falls back to reading them positionally. Commas, currency and magnitude suffixes are tolerated (`$1.2M` is 1 200 000). A third point renders as a third column, but past two, `line` is the better layout. |
 | `emphasis` | a list | no | An optional status pill on the ENTITY's own lead — `- Northwind \`fail\`` — from the chart family's status vocabulary (`on-track` `done` `live` `at-risk` `warn` `blocked` `fail` `pilot` `decision` `deferred`). Mark one or two and every unmarked line recedes, so the author names the story rather than the chart guessing it. This is the emphasis register to use whenever UP IS BAD. |
 | `detail` | a list nested 1 level under an item | no | A nested item with NO numeric pill is per-mark detail, not a data point. It drives the Present-mode reveal popover and folds into the slide's speaker note (`Atlas 12 to 19: Won the Rhodes contract`); the printed chart is byte-identical with or without it. |
 
@@ -4583,7 +4583,7 @@ Use when the claim is that the ORDER changed between two points — market share
   - After `14`
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `dumbbell` — Dumbbell
 
@@ -4639,9 +4639,9 @@ Colors each line by direction — rising reads pass, falling reads fail. Opt-in,
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`line`](#line) — three or more points in time — a trend rather than a before/after
 - [`bar`](#bar) — one point in time, comparing magnitudes across categories
@@ -4653,14 +4653,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/chart/slope>
+<https://lattice.style/layouts/chart/slope>
 
 
 ## stacked-bar
 
 > Bars split into parts, so one chart carries both the total for each category and the mix inside it.
 
-**Function** evidence · **Form** canvas · **Substance** series
+**Purpose** evidence · **Frame** canvas · **Content** series
 
 **Drawn with** `svg` — Plot, stack and key are one `<svg>` in one viewBox. A stack is a cumulative geometry — every segment's position depends on the ones below it and on the value axis both bars share — so it has to be drawn in one coordinate system rather than assembled from boxes that happen to line up, and the key has to scale with the plot it names.
 
@@ -4752,7 +4752,7 @@ Use when the claim is that a total DECOMPOSES — revenue by product line across
 └─────────────────────────────────────────┘
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `share` — share
 
@@ -4802,9 +4802,9 @@ The stack runs horizontally, so long category names sit in a left column instead
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`piechart`](#piechart) — one total to decompose, with no comparison across categories
 - [`progress`](#progress) — independent attainment bars with no parts and no shared value axis
@@ -4814,14 +4814,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/chart/stacked-bar>
+<https://lattice.style/layouts/chart/stacked-bar>
 
 
 ## state-chart
 
 > Native state machine diagram — states as a list, transitions as arrows to a state's name, on the flowchart's grammar.
 
-**Function** progression · **Form** timeline · **Substance** graph
+**Purpose** progression · **Frame** timeline · **Content** graph
 
 **Drawn with** `hybrid` — States are authored as a list and emitted as an HTML measuring harness (every state a tile with its badge, every transition label and composite title a box); the browser pass measures it in the deck's own fonts, lays the machine out with Trama, the graph-chart library the flowchart shares, and paints every mark into the `<svg>`. LAYOUT IS CHOSEN BY FIT: Trama scores its candidates against the real stage and keeps the one that sets the type largest. A CHAIN is laid out on a reading-order grid, one row or several that all run the same way, and needs no layout engine at all; a machine that branches, or has a composite state, is laid out by dagre unless a wrapped grid beats it by a clear margin. With no direction modifier both directions compete; `lr` or `tb` pins it. Lines are the router's elbows, which never cross a state; their labels sit on the line. Once painted the harness leaves layout, so a default slide is SVG in practice; the `inline` variant's rows stay HTML.
 
@@ -4917,7 +4917,7 @@ How a draft moves from author to archive.
 └─────────────────────────────────────────┘
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `lr` — Left-to-right
 
@@ -5044,9 +5044,9 @@ States may leave their written order when that draws a cleaner chart.
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - `diagram` — the machine has hierarchical states, parallel regions, or guards that need Mermaid's full state-diagram grammar
 - [`journey`](#journey) — the sequence is a user's path through tasks with mood / affect, not a system's discrete states
@@ -5057,14 +5057,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/chart/state-chart>
+<https://lattice.style/layouts/chart/state-chart>
 
 
 ## timeline-list
 
 > Date-stamped event list rendered as a horizontal spine — a dot per event with its date pill above and title, status pill, and body stacked below.
 
-**Function** evidence · **Form** timeline · **Substance** series
+**Purpose** evidence · **Frame** timeline · **Content** series
 
 **Drawn with** `html` — Entries stack as HTML rows against a CSS rule. The only geometry is the ordering, and document order already carries it; the bodies are paragraphs that need to wrap, so they stay HTML.
 
@@ -5088,7 +5088,7 @@ Use for milestone history or annotated timelines. Each event sits on a left-to-r
 
 #### Common mistakes
 
-- **Writing the date as a trailing chip after the title instead of a leading chip before it.** Unlike most other chart components (where value/status chips trail the label), timeline-list's date pill LEADS the line — `` `2025 Q1` `` then the title — a date placed after the title is treated as a stray status-shaped chip instead of the event's date anchor.
+- **Writing the date as a trailing chip after the title instead of a leading chip before it.** Unlike most other chart layouts (where value/status chips trail the label), timeline-list's date pill LEADS the line — `` `2025 Q1` `` then the title — a date placed after the title is treated as a stray status-shaped chip instead of the event's date anchor.
 
 ### When to use
 
@@ -5136,9 +5136,9 @@ Use for milestone history or annotated timelines. Each event sits on a left-to-r
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - `regulatory-update` — the dated entries are regulatory changes and every row carries a citation
 - [`gantt`](#gantt) — milestones occupy date ranges, not single moments
@@ -5150,14 +5150,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/chart/timeline-list>
+<https://lattice.style/layouts/chart/timeline-list>
 
 
 ## tower
 
 > A reinsurance program as stacked layers, each written as its limit in excess of its attachment and split across the reinsurers who took a share of it.
 
-**Function** evidence · **Form** canvas · **Substance** series
+**Purpose** evidence · **Frame** canvas · **Content** series
 
 **Drawn with** `svg` — Layers, shares, figures and the key are one `<svg>`. Every layer is the same height, not drawn to scale: its size is printed beside it in the market's notation (`$40M xs $50M`) and each boundary carries its figure on the right edge, so a $40M bottom layer stays as readable as a $200M top one. Redrawn for a phone in the `--fluid` viewer, each layer's name and size print above its band instead of in a side column, the bars take the full width, and the key wraps in centered rows at the chart's label size.
 
@@ -5232,9 +5232,9 @@ Use for a reinsurance or insurance tower — a catastrophe program, a casualty e
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`stacked-bar`](#stacked-bar) — the premium or cost of each layer, compared on a scale
 - [`waterfall`](#waterfall) — how a loss or a result walks from one total to another
@@ -5243,14 +5243,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/chart/tower>
+<https://lattice.style/layouts/chart/tower>
 
 
 ## waterfall
 
 > A bridge from one total to another through signed contributions, each bar starting where the last one ended.
 
-**Function** progression · **Form** canvas · **Substance** series
+**Purpose** progression · **Frame** canvas · **Content** series
 
 **Drawn with** `svg` — The bars, the connectors that carry the running total between them, the value axis and every printed delta are one `<svg>`. A waterfall is an arithmetic claim before it is a picture — each bar starts exactly where the previous one ended — so the whole walk has to be solved in one coordinate system rather than assembled from boxes that happen to line up.
 
@@ -5332,7 +5332,7 @@ Use for a variance walk — budget to actual, an EBITDA bridge, price/volume/mix
 └─────────────────────────────────────────┘
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `zoom`
 
@@ -5374,9 +5374,9 @@ For walks where a rise is bad news: a rise wears the fail hue.
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`bar`](#bar) — the categories are independent magnitudes with no running total, or you want the drivers alone without the anchors
 - [`stacked-bar`](#stacked-bar) — the contributions are all positive parts of one total rather than signed changes to it
@@ -5387,14 +5387,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/chart/waterfall>
+<https://lattice.style/layouts/chart/waterfall>
 
 
 ## word-cloud
 
 > Spiral-packed word cloud — items sized by weight.
 
-**Function** evidence · **Form** canvas · **Substance** series
+**Purpose** evidence · **Frame** canvas · **Content** series
 
 **Drawn with** `svg` — The words are `<svg>` `<text>` — the packer places them at arbitrary sizes and angles, which CSS text flow cannot do — and since the 2026-07-27 conversion the `size = frequency` key and the spine share that same viewBox. Key and cloud used to scale by two different rules (`--fs-*` against the slide, the words against the svg box); now they are locked together at any size, and an export carries the legend that makes the words readable. The key stays `aria-hidden`: a screen reader gets the words themselves, not the A-ramp.
 
@@ -5466,7 +5466,7 @@ Use for qualitative summaries — retrospective themes, survey verbatims. Word s
 └─────────────────────────────────────────┘
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `constellation` — constellation
 
@@ -5548,9 +5548,9 @@ One word crowned the center.
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`progress`](#progress) — the weights need precise visual comparison
 - [`stats`](#stats) — the headline metrics are independent numbers, not a corpus
@@ -5561,6 +5561,6 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/chart/word-cloud>
+<https://lattice.style/layouts/chart/word-cloud>
 
 

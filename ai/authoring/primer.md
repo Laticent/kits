@@ -1,11 +1,11 @@
 # Every layout, with its authoring skeleton
 
 > The **authoring primer the Lattice Studio chat injects into its own system prompt**,
-> generated from the live component manifests. The body below is byte-for-byte what the
+> generated from the live layout manifests. The body below is byte-for-byte what the
 > Studio sends — not a summary. It is not the Studio's WHOLE prompt: the persona, the
 > deck canon (`authoring/deck-canon.md`) and the edit protocol sit alongside it there.
 
-> Authoring ONE slide? `components/<name>.md` is ~1.8k tokens against this file's
+> Authoring ONE slide? `layouts/<name>.md` is ~1.8k tokens against this file's
 > ~26k. This is for writing a whole deck in one pass.
 
 Covers 80 layouts.
@@ -47,7 +47,7 @@ Variants: qr, index, spectrum, cover-masthead, cover-ledger, cover-column, cover
 
 `Next steps`
 
-- `docs` — the component catalog and authoring contracts
+- `docs` — the layout catalog and authoring contracts
 - `gallery` — every layout rendered in light and dark
 - `studio` — compose and preview a deck in the browser
 ````
@@ -207,7 +207,7 @@ One-sentence framing paragraph explaining what the points cover.
 The left panel anchors a phase; the column numbers its moves.
 
 1. Watermark the phase
-   - The inline-code number becomes the panel's backdrop.
+   - The inline-code number becomes the panel's watermark.
 2. Number the column
    - An ordered list reads as sequence — three steps fit.
 3. Keep steps parallel
@@ -759,7 +759,7 @@ One-sentence context paragraph explaining the stakes.
 > The recommendation in one decisive sentence.
 ````
 
-### table — The table component — a GFM pipe table with a row capacity, autosplit, and the portrait card reshape.
+### table — The table layout — a GFM pipe table with a row capacity, autosplit, and the portrait card reshape.
 Budget: ≤ 6 rows, ≤ ~12 words each — a few words per cell. Keep it tight; push detail to speaker notes.
 - `title`: Slide heading framing what the table shows.
 - `table`: Markdown table with a header row and 2+ data rows. Column alignment is markdown's own (`:---`, `:---:`, `---:`).
@@ -1953,12 +1953,12 @@ Budget: ≤ 4 items, ≤ ~16 words each — one obligation line per statute. Kee
   - Bias-audit obligation for AEDTs used in employment decisions.
 ````
 
-## layout
+## arrangement
 
-### columns — Two components side by side on one slide, at a ratio you choose.
+### columns — Two layouts side by side on one slide, at a ratio you choose.
 Variants: no-spine (add to `class=`, e.g. `@meta{columns, class=no-spine}`).
 - `heading`: The slide's title, above both panes. It makes the point; the panes support it.
-- `pane`: Two panes. Each opens with `<!-- @meta{pane=component} -->` (optional; default `content`) and an optional `### title`, a short label naming what the pane holds.
+- `pane`: Two panes. Each opens with `<!-- @meta{pane=layout} -->` (optional; default `content`) and an optional `### title`, a short label naming what the pane holds.
 ````
 <!-- @meta{columns} -->
 
@@ -1975,10 +1975,10 @@ Variants: no-spine (add to `class=`, e.g. `@meta{columns, class=no-spine}`).
 - Another point
 ````
 
-### rows — Two components stacked on one slide, one above the other.
+### rows — Two layouts stacked on one slide, one above the other.
 Variants: no-spine (add to `class=`, e.g. `@meta{rows, class=no-spine}`).
 - `heading`: The slide's title, above both panes. It makes the point; the panes support it.
-- `pane`: Two panes, top then bottom. Each opens with `<!-- @meta{pane=component} -->` (optional; default `content`) and an optional `### title`, a short label naming what the pane holds.
+- `pane`: Two panes, top then bottom. Each opens with `<!-- @meta{pane=layout} -->` (optional; default `content`) and an optional `### title`, a short label naming what the pane holds.
 ````
 <!-- @meta{rows} -->
 
@@ -2070,7 +2070,7 @@ Authoring rules:
 - Use each layout’s skeleton VERBATIM as the structure — match its heading levels and bullet nesting exactly. Do not invent a structure.
 - A variant can change a layout’s authoring STRUCTURE, not just its look. When a variant shows its OWN skeleton, match THAT skeleton for that variant — not the base one (e.g. `list-tabular` rows are `1. Name` + a nested description, but with `class=metric` they are `1. Name \`value\`` with no description row).
 - Card-style layouts (cards-grid, cards-stack, compare-prose, matrix-2x2, verdict-grid, decision, citation-card, pricing, q-and-a, cycle, policy-recommendation, team-profile) and the panel-split layouts (split-panel, split-compare) take NESTED bullets — a top-level bullet is the card title, a nested bullet is its body. Bold is only emphasis: NEVER write inline `- **Title.** body`; a theorem label is `> ### Theorem.`. Indent a nested bullet to match its parent’s marker width: 2 spaces under a `-` parent, 3 under a `1.` parent. Any layout whose skeleton shows `1.` rows (premise, timeline-list, kpi, list-tabular, …) needs 3.
-- Two components on one slide is a HOST component, `columns` or `rows`, whose body is two other components: `<!-- @meta{columns, class=ratio-60-40} -->` (side by side; ratio optional, 25–75) or `<!-- @meta{rows} -->` (stacked), the slide’s `## title` first, then each pane as a slide one heading level down — `<!-- @meta{pane=bar} -->` (optional; default content) above a `### Pane heading`, a short label of five words or fewer (it renders as small capitals; no eyebrow pill above it). Every top-level `###` on such a slide is a pane’s heading, never the slide’s title. A trailing `>` Key Insight is the slide’s, set below both panes. Two panes per slide.
+- Two layouts on one slide is a HOST layout, `columns` or `rows`, whose body is two other layouts: `<!-- @meta{columns, class=ratio-60-40} -->` (side by side; ratio optional, 25–75) or `<!-- @meta{rows} -->` (stacked), the slide’s `## title` first, then each pane as a slide one heading level down — `<!-- @meta{pane=bar} -->` (optional; default content) above a `### Pane heading`, a short label of five words or fewer (it renders as small capitals; no eyebrow pill above it). Every top-level `###` on such a slide is a pane’s heading, never the slide’s title. A trailing `>` Key Insight is the slide’s, set below both panes. Two panes per slide.
 - Title slides: `<!-- @meta{title, class=silent} -->`, then an `# H1`, then a backtick-wrapped `eyebrow` paragraph, then a single plain subtitle paragraph — that order exactly, nothing more. The eyebrow is matched as the paragraph IMMEDIATELY after the h1, so authoring the subtitle first silently renders the eyebrow as a second subtitle line instead.
 - Put modifiers in `class=`, space-separated: a layout’s own VARIANTS (e.g. `<!-- @meta{list-steps, class=timeline} -->`) plus the cross-cutting BASE MODIFIERS — `dark`, `numbered`, `mirror`, `silent`, the `tint-*` / `mark-*` / `with-*` families, and the `tone-pass` / `tone-fail` / `tone-warn` / `tone-skip` state markers. Colors come from theme tokens — never author raw hex.
 - Rich blocks are supported: ```mermaid or ~~~mermaid (25 diagram types), ```functionplot (plotted functions), ```anima (motion scenes), and $$…$$ or ```math (KaTeX display math; $…$ inline). There is NO ```chart fence — the chart layouts (funnel, progress, quadrant, radar, piechart, …) are authored as nested Markdown lists like every other layout, chosen by name in its `@meta{…}` record (`<!-- @meta{funnel} -->`).

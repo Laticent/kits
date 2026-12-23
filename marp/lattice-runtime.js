@@ -1359,7 +1359,7 @@
         "treatment",
         //     tints and marks (the atmospheric treatments)
         "finish",
-        //        the finish (backdrop preset)
+        //        the finish (a built-in finish)
         "rail",
         //          an agenda's section rail (by default one lit dot on each row's rule; `with-rail`, the full rail)
         "pages"
@@ -6584,7 +6584,7 @@
   var META_FIELDS, META_MARKERS, META_COMMENTS, META_NOTES, META_REGISTERS, META_HOST_REGISTERS;
   var init_meta_generated = __esm({
     "lib/plugins/meta.generated.mjs"() {
-      META_FIELDS = /* @__PURE__ */ Object.freeze({ "theme": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "deck", "applied": true }), "pagination": /* @__PURE__ */ Object.freeze({ "type": "enum", "values": /* @__PURE__ */ Object.freeze(["true", "false", "skip", "hold"]), "local": true, "applied": true }), "header": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "slide", "local": true, "applied": true, "complete": true }), "footer": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "slide", "local": true, "applied": true, "complete": true }), "hide": /* @__PURE__ */ Object.freeze({ "type": "text", "bare": true, "scope": "slide", "complete": true }), "class": /* @__PURE__ */ Object.freeze({ "type": "classes", "local": true, "applied": true, "complete": true }), "backgroundColor": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true, "complete": true }), "backgroundImage": /* @__PURE__ */ Object.freeze({ "type": "url", "local": true, "applied": true }), "backgroundPosition": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true }), "backgroundRepeat": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true }), "backgroundSize": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true }), "color": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true, "complete": true }), "size": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "deck" }), "style": /* @__PURE__ */ Object.freeze({ "type": "css" }), "lang": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "deck", "applied": true }), "marp": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "deck" }), "logo": /* @__PURE__ */ Object.freeze({ "type": "url" }), "focus": /* @__PURE__ */ Object.freeze({ "type": "text", "applied": true, "complete": true }), "focusStyle": /* @__PURE__ */ Object.freeze({ "type": "enum", "values": /* @__PURE__ */ Object.freeze(["spotlight", "blur", "ring", "list-fill", "highlight"]), "applied": true, "complete": true }), "focusSteps": /* @__PURE__ */ Object.freeze({ "type": "steps", "scope": "slide", "applied": true, "customProp": false, "complete": true }), "build": /* @__PURE__ */ Object.freeze({ "type": "text", "bare": true, "applied": true, "customProp": false }), "debug": /* @__PURE__ */ Object.freeze({ "type": "text", "bare": true, "applied": true, "customProp": false }), "lens": /* @__PURE__ */ Object.freeze({ "type": "words", "bare": true }), "title": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "slide" }), "track": /* @__PURE__ */ Object.freeze({ "type": "text", "applied": true, "customProp": false }) });
+      META_FIELDS = /* @__PURE__ */ Object.freeze({ "palette": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "deck", "applied": true }), "pagination": /* @__PURE__ */ Object.freeze({ "type": "enum", "values": /* @__PURE__ */ Object.freeze(["true", "false", "skip", "hold"]), "local": true, "applied": true }), "header": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "slide", "local": true, "applied": true, "complete": true }), "footer": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "slide", "local": true, "applied": true, "complete": true }), "hide": /* @__PURE__ */ Object.freeze({ "type": "text", "bare": true, "scope": "slide", "complete": true }), "class": /* @__PURE__ */ Object.freeze({ "type": "classes", "local": true, "applied": true, "complete": true }), "backgroundColor": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true, "complete": true }), "backgroundImage": /* @__PURE__ */ Object.freeze({ "type": "url", "local": true, "applied": true }), "backgroundPosition": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true }), "backgroundRepeat": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true }), "backgroundSize": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true }), "color": /* @__PURE__ */ Object.freeze({ "type": "css", "local": true, "applied": true, "complete": true }), "size": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "deck" }), "style": /* @__PURE__ */ Object.freeze({ "type": "css" }), "lang": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "deck", "applied": true }), "marp": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "deck" }), "logo": /* @__PURE__ */ Object.freeze({ "type": "url" }), "focus": /* @__PURE__ */ Object.freeze({ "type": "text", "applied": true, "complete": true }), "focusStyle": /* @__PURE__ */ Object.freeze({ "type": "enum", "values": /* @__PURE__ */ Object.freeze(["spotlight", "blur", "ring", "list-fill", "highlight"]), "applied": true, "complete": true }), "focusSteps": /* @__PURE__ */ Object.freeze({ "type": "steps", "scope": "slide", "applied": true, "customProp": false, "complete": true }), "build": /* @__PURE__ */ Object.freeze({ "type": "text", "bare": true, "applied": true, "customProp": false }), "debug": /* @__PURE__ */ Object.freeze({ "type": "text", "bare": true, "applied": true, "customProp": false }), "lens": /* @__PURE__ */ Object.freeze({ "type": "words", "bare": true }), "title": /* @__PURE__ */ Object.freeze({ "type": "text", "scope": "slide" }), "track": /* @__PURE__ */ Object.freeze({ "type": "text", "applied": true, "customProp": false }) });
       META_MARKERS = /* @__PURE__ */ Object.freeze(["stress-slide"]);
       META_COMMENTS = /* @__PURE__ */ Object.freeze({ "pane": /* @__PURE__ */ Object.freeze({ "kind": "structure" }), "panes": /* @__PURE__ */ Object.freeze({ "kind": "structure" }) });
       META_NOTES = /* @__PURE__ */ Object.freeze(["note", "say", "alt", "handout"]);
@@ -9673,7 +9673,7 @@ ${decodeNumericRefs(text2)}` : text2;
         }
         return s3;
       }
-      function componentSlot(component, name) {
+      function layoutSlot(component, name) {
         const key = `${component}:${name}`;
         if (cache.has(key)) return cache.get(key);
         const spec = CATALOG[component]?.[name];
@@ -9681,17 +9681,17 @@ ${decodeNumericRefs(text2)}` : text2;
         cache.set(key, s3);
         return s3;
       }
-      function componentReads(component, text2) {
+      function layoutReads(component, text2) {
         const slots = CATALOG[component];
         if (!slots) return false;
         for (const name of Object.keys(slots)) {
           const rows = slots[name]?.rows;
           if (rows && rows.legacy !== "record") continue;
-          if (componentSlot(component, name)?.read(text2).ok) return true;
+          if (layoutSlot(component, name)?.read(text2).ok) return true;
         }
         return false;
       }
-      module.exports = { coreSlot, componentSlot, componentReads, CORE: CORE3, PLATE_SHAPES, LEGEND_MARKS };
+      module.exports = { coreSlot, layoutSlot, layoutReads, CORE: CORE3, PLATE_SHAPES, LEGEND_MARKS };
     }
   });
 
@@ -9984,7 +9984,7 @@ ${decodeNumericRefs(text2)}` : text2;
   var require_chart_rows = __commonJS({
     "lib/core/chart-rows.js"(exports, module) {
       var CATALOG = require_segno_slots_generated();
-      var { componentSlot } = require_segno_slots();
+      var { layoutSlot } = require_segno_slots();
       var { parse: parseSpan } = (init_read(), __toCommonJS(read_exports));
       var { isValueSlot } = require_chart_value_slot();
       var { literalSpans } = require_literal_spans();
@@ -10018,7 +10018,7 @@ ${decodeNumericRefs(text2)}` : text2;
       function readRecord2(cls, text2) {
         const s3 = rowSchema2(cls);
         if (!s3 || !isRecordText(text2)) return null;
-        const slot = componentSlot(cls, s3.slot);
+        const slot = layoutSlot(cls, s3.slot);
         return slot ? slot.read(String(text2).trim()) : null;
       }
       function legacySpans2(cls, text2) {
@@ -13266,7 +13266,7 @@ ${decodeNumericRefs(text2)}` : text2;
   var require_front_matter_key = __commonJS({
     "lib/core/front-matter-key.js"(exports, module) {
       var { frontMatterKeys: frontMatterKeys2, topLevelKey: topLevelKey2, looseKey: looseKey2 } = (init_front_matter_keys(), __toCommonJS(front_matter_keys_exports));
-      var PRESET_KEYS = Object.freeze([
+      var THEME_KEYS = Object.freeze([
         "finish",
         "spectrum",
         "card-spectrum",
@@ -13277,14 +13277,13 @@ ${decodeNumericRefs(text2)}` : text2;
         "card-lift",
         "slide-corners",
         "typography",
-        "theme",
+        "palette",
         "color-mode",
         "drawing",
         "chart-finish",
-        "color-intensity",
-        "backdrop"
+        "color-intensity"
       ]);
-      var PRESET_DEFAULTS = Object.freeze({
+      var THEME_DEFAULTS = Object.freeze({
         finish: "none",
         spectrum: "rainbow",
         "card-spectrum": "off",
@@ -13295,39 +13294,39 @@ ${decodeNumericRefs(text2)}` : text2;
         "card-lift": "off",
         "slide-corners": "square",
         typography: "classic",
-        theme: "",
+        palette: "",
         "color-mode": "",
         drawing: "clean",
         "chart-finish": "pigment",
-        "color-intensity": "muted",
-        backdrop: ""
+        "color-intensity": "muted"
       });
-      var PRESETS = Object.freeze({
+      var THEME_PALETTE = "cuoio";
+      var DECK_THEMES = Object.freeze({
         classic: Object.freeze({
           label: "Classic",
           desc: "The house default \u2014 centered title, rainbow bar, a hairline rule, flat cards.",
-          values: Object.freeze({})
+          values: Object.freeze({ palette: THEME_PALETTE })
         }),
         editorial: Object.freeze({
           label: "Editorial",
-          desc: "Left-aligned, a ruled ledger backdrop with a rail, a short rule and lifted cards.",
-          values: Object.freeze({ finish: "ledger", "headline-align": "left", "heading-rule": "short", eyebrow: "stroke", "trim-spectrum": "mono", "card-lift": "on", typography: "editorial" })
+          desc: "Left-aligned, a ruled ledger finish with a rail, a short rule and lifted cards.",
+          values: Object.freeze({ palette: THEME_PALETTE, finish: "ledger", "headline-align": "left", "heading-rule": "short", eyebrow: "stroke", "trim-spectrum": "mono", "card-lift": "on", typography: "editorial" })
         }),
         brand: Object.freeze({
           label: "Brand-forward",
           desc: "Centered, the accent everywhere \u2014 solid bar, card rails, full trim, corner marks.",
-          values: Object.freeze({ finish: "strata", "headline-align": "center", spectrum: "solid", "card-spectrum": "solid", "trim-spectrum": "solid", "heading-rule": "accent", eyebrow: "dot", "card-lift": "on", typography: "condensed" })
+          values: Object.freeze({ palette: THEME_PALETTE, finish: "strata", "headline-align": "center", spectrum: "solid", "card-spectrum": "solid", "trim-spectrum": "solid", "heading-rule": "accent", eyebrow: "dot", "card-lift": "on", typography: "condensed" })
         }),
         minimal: Object.freeze({
           label: "Minimal",
           desc: "Left-aligned, no bar, no rule, rounded corners \u2014 the content and nothing else.",
-          values: Object.freeze({ "headline-align": "left", spectrum: "off", "heading-rule": "none", "slide-corners": "rounded" })
+          values: Object.freeze({ palette: THEME_PALETTE, "headline-align": "left", spectrum: "off", "heading-rule": "none", "slide-corners": "rounded" })
         })
       });
-      var PRESET_NAMES = Object.freeze(Object.keys(PRESETS));
-      var PRESET_KEY_SET = new Set(PRESET_KEYS);
-      var activeTable = PRESETS;
-      function withPresetTable(table, fn) {
+      var THEME_NAMES = Object.freeze(Object.keys(DECK_THEMES));
+      var THEME_KEY_SET = new Set(THEME_KEYS);
+      var activeTable = DECK_THEMES;
+      function withThemeTable(table, fn) {
         const saved = activeTable;
         activeTable = table;
         try {
@@ -13336,21 +13335,25 @@ ${decodeNumericRefs(text2)}` : text2;
           activeTable = saved;
         }
       }
-      function isPresetKey(key) {
-        return PRESET_KEY_SET.has(key);
+      function isThemeKey(key) {
+        return THEME_KEY_SET.has(key);
       }
-      function isKnownPreset(value2) {
+      function isDeckTheme(value2) {
         return typeof value2 === "string" && Object.hasOwn(activeTable, value2.trim().toLowerCase());
       }
-      function presetValue(name, key) {
-        if (!isKnownPreset(name) || !isPresetKey(key)) return null;
+      function themeValue(name, key) {
+        if (!isDeckTheme(name) || !isThemeKey(key)) return null;
         const v = activeTable[name.trim().toLowerCase()].values[key];
         return v === void 0 ? null : v;
       }
-      function presetEffective(name, key) {
-        return presetValue(name, key) ?? PRESET_DEFAULTS[key] ?? null;
+      function themeValueOverSite(name, key) {
+        const v = themeValue(name, key);
+        return key === "palette" && v === THEME_PALETTE ? null : v;
       }
-      function presetTable() {
+      function themeEffective(name, key) {
+        return themeValue(name, key) ?? THEME_DEFAULTS[key] ?? null;
+      }
+      function themeTable() {
         return activeTable;
       }
       function frontMatterScalar(raw) {
@@ -13392,19 +13395,23 @@ ${decodeNumericRefs(text2)}` : text2;
       }
       function frontMatterValue(fm, key) {
         const own2 = ownFrontMatterValue(fm, key);
-        if (own2 !== null && (own2 !== "" && !own2.startsWith("#") || !isPresetKey(key))) return own2;
-        if (!isPresetKey(key)) return own2;
-        return presetFallback(fm, key, own2);
+        if (own2 !== null && (own2 !== "" && !own2.startsWith("#") || !isThemeKey(key))) return own2;
+        if (!isThemeKey(key)) return own2;
+        return themeFallback(fm, key, own2);
       }
-      function presetFallback(fm, key, own2) {
-        const preset = topLevelFrontMatterValue2(fm, "preset");
-        return preset === null ? own2 : presetValue(preset, key);
+      function themeFallback(fm, key, own2) {
+        const theme = topLevelFrontMatterValue2(fm, "theme");
+        return theme === null || !isDeckTheme(theme) ? own2 : themeValue(theme, key);
+      }
+      function deckThemeValue(fm, key) {
+        const theme = topLevelFrontMatterValue2(fm, "theme");
+        return theme === null || !isDeckTheme(theme) ? null : themeValue(theme, key);
       }
       function topLevelRegisterValue(fm, key) {
         const own2 = topLevelFrontMatterValue2(fm, key);
-        if (!isPresetKey(key)) return own2;
+        if (!isThemeKey(key)) return own2;
         if (own2 !== null && own2 !== "" && !own2.startsWith("#")) return own2;
-        return presetFallback(fm, key, own2);
+        return themeFallback(fm, key, own2);
       }
       function topLevelFrontMatterValue2(fm, key) {
         const line = topLevelKey2(keysOf(fm), key);
@@ -13423,16 +13430,18 @@ ${decodeNumericRefs(text2)}` : text2;
         topLevelRegisterValue,
         frontMatterScalar,
         frontMatterName: frontMatterName2,
-        PRESETS,
-        PRESET_NAMES,
-        PRESET_KEYS,
-        PRESET_DEFAULTS,
-        isPresetKey,
-        isKnownPreset,
-        presetValue,
-        presetEffective,
-        presetTable,
-        withPresetTable
+        deckThemeValue,
+        DECK_THEMES,
+        THEME_NAMES,
+        THEME_KEYS,
+        THEME_DEFAULTS,
+        isThemeKey,
+        isDeckTheme,
+        themeValue,
+        themeValueOverSite,
+        themeEffective,
+        themeTable,
+        withThemeTable
       };
     }
   });
@@ -15636,7 +15645,7 @@ ${decodeNumericRefs(text2)}` : text2;
         // ceiling on track height, user units. Portrait hands a row
         // two-thirds more pitch than landscape; without a ceiling the
         // track inflates into a slab and the chart stops looking like
-        // the same component in the two orientations.
+        // the same layout in the two orientations.
         tickOver: 1.5
         // the target tick's overshoot past the track, user units.
         // A fixed length, not a ratio: it has to clear the name line
@@ -16289,10 +16298,10 @@ ${text2}`;
   // lib/plugins/grammar.generated.mjs
   var grammar_generated_exports = {};
   __export(grammar_generated_exports, {
-    COMPONENT_PLUGINS: () => COMPONENT_PLUGINS,
+    LAYOUT_PLUGINS: () => LAYOUT_PLUGINS,
     PLUGIN_GRAMMAR: () => PLUGIN_GRAMMAR
   });
-  var PLUGIN_GRAMMAR, COMPONENT_PLUGINS;
+  var PLUGIN_GRAMMAR, LAYOUT_PLUGINS;
   var init_grammar_generated = __esm({
     "lib/plugins/grammar.generated.mjs"() {
       init_avatars_syntax();
@@ -16576,7 +16585,7 @@ ${text2}`;
           detect: detect9
         })
       ]);
-      COMPONENT_PLUGINS = Object.freeze({ "code": ["code"], "compare-code": ["code"], "diagram": ["mermaid"], "collage": ["image"], "image": ["image"], "scene": ["anima"], "video": ["video"], "math": ["math"], "bar": ["chart-family"], "bullet": ["chart-family"], "ep-curve": ["chart-family"], "flowchart": ["chart-family"], "funnel": ["chart-family"], "gantt": ["chart-family"], "heatmap": ["chart-family"], "histogram": ["chart-family"], "hub-spoke": ["chart-family"], "journey": ["chart-family"], "kanban": ["chart-family"], "line": ["chart-family"], "map": ["chart-family"], "matrix-grid": ["chart-family"], "piechart": ["chart-family"], "progress": ["chart-family"], "quadrant": ["chart-family"], "radar": ["chart-family"], "risk-matrix": ["chart-family"], "roadmap": ["chart-family"], "scatter": ["chart-family"], "slope": ["chart-family"], "stacked-bar": ["chart-family"], "state-chart": ["chart-family"], "timeline-list": ["chart-family"], "tower": ["chart-family"], "waterfall": ["chart-family"], "word-cloud": ["chart-family"] });
+      LAYOUT_PLUGINS = Object.freeze({ "code": ["code"], "compare-code": ["code"], "diagram": ["mermaid"], "collage": ["image"], "image": ["image"], "scene": ["anima"], "video": ["video"], "math": ["math"], "bar": ["chart-family"], "bullet": ["chart-family"], "ep-curve": ["chart-family"], "flowchart": ["chart-family"], "funnel": ["chart-family"], "gantt": ["chart-family"], "heatmap": ["chart-family"], "histogram": ["chart-family"], "hub-spoke": ["chart-family"], "journey": ["chart-family"], "kanban": ["chart-family"], "line": ["chart-family"], "map": ["chart-family"], "matrix-grid": ["chart-family"], "piechart": ["chart-family"], "progress": ["chart-family"], "quadrant": ["chart-family"], "radar": ["chart-family"], "risk-matrix": ["chart-family"], "roadmap": ["chart-family"], "scatter": ["chart-family"], "slope": ["chart-family"], "stacked-bar": ["chart-family"], "state-chart": ["chart-family"], "timeline-list": ["chart-family"], "tower": ["chart-family"], "waterfall": ["chart-family"], "word-cloud": ["chart-family"] });
     }
   });
 
@@ -21717,14 +21726,59 @@ ${cr}` : "";
     }
   });
 
+  // lib/core/edit-distance.js
+  var require_edit_distance = __commonJS({
+    "lib/core/edit-distance.js"(exports, module) {
+      "use strict";
+      function editDistance(a, b, max = 2) {
+        const m = a.length;
+        const n3 = b.length;
+        if (Math.abs(m - n3) > max) return max + 1;
+        let prev = new Array(n3 + 1);
+        let curr = new Array(n3 + 1);
+        for (let j = 0; j <= n3; j++) prev[j] = j;
+        for (let i3 = 1; i3 <= m; i3++) {
+          curr[0] = i3;
+          let rowMin = curr[0];
+          for (let j = 1; j <= n3; j++) {
+            const cost = a.charCodeAt(i3 - 1) === b.charCodeAt(j - 1) ? 0 : 1;
+            curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+            if (curr[j] < rowMin) rowMin = curr[j];
+          }
+          if (rowMin > max) return max + 1;
+          [prev, curr] = [curr, prev];
+        }
+        return prev[n3];
+      }
+      var nearBound = (word) => word.length <= 4 ? 1 : word.length <= 8 ? 2 : 3;
+      function nearestName(name, candidates) {
+        const q = String(name).toLowerCase();
+        const max = nearBound(q);
+        let best = null;
+        let bestD = max + 1;
+        for (const c of candidates) {
+          const d = editDistance(q, String(c).toLowerCase(), max);
+          if (d < bestD) {
+            bestD = d;
+            best = c;
+            if (d === 0) break;
+          }
+        }
+        return bestD <= max ? best : null;
+      }
+      module.exports = { editDistance, nearBound, nearestName };
+    }
+  });
+
   // lib/core/flowchart-grammar.js
   var require_flowchart_grammar = __commonJS({
     "lib/core/flowchart-grammar.js"(exports, module) {
-      var { componentSlot } = require_segno_slots();
+      var { layoutSlot } = require_segno_slots();
       var { escapedText } = require_inline_code_directives();
       var rowParser = require_flowchart_row_generated();
       var { MAX_NODES } = require_flowchart_row_limit();
       var { service } = require_plugin_services();
+      var { editDistance } = require_edit_distance();
       var SHAPES = Object.freeze(["box", "square", "pill", "diamond", "circle", "cylinder", "io", "doc"]);
       var STATUS_WORDS = Object.freeze(["on-track", "done", "live", "at-risk", "warn", "blocked", "fail", "pilot", "decision", "deferred"]);
       var HEADS = Object.freeze(["open", "dot", "cross"]);
@@ -21763,21 +21817,6 @@ ${cr}` : "";
           } else dash = true;
         }
         return out || "shape";
-      }
-      function editDistance(a, b, max = 2) {
-        if (Math.abs(a.length - b.length) > max) return max + 1;
-        let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
-        for (let i3 = 1; i3 <= a.length; i3++) {
-          const cur = [i3];
-          let rowMin = i3;
-          for (let j = 1; j <= b.length; j++) {
-            cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i3 - 1] === b[j - 1] ? 0 : 1));
-            if (cur[j] < rowMin) rowMin = cur[j];
-          }
-          if (rowMin > max) return max + 1;
-          prev = cur;
-        }
-        return prev[b.length];
       }
       var ROW_KIND = Object.fromEntries(rowParser.parse("").tree.kinds.map((k, i3) => [k, i3]));
       function arrowAt(s3, buf3, k) {
@@ -21871,7 +21910,7 @@ ${cr}` : "";
         const out = { id: null, shape: {}, line: {}, unknown: [], why: "" };
         const text2 = String(span2).trim();
         if (!text2) return out;
-        const b = componentSlot(host, "style").read(text2);
+        const b = layoutSlot(host, "style").read(text2);
         if (!b.ok) {
           out.unknown.push(text2);
           out.why = b.diagnostics[0]?.message || "";
@@ -23340,19 +23379,19 @@ ${cr}` : "";
         // quietly absorbing an authoring problem: the bars shrink, the chart still
         // "fits", and nobody is told the slide is carrying more than it should.
         //
-        // The component owns a BUDGET instead. It is NOT a machine-readable `capacity`
+        // The layout owns a BUDGET instead. It is NOT a machine-readable `capacity`
         // block — gantt deliberately declares none, because the schema requires
-        // `capacity.axis` and an axis enrolls the component in auto-split
+        // `capacity.axis` and an axis enrolls the layout in auto-split
         // (`splitFactsFor`, lib/core/split-facts.js), which gantt provably does not do:
         // seven lanes at portrait with `autosplit: on` render one clipped page. So the
-        // budget lives in the component's docs (`dataShapeGuidance`, `commonMistakes`)
+        // budget lives in the layout's docs (`dataShapeGuidance`, `commonMistakes`)
         // and the ENFORCEMENT is the render, which reports CONTENT CLIPPED and names
         // the first thing it cut. Six comments in this file and its tests used to
         // assert the `capacity` block existed; it never did.
         //
         // The geometry stays put either way: a gantt of any size draws its bars and its
         // captions at exactly one physical size, and a plan too big for its stage
-        // overflows and is named, the same as any other component past its budget.
+        // overflows and is named, the same as any other layout past its budget.
         barH: 12,
         // bar height, centered in its sub-row
         rowGap: 4,
@@ -24500,7 +24539,7 @@ ${cr}` : "";
       var { parseValue, isValuePill, unitKey } = require_chart_values();
       var { chartStatus } = require_chart_status();
       var { firstListTree, trailingPills } = require_first_list_tree();
-      var { componentSlot } = require_segno_slots();
+      var { layoutSlot } = require_segno_slots();
       var { service } = require_plugin_services();
       var { dispatches } = require_inline_code_directives();
       var LIMITS = Object.freeze({
@@ -24548,7 +24587,7 @@ ${cr}` : "";
               continue;
             }
             record2 = true;
-            const b = componentSlot("hub-spoke", "style").read(p);
+            const b = layoutSlot("hub-spoke", "style").read(p);
             if (!b.ok) {
               out.issues.push({ kind: "bad-record", pill: p, why: b.diagnostics[0]?.message || "" });
               continue;
@@ -27215,9 +27254,9 @@ ${cr}` : "";
   // lib/core/journey-step.js
   var require_journey_step = __commonJS({
     "lib/core/journey-step.js"(exports, module) {
-      var { componentSlot } = require_segno_slots();
+      var { layoutSlot } = require_segno_slots();
       var slot = null;
-      var stepSlot = () => slot ??= componentSlot("journey", "step");
+      var stepSlot = () => slot ??= layoutSlot("journey", "step");
       function readJourneyStep(texts) {
         const out = { actors: [], mood: null, volume: null };
         for (const t of texts) {
@@ -33445,7 +33484,7 @@ ${html.slice(h)}`;
           // A point past the substrate's 6-series cap has no column to sit in —
           // `series.indexOf` would return -1 and the value would vanish into the
           // domain without a mark. Dropped explicitly and counted, because a slope
-          // past six columns is a `line` chart wearing the wrong component.
+          // past six columns is a `line` chart wearing the wrong layout.
           pts: g.points.filter((p) => !p.over).map((p) => ({ name: p.series, raw: p.raw, num: p.num })),
           over: g.points.filter((p) => p.over).length,
           // ESCAPED — the family's rule (`bar.transform.js`). `parseSeries` builds
@@ -36971,12 +37010,12 @@ ${css.slice(end)}`;
       function isVenueToken2(token) {
         return VENUE_TOKENS.includes(String(token || ""));
       }
-      var LAPTOP_KEEPING_COMPONENTS = Object.freeze(["code", "compare-code", "math"]);
+      var LAPTOP_KEEPING_LAYOUTS = Object.freeze(["code", "compare-code", "math"]);
       var KEEPS_LAPTOP_CLASS2 = "keeps-laptop";
       function laptopKeepingToken2(classTokens) {
         const tokens2 = Array.isArray(classTokens) ? classTokens : String(classTokens || "").trim().split(/\s+/);
         if (tokens2.includes(KEEPS_LAPTOP_CLASS2) || tokens2.some((t) => isVenueToken2(t))) return null;
-        return tokens2.some((t) => LAPTOP_KEEPING_COMPONENTS.includes(t)) ? KEEPS_LAPTOP_CLASS2 : null;
+        return tokens2.some((t) => LAPTOP_KEEPING_LAYOUTS.includes(t)) ? KEEPS_LAPTOP_CLASS2 : null;
       }
       function readFrontMatterVenue(md) {
         if (!md) return null;
@@ -37011,7 +37050,7 @@ ${css.slice(end)}`;
         VENUE_BACK_ROW,
         venueOfTokens,
         isVenueToken: isVenueToken2,
-        LAPTOP_KEEPING_COMPONENTS,
+        LAPTOP_KEEPING_LAYOUTS,
         KEEPS_LAPTOP_CLASS: KEEPS_LAPTOP_CLASS2,
         laptopKeepingToken: laptopKeepingToken2,
         readFrontMatterVenue,
@@ -37459,9 +37498,9 @@ ${css.slice(end)}`;
     }
   });
 
-  // lib/theme/voice.js
+  // lib/palette/voice.js
   var require_voice = __commonJS({
-    "lib/theme/voice.js"(exports, module) {
+    "lib/palette/voice.js"(exports, module) {
       var { SCALES, NO_FS_SCALE } = require_scale();
       var { typeStep } = require_venue_type();
       var { FAMILY_TO_ORIENTATION } = require_families();
@@ -37893,7 +37932,7 @@ ${css.slice(end)}`;
           formBoxPx: opts.formBoxPx,
           textScale: k,
           textCanvas: chartTextCanvas(k, { classTokens, chrome, orientation, aspect, paneView }),
-          // THE DESIGN VOICE's face half, read offline (lib/theme/voice.js `bodyFamilyOf`, #3666 S5): the family the slide's
+          // THE DESIGN VOICE's face half, read offline (lib/palette/voice.js `bodyFamilyOf`, #3666 S5): the family the slide's
           // `--font-body` resolves to, which keys the text-width table (text-measure.js). The chart's sizes are its own
           // (`textScale`, above), and its colors are `var()` references the page resolves, so this is the half it needs.
           voice: { face: { body: bodyFamilyOf(classTokens) } }
@@ -40653,9 +40692,9 @@ ${css.slice(end)}`;
     }
   });
 
-  // lib/components/code/compare-code/compare-code.transform.js
+  // lib/layouts/code/compare-code/compare-code.transform.js
   var require_compare_code_transform = __commonJS({
-    "lib/components/code/compare-code/compare-code.transform.js"(exports, module) {
+    "lib/layouts/code/compare-code/compare-code.transform.js"(exports, module) {
       var { mapSections: mapSections2 } = (init_dist(), __toCommonJS(dist_exports));
       var { peelCoda } = require_coda();
       function transformCompareCodeSection(innerHtml, cls) {
@@ -42842,9 +42881,9 @@ ${css.slice(end)}`;
     }
   });
 
-  // lib/components/connect/_qr-card/qr.js
+  // lib/layouts/connect/_qr-card/qr.js
   var require_qr = __commonJS({
-    "lib/components/connect/_qr-card/qr.js"(exports, module) {
+    "lib/layouts/connect/_qr-card/qr.js"(exports, module) {
       var QRCode;
       function encoder() {
         if (QRCode === void 0) {
@@ -42887,9 +42926,9 @@ ${css.slice(end)}`;
     }
   });
 
-  // lib/components/connect/_qr-card/qr-card.js
+  // lib/layouts/connect/_qr-card/qr-card.js
   var require_qr_card = __commonJS({
-    "lib/components/connect/_qr-card/qr-card.js"(exports, module) {
+    "lib/layouts/connect/_qr-card/qr-card.js"(exports, module) {
       var { qrSvg } = require_qr();
       var { mapSections: mapSections2, removeTags: removeTags2, maskPluginSubtrees: maskPluginSubtrees2 } = (init_dist(), __toCommonJS(dist_exports));
       function decodeEntities(s3) {
@@ -42942,9 +42981,9 @@ ${css.slice(end)}`;
     }
   });
 
-  // lib/components/connect/wifi/wifi.transform.js
+  // lib/layouts/connect/wifi/wifi.transform.js
   var require_wifi_transform = __commonJS({
-    "lib/components/connect/wifi/wifi.transform.js"(exports, module) {
+    "lib/layouts/connect/wifi/wifi.transform.js"(exports, module) {
       var { parseFields, pick, extractHeading, extractEyebrow, encode, walkSections, esc, decodeEntities, stripTags: stripTags2, num: num2 } = require_qr_card();
       var { peelCoda } = require_coda();
       var SEC = { wpa: "WPA", wpa2: "WPA", wpa3: "WPA", "wpa/wpa2": "WPA", wep: "WEP", open: "nopass", nopass: "nopass", none: "nopass", "": "" };
@@ -43019,9 +43058,9 @@ ${css.slice(end)}`;
     }
   });
 
-  // lib/components/connect/contact/contact.transform.js
+  // lib/layouts/connect/contact/contact.transform.js
   var require_contact_transform = __commonJS({
-    "lib/components/connect/contact/contact.transform.js"(exports, module) {
+    "lib/layouts/connect/contact/contact.transform.js"(exports, module) {
       var { parseFields, pick, encode, walkSections, esc, num: num2 } = require_qr_card();
       var PHONE_TYPES = { phone: "VOICE", tel: "VOICE", voice: "VOICE", mobile: "CELL", cell: "CELL", office: "WORK", work: "WORK" };
       var isPhone = (key) => Object.hasOwn(PHONE_TYPES, key);
@@ -43118,9 +43157,9 @@ ${css.slice(end)}`;
     }
   });
 
-  // lib/components/connect/gift-card/gift-card.transform.js
+  // lib/layouts/connect/gift-card/gift-card.transform.js
   var require_gift_card_transform = __commonJS({
-    "lib/components/connect/gift-card/gift-card.transform.js"(exports, module) {
+    "lib/layouts/connect/gift-card/gift-card.transform.js"(exports, module) {
       var { parseFields, pick, extractHeading, extractEyebrow, encode, walkSections, esc, decodeEntities, stripTags: stripTags2, num: num2 } = require_qr_card();
       var { peelCoda } = require_coda();
       function trailingFooter(inner) {
@@ -43186,17 +43225,17 @@ ${css.slice(end)}`;
     }
   });
 
-  // lib/components/connect/_qr-card/qr-payload.js
+  // lib/layouts/connect/_qr-card/qr-payload.js
   var require_qr_payload = __commonJS({
-    "lib/components/connect/_qr-card/qr-payload.js"(exports, module) {
+    "lib/layouts/connect/_qr-card/qr-payload.js"(exports, module) {
       var PAYLOAD_URL_RE = /^(https?:\/\/|mailto:|tel:|WIFI:|BEGIN:VCARD)/i;
       module.exports = { PAYLOAD_URL_RE };
     }
   });
 
-  // lib/components/connect/_qr-card/qr-general.transform.js
+  // lib/layouts/connect/_qr-card/qr-general.transform.js
   var require_qr_general_transform = __commonJS({
-    "lib/components/connect/_qr-card/qr-general.transform.js"(exports, module) {
+    "lib/layouts/connect/_qr-card/qr-general.transform.js"(exports, module) {
       var { encode, esc, decodeEntities, stripTags: stripTags2, walkSections } = require_qr_card();
       var { PAYLOAD_URL_RE } = require_qr_payload();
       var { maskPluginSubtrees: maskPluginSubtrees2 } = (init_dist(), __toCommonJS(dist_exports));
@@ -43324,9 +43363,9 @@ ${css.slice(end)}`;
     }
   });
 
-  // lib/components/imagery/video/video.transform.js
+  // lib/layouts/imagery/video/video.transform.js
   var require_video_transform = __commonJS({
-    "lib/components/imagery/video/video.transform.js"(exports, module) {
+    "lib/layouts/imagery/video/video.transform.js"(exports, module) {
       var { encode, esc, decodeEntities, walkSections } = require_qr_card();
       var { detectProvider: detectProvider2 } = (init_video_providers(), __toCommonJS(video_providers_exports));
       var { peelCoda } = require_coda();
@@ -43446,9 +43485,9 @@ ${css.slice(end)}`;
     }
   });
 
-  // lib/components/imagery/scene/scene.transform.js
+  // lib/layouts/imagery/scene/scene.transform.js
   var require_scene_transform = __commonJS({
-    "lib/components/imagery/scene/scene.transform.js"(exports, module) {
+    "lib/layouts/imagery/scene/scene.transform.js"(exports, module) {
       var {
         aspectFromSvgTag,
         bucketForAspect,
@@ -45429,7 +45468,7 @@ ${css.slice(end)}`;
         // "is there any prose?" guard rather than merely keep it out of the panel.
         "lattice-bg",
         "image-scrim",
-        "backdrop",
+        "finish-layer",
         "deck-logo",
         "cell-coda",
         "lat-pagination",
@@ -47145,9 +47184,9 @@ ${css.slice(end)}`;
     }
   });
 
-  // lib/components/inventory/team-profile/team-profile.transform.js
+  // lib/layouts/inventory/team-profile/team-profile.transform.js
   var require_team_profile_transform = __commonJS({
-    "lib/components/inventory/team-profile/team-profile.transform.js"(exports, module) {
+    "lib/layouts/inventory/team-profile/team-profile.transform.js"(exports, module) {
       var { mapSections: mapSections2, parseTopLevelLis: parseTopLevelLis2, extractFirstList: extractFirstList2 } = (init_dist(), __toCommonJS(dist_exports));
       var { topLevelElements: topLevelElements2 } = require_coda();
       var { resolveAssetUrl } = require_bg_image();
@@ -47387,9 +47426,9 @@ ${css.slice(end)}`;
     }
   });
 
-  // lib/components/imagery/collage/collage.pack.js
+  // lib/layouts/imagery/collage/collage.pack.js
   var require_collage_pack = __commonJS({
-    "lib/components/imagery/collage/collage.pack.js"(exports, module) {
+    "lib/layouts/imagery/collage/collage.pack.js"(exports, module) {
       var { pack: pack2, toGrid: toGrid2, MAX_TREE_ITEMS: MAX_TREE_ITEMS2 } = (init_dist2(), __toCommonJS(dist_exports2));
       var MAX_PHOTOS = MAX_TREE_ITEMS2;
       var MIN_PHOTOS = 1;
@@ -47474,9 +47513,9 @@ ${css.slice(end)}`;
     }
   });
 
-  // lib/components/imagery/collage/collage.transform.js
+  // lib/layouts/imagery/collage/collage.transform.js
   var require_collage_transform = __commonJS({
-    "lib/components/imagery/collage/collage.transform.js"(exports, module) {
+    "lib/layouts/imagery/collage/collage.transform.js"(exports, module) {
       var { mapSections: mapSections2, parseTopLevelLis: parseTopLevelLis2 } = (init_dist(), __toCommonJS(dist_exports));
       var { topLevelElements: topLevelElements2 } = require_coda();
       var { packCollage, fallbackGrid, stageAspectEstimate, MAX_PHOTOS } = require_collage_pack();
@@ -47734,15 +47773,15 @@ ${css.slice(end)}`;
       var MARKER_STATE = Object.freeze(Object.fromEntries(
         MARKERS.map((m) => [`[${m}]`, stateClassesFor2(m)])
       ));
-      function servedComponents() {
+      function servedLayouts() {
         const out = [];
         for (const name of Object.keys(require_label_set_catalog_generated())) {
           if (labelSetFor(name)?.keyedBy === "transformer") out.push(name);
         }
         return out;
       }
-      var SERVED = servedComponents();
-      function componentOf(sectionHtml) {
+      var SERVED = servedLayouts();
+      function layoutOf(sectionHtml) {
         const m = sectionClassMatch(sectionHtml);
         if (!m) return null;
         const tokens2 = m[1].split(/\s+/);
@@ -47799,7 +47838,7 @@ ${css.slice(end)}`;
         if (!set2) return "";
         const derived = derivedFrom(component, presentMarkers(sectionHtml));
         const rows = resolveLabelSet(derived, authored).map((m) => ({
-          // The swatch takes the cell's OWN classes, so the component's one disc
+          // The swatch takes the cell's OWN classes, so the layout's one disc
           // recipe paints the key and the cells alike and the two cannot drift.
           swatch: `state ${MARKER_STATE[m.key].sem} ${MARKER_STATE[m.key].shape}`,
           text: m.label,
@@ -47813,7 +47852,7 @@ ${css.slice(end)}`;
       function applyToHtml(html) {
         if (!SERVED.length || typeof html !== "string") return html;
         return mapSectionHtml2(html, (section) => {
-          const component = componentOf(section);
+          const component = layoutOf(section);
           if (!component) return section;
           if (section.includes(KEY_CLASS)) return section;
           const lifted = liftLabelSet(section);
@@ -48353,7 +48392,7 @@ ${css.slice(end)}`;
       var { wrapHtml, wrapDom } = require_inline_run();
       var CATALOG = require_inline_run_catalog_generated();
       var SERVED = Object.keys(CATALOG);
-      function componentOf(sectionHtml) {
+      function layoutOf(sectionHtml) {
         const m = sectionClassMatch(sectionHtml);
         if (!m) return null;
         const tokens2 = m[1].split(/\s+/);
@@ -48362,7 +48401,7 @@ ${css.slice(end)}`;
       function applyToHtml(html) {
         if (!SERVED.length || typeof html !== "string" || !html.includes("<li")) return html;
         return mapSectionHtml2(html, (section) => {
-          const component = componentOf(section);
+          const component = layoutOf(section);
           if (!component) return section;
           return wrapHtml(section, CATALOG[component].depths, CATALOG[component].slots);
         });
@@ -48413,9 +48452,9 @@ ${css.slice(end)}`;
     }
   });
 
-  // lib/components/progression/cycle/cycle.transform.js
+  // lib/layouts/progression/cycle/cycle.transform.js
   var require_cycle_transform = __commonJS({
-    "lib/components/progression/cycle/cycle.transform.js"(exports, module) {
+    "lib/layouts/progression/cycle/cycle.transform.js"(exports, module) {
       var { mapSections: mapSections2, extractFirstList: extractFirstList2 } = (init_dist(), __toCommonJS(dist_exports));
       var LINK = '<span class="cycle-link" aria-hidden="true"><svg viewBox="7.5 2.5 11 19"><path d="M9 4l8 8-8 8"/></svg></span>';
       var STAGE = "section.cycle:not(.lat-split-native)";
@@ -48514,7 +48553,7 @@ ${css.slice(end)}`;
         // (model-driven frame render §4), so mastheadLift wraps their finished card in
         // the frame's `.cell-stage` cell; if they ran AFTER mastheadLift they would
         // wipe that wrapper (and the `.cell-footer`) when they rebuild. The frame stays
-        // the sole cell-builder (HARD RULE #1) — the component only builds the card
+        // the sole cell-builder (HARD RULE #1) — the layout only builds the card
         // that fills the stage. wifi additionally needs the depth-aware masthead h2
         // extraction (findTopLevelH2): it emits its own title as an in-card `.qr-head >
         // h2`, which must NOT be yanked into a masthead band.
@@ -48523,7 +48562,7 @@ ${css.slice(end)}`;
         // `gift-card` (connect bucket) is the same QR-card shape as wifi and rebuilds its section the
         // same way, so it runs beside it, above mastheadLift, for the same reason.
         giftCard,
-        // `video` component (imagery bucket): parses the authored video-URL bullet
+        // `video` layout (imagery bucket): parses the authored video-URL bullet
         // into a static poster + play badge + provider label + scannable QR (never an
         // iframe), rebuilding the section into one `.video-card`. It is
         // `conformance:"strict"` like contact/wifi, so it runs above mastheadLift for
@@ -48581,15 +48620,15 @@ ${css.slice(end)}`;
         // section class (section.compare-code) from every other transformer, so
         // position is immaterial to correctness.
         compareCode,
-        // General `qr` variant — injects a QR figure into a host component
+        // General `qr` variant — injects a QR figure into a host layout
         // (closing/divider/split-panel). MUST run after split-panels (above) so a
         // split-panel section is already restructured into .panel-left/.panel-right
         // when this injects into the right zone. Disjoint from wifi/contact.
-        // (`wifi`/`contact` — the QR-card connect components — run earlier, above
+        // (`wifi`/`contact` — the QR-card connect layouts — run earlier, above
         // mastheadLift, because they are `conformance:"strict"` and must be wrapped in
         // their stage cell by the frame.)
         qrGeneral,
-        // `scene` component (imagery bucket): wraps an inline Anima poster `<svg>` in
+        // `scene` layout (imagery bucket): wraps an inline Anima poster `<svg>` in
         // `.scene-figure` + the heading/caption in `.scene-text` for the image-mirrored
         // compositions. Disjoint section set (section.scene); position immaterial. The
         // inline svg (not a background-image) is what makes the poster recolor + bake.
@@ -48605,7 +48644,7 @@ ${css.slice(end)}`;
         // only TAGS (reveal is CSS gated on a consumer-set `data-build-at`). Disjoint
         // section set (section[data-build]) from focus and everything else.
         build,
-        // Draws the key for a component that DECLARES a label set but has no section
+        // Draws the key for a layout that DECLARES a label set but has no section
         // transform of its own to build one (obligation-matrix today, by its
         // manifest's `labelSet.keyedBy`). Position: after every structural transform,
         // because it reads the cells' own `state {sem} {shape}` classes to learn which
@@ -48614,7 +48653,7 @@ ${css.slice(end)}`;
         // key inserted earlier. Disjoint section set from everything above it.
         labelSetKey,
         // Keeps a list item's label and the inline objects inside it (pills, checks, bold spans) as ONE
-        // flex item, for the components whose items are flex or grid containers (their manifests'
+        // flex item, for the layouts whose items are flex or grid containers (their manifests'
         // `inlineRun`). After every structural transform, so it wraps the item's final content; before the
         // plugin fences, which must stay last. Touches only items whose leading run holds bare text AND
         // an element, so a deck with no inline object in a label renders byte-identically.
@@ -48630,7 +48669,7 @@ ${css.slice(end)}`;
         // before a rebuilder can move or delete the node. Running last was the best a
         // pass could do while it had to cope with whatever the transforms left behind;
         // it is strictly worse than not being swallowed in the first place, and it could
-        // never help the three components that rebuild their section outright (contact,
+        // never help the three layouts that rebuild their section outright (contact,
         // wifi, video), because by then there was nothing to wrap.
         //
         // The KERNEL (lib/core/below-note.js) stays: it owns the `no-note` opt-out the
@@ -56540,10 +56579,40 @@ ${source.join("\n")}`;
     }
   });
 
-  // lib/finishes/presets.generated.js
-  var require_presets_generated = __commonJS({
-    "lib/finishes/presets.generated.js"(exports, module) {
-      var FINISH_PRESETS = Object.freeze([
+  // lib/finishes/finish-axes.js
+  var require_finish_axes = __commonJS({
+    "lib/finishes/finish-axes.js"(exports, module) {
+      var FINISH_STRENGTH_NAMES = Object.freeze(["20", "40", "60", "80", "full"]);
+      var FINISH_SPOT_POSITIONS = Object.freeze(["tl", "t", "tr", "l", "c", "r", "bl", "b", "br"]);
+      var FINISH_MASK_NAMES = Object.freeze(["clear", "open", ...FINISH_SPOT_POSITIONS.map((p) => `spot-${p}`), "clear-footer", "clear-hero"]);
+      var RESERVED_FINISH_AXIS_WORDS = Object.freeze([...FINISH_STRENGTH_NAMES, ...FINISH_MASK_NAMES, "layer", "layer-mask"]);
+      function finishValueWords(value2) {
+        if (typeof value2 !== "string") return [];
+        return value2.trim().toLowerCase().split(/[\s,[\]]+/).filter(Boolean).map((w) => (w.endsWith("%") ? w.slice(0, -1) : w).split("=").join("-")).filter(Boolean);
+      }
+      var STRENGTHS = new Set(FINISH_STRENGTH_NAMES);
+      var MASKS = new Set(FINISH_MASK_NAMES);
+      function splitFinishValue(value2, names) {
+        const out = { name: "", strength: "", mask: "" };
+        const known = names ? new Set(names) : null;
+        let other = "";
+        for (const w of finishValueWords(value2)) {
+          if (STRENGTHS.has(w)) out.strength ||= w;
+          else if (MASKS.has(w)) out.mask ||= w;
+          else if (known?.has(w)) out.name ||= w;
+          else other ||= w;
+        }
+        out.name ||= other;
+        return out;
+      }
+      module.exports = { FINISH_STRENGTH_NAMES, FINISH_SPOT_POSITIONS, FINISH_MASK_NAMES, RESERVED_FINISH_AXIS_WORDS, finishValueWords, splitFinishValue };
+    }
+  });
+
+  // lib/finishes/builtin-finishes.generated.js
+  var require_builtin_finishes_generated = __commonJS({
+    "lib/finishes/builtin-finishes.generated.js"(exports, module) {
+      var BUILTIN_FINISHES = Object.freeze([
         { "name": "atrium", "label": "Atrium", "blurb": "Corner glow + a fine grid + a left margin rule.", "swatch": { "background": "radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--accent) 45%, transparent), transparent 60%), repeating-linear-gradient(0deg, color-mix(in srgb, var(--accent) 28%, transparent) 0 1px, transparent 1px 6px), repeating-linear-gradient(90deg, color-mix(in srgb, var(--accent) 28%, transparent) 0 1px, transparent 1px 6px)" }, "recipe": { "wash": { "type": "corner-glow", "intensity": 10 }, "texture": { "type": "grid", "intensity": 7, "scale": 38 }, "mark": { "type": "rule", "placement": "left" }, "edge": { "type": "none", "intensity": 6 } } },
         { "name": "meridian", "label": "Meridian", "blurb": "Diagonal duotone wash + contour lines + a ghost numeral.", "swatch": { "background": "linear-gradient(118deg, color-mix(in srgb, var(--accent) 40%, transparent) 0%, transparent 45%, color-mix(in srgb, var(--accent) 24%, transparent) 100%), repeating-linear-gradient(-4deg, transparent 0 7px, color-mix(in srgb, var(--accent) 26%, transparent) 7px 8px)" }, "recipe": { "wash": { "type": "duotone", "intensity": 7 }, "texture": { "type": "contour", "intensity": 6, "scale": 47 }, "mark": { "type": "numeral", "placement": "bottom-right", "anchor": "corner", "inset": 1 }, "edge": { "type": "none", "intensity": 6 } } },
         { "name": "strata", "label": "Strata", "blurb": "Soft horizontal bands + a dot-matrix + a corner tick.", "swatch": { "background": "linear-gradient(125deg, color-mix(in srgb, var(--accent) 40%, transparent), transparent 60%), radial-gradient(color-mix(in srgb, var(--accent) 55%, transparent) 0 1px, transparent 1.6px)", "backgroundSize": "cover, 6px 6px" }, "recipe": { "wash": { "type": "bands", "intensity": 5, "hairline": true }, "texture": { "type": "dots", "intensity": 13, "scale": 26 }, "mark": { "type": "tick", "placement": "top-right" }, "edge": { "type": "none", "intensity": 6 } } },
@@ -56554,42 +56623,91 @@ ${source.join("\n")}`;
         { "name": "savile", "label": "Savile", "blurb": "A tailored vertical pinstripe + a movable monogram.", "swatch": { "background": "repeating-linear-gradient(90deg, color-mix(in srgb, var(--accent) 45%, transparent) 0 1px, transparent 1px 5px)" }, "recipe": { "wash": { "type": "none", "intensity": 8 }, "texture": { "type": "pinstripe", "intensity": 8, "scale": 18 }, "mark": { "type": "monogram", "placement": "bottom-right", "anchor": "corner", "inset": 2 }, "edge": { "type": "none", "intensity": 6 } } },
         { "name": "gallery", "label": "Gallery", "blurb": "A museum inset keyline frame + a spotlight + a movable numeral.", "swatch": { "background": "linear-gradient(color-mix(in srgb, var(--accent) 60%, transparent), color-mix(in srgb, var(--accent) 60%, transparent)) center / calc(100% - 5px) calc(100% - 5px) no-repeat, radial-gradient(70% 70% at 50% 50%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 65%)" }, "recipe": { "wash": { "type": "spotlight", "intensity": 7 }, "texture": { "type": "none", "intensity": 7, "scale": 38 }, "mark": { "type": "numeral", "placement": "top-left", "anchor": "corner", "inset": 1 }, "edge": { "type": "frame", "intensity": 14 } } }
       ].map((p) => Object.freeze(p)));
-      module.exports = { FINISH_PRESETS };
+      module.exports = { BUILTIN_FINISHES };
     }
   });
 
   // lib/core/resolve-finish.js
   var require_resolve_finish = __commonJS({
     "lib/core/resolve-finish.js"(exports, module) {
-      var { frontMatterName: frontMatterName2 } = require_front_matter_key();
-      var { FINISH_PRESETS } = require_presets_generated();
+      var { frontMatterValue, ownFrontMatterValue, deckThemeValue } = require_front_matter_key();
+      var { makeRegister } = require_register_factory();
+      var { FINISH_STRENGTH_NAMES, FINISH_MASK_NAMES, FINISH_SPOT_POSITIONS, RESERVED_FINISH_AXIS_WORDS, finishValueWords } = require_finish_axes();
+      var { BUILTIN_FINISHES } = require_builtin_finishes_generated();
       var { frontMatterMatch: frontMatterMatch2 } = (init_front_matter_fence(), __toCommonJS(front_matter_fence_exports));
       var FINISH_REGISTER = Object.freeze({
         none: "",
-        ...Object.fromEntries(FINISH_PRESETS.map((p) => [p.name, `finish finish-${p.name}`]))
+        ...Object.fromEntries(BUILTIN_FINISHES.map((p) => [p.name, `finish finish-${p.name}`]))
       });
       var FINISH_NAMES = Object.freeze(Object.keys(FINISH_REGISTER));
+      var AXIS_REGISTER = makeRegister("finish", [
+        { axis: "strength", names: FINISH_STRENGTH_NAMES },
+        { axis: "mask", names: FINISH_MASK_NAMES }
+      ]);
+      var [STRENGTH, MASK] = AXIS_REGISTER.AXES;
+      function parseFinish(value2) {
+        const axes = AXIS_REGISTER.parse(finishValueWords(value2).join(" "));
+        const out = { name: "", strength: axes.strength, mask: axes.mask, unknown: [], duplicate: [...axes.duplicate] };
+        for (const word of axes.unknown) {
+          if (!Object.hasOwn(FINISH_REGISTER, word)) out.unknown.push(word);
+          else if (out.name) out.duplicate.push(word);
+          else out.name = word;
+        }
+        return out;
+      }
+      function finishNameWord(value2) {
+        const p = parseFinish(value2);
+        return p.name || p.unknown[0] || "";
+      }
+      var says = (v) => v !== null && v !== "" && !v.startsWith("#");
+      function resolveFinish(fm) {
+        const own2 = ownFrontMatterValue(fm, "finish");
+        const theme = parseFinish(deckThemeValue(fm, "finish") || "");
+        if (!says(own2)) return { name: theme.name, strength: theme.strength, mask: theme.mask };
+        const p = parseFinish(own2);
+        return {
+          name: p.name || (p.unknown.length ? "" : theme.name),
+          strength: p.strength || theme.strength,
+          mask: p.mask || theme.mask
+        };
+      }
+      var nameTokens = (name) => name && FINISH_REGISTER[name] ? FINISH_REGISTER[name].split(" ") : [];
+      var axisTokens = (r) => [r.strength && STRENGTH.tokens[STRENGTH.names.indexOf(r.strength)], r.mask && MASK.tokens[MASK.names.indexOf(r.mask)]].filter(Boolean);
+      function finishNameClassesFromFrontMatter2(fm) {
+        return nameTokens(resolveFinish(fm).name);
+      }
+      function finishAxisClassesFromFrontMatter2(fm) {
+        return axisTokens(resolveFinish(fm));
+      }
+      function finishClassesFromFrontMatter(fm) {
+        const r = resolveFinish(fm);
+        return [...nameTokens(r.name), ...axisTokens(r)];
+      }
       function readFrontMatterFinish(md) {
         if (!md) return null;
         const m = frontMatterMatch2(md);
         if (!m) return null;
-        return frontMatterName2(m[1], "finish");
+        const value2 = frontMatterValue(m[1], "finish");
+        return value2 === null ? null : finishNameWord(value2) || null;
       }
       function isKnownFinish(value2) {
         return typeof value2 === "string" && Object.hasOwn(FINISH_REGISTER, value2.trim().toLowerCase());
       }
-      function finishClasses2(value2) {
+      function finishClasses(value2) {
         if (typeof value2 !== "string") return "";
-        const key = value2.trim().toLowerCase();
-        return Object.hasOwn(FINISH_REGISTER, key) ? FINISH_REGISTER[key] : "";
+        const p = parseFinish(value2);
+        return [...nameTokens(p.name), ...axisTokens(p)].join(" ");
       }
       function finishClassesFromSource(md) {
-        return finishClasses2(readFrontMatterFinish(md) || "");
+        if (!md) return "";
+        const m = frontMatterMatch2(md);
+        return m ? finishClassesFromFrontMatter(m[1]).join(" ") : "";
       }
       var FINISH_VARIANT_RE = /^finish-(.+)$/;
+      var NOT_A_NAME = /* @__PURE__ */ new Set(["none", "preview", ...RESERVED_FINISH_AXIS_WORDS]);
       function isFinishVariantClass(token) {
         const m = FINISH_VARIANT_RE.exec(String(token || ""));
-        return !!m && m[1] !== "none" && m[1] !== "preview";
+        return !!m && !NOT_A_NAME.has(m[1]);
       }
       function sectionIsFinish2(classList) {
         const list2 = Array.isArray(classList) ? classList : String(classList || "").split(/\s+/);
@@ -56603,9 +56721,27 @@ ${source.join("\n")}`;
       module.exports = {
         FINISH_REGISTER,
         FINISH_NAMES,
+        FINISH_STRENGTH_NAMES,
+        FINISH_MASK_NAMES,
+        FINISH_SPOT_POSITIONS,
+        /** Every strength and mask word, in axis order. */
+        FINISH_AXIS_NAMES: AXIS_REGISTER.NAMES,
+        /** Every strength and mask class token (`finish-20` … `finish-clear-hero`), the per-slide vocabulary. */
+        FINISH_AXIS_TOKENS: AXIS_REGISTER.TOKENS,
+        FINISH_STRENGTH_TOKENS: STRENGTH.tokens,
+        FINISH_MASK_TOKENS: MASK.tokens,
+        isFinishAxisToken: AXIS_REGISTER.isToken,
+        isFinishStrengthToken: (t) => STRENGTH.set.has(String(t || "")),
+        isFinishMaskToken: (t) => MASK.set.has(String(t || "")),
+        parseFinish,
+        finishNameWord,
+        resolveFinish,
+        finishNameClassesFromFrontMatter: finishNameClassesFromFrontMatter2,
+        finishAxisClassesFromFrontMatter: finishAxisClassesFromFrontMatter2,
+        finishClassesFromFrontMatter,
         readFrontMatterFinish,
         isKnownFinish,
-        finishClasses: finishClasses2,
+        finishClasses,
         finishClassesFromSource,
         isFinishVariantClass,
         sectionIsFinish: sectionIsFinish2,
@@ -57383,7 +57519,7 @@ ${source.join("\n")}`;
         // damage hides because `mermaid.css` sets `font-family` on most label elements anyway;
         // it surfaced on gantt axis ticks, the one text our CSS does not cover.
         //
-        // THE TYPE COMES FROM THE VOICE (`ctx.voice`, lib/theme/voice.js; #3666 S5). The face is the voice's body face,
+        // THE TYPE COMES FROM THE VOICE (`ctx.voice`, lib/palette/voice.js; #3666 S5). The face is the voice's body face,
         // which the host reads by token (`--font-body`, as a font stack, never through the color probe). The size is a
         // text ROLE, not a px literal: `node` is `--fs-body-compact`, the slide's compact body size (17.9 px on a 1280 px
         // laptop slide), on every shape, venue and `scale-*`. It was `label` (`--fs-meta`, 15 px) until 2026-12-07, when the
@@ -58257,7 +58393,7 @@ ${source.join("\n")}`;
           // `test/integration/mermaid/diagram-font-parity.test.js` fails on any label that
           // renders in a face the deck did not ask for, so a thirteenth key added upstream
           // surfaces as a test failure rather than as one odd-looking slide.
-          // OMITTED WITH THE PALETTE. A `theme:` pin is an opt-out of the deck's palette, and
+          // OMITTED WITH THE PALETTE. A `palette:` pin is an opt-out of the deck's palette, and
           // the font is part of that palette — it rides `themeVariables.fontFamily` for every
           // other family. Sending these while standing `themeVariables` down gave a pinned
           // diagram stock colors wearing the deck's type, which is neither answer: before
@@ -61854,7 +61990,7 @@ ${source.join("\n")}`;
           // Mirrors the CSS enrollment (FRAME) selector in base.sketch.css — the ink
           // painter and the fallback rules must agree on exactly which tables are
           // enrolled, or a table draws the wave strip AND the ink, or neither. Names
-          // no component on purpose (sketch decorates whatever table it lands on);
+          // no layout on purpose (sketch decorates whatever table it lands on);
           // the four exclusions are the tables that are structurally something else.
           // The CHILD combinators are load-bearing and match base.elements.css: a
           // descendant combinator enrolls a table sitting in a side frame
@@ -62376,7 +62512,7 @@ ${source.join("\n")}`;
         if (!fm) return null;
         const v = readLfmVersion(frontMatterValue(fm, "lfm"));
         if (v.ok) return null;
-        return { message: lfmVersionMessage(v), theme: frontMatterValue(fm, "theme"), problem: v.problem };
+        return { message: lfmVersionMessage(v), theme: frontMatterValue(fm, "palette"), problem: v.problem };
       }
       module.exports = { LFM_MAJOR, readLfmVersion, lfmVersionMessage, lfmRefusalOf: lfmRefusalOf2 };
     }
@@ -62651,7 +62787,7 @@ ${body}
   var require_resolve_spectrum = __commonJS({
     "lib/core/resolve-spectrum.js"(exports, module) {
       var { makeRegister } = require_register_factory();
-      var { ownFrontMatterValue, topLevelFrontMatterValue: topLevelFrontMatterValue2, presetValue } = require_front_matter_key();
+      var { ownFrontMatterValue, topLevelFrontMatterValue: topLevelFrontMatterValue2, themeValue } = require_front_matter_key();
       var SPECTRUM_REGISTER = makeRegister("spectrum", [
         { axis: "style", names: ["rainbow", "solid", "duo", "mono", "off"], classes: ["with-spectrum", "spectrum-solid", "spectrum-duo", "spectrum-mono", "no-spectrum"] },
         { axis: "edge", names: ["top", "left", "right", "bottom"] },
@@ -62675,8 +62811,8 @@ ${body}
       function mergedValue(fm, register) {
         const own2 = topLevelFrontMatterValue2(fm || "", register.key) ?? ownFrontMatterValue(fm || "", register.key);
         const ownSays = own2 !== null && own2 !== "" && !own2.startsWith("#");
-        const preset = topLevelFrontMatterValue2(fm || "", "preset");
-        const recommended = preset === null ? null : presetValue(preset, register.key);
+        const theme = topLevelFrontMatterValue2(fm || "", "theme");
+        const recommended = theme === null ? null : themeValue(theme, register.key);
         const mine = ownSays ? register.parse(own2) : {};
         const theirs = recommended ? register.parse(recommended) : {};
         const merged = Object.fromEntries(register.AXES.map((ax) => [ax.axis, mine[ax.axis] || theirs[ax.axis] || ""]));
@@ -62742,27 +62878,27 @@ ${body}
     "lib/core/resolve-component.js"(exports, module) {
       var STAGE_CATALOG2 = require_stage_catalog_generated();
       var PANE_CATALOG = require_pane_catalog_generated();
-      var COMPONENT_NAMES = Object.freeze(Object.keys(STAGE_CATALOG2).sort());
-      var COMPONENT_SET = new Set(COMPONENT_NAMES);
-      var DEFAULT_COMPONENT = "content";
+      var LAYOUT_NAMES2 = Object.freeze(Object.keys(STAGE_CATALOG2).sort());
+      var LAYOUT_SET = new Set(LAYOUT_NAMES2);
+      var DEFAULT_LAYOUT = "content";
       var PANES_HOST = "lat-pane-host";
       var HOSTS = new Set(Object.keys(PANE_CATALOG).filter((n3) => PANE_CATALOG[n3].host));
-      function isComponentToken(token) {
-        return COMPONENT_SET.has(token);
+      function isLayoutToken(token) {
+        return LAYOUT_SET.has(token);
       }
-      function hasComponent(tokens2) {
-        for (const t of tokens2) if (COMPONENT_SET.has(t) && !HOSTS.has(t) || t === PANES_HOST) return true;
+      function hasLayout(tokens2) {
+        for (const t of tokens2) if (LAYOUT_SET.has(t) && !HOSTS.has(t) || t === PANES_HOST) return true;
         return false;
       }
-      function withDefaultComponent2(tokens2) {
-        return hasComponent(tokens2) ? tokens2 : [...tokens2, DEFAULT_COMPONENT];
+      function withDefaultLayout2(tokens2) {
+        return hasLayout(tokens2) ? tokens2 : [...tokens2, DEFAULT_LAYOUT];
       }
       module.exports = {
-        COMPONENT_NAMES,
-        DEFAULT_COMPONENT,
-        isComponentToken,
-        hasComponent,
-        withDefaultComponent: withDefaultComponent2
+        LAYOUT_NAMES: LAYOUT_NAMES2,
+        DEFAULT_LAYOUT,
+        isLayoutToken,
+        hasLayout,
+        withDefaultLayout: withDefaultLayout2
       };
     }
   });
@@ -62771,11 +62907,11 @@ ${body}
   var require_component_spectrum = __commonJS({
     "lib/core/component-spectrum.js"(exports, module) {
       var CATALOG = require_spectrum_catalog_generated();
-      var { isComponentToken } = require_resolve_component();
+      var { isLayoutToken } = require_resolve_component();
       var { isSpectrumStyleToken, spectrumStyleClass, spectrumTokenAxis: spectrumTokenAxis2 } = require_resolve_spectrum();
-      function applyComponentSpectrum2(cur, catalog = CATALOG) {
+      function applyLayoutSpectrum2(cur, catalog = CATALOG) {
         let answer;
-        const component = cur.find((c) => isComponentToken(c));
+        const component = cur.find((c) => isLayoutToken(c));
         if (component !== void 0 && Object.hasOwn(catalog, component)) answer = catalog[component];
         if (answer === void 0) return cur;
         if (answer !== false && cur.includes("no-spectrum")) return cur;
@@ -62784,7 +62920,7 @@ ${body}
         const next = [...keep, ...forced.filter((t) => !keep.includes(t))];
         return next.length === cur.length && next.every((t, i3) => t === cur[i3]) ? cur : next;
       }
-      module.exports = { applyComponentSpectrum: applyComponentSpectrum2 };
+      module.exports = { applyLayoutSpectrum: applyLayoutSpectrum2 };
     }
   });
 
@@ -62793,7 +62929,7 @@ ${body}
     "lib/core/component-chrome.js"(exports, module) {
       var { NO_HEADER } = require_chrome_generated();
       var OFF = Object.freeze({ header: new Set(NO_HEADER) });
-      function applyComponentChrome2(cur) {
+      function applyLayoutChrome2(cur) {
         let next = cur;
         for (const [band, set2] of Object.entries(OFF)) {
           if (!cur.some((c) => set2.has(c))) continue;
@@ -62802,7 +62938,7 @@ ${body}
         }
         return next;
       }
-      module.exports = { applyComponentChrome: applyComponentChrome2 };
+      module.exports = { applyLayoutChrome: applyLayoutChrome2 };
     }
   });
 
@@ -63755,52 +63891,6 @@ ${body}
     }
   });
 
-  // lib/core/resolve-backdrop.js
-  var require_resolve_backdrop = __commonJS({
-    "lib/core/resolve-backdrop.js"(exports, module) {
-      var { makeRegister } = require_register_factory();
-      var { topLevelRegisterValue } = require_front_matter_key();
-      var BACKDROP_STRENGTH_NAMES = Object.freeze(["20", "40", "60", "80", "full"]);
-      var BACKDROP_SPOT_POSITIONS = Object.freeze(["tl", "t", "tr", "l", "c", "r", "bl", "b", "br"]);
-      var BACKDROP_MASK_NAMES = Object.freeze(["clear", "open", ...BACKDROP_SPOT_POSITIONS.map((p) => `spot-${p}`), "clear-footer", "clear-hero"]);
-      var REGISTER = makeRegister("backdrop", [
-        { axis: "strength", names: BACKDROP_STRENGTH_NAMES },
-        { axis: "mask", names: BACKDROP_MASK_NAMES }
-      ]);
-      var [STRENGTH, MASK] = REGISTER.AXES;
-      var noPercent = (value2) => typeof value2 === "string" ? value2.replace(/%(?=[\s,\]]|$)/g, "") : value2;
-      var parseBackdrop = (value2) => REGISTER.parse(noPercent(value2));
-      var backdropClasses = (value2) => REGISTER.classes(noPercent(value2));
-      module.exports = {
-        /** Every deck-level value, both axes, and the per-slide class vocabulary. */
-        BACKDROP_NAMES: REGISTER.NAMES,
-        BACKDROP_STRENGTH_NAMES,
-        BACKDROP_MASK_NAMES,
-        BACKDROP_SPOT_POSITIONS,
-        BACKDROP_TOKENS: REGISTER.TOKENS,
-        BACKDROP_STRENGTH_TOKENS: STRENGTH.tokens,
-        BACKDROP_MASK_TOKENS: MASK.tokens,
-        isBackdropToken: REGISTER.isToken,
-        isBackdropStrengthToken: (t) => STRENGTH.set.has(String(t || "")),
-        isBackdropMaskToken: (t) => MASK.set.has(String(t || "")),
-        parseBackdrop,
-        backdropClasses,
-        /**
-         * Read the raw `backdrop:` value from a front-matter BODY (no fences), or null. TOP-LEVEL
-         * only: `finish-override:` nests a `backdrop:` child of its own, and a loose read would
-         * mistake that header for this register.
-         */
-        readBackdrop: REGISTER.read,
-        /**
-         * Convenience: front-matter body → class tokens — the RENDER read, so the deck's preset answers for
-         * an absent `backdrop:` (D1, engineering/decisions/2026-11-20-deck-preset-study.md); `readBackdrop`
-         * above stays the what-did-the-deck-write read.
-         */
-        backdropClassesFromFrontMatter: (fm) => backdropClasses(topLevelRegisterValue(fm, "backdrop") || "")
-      };
-    }
-  });
-
   // lib/core/resolve-card-tag.js
   var require_resolve_card_tag = __commonJS({
     "lib/core/resolve-card-tag.js"(exports, module) {
@@ -64174,86 +64264,86 @@ ${body}
     }
   });
 
-  // lib/core/resolve-preset.js
-  var require_resolve_preset = __commonJS({
-    "lib/core/resolve-preset.js"(exports, module) {
+  // lib/core/resolve-theme.js
+  var require_resolve_theme = __commonJS({
+    "lib/core/resolve-theme.js"(exports, module) {
       var {
-        PRESETS,
-        PRESET_NAMES,
-        PRESET_KEYS,
-        PRESET_DEFAULTS,
-        isPresetKey,
-        isKnownPreset,
-        presetValue,
-        presetEffective,
-        presetTable,
+        DECK_THEMES,
+        THEME_NAMES,
+        THEME_KEYS,
+        THEME_DEFAULTS,
+        isThemeKey,
+        isDeckTheme,
+        themeValue,
+        themeEffective,
+        themeTable,
         frontMatterName: frontMatterName2,
         topLevelFrontMatterValue: topLevelFrontMatterValue2
       } = require_front_matter_key();
-      function readFrontMatterPreset(md) {
+      function readFrontMatterDeckTheme(md) {
         if (!md) return null;
         const m = md.match(/^---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/);
         if (!m) return null;
-        return frontMatterName2(m[1], "preset");
+        return frontMatterName2(m[1], "theme");
       }
-      var PRESET_TOKEN_NAME = /^--[a-z][a-z0-9-]*$/;
-      var PRESET_TOKEN_UNSAFE = /[{};<>!\\]|\/\*|#[0-9a-f]{3,8}\b/i;
-      function presetTokenProblem(name, value2) {
-        if (!PRESET_TOKEN_NAME.test(String(name))) return `\`${name}\` is not a custom-property name (--lower-kebab)`;
-        if (String(name).startsWith("--fs-")) return `\`${name}\` is a type-scale token (HARD RULE #4); a preset picks a type set with \`typography:\``;
+      var THEME_TOKEN_NAME = /^--[a-z][a-z0-9-]*$/;
+      var THEME_TOKEN_UNSAFE = /[{};<>!\\]|\/\*|#[0-9a-f]{3,8}\b/i;
+      function themeTokenProblem(name, value2) {
+        if (!THEME_TOKEN_NAME.test(String(name))) return `\`${name}\` is not a custom-property name (--lower-kebab)`;
+        if (String(name).startsWith("--fs-")) return `\`${name}\` is a type-scale token (HARD RULE #4); a theme picks a type set with \`typography:\``;
         if (typeof value2 !== "string" || !value2.trim()) return `\`${name}\` has no value`;
-        if (PRESET_TOKEN_UNSAFE.test(value2)) return `\`${name}: ${value2}\` carries a hex literal or a character that could end the rule`;
+        if (THEME_TOKEN_UNSAFE.test(value2)) return `\`${name}: ${value2}\` carries a hex literal or a character that could end the rule`;
         return null;
       }
-      function presetTokenPairs(presetName, entry) {
+      function themeTokenPairs(themeName, entry) {
         const tokens2 = entry && entry.tokens;
         if (!tokens2) return [];
         return Object.entries(tokens2).map(([name, value2]) => {
-          const problem = presetTokenProblem(name, value2);
-          if (problem) throw new Error(`preset ${presetName}: ${problem}`);
+          const problem = themeTokenProblem(name, value2);
+          if (problem) throw new Error(`theme ${themeName}: ${problem}`);
           return [name, value2.trim()];
         });
       }
-      function presetTokenClass(name) {
-        if (!isKnownPreset(name)) return "";
+      function themeTokenClass(name) {
+        if (!isDeckTheme(name)) return "";
         const key = name.trim().toLowerCase();
-        return presetTokenPairs(key, presetTable()[key]).length ? `preset-${key}` : "";
+        return themeTokenPairs(key, themeTable()[key]).length ? `theme-${key}` : "";
       }
-      function isPresetTokenClass(token) {
+      function isThemeTokenClass(token) {
         const t = String(token || "");
-        return t.startsWith("preset-") && presetTokenClass(t.slice("preset-".length)) === t;
+        return t.startsWith("theme-") && themeTokenClass(t.slice("theme-".length)) === t;
       }
-      function presetTokensCss(table = presetTable()) {
+      function themeTokensCss(table = themeTable()) {
         const rules = [];
         for (const [name, entry] of Object.entries(table)) {
-          const pairs = presetTokenPairs(name, entry);
+          const pairs = themeTokenPairs(name, entry);
           if (!pairs.length) continue;
-          if (!/^[a-z][a-z0-9-]*$/.test(name)) throw new Error(`preset ${name}: a preset with tokens needs a lower-kebab name`);
-          rules.push(`section.preset-${name} {
+          if (!/^[a-z][a-z0-9-]*$/.test(name)) throw new Error(`theme ${name}: a theme with tokens needs a lower-kebab name`);
+          rules.push(`section.theme-${name} {
 ${pairs.map(([k, v]) => `  ${k}: ${v};`).join("\n")}
 }`);
         }
         return rules.join("\n");
       }
-      function presetTokenClassFromFrontMatter2(fm) {
-        const token = presetTokenClass(topLevelFrontMatterValue2(fm, "preset") || "");
+      function themeTokenClassFromFrontMatter2(fm) {
+        const token = themeTokenClass(topLevelFrontMatterValue2(fm, "theme") || "");
         return token ? [token] : [];
       }
       module.exports = {
-        PRESETS,
-        PRESET_NAMES,
-        PRESET_KEYS,
-        PRESET_DEFAULTS,
-        isPresetKey,
-        isKnownPreset,
-        presetValue,
-        presetEffective,
-        readFrontMatterPreset,
-        presetTokenClass,
-        isPresetTokenClass,
-        presetTokensCss,
-        presetTokenProblem,
-        presetTokenClassFromFrontMatter: presetTokenClassFromFrontMatter2
+        DECK_THEMES,
+        THEME_NAMES,
+        THEME_KEYS,
+        THEME_DEFAULTS,
+        isThemeKey,
+        isDeckTheme,
+        themeValue,
+        themeEffective,
+        readFrontMatterDeckTheme,
+        themeTokenClass,
+        isThemeTokenClass,
+        themeTokensCss,
+        themeTokenProblem,
+        themeTokenClassFromFrontMatter: themeTokenClassFromFrontMatter2
       };
     }
   });
@@ -64628,12 +64718,12 @@ ${pairs.map(([k, v]) => `  ${k}: ${v};`).join("\n")}
         if (list2.includes("align-center") && !own2.has("v")) own2.add("v");
         return deckTokens.filter((t) => !own2.has(alignTokenAxis(t)));
       }
-      function governedComponent(classes) {
+      function governedLayout(classes) {
         if (!Array.isArray(classes)) return null;
         for (const c of classes) if (ALIGN_CATALOG[c]) return c;
         return null;
       }
-      function componentAlign(component, { family, hasCoda, classes } = {}) {
+      function layoutAlign(component, { family, hasCoda, classes } = {}) {
         const entry = ALIGN_CATALOG[component];
         if (!entry) return null;
         if (hasCoda && entry.withCoda) return entry.withCoda;
@@ -64645,13 +64735,13 @@ ${pairs.map(([k, v]) => `  ${k}: ${v};`).join("\n")}
       }
       function resolveAlign2({ classes, family, hasCoda, splitBody } = {}) {
         const list2 = expandAlignClasses2(classes || []);
-        const component = governedComponent(list2);
+        const component = governedLayout(list2);
         if (!component) return null;
         const v = list2.find((c) => alignTokenAxis(c) === "v");
         if (v) return v.slice("align-".length);
         if (list2.includes("align-center")) return "middle";
         if (splitBody) return "middle";
-        return componentAlign(component, { family: family || "wide", hasCoda, classes: list2 });
+        return layoutAlign(component, { family: family || "wide", hasCoda, classes: list2 });
       }
       module.exports = {
         VERTICAL,
@@ -64668,8 +64758,8 @@ ${pairs.map(([k, v]) => `  ${k}: ${v};`).join("\n")}
         expandAlignClasses: expandAlignClasses2,
         alignTokenAxis,
         deckAlignTokensFor: deckAlignTokensFor2,
-        governedComponent,
-        componentAlign,
+        governedLayout,
+        layoutAlign,
         resolveAlign: resolveAlign2
       };
     }
@@ -64699,7 +64789,7 @@ ${pairs.map(([k, v]) => `  ${k}: ${v};`).join("\n")}
         // B&W-safe ink-on-white print band (section.print; base.modifiers.css), for
         // paper handouts. Mutually exclusive with the scheme values (a printed deck is
         // ink, not light/dark) — that exclusivity rides COLOR_MODE_TOKENS for free. It
-        // maps to the bare `print` class (no component collision), and is the authoring
+        // maps to the bare `print` class (no layout collision), and is the authoring
         // sibling of the engine `--print` export flag.
         print: "print"
       });
@@ -64712,7 +64802,7 @@ ${pairs.map(([k, v]) => `  ${k}: ${v};`).join("\n")}
       function deckColorModeValue(fmBody) {
         const own2 = topLevelFrontMatterValue2(fmBody, "color-mode");
         if (own2 !== null && own2 !== "" && !own2.startsWith("#")) return own2;
-        if (/-dark$/.test(topLevelFrontMatterValue2(fmBody, "theme") || "")) return own2;
+        if (/-dark$/.test(topLevelFrontMatterValue2(fmBody, "palette") || "")) return own2;
         return topLevelRegisterValue(fmBody, "color-mode");
       }
       function classTokens(value2) {
@@ -64795,11 +64885,11 @@ color-mode: ${mode}`;
     "lib/core/deck-class-register.js"(exports, module) {
       var { COLOR_MODE_TOKENS: COLOR_MODE_TOKENS2 } = require_color_mode();
       var { classTokens } = require_resolve_color_mode();
-      var { isComponentToken } = require_resolve_component();
+      var { isLayoutToken } = require_resolve_component();
       var { topLevelFrontMatterValue: topLevelFrontMatterValue2 } = require_front_matter_key();
       var COLOR_AXIS = new Set(COLOR_MODE_TOKENS2);
       function deckClassRefusal(token) {
-        if (isComponentToken(token)) return "component";
+        if (isLayoutToken(token)) return "layout";
         if (COLOR_AXIS.has(token)) return "color-mode";
         return null;
       }
@@ -66048,7 +66138,7 @@ ${src}`;
         // scheme (`_class: dark` / `light` / `color-mode: light`) cannot be served by the
         // scheme-aware sets above: those read :root's color-scheme, which the slide's own
         // class does not change. The theme points --cat-N-texture at these under the
-        // pinning selector instead (themes/onyx/onyx.css, themes/concrete/concrete.css) — the same
+        // pinning selector instead (palettes/onyx/onyx.css, palettes/concrete/concrete.css) — the same
         // universal-texture-channel move `section.print` already makes. Without them a
         // per-slide dark left light chips carrying light ink: unreadable node labels on
         // every textured palette (#1323).
@@ -66069,7 +66159,7 @@ ${src}`;
         // NOTE no a11y pinned set: that palette is MODE-INVARIANT by design (fixed hex
         // throughout, `:root:root{color-scheme:light}`), so its one literal set is already
         // correct under every pin. Its #1323 symptom had a different cause — the ink token
-        // it inherited from onyx was a light-dark() pair — fixed in themes/a11y-base/a11y-base.css.
+        // it inherited from onyx was a light-dark() pair — fixed in palettes/a11y-base/a11y-base.css.
       ];
       var TEXTURE_SET_PREFIXES = TEXTURE_SETS.map(([prefix]) => prefix);
       var TEXTURE_SENTINEL_PREFIX2 = "latt-a11y-tex";
@@ -66162,9 +66252,9 @@ ${src}`;
     }
   });
 
-  // lib/theme/voice-reader.js
+  // lib/palette/voice-reader.js
   var require_voice_reader = __commonJS({
-    "lib/theme/voice-reader.js"(exports, module) {
+    "lib/palette/voice-reader.js"(exports, module) {
       function srgbToRgba(value2) {
         const m = /^color\(srgb\s+([^\s/()]+)\s+([^\s/()]+)\s+([^\s/()]+)(?:\s*\/\s*([^\s/()]+))?\s*\)$/i.exec(String(value2).trim());
         if (!m) return value2;
@@ -66537,7 +66627,7 @@ ${src}`;
         for (const group of candidateGroups) culprits.push(...outliersWithinGroup(group));
         return culprits;
       }
-      function componentNameFor(section, catalog) {
+      function layoutNameFor(section, catalog) {
         for (const cls of section.classList) {
           if (catalog[cls]) return cls;
         }
@@ -66576,7 +66666,7 @@ ${src}`;
       module.exports = {
         contentSlack,
         findCulprits,
-        componentNameFor,
+        layoutNameFor,
         outliersWithinGroup,
         domWordCount,
         findDensityOutlier
@@ -66733,7 +66823,7 @@ ${src}`;
     } catch (_e) {
     }
   }
-  var { finishClasses, sectionIsFinish } = require_resolve_finish();
+  var { finishNameClassesFromFrontMatter, sectionIsFinish } = require_resolve_finish();
   var { sectionIsBleed } = require_bleed_frames();
   var { resolveLogoRef } = require_logo_builtins();
   var { fromBase64 } = require_base64_utf8();
@@ -66850,8 +66940,8 @@ ${src}`;
   var { stampShapeClass } = require_resolve_stamp_shape();
   var { statusShapeClass, STATUS_SHAPE_TOKENS } = require_resolve_status_shape();
   var { spectrumDeckTokens, spectrumTokenAxis } = require_resolve_spectrum();
-  var { applyComponentSpectrum } = require_component_spectrum();
-  var { applyComponentChrome } = require_component_chrome();
+  var { applyLayoutSpectrum } = require_component_spectrum();
+  var { applyLayoutChrome } = require_component_chrome();
   var { slideCornersClass, isSlideCornersToken } = require_resolve_slide_corners();
   var { fitClassFromFrontMatter, isFitToken, trimEnabled } = require_resolve_fit();
   var { measureTrim, planTrim, applyTrim, clearTrim, verifyTrim, FIT_EPSILON: TRIM_FIT_EPSILON } = require_guards_trim();
@@ -66872,7 +66962,7 @@ ${src}`;
   var { eyebrowClass, EYEBROW_TOKENS } = require_resolve_eyebrow();
   var { headlineAlignClass, HEADLINE_ALIGN_TOKENS } = require_resolve_headline_align();
   var { cardLiftClass } = require_resolve_card_lift();
-  var { backdropClassesFromFrontMatter, isBackdropStrengthToken, isBackdropMaskToken } = require_resolve_backdrop();
+  var { finishAxisClassesFromFrontMatter, isFinishStrengthToken, isFinishMaskToken, isFinishAxisToken } = require_resolve_finish();
   var { cardTagClassesFromFrontMatter, cardTagTokenAxis, slideCardTagAxes } = require_resolve_card_tag();
   var { imageCardClassesFromFrontMatter, imageCardDeckTokens } = require_resolve_image_card();
   var { coverClassesFromFrontMatter, coverDeckTokens } = require_resolve_cover_layout();
@@ -66882,7 +66972,7 @@ ${src}`;
   var { liftCoverText } = require_cover_lift();
   var { venueClass, isVenueToken, laptopKeepingToken, KEEPS_LAPTOP_CLASS } = require_resolve_venue();
   var { typographyClass, isTypographyToken } = require_resolve_typography();
-  var { presetTokenClassFromFrontMatter } = require_resolve_preset();
+  var { themeTokenClassFromFrontMatter } = require_resolve_theme();
   var { chartFinishClasses, isChartFinishToken, isColorIntensityToken, isChartFinishSourceToken, chartFinishFromFrontMatter } = require_resolve_chart_finish();
   var { alignClasses, ALIGN_TOKENS, resolveAlign, expandAlignClasses, deckAlignTokensFor } = require_resolve_align();
   function stampAlign(section) {
@@ -66907,7 +66997,7 @@ ${src}`;
   var { COLOR_MODE_TOKENS: COLOR_MODE_TOKEN_LIST, slidePinEvictsDeckToken } = require_color_mode();
   var { deckColorModeToken } = require_resolve_color_mode();
   var { deckClassTokensFromFrontMatter } = require_deck_class_register();
-  var { withDefaultComponent } = require_resolve_component();
+  var { withDefaultLayout } = require_resolve_component();
   var {
     CLIP_CELL_SELECTOR,
     IGNORED_CLIP_SELECTOR,
@@ -67302,8 +67392,8 @@ ${src}`;
       applyMastheadMetaFromFrontMatter();
       refuseOtherLfmVersion();
       afterDeckFrontMatter(() => {
-        const stamped = applyDefaultComponent();
-        applyComponentSpectrumToSections();
+        const stamped = applyDefaultLayout();
+        applyLayoutSpectrumToSections();
         if (stamped || deckClassStampedSincePass) runAllContentTransforms();
       });
     }
@@ -67420,7 +67510,7 @@ ${fm}
       deckFrontMatterSource();
       applyCachedDeckClass();
       deckClassStampedSincePass = false;
-      if (deckFrontMatterSettled) applyDefaultComponent();
+      if (deckFrontMatterSettled) applyDefaultLayout();
       settleSwitchesOn();
       resolveVideoRecords();
       drawVideoRecords();
@@ -67445,8 +67535,8 @@ ${fm}
       bleedInkTransformer.applyToDom(document);
       pictureCalloutsTransformer.applyToDom(document);
       settleRecordStamps();
-      applyComponentSpectrumToSections();
-      injectBackdrops();
+      applyLayoutSpectrumToSections();
+      injectFinishLayers();
       injectSlideBars();
       progressTile.applyToDom(document);
       watermarkTile.applyToDom(document);
@@ -67719,13 +67809,13 @@ ${fm}
       if (typeof document === "undefined") return;
       metaTile.applyToDom(document, cachedMastheadMeta);
     }
-    function applyDefaultComponent() {
+    function applyDefaultLayout() {
       if (typeof document === "undefined") return false;
       let changed = false;
       for (const section of document.querySelectorAll("section")) {
         if (section.parentElement?.closest("section")) continue;
         const cur = section.className.split(/\s+/).filter(Boolean);
-        const next = withDefaultComponent(cur);
+        const next = withDefaultLayout(cur);
         if (next !== cur) {
           section.className = next.join(" ");
           changed = true;
@@ -67737,7 +67827,7 @@ ${fm}
       const classTokens = deckClassTokensFromFrontMatter(fm);
       const colorModeToken = deckColorModeToken(fm);
       const colorModeTokens = colorModeToken ? [colorModeToken] : [];
-      const finishTokens = finishClasses(frontMatterName(fm, "finish") || "").split(/\s+/).filter(Boolean);
+      const finishTokens = finishNameClassesFromFrontMatter(fm);
       const drawingTokens = drawingClasses(frontMatterName(fm, "drawing") || "").split(/\s+/).filter(Boolean);
       const claimTokens = claimClasses(frontMatterName(fm, "claim") || "").split(/\s+/).filter(Boolean);
       const stampName = frontMatterName(fm, "stamp-shape") || "";
@@ -67761,16 +67851,16 @@ ${fm}
       const venueTokens = venueClass(venueName) ? [venueClass(venueName)] : [];
       const typographyName = frontMatterName(fm, "typography") || "";
       const typographyTokens = typographyClass(typographyName) ? [typographyClass(typographyName)] : [];
-      const presetTokens = presetTokenClassFromFrontMatter(fm);
+      const themeTokens = themeTokenClassFromFrontMatter(fm);
       const alignTokens = alignClasses(topLevelFrontMatterValue(fm, "align") || "");
       const inlineCodeName = frontMatterName(fm, "inline-code") || "";
       const inlineCodeTokens = inlineCodeClass(inlineCodeName) ? [inlineCodeClass(inlineCodeName)] : [];
-      const backdropTokens = backdropClassesFromFrontMatter(fm);
+      const finishAxisTokens = finishAxisClassesFromFrontMatter(fm);
       const cardTagTokens = cardTagClassesFromFrontMatter(fm);
       const sparkTokens = axisRegisterClassesFromFrontMatter(fm);
       const imageCardTokens = imageCardClassesFromFrontMatter(fm);
       const coverTokens = coverClassesFromFrontMatter(fm);
-      const deckTokens = [...classTokens, ...colorModeTokens, ...finishTokens, ...drawingTokens, ...claimTokens, ...stampTokens, ...statusShapeTokens, ...spectrumTokens, ...cornersTokens, ...fitTokens, ...ruleTokens, ...eyebrowTokens, ...inlineCodeTokens, ...headlineTokens, ...liftTokens, ...alignTokens, ...backdropTokens, ...cardTagTokens, ...sparkTokens, ...venueTokens, ...typographyTokens, ...presetTokens];
+      const deckTokens = [...classTokens, ...colorModeTokens, ...finishTokens, ...drawingTokens, ...claimTokens, ...stampTokens, ...statusShapeTokens, ...spectrumTokens, ...cornersTokens, ...fitTokens, ...ruleTokens, ...eyebrowTokens, ...inlineCodeTokens, ...headlineTokens, ...liftTokens, ...alignTokens, ...finishAxisTokens, ...cardTagTokens, ...sparkTokens, ...venueTokens, ...typographyTokens, ...themeTokens];
       return deckTokens.length || imageCardTokens.length || coverTokens.length ? { deckTokens, drawingTokens, imageCardTokens, coverTokens } : null;
     }
     function applyDeckClassFromFrontMatter() {
@@ -67810,7 +67900,7 @@ ${fm}
           changed = true;
         }
         const added = new Set(deckStampedOf(section));
-        const slideHasOwnFinish = cur.some((c) => c.startsWith("finish-") || c === "no-finish");
+        const slideHasOwnFinish = cur.some((c) => c.startsWith("finish-") && !isFinishAxisToken(c) || c === "no-finish");
         const slideHasOwnDrawing = cur.some((c) => DRAWING_TOKENS.includes(c));
         const slideHasOwnClaim = cur.some((c) => c.startsWith("claim-"));
         const slideHasOwnStamp = cur.some((c) => c.startsWith("stamp-shape-"));
@@ -67822,8 +67912,8 @@ ${fm}
         const slideHasOwnEyebrow = cur.some((c) => EYEBROW_TOKENS.includes(c));
         const slideHasOwnHeadline = cur.some((c) => HEADLINE_ALIGN_TOKENS.includes(c));
         const slideHasOwnCardLift = cur.some((c) => c === "card-lift-on" || c === "card-lift-off");
-        const slideHasOwnBackdropStrength = cur.some(isBackdropStrengthToken);
-        const slideHasOwnBackdropMask = cur.some(isBackdropMaskToken);
+        const slideHasOwnFinishStrength = cur.some(isFinishStrengthToken);
+        const slideHasOwnFinishMask = cur.some(isFinishMaskToken);
         const slideTagAxes = slideCardTagAxes(cur);
         const slideSparkAxes = new Set(cur.map(axisRegisterTokenAxis).filter(Boolean));
         const slideHasOwnVenue = cur.some((c) => isVenueToken(c));
@@ -67831,7 +67921,7 @@ ${fm}
         const keptDeckAlign = new Set(deckAlignTokensFor(cur, deckTokens.filter((t) => ALIGN_TOKENS.includes(t))));
         const slideHasOwnColorMode = cur.some((c) => colorModeSet.has(c));
         for (const t of deckTokens) {
-          if (slideHasOwnFinish && t.startsWith("finish-")) continue;
+          if (slideHasOwnFinish && t.startsWith("finish-") && !isFinishAxisToken(t)) continue;
           if (slideHasOwnDrawing && drawingSet.has(t)) continue;
           if (slideHasOwnClaim && t.startsWith("claim-")) continue;
           if (slideHasOwnStamp && t.startsWith("stamp-shape-")) continue;
@@ -67843,8 +67933,8 @@ ${fm}
           if (slideHasOwnEyebrow && EYEBROW_TOKENS.includes(t)) continue;
           if (slideHasOwnHeadline && HEADLINE_ALIGN_TOKENS.includes(t)) continue;
           if (slideHasOwnCardLift && t === "card-lift-on") continue;
-          if (slideHasOwnBackdropStrength && isBackdropStrengthToken(t)) continue;
-          if (slideHasOwnBackdropMask && isBackdropMaskToken(t)) continue;
+          if (slideHasOwnFinishStrength && isFinishStrengthToken(t)) continue;
+          if (slideHasOwnFinishMask && isFinishMaskToken(t)) continue;
           if (cardTagTokenAxis(t) && slideTagAxes.has(cardTagTokenAxis(t))) continue;
           if (axisRegisterTokenAxis(t) && slideSparkAxes.has(axisRegisterTokenAxis(t))) continue;
           if (slideHasOwnVenue && isVenueToken(t)) continue;
@@ -67885,22 +67975,22 @@ ${fm}
         }
         stampAlign(section);
       }
-      applyComponentSpectrumToSections();
-      injectBackdrops();
+      applyLayoutSpectrumToSections();
+      injectFinishLayers();
       injectSlideBars();
     }
-    function injectBackdrops() {
+    function injectFinishLayers() {
       if (typeof document === "undefined") return;
       for (const section of document.querySelectorAll("section")) {
         if (section.parentElement?.closest("section")) continue;
         if (!sectionIsFinish([...section.classList])) continue;
         if (!section.classList.contains("finish")) section.classList.add("finish");
-        if (section.querySelector(":scope > .backdrop")) continue;
+        if (section.querySelector(":scope > .finish-layer")) continue;
         const bd = document.createElement("div");
-        bd.className = "backdrop";
+        bd.className = "finish-layer";
         bd.setAttribute("aria-hidden", "true");
         const mask = document.createElement("i");
-        mask.className = "backdrop-mask";
+        mask.className = "finish-layer-mask";
         bd.appendChild(mask);
         section.insertBefore(bd, section.firstChild);
       }
@@ -67966,13 +68056,13 @@ ${fm}
         }
       });
     }
-    function applyComponentSpectrumToSections() {
+    function applyLayoutSpectrumToSections() {
       if (typeof document === "undefined") return;
       if (!deckFrontMatterSettled) return;
       for (const section of document.querySelectorAll("section")) {
         if (section.parentElement?.closest("section")) continue;
         const cur = section.className.split(/\s+/).filter(Boolean);
-        const next = settleSwitches2(applyComponentChrome(applyComponentSpectrum(cur)));
+        const next = settleSwitches2(applyLayoutChrome(applyLayoutSpectrum(cur)));
         if (next.join(" ") !== cur.join(" ")) section.className = next.join(" ");
       }
     }
@@ -68042,15 +68132,15 @@ ${fm}
       settleChartFinish();
       afterDeckFrontMatter(() => {
         deckFrontMatterSettled = true;
-        const stamped = applyDefaultComponent();
-        applyComponentSpectrumToSections();
+        const stamped = applyDefaultLayout();
+        applyLayoutSpectrumToSections();
         if (stamped || deckClassStampedSincePass) runAllContentTransforms();
       });
       applyDeckLogoFromFrontMatter();
       applyMastheadMetaFromFrontMatter();
       refuseOtherLfmVersion();
-      applyComponentSpectrumToSections();
-      injectBackdrops();
+      applyLayoutSpectrumToSections();
+      injectFinishLayers();
       injectSlideBars();
       if (typeof document !== "undefined") {
         for (const s3 of document.querySelectorAll("section")) stampOrientation(s3);
@@ -68328,9 +68418,9 @@ ${fm}
     }
     const axisDomCatalog = require_axis_dom_catalog_generated();
     const { domItemElements, domRowElements } = require_collections();
-    const { findCulprits, componentNameFor, findDensityOutlier } = require_drill_down();
+    const { findCulprits, layoutNameFor, findDensityOutlier } = require_drill_down();
     function drillDownCulprits(cell, section) {
-      const name = componentNameFor(cell.closest("lat-pane") || section, axisDomCatalog);
+      const name = layoutNameFor(cell.closest("lat-pane") || section, axisDomCatalog);
       const entry = name ? axisDomCatalog[name] : null;
       if (!entry) return [];
       let items;
@@ -68341,7 +68431,7 @@ ${fm}
       return findCulprits(items);
     }
     function drillDownDensityOutlier(section) {
-      const name = componentNameFor(section, axisDomCatalog);
+      const name = layoutNameFor(section, axisDomCatalog);
       const entry = name ? axisDomCatalog[name] : null;
       if (!entry) return null;
       let items;

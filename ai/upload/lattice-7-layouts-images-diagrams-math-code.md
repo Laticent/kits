@@ -16,7 +16,7 @@ Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
 > Four to six photos of any shape packed edge to edge into a mood board, with the usual eyebrow, title, subtitle and description beside them.
 
-**Function** imagery · **Form** canvas · **Substance** structure
+**Purpose** imagery · **Frame** canvas · **Content** structure
 
 **Tags** `visual` · `showcase` · `pitch` · `masonry` · `mood-board`
 
@@ -74,7 +74,7 @@ Each pair starts as a last carved to one foot. Leather is cut by hand and finish
 - ![Narrow column](sample:photo-column.svg)
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `ordered` — ordered
 
@@ -202,9 +202,9 @@ The words themselves (the address, `title`, `description`) are always the author
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`image`](#image) — one photo carries the slide
 - `logo-wall` — the pictures are brand marks, not photographs
@@ -213,14 +213,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/imagery/collage>
+<https://lattice.style/layouts/imagery/collage>
 
 
 ## image
 
 > Image as the slide's anchor, with optional text alongside — composition adapts to the asset and the deck.
 
-**Function** imagery · **Form** canvas · **Substance** prose
+**Purpose** imagery · **Frame** canvas · **Content** prose
 
 **Tags** `visual` · `showcase` · `pitch`
 
@@ -298,7 +298,7 @@ Swap the picture below for your own photo, and name it — any aspect. The layou
 └─────────────────────────────────────────┘
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `clean` — clean
 
@@ -723,11 +723,11 @@ Every mark but `dot` leaves its target in view: a small control stays readable i
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
 On this layout, modifiers that style the **heading** have no effect: measured by `npm run check:modifier-effects` (`lib/core/modifier-effects.generated.json`).
 
-### Related components
+### Related layouts
 
 - [`diagram`](#diagram) — the visual is a Mermaid graph, not a photo or screenshot
 - `content` — the slide is mostly prose with one inline visual
@@ -737,14 +737,14 @@ On this layout, modifiers that style the **heading** have no effect: measured by
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/imagery/image>
+<https://lattice.style/layouts/imagery/image>
 
 
 ## scene
 
 > An Anima motion scene as its poster still — an inline, palette-blind SVG that recolors with the theme and bakes crisp into the PDF; the live animation plays in the HTML/present surfaces.
 
-**Function** imagery · **Form** canvas · **Substance** prose
+**Purpose** imagery · **Frame** canvas · **Content** prose
 
 **Tags** `visual` · `showcase` · `walkthrough`
 
@@ -833,7 +833,7 @@ The rotor spins inside its housing — a relationship a single still can only im
 └─────────────────────────────────────────┘
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `clean` — clean
 
@@ -921,9 +921,9 @@ Scene anchors from the left; the text leads from the right.
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`image`](#image) — the visual is a still photo or screenshot, not an animated scene
 - [`diagram`](#diagram) — a static Mermaid graph says it — no order or depth that needs motion
@@ -932,14 +932,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/imagery/scene>
+<https://lattice.style/layouts/imagery/scene>
 
 
 ## video
 
 > A video as a static, PDF-safe embed: a poster that links to the clip, a play badge, the provider's name, and a scannable QR to the same URL — never a live iframe.
 
-**Function** imagery · **Form** canvas · **Substance** prose
+**Purpose** imagery · **Frame** canvas · **Content** prose
 
 **Tags** `visual` · `showcase` · `pitch`
 
@@ -996,7 +996,7 @@ One screen, one story — the fastest way to see the product work.
 `@video{"https://www.youtube.com/watch?v=aqz-KE-bpKQ", title="A guided walkthrough"}`
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `companion` — companion
 
@@ -1054,11 +1054,11 @@ The words themselves (the address, `title`, `description`) are always the author
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
 On this layout, modifiers that style the **heading** and **table** have no effect: measured by `npm run check:modifier-effects` (`lib/core/modifier-effects.generated.json`).
 
-### Related components
+### Related layouts
 
 - [`image`](#image) — the visual is a still photo or screenshot, not a video
 - `closing` — the send-off is a call to action with a QR, not a specific clip
@@ -1067,14 +1067,14 @@ On this layout, modifiers that style the **heading** and **table** have no effec
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/imagery/video>
+<https://lattice.style/layouts/imagery/video>
 
 
 ## diagram
 
 > Mermaid diagram as the slide's centerpiece.
 
-**Function** evidence · **Form** canvas · **Substance** graph
+**Purpose** evidence · **Frame** canvas · **Content** graph
 
 **Drawn with** `svg` — The mermaid plugin draws the fenced block to `<svg>` downstream — its bake (a headless render worker) on the CLI, mermaid.js in a live preview — so the engine emits a code fence and the exported artifact carries a real drawing. Node labels ride inside `<foreignObject>`, so they wrap like HTML text and export with the figure. Deck `motion: on` animates the diagram like a chart: containers, then boxes, then the arrows between them, then the words (twelve families; `engineering/mermaid.md` § Motion).
 
@@ -1107,7 +1107,7 @@ Use for relational or topological visuals — flowcharts, sequence diagrams, sta
 
 ### When NOT to use
 
-- **Tabular data on axes.** Quantitative datapoints across two axes are not flowchart material. Use quadrant, radar, progress, piechart, or timeline-list — the series-substance components are designed for plotted data.
+- **Tabular data on axes.** Quantitative datapoints across two axes are not flowchart material. Use quadrant, radar, progress, piechart, or timeline-list — the series-substance layouts are designed for plotted data.
 - **Twenty-node spaghetti.** Past a dozen nodes the diagram stops being scannable. Split into two slides, hide leaf nodes behind a summary node, or move to a multi-page diagram-doc reference.
 - **Inline color overrides.** Hand-set node colors break the theme contract. Let palette tokens drive everything; if you need to highlight one node, use mermaid's `class` mechanism so the highlight survives theme remapping.
 
@@ -1145,9 +1145,9 @@ flowchart LR
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`code`](#code) — the implementation, not the topology, is the argument
 - `quadrant` — items positioned by two numeric attributes
@@ -1158,14 +1158,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/diagram/diagram>
+<https://lattice.style/layouts/diagram/diagram>
 
 
 ## math
 
 > Boardroom-quality math layouts for mathematicians, quants, ML researchers, physicists, statisticians, and economists. Rendered equations with persona-appropriate surround.
 
-**Function** evidence · **Form** canvas · **Substance** prose
+**Purpose** evidence · **Frame** canvas · **Content** prose
 
 **Tags** `formula` · `assessment` · `reference`
 
@@ -1251,7 +1251,7 @@ $$ y = f(x) $$
 └─────────────────────────────────────────┘
 ```
 
-### Variants (component-specific)
+### Variants (layout-specific)
 
 #### `feature` — feature
 
@@ -1434,9 +1434,9 @@ $$
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`code`](#code) — the implementation, not the equation, is the argument
 - [`diagram`](#diagram) — the structure of the model, not its closed form
@@ -1446,14 +1446,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/math/math>
+<https://lattice.style/layouts/math/math>
 
 
 ## code
 
 > Single fenced code block as the slide's centerpiece.
 
-**Function** evidence · **Form** canvas · **Substance** prose
+**Purpose** evidence · **Frame** canvas · **Content** prose
 
 **Tags** `snippet` · `walkthrough` · `reference`
 
@@ -1521,9 +1521,9 @@ app.post('/api/v2/auth', async (req, res) => {
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
-### Related components
+### Related layouts
 
 - [`compare-code`](#compare-code) — before/after snippet comparison
 - [`diagram`](#diagram) — the architecture matters more than the code
@@ -1533,14 +1533,14 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/code/code>
+<https://lattice.style/layouts/code/code>
 
 
 ## compare-code
 
 > Two fenced code blocks side-by-side, each with a label.
 
-**Function** comparison · **Form** split · **Substance** structure
+**Purpose** comparison · **Frame** split · **Content** structure
 
 **Tags** `snippet` · `contrast` · `tradeoff`
 
@@ -1619,11 +1619,11 @@ function after() {
 
 ### Universal modifiers
 
-Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this component's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
+Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) compose onto this layout's class. Every one, by group, is in [the universal modifier catalog](../authoring/modifiers.md), generated from `lib/base/base.manifest.json`.
 
 On this layout, modifiers that style the **heading** have no effect: measured by `npm run check:modifier-effects` (`lib/core/modifier-effects.generated.json`).
 
-### Related components
+### Related layouts
 
 - `compare-prose` — the change is state, not code
 - `redline` — the comparison is prose-versus-prose
@@ -1633,6 +1633,6 @@ On this layout, modifiers that style the **heading** have no effect: measured by
 ### Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/components/code/compare-code>
+<https://lattice.style/layouts/code/compare-code>
 
 

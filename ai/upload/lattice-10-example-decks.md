@@ -12,7 +12,7 @@ failing: a clean run is not the bar, and our own shipped decks prove it.
 
 ```markdown
 ---
-theme: cuoio
+palette: cuoio
 pagination: true
 ---
 
@@ -136,7 +136,7 @@ A startup raising a round — the arc from problem to ask.
 ```markdown
 ---
 size: 4k
-theme: indaco
+palette: indaco
 pagination: true
 header: "Saffron · Series B"
 ---
@@ -272,7 +272,7 @@ Saffron connects to the ERP a manufacturer already runs, learns its approval pol
 
 > We cut invoice processing time by 80% and moved two full-time clerks to higher-value work. Saffron paid for itself in the first quarter.
 
-— Controller, Atlas Precision Components
+— Controller, Atlas Precision Layouts
 
 ---
 
@@ -386,7 +386,7 @@ A university lecture — teaching material, not a pitch.
 ````markdown
 ---
 size: 4k
-theme: indaco
+palette: indaco
 pagination: true
 header: "Coral thermal adaptation · Lecture"
 footer: "Sample deck · names and figures are invented"
@@ -557,7 +557,7 @@ A public-sector budget request to a council.
 ```markdown
 ---
 size: 4k
-theme: indaco
+palette: indaco
 pagination: true
 header: "Dept. of Transit · FY28 Budget Proposal"
 ---
@@ -751,7 +751,7 @@ A nonprofit board pack — governance, not persuasion.
 ```markdown
 ---
 size: 4k
-theme: indaco
+palette: indaco
 pagination: true
 header: "Open Door Shelter · Board meeting"
 ---

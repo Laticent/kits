@@ -25,9 +25,9 @@ and the suggestions you chose to act on fixed, each fix at the root.
 - **Zero errors, zero warnings.** `lattice lint <file>` ends with
   `1 file(s) clean.` or `no errors or warnings`.
 - **Fix the cause, not the message.** A `capacity-overflow` is solved by a
-  different component or a split, not by deleting the fourth card's body.
+  different layout or a split, not by deleting the fourth card's body.
 - **Type never shrinks to make a slide fit.** No level of `fit:` changes type
-  size, and you don't either: cut words, split the slide, or change component.
+  size, and you don't either: cut words, split the slide, or change layout.
 - **Suggestions are judgment calls.** Act on the ones that make the slide
   better; leave the rest and say why.
 - **Machine fixes first.** `--fix` (CLI) or "Fix all issues" (Studio) applies
@@ -50,8 +50,8 @@ with its severity, slide and rule id.
 
 **Overflow is three different problems** that look alike:
 
-1. **Too many items** for the component — `capacity-overflow` (warning) or
-   `capacity-crowd` (suggestion). Fix: the component's escalation target, or a split.
+1. **Too many items** for the layout — `capacity-overflow` (warning) or
+   `capacity-crowd` (suggestion). Fix: the layout's escalation target, or a split.
 2. **Too many words** — `wall-of-text` (slide over the deck's word or bullet
    budget), `density-overflow` / `density-crowd` (one item too long),
    `long-heading`. Fix: cut, or move detail to speaker notes.
@@ -88,7 +88,7 @@ allows 95. The `wall-of-text` message names whichever budget tripped.
    lattice lint deck.md
    ```
 2. **Read each finding as five parts:** severity, `slide N` (slide 0 is the
-   front matter), the rule id with the component in brackets, the message,
+   front matter), the rule id with the layout in brackets, the message,
    then `at:` (the offending line) and `fix:` (what to do).
    ```text
    ⚠ deck.md · slide 2 · capacity-overflow [cards-grid]
@@ -102,7 +102,7 @@ allows 95. The `wall-of-text` message names whichever budget tripped.
    and refuses any fix that would change the slide count, drop the front
    matter, or edit inside a code fence. Re-run lint after.
 4. **Fix the remaining errors and warnings by hand**, using the table below.
-   Before you change a slide's component, read its docs with
+   Before you change a slide's layout, read its docs with
    `lattice layouts docs <name>` (HARD RULE #6).
 5. **Decide on each suggestion.** Fix the ones that sharpen the slide. For the
    rest, say in one line why they stand ("the closing is the ask; `no-ask` is
@@ -116,10 +116,10 @@ allows 95. The `wall-of-text` message names whichever budget tripped.
 | `card-style-inline-title` | error | `- **Title.** body` on a card layout | `- Title` then `  - body` (HARD RULE #5). `--fix` does it. |
 | `bold-lead` | warning | a `**bold**` lead on a layout whose lead is the title, value or term; a `> **Theorem.**` card label | `- Title` then `  - body`; `> ### Theorem.` for a theorem card. Bold is emphasis, never structure. `--fix` does it. |
 | `statement-ol-bold` | error | `**bold**` inside a numbered statement item | Remove the bold; the layout already weights it. |
-| `capacity-overflow` | warning | more items than the component holds | The `fix:` line's escalation target, or split. |
+| `capacity-overflow` | warning | more items than the layout holds | The `fix:` line's escalation target, or split. |
 | `capacity-scale` | warning | too much for the `venue:` / `scale-*` size | Split, or pick the venue that matches the room. |
 | `unknown-class` | warning | a `layout=` or `class=` word the engine doesn't know | Check the spelling; renamed classes name the new one. |
-| `unknown-finish` / `unknown-drawing` / `unknown-theme` / `unknown-key` | warning | a front-matter value or key the deck ignores | Use a value the message lists, or delete the line. |
+| `unknown-finish` / `unknown-drawing` / `unknown-palette` / `unknown-key` | warning | a front-matter value or key the deck ignores | Use a value the message lists, or delete the line. |
 | `pagination-comment-retired` | warning | `<!-- paginate: … -->` does nothing | `no-pagination` in the slide's `@meta{class=…}`. |
 | `legacy-directive-comment` / `meta-opener-bare` | error | an old settings comment (`<!-- _class: x -->`, `<!-- footer: Q3 -->`, `<!-- _pane: bar -->`, `<!-- stress-slide -->`) or a bare `<!-- {…} -->` record; the engine no longer reads either | `--fix` (or `lattice migrate meta deck.md`) rewrites the whole deck as `<!-- @meta{…} -->` records. |
 | `title-missing` | warning | a slide with no heading, or a pane with no `###`, and no `title` in its record | Write the title into the record: `@meta{…, title=…}` (never drawn). The `fix:` line carries a guess from the slide's words; check it before you write it. Fix all and `--fix` leave it. |
@@ -149,7 +149,7 @@ For a rule not listed here, the `fix:` line is the instruction.
 ```markdown
 ---
 size: 4k
-theme: indaco
+palette: indaco
 finish: atriumm
 pagination: true
 header: "Field service · Q3 update"
@@ -196,7 +196,7 @@ the headings and the cut were judgment. The deck is lint-clean:
 ```markdown
 ---
 size: 4k
-theme: indaco
+palette: indaco
 finish: atrium
 pagination: true
 header: "Field service · Q3 update"
@@ -289,9 +289,9 @@ We recommend extending the routing contract through March.
 
 - [ ] `lattice lint <file>`: no errors or warnings.
 - [ ] Machine fixes applied (`--fix` or "Fix all issues"), then re-linted.
-- [ ] Every overflow fixed by a split, a component change or a cut — no type
+- [ ] Every overflow fixed by a split, a layout change or a cut — no type
       shrink.
-- [ ] Each changed component's docs (`lattice layouts docs <name>`) read first.
+- [ ] Each changed layout's docs (`lattice layouts docs <name>`) read first.
 - [ ] Each remaining suggestion either fixed or explained in one line.
 - [ ] Cut detail moved to speaker notes.
 - [ ] Rendered; no `⚠ OVERFLOW` line, every changed slide looked at.
@@ -310,7 +310,7 @@ We recommend extending the routing contract through March.
 5. **Ignoring a warning because the slide "looks fine" in the preview.** A
    `web-image` warning means the CLI export leaves the picture out without
    `--allow-remote`; an unknown key means the setting never applied.
-6. **Changing component without reading its docs.** The new slots differ:
+6. **Changing layout without reading its docs.** The new slots differ:
    `list-tabular` takes `1.` rows; `split-compare` takes exactly two options
    and a blockquote verdict.
 7. **Tuning `fit:` to hide clipping.** `fit: report` only flags; `heal` splits
@@ -323,5 +323,5 @@ We recommend extending the routing contract through March.
 
 - `lattice layouts docs registers` § The `fit:` front-matter register — what
   the engine may do to fit a slide, and what `trim` does not do.
-- `lattice layouts` — each component's capacity; the Capacity line in its docs
+- `lattice layouts` — each layout's capacity; the Capacity line in its docs
   (`lattice layouts docs <name>`) says where to go past it.

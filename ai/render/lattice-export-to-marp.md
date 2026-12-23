@@ -40,7 +40,7 @@ Marp needs six things a Lattice deck does not carry on its own:
 | In the deck | Why |
 |---|---|
 | `marp: true` in the front matter | Without it marp-cli treats the file as plain Markdown |
-| `theme: cuoio` — a palette your renderer registered | An unregistered name falls back to plain Marp, silently |
+| `palette: cuoio` — a palette your renderer registered | An unregistered name falls back to plain Marp, silently |
 | `---` alone on a line between slides | This is the slide separator; front matter ends with one too |
 | `<!-- _class: NAME -->` at the top of each slide | Picks the layout. One per slide |
 | the three runtime `<script>` tags, at the **bottom** | Marp emits raw HTML in document order — at the top they land inside slide 1 and print as text |

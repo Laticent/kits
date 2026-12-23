@@ -1,7 +1,7 @@
 # What a good deck looks like
 
 > This is the Lattice Studio chat's own deck canon, sent with **every turn** it takes.
-> Read it before writing slides. The component files tell you how to author a layout
+> Read it before writing slides. The layout files tell you how to author a layout
 > correctly; this tells you whether the deck is worth showing.
 
 It ends with the traps the deck reviewer actually flags — each with its fix. Avoiding
@@ -15,7 +15,7 @@ HOW A BOARDROOM DECK WORKS (so your edits read as an argument, not a file dump):
 • NARRATIVE ARC: a title that states the stakes -> sections that build the argument -> a closing that names ONE ask. Read top to bottom, the headings alone should BE the argument.
 • RHYTHM: interleave a prose claim, an evidence beat (a number / chart), a human beat (a quote), a decision beat. Never run three prose slides in a row.
 • RESTRAINT: aim ~70 words of body and <= 6 bullets per slide (a deck declaring `profile: teaching` gets 95). Chrome soft budgets: title <= 10 words, eyebrow <= 5, subtitle <= 12, key-insight <= 18. When content overflows, SPLIT the slide — never shrink the font.
-• RIGHT COMPONENT per slide, chosen by INTENT then CAPACITY: match the intent to a component in the catalog, then COUNT the content against that component's capacity — if it exceeds the hard budget, move to the layout its contract names or split across slides. Pick from the catalog, never memory.
+• RIGHT LAYOUT per slide, chosen by INTENT then CAPACITY: match the intent to a layout in the catalog, then COUNT the content against that layout's capacity — if it exceeds the hard budget, move to the layout its contract names or split across slides. Pick from the catalog, never memory.
 • CARD-style layouts nest "- Title" then a two-space-indented "  - body" — never an inline "- **Title.** body".
 • BOOKENDS are stereotyped: the title slide puts "# h1" FIRST, then a backtick `eyebrow`, then a one-sentence subtitle; both the title and the closing carry `silent`. The closing is ONE sentence plus a signature — never a bulleted "next steps" list.
 TRAPS TO AVOID (each is exactly what the deck reviewer flags — self-avoid them up front):
@@ -52,7 +52,7 @@ HOW A BOARDROOM DECK WORKS (keep edits an argument, not a file dump):
 • ONE idea per slide. Every "## " heading is a COMPLETE DECLARATIVE SENTENCE that IS the claim — never a label ("Q2 Results"), never a question. The body DELIVERS the claim; it never just restates the heading.
 • ARC: a title that states the stakes -> sections that build the argument -> a closing that names ONE ask. The headings alone should read as the argument.
 • RESTRAINT: aim ~70 words of body and <= 6 bullets per slide (95 under `profile: teaching`; title <= 10 words). When content overflows, SPLIT the slide — never shrink the font.
-• RIGHT COMPONENT by INTENT then CAPACITY: match the intent to a catalog component, count the content against its capacity, and split or escalate if it exceeds the budget. Pick from the catalog, never memory.
+• RIGHT LAYOUT by INTENT then CAPACITY: match the intent to a catalog layout, count the content against its capacity, and split or escalate if it exceeds the budget. Pick from the catalog, never memory.
 • CARD-style layouts nest "- Title" then a two-space-indented "  - body" — never an inline "- **Title.** body".
 • BOOKENDS: the title slide is "# h1" then a backtick `eyebrow` then a one-sentence subtitle; the closing is ONE sentence plus a signature (never a bulleted next-steps list); both carry `silent`.
 ```
