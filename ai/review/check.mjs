@@ -22638,7 +22638,7 @@ var require_css_tokens = __commonJS({
         pos = bodyEnd;
       }
     }
-    function cssTokens(css, from = 0, to) {
+    function cssTokens2(css, from = 0, to) {
       const out = [];
       eachCssToken(css, (type, a, b) => out.push({ type, from: a, to: b }), from, to);
       return out;
@@ -22669,7 +22669,7 @@ var require_css_tokens = __commonJS({
     function cssImports(css) {
       const s3 = String(css ?? "");
       if (!s3.includes("@")) return [];
-      const toks = cssTokens(s3);
+      const toks = cssTokens2(s3);
       const out = [];
       for (let i3 = 0; i3 < toks.length; i3++) {
         const t = toks[i3];
@@ -22723,7 +22723,7 @@ var require_css_tokens = __commonJS({
     }
     function cssUrls(css, from = 0, to) {
       const s3 = String(css ?? "");
-      const toks = cssTokens(s3, from, to);
+      const toks = cssTokens2(s3, from, to);
       const out = [];
       for (let i3 = 0; i3 < toks.length; i3++) {
         const t = toks[i3];
@@ -22780,7 +22780,7 @@ var require_css_tokens = __commonJS({
       parts.push([at, end]);
       return parts;
     }
-    module.exports = { tokenWork, cssParser, eachCssToken, cssTokens, isTrivia, cssUnescape, cssStringValue, cssImports, cssBadUrls, isBadUrlToken, cssUrls, rewriteCssUrls, cssCommaParts };
+    module.exports = { tokenWork, cssParser, eachCssToken, cssTokens: cssTokens2, isTrivia, cssUnescape, cssStringValue, cssImports, cssBadUrls, isBadUrlToken, cssUrls, rewriteCssUrls, cssCommaParts };
   }
 });
 
@@ -24844,7 +24844,7 @@ var require_html_ref_generated = __commonJS({
 // lib/tokens/migrate.js
 var require_migrate = __commonJS({
   "lib/tokens/migrate.js"(exports, module) {
-    var { cssTokens, cssUnescape } = require_css_tokens();
+    var { cssTokens: cssTokens2, cssUnescape } = require_css_tokens();
     var { fencedLines } = require_shape_glyphs();
     var scanHtml = require_html_ref_reader().makeScanHtml(require_html_ref_generated());
     var TRIVIA = /* @__PURE__ */ new Set(["ws", "comment"]);
@@ -24853,7 +24853,7 @@ var require_migrate = __commonJS({
     function scanCss(css, rename, splits, dropped = /* @__PURE__ */ new Set()) {
       let toks;
       try {
-        toks = cssTokens(css);
+        toks = cssTokens2(css);
       } catch {
         return { renames: [], sites: [], declares: /* @__PURE__ */ new Set(), drops: [], refused: true };
       }
@@ -34856,6 +34856,688 @@ var require_front_matter_style = __commonJS({
   }
 });
 
+// lib/core/positional-gate.js
+var require_positional_gate = __commonJS({
+  "lib/core/positional-gate.js"(exports, module) {
+    function wantsPositional2(text3) {
+      const s3 = String(text3 ?? "").toLowerCase();
+      if (!s3.includes("section") || !(s3.includes("<style") || s3.includes("style:"))) return false;
+      return s3.includes(":nth-") || s3.includes(":first-") || s3.includes(":last-") || s3.includes(":only-");
+    }
+    module.exports = { wantsPositional: wantsPositional2 };
+  }
+});
+
+// lib/core/positional-css.mjs
+var positional_css_exports = {};
+__export(positional_css_exports, {
+  POS_PREFIX: () => POS_PREFIX,
+  matches: () => matches,
+  positionClasses: () => positionClasses,
+  predicateClass: () => predicateClass,
+  readAnB: () => readAnB,
+  rewritePositional: () => rewritePositional,
+  wantsPositional: () => import_positional_gate.wantsPositional
+});
+function readAnB(text3) {
+  const t = String(text3).trim().toLowerCase();
+  if (t === "odd") return [2, 1];
+  if (t === "even") return [2, 0];
+  const m = /^([+-]?\d*)n\s*(?:([+-])\s*(\d+))?$/.exec(t);
+  if (m) {
+    const a = m[1] === "" || m[1] === "+" ? 1 : m[1] === "-" ? -1 : Number(m[1]);
+    const b = m[3] ? m[2] === "-" ? -Number(m[3]) : Number(m[3]) : 0;
+    return [a, b];
+  }
+  if (/^[+-]?\d+$/.test(t)) return [0, Number(t)];
+  return null;
+}
+function predicateClass([fromEnd, a, b]) {
+  const num = (x) => x < 0 ? `m${-x}` : String(x);
+  return `${POS_PREFIX}${fromEnd ? "l" : "n"}${num(a)}${b < 0 ? `m${-b}` : `p${b}`}`;
+}
+function matches([fromEnd, a, b], position, total) {
+  const i3 = fromEnd ? total + 1 - position : position;
+  if (a === 0) return i3 === b;
+  const n3 = (i3 - b) / a;
+  return Number.isInteger(n3) && n3 >= 0;
+}
+function rewriteSelector(sel, replace2) {
+  return new SelectorWalk(sel, replace2).run();
+}
+function stylePreludes(css) {
+  const out = [];
+  const stack = [];
+  let from = 0;
+  for (const t of (0, import_css_tokens.cssTokens)(css)) {
+    if (t.type === "{") {
+      const prelude = css.slice(from, t.from);
+      const kind = stack.includes("rule") ? "nested" : prelude.trimStart().startsWith("@") ? "at" : "rule";
+      if (kind === "rule") out.push([from, t.from]);
+      stack.push(kind);
+      from = t.to;
+    } else if (t.type === "}" || t.type === ";") {
+      if (t.type === "}") stack.pop();
+      from = t.to;
+    }
+  }
+  return out;
+}
+function selectorParts(prelude) {
+  const toks = (0, import_css_tokens.cssTokens)(prelude);
+  const parts = [];
+  let depth3 = 0;
+  let from = 0;
+  for (const t of toks) {
+    if (t.type === "function" || t.type === "(" || t.type === "[") depth3++;
+    else if (t.type === ")" || t.type === "]") depth3--;
+    else if (t.type === "," && depth3 === 0) {
+      parts.push(prelude.slice(from, t.from));
+      from = t.to;
+    }
+  }
+  parts.push(prelude.slice(from));
+  return parts;
+}
+function rewritePositional(css, o = {}) {
+  const replace2 = o.replace ?? ((p) => `.${predicateClass(p)}`);
+  const s3 = String(css ?? "");
+  const predicates = [];
+  const refused = [];
+  if (!POSITIONAL_HINT.test(s3) || !/section/i.test(s3)) return { css: s3, predicates, refused };
+  const edits = [];
+  for (const [from, to] of stylePreludes(s3)) {
+    const prelude = s3.slice(from, to);
+    if (!POSITIONAL_HINT.test(prelude) || !/section/i.test(prelude)) continue;
+    const results = selectorParts(prelude).map((x) => rewriteSelector(x, replace2));
+    const bad = results.find((x) => "refused" in x);
+    if (bad) {
+      refused.push({ selector: prelude.trim(), why: (
+        /** @type {{ refused: string }} */
+        bad.refused
+      ) });
+      continue;
+    }
+    const done = (
+      /** @type {Array<{ text: string, predicates: Array<[boolean, number, number]> }>} */
+      results
+    );
+    if (!done.some((x) => x.predicates.length)) continue;
+    for (const x of done) predicates.push(...x.predicates);
+    edits.push([from, to, done.map((x) => x.text).join(",")]);
+  }
+  let out = s3;
+  for (const [a, b, t] of edits.sort((x, y) => y[0] - x[0])) out = out.slice(0, a) + t + out.slice(b);
+  return { css: out, predicates: unique(predicates), refused };
+}
+function unique(list4) {
+  const seen = /* @__PURE__ */ new Set();
+  return list4.filter((p) => {
+    const k = predicateClass(p);
+    return seen.has(k) ? false : (seen.add(k), true);
+  });
+}
+function positionClasses(predicates, position, total) {
+  return predicates.filter((p) => matches(p, position, total)).map(predicateClass).join(" ");
+}
+var import_css_tokens, import_positional_gate, POS_PREFIX, FIXED, NTH, WRAPPERS, NEIGHBOR, SelectorWalk, POSITIONAL_HINT;
+var init_positional_css = __esm({
+  "lib/core/positional-css.mjs"() {
+    import_css_tokens = __toESM(require_css_tokens(), 1);
+    import_positional_gate = __toESM(require_positional_gate(), 1);
+    POS_PREFIX = "lattice-pos-";
+    FIXED = {
+      "first-child": [[false, 0, 1]],
+      "first-of-type": [[false, 0, 1]],
+      "last-child": [[true, 0, 1]],
+      "last-of-type": [[true, 0, 1]],
+      "only-child": [[false, 0, 1], [true, 0, 1]],
+      "only-of-type": [[false, 0, 1], [true, 0, 1]]
+    };
+    NTH = { "nth-child(": false, "nth-of-type(": false, "nth-last-child(": true, "nth-last-of-type(": true };
+    WRAPPERS = /* @__PURE__ */ new Set(["not(", "is(", "where(", "matches("]);
+    NEIGHBOR = "a slide picked by its neighbor";
+    SelectorWalk = class {
+      /** @param {string} sel @param {(p: [boolean, number, number]) => string} replace */
+      constructor(sel, replace2) {
+        this.sel = sel;
+        this.replace = replace2;
+        this.toks = (0, import_css_tokens.cssTokens)(sel);
+        this.predicates = [];
+        this.out = "";
+        this.depth = 0;
+        this.compoundStart = true;
+        this.inSlide = false;
+        this.sawSlide = false;
+        this.wraps = [];
+        this.refused = null;
+      }
+      text(t) {
+        return t ? this.sel.slice(t.from, t.to) : "";
+      }
+      isCombinator(t) {
+        return !!t && t.type === "other" && /^[>+~]$/.test(this.text(t).trim());
+      }
+      isSibling(t) {
+        return this.isCombinator(t) && /[+~]/.test(this.text(t));
+      }
+      get wrap() {
+        return this.wraps[this.wraps.length - 1];
+      }
+      /** Is the token at this depth part of the slide's own compound (directly, or in a plain wrapper item)? */
+      get onSlide() {
+        if (!this.inSlide) return false;
+        if (!this.wraps.length) return this.depth === 0;
+        return this.wrap.plain && this.wrap.depth === this.depth;
+      }
+      run() {
+        for (let i3 = 0; i3 < this.toks.length && this.refused === null; i3++) i3 = this.step(i3);
+        return this.refused === null ? { text: this.out, predicates: this.predicates } : { refused: this.refused };
+      }
+      /** Handle the token at `i`; returns the index of the last token it consumed. */
+      step(i3) {
+        const t = this.toks[i3];
+        if (t.type === ")") return this.closeParen(i3);
+        if (this.depth === 0 && (t.type === "ws" || this.isCombinator(t))) return this.boundary(i3);
+        this.markWrapperItem(i3);
+        if (this.compoundStart && this.depth === 0) this.openCompound(t);
+        if (t.type === "function" || t.type === "(") this.openParen(i3);
+        if (this.onSlide && t.type === ":" && this.toks[i3 - 1]?.type !== ":") {
+          const consumed = this.pseudo(i3);
+          if (consumed >= 0) return consumed;
+        }
+        this.out += this.text(t);
+        return i3;
+      }
+      closeParen(i3) {
+        if (this.wraps.length && this.wrap.depth === this.depth) this.wraps.pop();
+        this.depth--;
+        this.out += this.text(this.toks[i3]);
+        return i3;
+      }
+      /** Whitespace or a combinator between compounds. A `+` / `~` after the slide is refused. */
+      boundary(i3) {
+        const t = this.toks[i3];
+        if (this.inSlide && this.isSibling(t)) this.refused = `${NEIGHBOR} (\`${this.text(t).trim()}\`)`;
+        if (!(t.type === "ws" && this.isCombinator(this.toks[i3 + 1]))) {
+          this.compoundStart = true;
+          this.inSlide = false;
+        }
+        this.out += this.text(t);
+        return i3;
+      }
+      /** Inside a wrapper: a combinator, or a space between two parts, makes the item not the slide; a comma starts a new item. */
+      markWrapperItem(i3) {
+        const w = this.wrap;
+        if (!w || w.depth !== this.depth) return;
+        const t = this.toks[i3];
+        if (t.type === ",") {
+          w.plain = true;
+          return;
+        }
+        if (this.isCombinator(t)) w.plain = false;
+        else if (t.type === "ws" && !this.edgeSpace(i3)) w.plain = false;
+      }
+      /** A space next to the item's own edge (`(`, `,`, `)`) is padding, not a descendant combinator. */
+      edgeSpace(i3) {
+        const next = this.toks[i3 + 1]?.type;
+        const last = this.out.slice(-1);
+        return next === "," || next === ")" || next === void 0 || last === "(" || last === ",";
+      }
+      openCompound(t) {
+        this.compoundStart = false;
+        if (!this.sawSlide && t.type === "ident" && this.text(t).toLowerCase() === "section") {
+          this.inSlide = true;
+          this.sawSlide = true;
+        }
+      }
+      openParen(i3) {
+        this.depth++;
+        const t = this.toks[i3];
+        if (!this.inSlide || t.type !== "function" || this.toks[i3 - 1]?.type !== ":") return;
+        const name = this.text(t).toLowerCase();
+        if (WRAPPERS.has(name) && (!this.wraps.length || this.wrap.plain)) this.wraps.push({ depth: this.depth, plain: true });
+        else if (name === "has(" && this.isSibling(this.nextSolid(i3 + 1))) this.refused = `${NEIGHBOR} (\`:has(+ \u2026)\` or \`:has(~ \u2026)\`)`;
+      }
+      nextSolid(j) {
+        while (j < this.toks.length && this.toks[j].type === "ws") j++;
+        return this.toks[j];
+      }
+      /** A positional pseudo-class after the `:` at `i`: write its class(es). Returns the last index consumed, or -1. */
+      pseudo(i3) {
+        const n3 = this.toks[i3 + 1];
+        const name = this.text(n3).toLowerCase();
+        if (n3?.type === "ident" && FIXED[name]) {
+          this.emit(FIXED[name]);
+          return i3 + 1;
+        }
+        if (n3?.type !== "function" || !(name in NTH)) return -1;
+        const { arg, end } = this.argument(i3 + 2);
+        const ab = /\bof\b/i.test(arg) ? null : readAnB(arg);
+        if (!ab) {
+          this.refused = /\bof\b/i.test(arg) ? `\`:${name}${arg})\` picks among slides that match a selector` : `\`:${name}${arg})\` is not an an+b the rewrite reads`;
+          return end;
+        }
+        this.emit([[NTH[name], ab[0], ab[1]]]);
+        return end;
+      }
+      /** The text of a function's argument from `j`, up to its closing `)`, and that `)`'s index. */
+      argument(j) {
+        let arg = "";
+        for (let d = 1; j < this.toks.length; j++) {
+          const t = this.toks[j];
+          if (t.type === "function" || t.type === "(") d++;
+          if (t.type === ")" && --d === 0) break;
+          arg += this.text(t);
+        }
+        return { arg, end: j };
+      }
+      /** @param {Array<[boolean, number, number]>} preds */
+      emit(preds) {
+        this.predicates.push(...preds);
+        this.out += preds.map(this.replace).join("");
+      }
+    };
+    POSITIONAL_HINT = /(?:first|last|only)-(?:child|of-type)|nth-|[+~]/i;
+  }
+});
+
+// lib/core/positional-load.js
+var require_positional_load = __commonJS({
+  "lib/core/positional-load.js"(exports, module) {
+    module.exports = () => (init_positional_css(), __toCommonJS(positional_css_exports));
+    module.exports.lazy = false;
+  }
+});
+
+// lib/core/css-comments.js
+var require_css_comments = __commonJS({
+  "lib/core/css-comments.js"(exports, module) {
+    var cssTokens2 = require_css_tokens();
+    var RUN_OF = { comment: "comment", string: "string", url: "url" };
+    function eachCssRun(css, onRun) {
+      const text3 = String(css || "");
+      let codeStart = 0;
+      cssTokens2.eachCssToken(text3, (type, from, to) => {
+        const run = RUN_OF[type];
+        if (!run) return;
+        if (from > codeStart) onRun("code", text3.slice(codeStart, from));
+        onRun(run, text3.slice(from, to));
+        codeStart = to;
+      });
+      if (text3.length > codeStart) onRun("code", text3.slice(codeStart));
+    }
+    function stripCssComments(css) {
+      let out = "";
+      eachCssRun(css, (type, text3) => {
+        if (type !== "comment") out += text3;
+      });
+      return out;
+    }
+    var SPACES = " ".repeat(1 << 16);
+    var spaces = (n3) => n3 <= SPACES.length ? SPACES.slice(0, n3) : " ".repeat(n3);
+    function blankKeepingNewlines(text3) {
+      let out = "";
+      let from = 0;
+      for (; ; ) {
+        const nl = text3.indexOf("\n", from);
+        if (nl === -1) return out + spaces(text3.length - from);
+        out += `${spaces(nl - from)}
+`;
+        from = nl + 1;
+      }
+    }
+    function maskCssComments(css, onUrl, onComment) {
+      let out = "";
+      eachCssRun(css, (type, text3) => {
+        if (type === "url" && onUrl) onUrl(out.length, out.length + text3.length);
+        if (type === "comment" && onComment) onComment(text3, out.length);
+        out += type === "comment" ? blankKeepingNewlines(text3) : text3;
+      });
+      return out;
+    }
+    module.exports = { eachCssRun, stripCssComments, maskCssComments };
+  }
+});
+
+// lib/core/leading-is.js
+var require_leading_is = __commonJS({
+  "lib/core/leading-is.js"(exports, module) {
+    function splitSelectorList(list4) {
+      const parts = [];
+      let depth3 = 0;
+      let from = 0;
+      eachCssToken(list4, (type, a, b) => {
+        if (type === "," && depth3 === 0) {
+          parts.push(list4.slice(from, a));
+          from = b;
+        } else if (type === "(" || type === "[" || type === "function") depth3++;
+        else if (type === ")" || type === "]") depth3--;
+      });
+      parts.push(list4.slice(from));
+      return parts;
+    }
+    function leadingIsArms(sel) {
+      if (!sel.startsWith(":is(")) return null;
+      let depth3 = 0;
+      let close = -1;
+      eachCssToken(sel, (type, a) => {
+        if (close >= 0) return;
+        if (type === "(" || type === "function") depth3++;
+        else if (type === ")" && --depth3 === 0) close = a;
+      }, 1);
+      if (close < 0) return null;
+      return { arms: splitSelectorList(sel.slice(4, close)), rest: sel.slice(close + 1) };
+    }
+    function distributeSelector(rawSelector) {
+      const sel = rawSelector.trim();
+      const li = leadingIsArms(sel);
+      if (!li) return sel;
+      return li.arms.map((arm) => distributeSelector(arm.trim() + li.rest)).join(", ");
+    }
+    var { stripCssComments, maskCssComments } = require_css_comments();
+    var { eachCssToken } = require_css_tokens();
+    var MAX_PRELUDE = 65536;
+    function hasAt(css, a, b) {
+      for (let k = a; k < b; k++) if (css.charCodeAt(k) === 64) return true;
+      return false;
+    }
+    function distributeLeadingIs(css) {
+      let out = "";
+      let start = 0;
+      let trivia = 0;
+      let inTrivia = true;
+      let atRule = false;
+      eachCssToken(css, (type, a, b) => {
+        if (type === "{") {
+          const prelude = css.slice(start, a);
+          const lead = (inTrivia ? a : trivia) - start;
+          const selectors = prelude.slice(lead);
+          if (!atRule && selectors.startsWith(":is(") && prelude.length <= MAX_PRELUDE) {
+            out += prelude.slice(0, lead) + splitSelectorList(selectors).map((sel) => distributeSelector(sel)).join(", ");
+          } else {
+            out += prelude;
+          }
+          out += "{";
+          start = b;
+          inTrivia = true;
+          atRule = false;
+          return;
+        }
+        if (type === "}" || type === ";") {
+          out += css.slice(start, b);
+          start = b;
+          inTrivia = true;
+          atRule = false;
+          return;
+        }
+        if (inTrivia && type !== "ws" && type !== "comment") {
+          inTrivia = false;
+          trivia = a;
+        }
+        if (type === "at" || type === "other" && hasAt(css, a, b)) atRule = true;
+      });
+      return out + css.slice(start);
+    }
+    module.exports = {
+      splitSelectorList,
+      leadingIsArms,
+      distributeSelector,
+      distributeLeadingIs,
+      stripCssComments,
+      maskCssComments
+    };
+  }
+});
+
+// lib/core/sanitize-style-text.js
+var require_sanitize_style_text = __commonJS({
+  "lib/core/sanitize-style-text.js"(exports, module) {
+    var contentPolicy = require_content_policy();
+    var isStyleEndAt = contentPolicy.styleEndAt;
+    function sanitizeStyleText(css) {
+      if (!css) return css;
+      const text3 = String(css);
+      let i3 = text3.indexOf("</");
+      if (i3 < 0) return text3;
+      let out = null;
+      let from = 0;
+      while (i3 >= 0) {
+        if (isStyleEndAt(text3, i3)) {
+          if (out === null) out = "";
+          out += `${text3.slice(from, i3)}<\\`;
+          from = i3 + 1;
+        }
+        i3 = text3.indexOf("</", i3 + 2);
+      }
+      return out === null ? text3 : out + text3.slice(from);
+    }
+    module.exports = { sanitizeStyleText };
+  }
+});
+
+// lib/packages/reserved-classes.generated.js
+var require_reserved_classes_generated = __commonJS({
+  "lib/packages/reserved-classes.generated.js"(exports, module) {
+    module.exports = {
+      names: ["above", "accent", "adopt", "agenda-checks", "agenda-circles", "agenda-contents", "agenda-no-pages", "agenda-pages", "align-bottom", "align-bottom-center", "align-bottom-full", "align-bottom-left", "align-bottom-right", "align-center", "align-center-bottom", "align-center-fill", "align-center-middle", "align-center-spread", "align-center-top", "align-fill", "align-fill-center", "align-fill-full", "align-fill-left", "align-fill-right", "align-full", "align-full-bottom", "align-full-fill", "align-full-middle", "align-full-spread", "align-full-top", "align-left", "align-left-bottom", "align-left-fill", "align-left-middle", "align-left-spread", "align-left-top", "align-middle", "align-middle-center", "align-middle-full", "align-middle-left", "align-middle-right", "align-right", "align-right-bottom", "align-right-fill", "align-right-middle", "align-right-spread", "align-right-top", "align-spread", "align-spread-center", "align-spread-full", "align-spread-left", "align-spread-right", "align-top", "align-top-center", "align-top-full", "align-top-left", "align-top-right", "amend", "annotated", "archived", "area", "asymmetric", "at-bl", "at-bottom", "at-br", "at-left", "at-right", "at-tl", "at-top", "at-tr", "attention", "avatar-bare", "avatar-circle", "avatar-framed", "avatar-rounded", "avatar-square", "axis", "bands", "bare", "bench", "benchmark", "bio", "bleed", "bottom", "bottom-left", "bottom-right", "bracket", "branching", "briefing", "bubble", "canvas", "capstone", "capsule", "card-lift-off", "card-lift-on", "card-spectrum-bottom", "card-spectrum-duo", "card-spectrum-hairline", "card-spectrum-left", "card-spectrum-mono", "card-spectrum-regular", "card-spectrum-right", "card-spectrum-solid", "card-spectrum-thick", "card-spectrum-top", "card-tag-accent", "card-tag-band", "card-tag-bare", "card-tag-center", "card-tag-color", "card-tag-corner", "card-tag-end", "card-tag-foot", "card-tag-inline", "card-tag-large", "card-tag-neutral", "card-tag-notch", "card-tag-regular", "card-tag-small", "card-tag-start", "cards", "cat-1", "cat-2", "cat-3", "cat-4", "cat-5", "cat-6", "cat-7", "cat-8", "chart-anima", "chart-finish-accent", "chart-finish-etch", "chart-finish-ink", "chart-finish-pigment", "chart-finish-tone", "chart-frame", "checks", "checks-bold", "checks-knockout", "checks-outline", "checks-ringed", "checks-tonal", "chevron", "chosen", "circles", "claim-bleed", "claim-framed", "claim-hero", "claim-quiet", "clean", "clip-marked", "closing-lede", "cohort", "color", "color-inherited", "color-intensity-muted", "color-intensity-vivid", "color-light", "color-system", "compact", "companion", "compare", "compare-code-block", "compare-code-cover", "compare-split-cover", "compare-split-points", "compliance", "confidential", "constellation", "converge", "cover-centered", "cover-column", "cover-frame", "cover-inverse", "cover-label", "cover-ledger", "cover-light", "cover-masthead", "cover-poster", "cover-stage", "curve", "curved", "dark", "decision-cover", "decision-points", "decompose", "def", "defer", "delta", "dense", "derivation", "diff-bands", "diverging", "donut", "draft", "dumbbell", "eyebrow-arrow", "eyebrow-dot", "eyebrow-plain", "eyebrow-stroke", "eyebrow-underline", "fact", "feature", "fill", "fill-optical", "finish", "finish-20", "finish-40", "finish-60", "finish-80", "finish-atrium", "finish-clear", "finish-clear-footer", "finish-clear-hero", "finish-full", "finish-gallery", "finish-halo", "finish-ledger", "finish-loom", "finish-meridian", "finish-nimbus", "finish-open", "finish-savile", "finish-spot-b", "finish-spot-bl", "finish-spot-br", "finish-spot-c", "finish-spot-l", "finish-spot-r", "finish-spot-t", "finish-spot-tl", "finish-spot-tr", "finish-strata", "fit-body", "fit-heal", "fit-marked", "fit-meta", "fit-name", "fit-report", "fit-trim", "fixed", "flex-meta", "flex-name", "flow-both", "flow-in", "flow-out", "focal", "footer-inset", "form", "four", "full-bleed", "gallery", "ghost", "gradient", "grid", "grouped", "heading-rule-accent", "heading-rule-auto", "heading-rule-full", "heading-rule-short", "headline-align-auto", "headline-align-center", "headline-align-left", "headline-align-right", "heat", "hierarchy", "highlight", "horizons", "horizontal", "icon-bare", "icon-etch", "icon-font", "icon-framed", "icon-pigment", "icon-rounded", "icon-square", "icon-svg", "icon-tone", "illegible", "image-bare", "image-card-10", "image-card-15", "image-card-20", "image-card-25", "image-card-30", "image-card-35", "image-card-40", "image-card-45", "image-card-5", "image-card-50", "image-card-60", "image-card-65", "image-card-70", "image-card-75", "image-card-85", "image-card-90", "image-card-95", "image-card-band", "image-card-bottom", "image-card-bottom-left", "image-card-bottom-right", "image-card-center", "image-card-clear", "image-card-compact", "image-card-dark", "image-card-float", "image-card-lg", "image-card-light", "image-card-md", "image-card-regular", "image-card-sheer", "image-card-sm", "image-card-soft", "image-card-solid", "image-card-top", "image-card-top-left", "image-card-top-right", "image-corners", "image-device", "image-duotone", "image-duotone-20", "image-duotone-40", "image-duotone-60", "image-duotone-80", "image-duotone-full", "image-float", "image-grayscale", "image-grayscale-20", "image-grayscale-40", "image-grayscale-60", "image-grayscale-80", "image-grayscale-full", "image-halo", "image-halo-20", "image-halo-40", "image-halo-60", "image-halo-80", "image-halo-full", "image-keyline", "image-lg", "image-mat", "image-md", "image-meridian", "image-meridian-20", "image-meridian-40", "image-meridian-60", "image-meridian-80", "image-meridian-full", "image-natural", "image-nimbus", "image-nimbus-20", "image-nimbus-40", "image-nimbus-60", "image-nimbus-80", "image-nimbus-full", "image-none", "image-sm", "index", "inline", "inline-code-literal", "insight-bottom-line", "insight-implication", "insight-key", "insight-next-step", "insight-our-view", "insight-recommendation", "insight-so-what", "insight-takeaway", "insight-the-ask", "insight-verdict", "insight-why", "keyline", "lane", "lanes", "lat-pane-host", "lat-raw-tables", "lat-split-cover", "lat-split-footer-moved", "lat-split-lede", "lat-split-native", "lattice-exporting", "lead", "left", "lettered", "light", "list-tabular-cover", "list-tabular-points", "logo-accent", "logo-accent-canvas", "logo-accent-ink", "logo-all", "logo-auto", "logo-bottom-center", "logo-bottom-left", "logo-bottom-right", "logo-brand", "logo-canvas", "logo-ink", "logo-ink-canvas", "logo-inverse", "logo-lg", "logo-md", "logo-muted", "logo-no-plate", "logo-plate", "logo-sm", "logo-title", "logo-top-center", "logo-top-left", "logo-top-right", "lower-is-better", "lr", "magazine", "magic", "margin", "mark-asterisks", "mark-brackets", "mark-chevron", "mark-grid", "mark-micro", "mark-orbit", "mark-pills", "mark-seeds", "mark-slashes", "mark-threads", "mark-ticks", "matrix", "metric", "milestone", "milestones", "minimal", "mirror", "motion-auto", "motion-build", "motion-fast", "motion-normal", "motion-rise", "motion-slow", "motion-together", "no-callout", "no-card-spectrum", "no-finish", "no-footer", "no-header", "no-heading-rule", "no-logo", "no-motion", "no-note", "no-pages", "no-pagination", "no-period", "no-progress", "no-rail", "no-row-label", "no-sketch", "no-spectrum", "no-spine", "no-step", "no-table-reflow", "no-table-stripes", "no-treatment", "note-warn", "numbered", "oppose", "ops", "ordered", "outline", "overflow", "own-axis", "panel-narrow", "panel-wide", "phase", "pills", "pinned", "preemption", "principles", "print", "priority", "progress-1", "progress-2", "progress-3", "progress-4", "progress-5", "progress-6", "progress-track-center", "progress-track-dots", "progress-track-edge", "progress-track-line", "progress-track-off", "progress-track-on", "progress-track-right", "proof", "pull-quote", "pullquote", "pyramid", "qr", "rail", "rank", "rearrange", "redacted", "register", "rejected", "revised", "right", "robinson", "roman", "row", "rule", "safe", "scale", "scale-2xl", "scale-l", "scale-xl", "share", "shared-axis", "sides", "signal", "silent", "sized", "sketch", "sketch-headings", "slide-corners-rounded", "slide-corners-square", "small-multiples", "solid", "solo", "spark-bare", "spark-etch", "spark-framed", "spark-pigment", "spark-rounded", "spark-square", "spark-tone", "spec", "spectrum", "spectrum-bottom", "spectrum-duo", "spectrum-hairline", "spectrum-left", "spectrum-mono", "spectrum-regular", "spectrum-right", "spectrum-solid", "spectrum-thick", "spectrum-top", "spine", "split", "split-panel-code", "split-panel-cover", "split-panel-lede", "split-panel-points", "split-panel-split", "stacked", "stacked-area", "stage", "stamp-shape-bracket", "stamp-shape-dot", "stamp-shape-flag", "stamp-shape-mark", "stamp-shape-notch", "stamp-shape-pill", "stamp-shape-pin", "stamp-shape-ribbon", "stamp-shape-seal", "stamp-shape-stroke", "stamp-shape-tab", "stamp-shape-underline", "stamp-shape-veil", "state-cells", "statement", "status", "step", "steps", "swimlane", "tab", "table-cards", "table-fill", "table-lists", "table-pairs", "takeaway", "target", "tb", "tbd", "theorem", "three", "three-col", "threshold", "tier", "tiered", "timeline", "tint-ambient", "tint-at-bl", "tint-at-bottom", "tint-at-br", "tint-at-left", "tint-at-right", "tint-at-tl", "tint-at-top", "tint-at-tr", "tint-corner", "tint-duotone", "tint-edge", "tint-frame", "tint-ground", "tint-horizon", "tint-spotlight", "tint-sweep", "tint-vignette", "tinted", "title-lede", "tone-edge", "tone-fail", "tone-glow", "tone-pass", "tone-skip", "tone-stripe", "tone-warn", "top", "top-left", "top-right", "trail", "trajectory", "transition", "trend", "trim-spectrum-duo", "trim-spectrum-mono", "trim-spectrum-quiet", "trim-spectrum-rainbow", "trim-spectrum-solid", "triptych", "two", "typography-classic", "typography-condensed", "typography-editorial", "typography-festival", "unnumbered", "us", "venue-conference", "venue-hall", "venue-huddle", "venue-laptop", "venue-phone", "venue-tablet", "vertical", "video-bare", "video-corners", "video-device", "video-duotone", "video-duotone-20", "video-duotone-40", "video-duotone-60", "video-duotone-80", "video-duotone-full", "video-float", "video-grayscale", "video-grayscale-20", "video-grayscale-40", "video-grayscale-60", "video-grayscale-80", "video-grayscale-full", "video-halo", "video-halo-20", "video-halo-40", "video-halo-60", "video-halo-80", "video-halo-full", "video-keyline", "video-lg", "video-mat", "video-md", "video-meridian", "video-meridian-20", "video-meridian-40", "video-meridian-60", "video-meridian-80", "video-meridian-full", "video-natural", "video-nimbus", "video-nimbus-20", "video-nimbus-40", "video-nimbus-60", "video-nimbus-80", "video-nimbus-full", "video-none", "video-sm", "watermark", "weighted", "wip", "with-callout", "with-card-spectrum", "with-finish", "with-footer", "with-header", "with-heading-rule", "with-logo", "with-motion", "with-note", "with-pages", "with-pagination", "with-period", "with-progress", "with-rail", "with-row-label", "with-spectrum", "with-spine", "with-treatment", "world", "zoom"],
+      prefixes: ["at-", "checks-", "fill-", "finish", "mark-", "no-", "tint-", "tone-", "treatment-", "with-"]
+    };
+  }
+});
+
+// lib/core/pane-css.js
+var require_pane_css = __commonJS({
+  "lib/core/pane-css.js"(exports, module) {
+    var { splitSelectorList, leadingIsArms } = require_leading_is();
+    var { LAYOUT_NAMES: LAYOUT_NAMES2 } = require_resolve_component();
+    var { sanitizeStyleText } = require_sanitize_style_text();
+    var { eachCssToken } = require_css_tokens();
+    var RESERVED2 = require_reserved_classes_generated();
+    var PANE_CATALOG = require_pane_catalog_generated();
+    var FAMILY_CLASSES = ["chart-frame"];
+    var escapeRe = (x) => x.replace(/[.*+?^${}()|[\]\\-]/g, "\\$&");
+    var LAYOUT_CLASS_RE = new RegExp(
+      `\\.(${[...LAYOUT_NAMES2, ...FAMILY_CLASSES].map(escapeRe).join("|")})(?![\\w-])`,
+      "g"
+    );
+    var SECTION_ROOT_RE = /^section(?![\w-])/;
+    var STAGE_RE = /\.cell-stage(?![\w-])/;
+    function firstCompound(sel) {
+      let depth3 = 0;
+      for (let i3 = 0; i3 < sel.length; i3++) {
+        const c = sel[i3];
+        if (c === "(" || c === "[") depth3++;
+        else if (c === ")" || c === "]") depth3--;
+        else if (depth3 === 0 && (c === " " || c === ">" || c === "+" || c === "~" || c === "\n" || c === "	")) return sel.slice(0, i3);
+      }
+      return sel;
+    }
+    function dropNegations(compound) {
+      let out = "";
+      let i3 = 0;
+      while (i3 < compound.length) {
+        if (compound.startsWith(":not(", i3)) {
+          let depth3 = 0;
+          let j = i3 + 4;
+          for (; j < compound.length; j++) {
+            if (compound[j] === "(") depth3++;
+            else if (compound[j] === ")" && --depth3 === 0) break;
+          }
+          i3 = j + 1;
+          continue;
+        }
+        out += compound[i3++];
+      }
+      return out;
+    }
+    function topLevelClasses(compound) {
+      let depth3 = 0;
+      let flat = "";
+      for (const c of compound) {
+        if (c === "(" || c === "[") depth3++;
+        else if (c === ")" || c === "]") depth3--;
+        else if (depth3 === 0) flat += c;
+      }
+      return [...flat.matchAll(/\.([\w-]+)/g)].map((m) => m[1]);
+    }
+    function reachesPane(sel, only, components) {
+      if (!SECTION_ROOT_RE.test(sel)) return false;
+      const root = dropNegations(firstCompound(sel));
+      if (only && topLevelClasses(root).some((c) => !only.has(c))) return false;
+      const named2 = [
+        ...[...root.matchAll(LAYOUT_CLASS_RE)].map((m) => m[1]),
+        ...components ? topLevelClasses(root).filter((c) => components.has(c)) : []
+      ];
+      if (named2.length) return !only || named2.some((c) => only.has(c));
+      return STAGE_RE.test(sel);
+    }
+    function twinSelectorList(list4, only, components) {
+      let changed = false;
+      const out = [];
+      for (const part2 of splitSelectorList(list4)) {
+        const sel = part2.trim();
+        const li = leadingIsArms(sel);
+        const arms = li ? li.arms.map((a) => a.trim() + li.rest) : [sel];
+        const twins = arms.filter((a) => reachesPane(a, only, components)).map((a) => `section lat-pane${a.slice("section".length)}`);
+        if (!twins.length) {
+          out.push(part2);
+          continue;
+        }
+        changed = true;
+        out.push(`${part2.replace(/\s+$/, "")}, ${twins.join(", ")}`);
+      }
+      return changed ? out.join(",") : list4;
+    }
+    function widenForPanes(css, classes, components) {
+      if (!css?.includes("section")) return css;
+      const only = classes ? new Set(classes) : null;
+      const comps = components ? new Set(components) : null;
+      let out = "";
+      let seg = 0;
+      let depth3 = 0;
+      let keyframeDepth = -1;
+      let comments = "";
+      let rest = "";
+      let semi = 0;
+      eachCssToken(css, (type, a, b) => {
+        if (type === "{") {
+          const head = rest.slice(0, semi);
+          const sel = rest.slice(semi);
+          const trimmed = sel.trim();
+          let next = sel;
+          if (trimmed.startsWith("@")) {
+            if (keyframeDepth < 0 && /^@(?:-\w+-)?keyframes\b/.test(trimmed)) keyframeDepth = depth3;
+          } else if (keyframeDepth < 0 && trimmed.includes("section")) {
+            next = twinSelectorList(sel, only, comps);
+          }
+          out += head + comments + next + "{";
+          depth3++;
+          seg = b;
+          comments = "";
+          rest = "";
+          semi = 0;
+        } else if (type === "}") {
+          out += css.slice(seg, b);
+          depth3--;
+          if (keyframeDepth >= 0 && depth3 === keyframeDepth) keyframeDepth = -1;
+          seg = b;
+          comments = "";
+          rest = "";
+          semi = 0;
+        } else if (type === "comment") comments += css.slice(a, b);
+        else {
+          rest += css.slice(a, b);
+          if (type === ";") semi = rest.length;
+        }
+      });
+      return out + css.slice(seg);
+    }
+    function hasPanes(html) {
+      return typeof html === "string" && html.includes("<lat-pane ");
+    }
+    function paneClassLists(html) {
+      if (!hasPanes(html)) return [];
+      let live = "";
+      let at = 0;
+      for (let open = html.indexOf("<!--"); open >= 0; open = html.indexOf("<!--", at)) {
+        live += html.slice(at, open);
+        const close = html.indexOf("-->", open + 4);
+        at = close < 0 ? html.length : close + 3;
+      }
+      live += html.slice(at);
+      return [...live.matchAll(/<lat-pane\sclass="([^"]*)"/g)].map((m) => m[1].split(/\s+/).filter(Boolean));
+    }
+    function paneClasses(html) {
+      return [...new Set(paneClassLists(html).flat())].sort();
+    }
+    function paneLayouts(html) {
+      const owned = (c) => RESERVED2.names.includes(c) || RESERVED2.prefixes.some((p) => c === p || c.startsWith(`${p}-`) || p.endsWith("-") && c.startsWith(p));
+      return [...new Set(paneClassLists(html).map((l) => l[0]).filter((c) => c && !owned(c)))].sort();
+    }
+    function rawTextClose(html, name, from) {
+      for (let k = html.indexOf("</", from); k >= 0; k = html.indexOf("</", k + 2)) {
+        if (html.slice(k + 2, k + 2 + name.length).toLowerCase() !== name) continue;
+        const c = html[k + 2 + name.length];
+        if (c === void 0 || c === ">" || c === "/" || c === " " || c === "	" || c === "\n" || c === "\f" || c === "\r") return k;
+      }
+      return -1;
+    }
+    function widenStyleBlocks(html, classes, components) {
+      if (!hasPanes(html)) return html;
+      return mapStyleBlocks(html, (css) => widenForPanes(css, classes, components));
+    }
+    function commentEnd(html, at) {
+      if (html.startsWith(">", at + 4)) return at + 5;
+      if (html.startsWith("->", at + 4)) return at + 6;
+      const plain = html.indexOf("-->", at + 4);
+      const bang = html.indexOf("--!>", at + 4);
+      if (plain < 0 && bang < 0) return -1;
+      return bang >= 0 && (plain < 0 || bang < plain) ? bang + 4 : plain + 3;
+    }
+    function mapStyleBlocks(html, fn) {
+      if (!/<style/i.test(html)) return html;
+      const OPENERS = /<!--|<(style|script|textarea|title|xmp|iframe|noembed|noframes|noscript)(?=[\t\n\f\r />])/gi;
+      let out = "";
+      let at = 0;
+      OPENERS.lastIndex = 0;
+      for (let m = OPENERS.exec(html); m; m = OPENERS.exec(html)) {
+        if (m[0] === "<!--") {
+          const end = commentEnd(html, m.index);
+          if (end < 0) break;
+          OPENERS.lastIndex = end;
+          continue;
+        }
+        const tag = m[1].toLowerCase();
+        const openEnd = html.indexOf(">", m.index);
+        if (openEnd < 0) break;
+        const found = rawTextClose(html, tag, openEnd + 1);
+        const close = found < 0 ? html.length : found;
+        OPENERS.lastIndex = found < 0 ? html.length : close + tag.length + 2;
+        if (tag !== "style") {
+          if (found < 0) break;
+          continue;
+        }
+        const css = html.slice(openEnd + 1, close);
+        const wide = fn(css);
+        if (wide === css) continue;
+        out += html.slice(at, openEnd + 1) + sanitizeStyleText(wide);
+        at = close;
+      }
+      return at ? out + html.slice(at) : html;
+    }
+    var STABLE_PANE_COVERED = [...Object.keys(PANE_CATALOG), "form", ...FAMILY_CLASSES].sort();
+    function stablePaneScope(classes, components) {
+      const widen = (list4, extra) => [.../* @__PURE__ */ new Set([...list4, ...extra])].sort();
+      return {
+        classes: widen(classes, STABLE_PANE_COVERED),
+        components: widen(components, Object.keys(PANE_CATALOG))
+      };
+    }
+    module.exports = { widenForPanes, widenStyleBlocks, mapStyleBlocks, rawTextClose, reachesPane, twinSelectorList, hasPanes, paneClasses, paneLayouts, stablePaneScope };
+  }
+});
+
 // lib/core/chart-value-slot.js
 var require_chart_value_slot = __commonJS({
   "lib/core/chart-value-slot.js"(exports, module) {
@@ -40229,7 +40911,7 @@ function memoSet2(m, n3, i3, v) {
   row.set(i3, v);
   return v;
 }
-function matches(node2, c, scope, up, tick = () => {
+function matches2(node2, c, scope, up, tick = () => {
 }, memo2 = matchMemo()) {
   const steps = c.steps;
   const fits = (n3, i3) => steps[i3].kind === "*" || n3.kind === steps[i3].kind;
@@ -40276,7 +40958,7 @@ function select(scope, list4, up, tick = () => {
   const visit = (n3) => {
     for (const k of n3.kids) {
       tick();
-      if (list4.some((c, i3) => matches(k, c, scope, up, tick, memos[i3]))) out.push(k);
+      if (list4.some((c, i3) => matches2(k, c, scope, up, tick, memos[i3]))) out.push(k);
       visit(k);
     }
   };
@@ -40555,7 +41237,7 @@ function runRules(ruleset, parsed, rules, opts = {}) {
             if (st.dead) break;
             run(st, () => {
               st.ops++;
-              if (d.list.some((cx) => matches(k, cx, parsed.root, up, void 0, memoOf(cx)))) d.handler(k, st.ctx);
+              if (d.list.some((cx) => matches2(k, cx, parsed.root, up, void 0, memoOf(cx)))) d.handler(k, st.ctx);
             });
           }
         }
@@ -41877,6 +42559,8 @@ var require_lint_core = __commonJS({
     var META_KEYS = require_meta_keys();
     var { parseFrontMatter } = require_directives();
     var { readGlobalStyle } = require_front_matter_style();
+    var loadPositional = require_positional_load();
+    var { mapStyleBlocks } = require_pane_css();
     var STYLE_DIRECTIVE_KEYS = new Set([...META_KEYS.APPLIED_KEYS].filter((k) => !META_KEYS.NO_CUSTOM_PROP_KEYS.has(k) && !["paginate", "pagination", "palette", "header", "footer", "class"].includes(k)));
     var CHART_ROWS = require_chart_rows();
     var CHART_VALUES = require_chart_values();
@@ -46423,6 +47107,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       findings.push(...findLatticeplotFences(source));
       findings.push(...findWebImages(source));
       findings.push(...findWebMarkup(source));
+      findings.push(...findPositionalAsWritten(source));
       findings.push(...findCodeRecords(source));
       findings.push(...findRetiredAutosplitDirective(source));
       findings.push(...findUnsupportedPaginateValues(source));
@@ -47885,6 +48570,85 @@ ${item[1]}  > ${prose}` });
       let at = -1;
       for (let i3 = 1; i3 < fmEnd; i3++) if (head.test(lines[i3].trimEnd())) at = i3;
       return at < 0 ? null : { n: at, value: value2 };
+    }
+    function findPositionalAsWritten(source) {
+      const text3 = normalizeSource2(String(source || ""));
+      if (!/section/i.test(text3) || !/<style|^style[ \t]*:/im.test(text3)) return [];
+      const kernel = loadPositional();
+      if (!kernel) return [];
+      const lines = text3.split("\n");
+      const slideOf = slideIndexOf(text3, lines);
+      const findings = [];
+      for (const { css, from, to } of deckStyleSources(text3, lines)) {
+        for (const r of kernel.rewritePositional(css).refused) findings.push(positionalAsWrittenFinding(r, lines, from, to, slideOf));
+      }
+      return findings;
+    }
+    function slideIndexOf(text3, lines) {
+      const seps = separatorLines(lines);
+      const fm = fmChunks2(text3);
+      const out = new Int32Array(lines.length);
+      for (let i3 = 0, c = 0; i3 < lines.length; i3++) {
+        if (seps.has(i3)) c++;
+        out[i3] = c < fm ? 0 : c - fm + 1;
+      }
+      return out;
+    }
+    function deckStyleSources(text3, lines) {
+      const out = [];
+      const head = deckFrontMatter2(text3);
+      const fmLines = head ? text3.slice(0, head.end).split("\n").length : 0;
+      if (head) {
+        const style = readGlobalStyle(text3.slice(0, head.end).split("\n").slice(1).join("\n"));
+        if (style) out.push({ css: style, from: 0, to: fmLines });
+      }
+      for (const t of boundaryParser2.parse(text3, {})) {
+        if (t.type !== "html_block" && t.type !== "inline" || !t.map || t.map[0] < fmLines || !/<style/i.test(t.content)) continue;
+        const html = t.type === "inline" ? inlineStyleHtml(t.children || []) : t.content;
+        mapStyleBlocks(html, (css) => {
+          out.push({ css, from: t.map[0], to: t.map[1] });
+          return css;
+        });
+      }
+      return out;
+    }
+    function inlineStyleHtml(children) {
+      let out = "";
+      let open = false;
+      for (const c of children) {
+        if (c.type === "html_inline" && /^<style\b/i.test(c.content)) open = true;
+        if (open) out += c.type === "softbreak" || c.type === "hardbreak" ? "\n" : c.content;
+        if (c.type === "html_inline" && /^<\/style>/i.test(c.content)) {
+          open = false;
+          out += "\n";
+        }
+      }
+      return out;
+    }
+    function positionalWhy(why) {
+      if (why.startsWith("a slide picked by")) return `picks a slide by${why.slice("a slide picked by".length)}`;
+      if (why.includes("picks among slides that match a selector")) return "picks a slide among those that match a selector (`:nth-child(\u2026 of \u2026)`)";
+      if (why.includes("is not an an+b the rewrite reads")) return `counts slides in a form Lattice does not read (${why.split(" is not")[0]})`;
+      return `is left as written (${why})`;
+    }
+    function positionalAsWrittenFinding(r, lines, from, to, slideOf) {
+      const head = r.selector.split("\n")[0].trim();
+      let n3 = from;
+      for (let k = from; k < Math.min(to, lines.length); k++) {
+        if (lines[k].includes(head)) {
+          n3 = k;
+          break;
+        }
+      }
+      const what = positionalWhy(r.why);
+      return {
+        slide: slideOf[n3] ?? 0,
+        rule: "positional-css-as-written",
+        severity: "warning",
+        line: (lines[n3] ?? "").trim(),
+        message: `\`${head}\` ${what}, so it works in the HTML export only.`,
+        fix: "Give the slide a class (`<!-- @meta{class=closing} -->`) and select `section.closing`."
+      };
     }
     function findWebMarkup(source) {
       const text3 = normalizeSource2(String(source || ""));
