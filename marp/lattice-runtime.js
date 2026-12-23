@@ -905,6 +905,7 @@
   var TEXT, ATTR, ENTITIES, entity, RAWTEXT_OPEN, RAWTEXT_CLOSE, VOID_TAGS, RAW_TEXT_TAGS, TAG_START, ATTR_SIG, RAW_TEXT_CLOSE, P_CLOSING_TAGS, TABLE_ONLY_TAGS, HEADINGS, CLOSED_BY_SIBLING, FOREIGN_BREAKOUT, INTEGRATION_POINTS, BUTTON_SCOPE_BARRIERS, SPECIAL_TAGS, FORMATTING_TAGS, FOSTER_HOSTS, AAA_SCOPE_BARRIERS, FOREIGN_ROOTS, SELECT_CLOSERS, DEFAULT_SCOPE_BARRIERS, TABLE_PARTS, TABLE_CONTENT, stackVisits, PLUGIN_ROOT_RE, isSpace, SECTION_LITERAL, DIRTY, WALK_MEMO_SIZE, walkMemo, CLASS_ATTR;
   var init_dist = __esm({
     "docs/src/lib/ordito/dist/index.mjs"() {
+      "use strict";
       TEXT = /[&<>]/g;
       ATTR = /[&<>"]/g;
       ENTITIES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" };
@@ -6146,6 +6147,7 @@
   var MAX_UNIT, ANY, part, lit, set, oneOf, noneOf, any, seq, alt, many, opt, ref, node, GRAMMAR_ERROR, GrammarError, MAX_DEPTH, MAX_NODES_LIMIT, T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, R0, R1, KINDS, s, n, i, depth, err, buf, top, RULES, OK, WS, STOP, TAGS, DESCRIBE, ws, bare, topBare, firstBare, descText, notationSpec, plainRecordSpec, T02, T12, T22, T32, R02, R12, KINDS2, s2, n2, i2, depth2, err2, buf2, top2, RULES2, OK2, MAX_NESTING, isSpace2, ReadError, K_BARE, K_QUOTED, K_RECORD, K_LIST, K_WORD, K_TAGGED, K_DESC, kindsSeen, FLAT_KIND, quote, handedText, handedResult, MAX_INDEX_SPAN, BUILT_IN, isBuiltIn, CLASS_ORDER, text, TYPEABLE, MAX_INDEXED, id, MAGNITUDE, SIGN_LOOKALIKES, SIGN_LOOKALIKE, SYM, CORE, TAIL, NUMERIC, EU_NUMBER, ISO_GROUPED, ISO_4217, DOLLAR_LETTERS, MONEY_LEAD, MONEY_END, CRORE_END, CURRENCY_TOKEN, MONEY_MAX, SYMBOL_LEAD, MAGNITUDE_WORD, WORD_ALWAYS, WORD_WITH_MONEY, WORD_VALUE, CORE_ONLY, number, MONTHS, MONTHS_FULL, time, NO_SPELLINGS, isSlot, clsOf, err3, PARAM_NAME, SCHEMA_ERROR, SchemaError, Binding, bindMode, S, SIMPLE;
   var init_read = __esm({
     "docs/src/lib/segno/dist/read.mjs"() {
+      "use strict";
       MAX_UNIT = 65535;
       ANY = [0, MAX_UNIT];
       part = (p) => typeof p === "string" ? lit(p) : p;
@@ -9906,6 +9908,7 @@ ${decodeNumericRefs(text2)}` : text2;
   var MAGNITUDE2, SIGN_LOOKALIKES2, SIGN_LOOKALIKE2, SYM2, CORE2, TAIL2, NUMERIC2, NUMBER_SHAPED, EU_NUMBER2, ISO_GROUPED2, ISO_42172, DOLLAR_LETTERS2, MONEY_LEAD2, MONEY_END2, CRORE_END2, CURRENCY_TOKEN2, MONEY_MAX2, SYMBOL_LEAD2, MAGNITUDE_WORD2, WORD_ALWAYS2, WORD_WITH_MONEY2, WORD_VALUE2, CORE_ONLY2, MONTHS2, MONTHS_FULL2;
   var init_values = __esm({
     "docs/src/lib/segno/dist/values.mjs"() {
+      "use strict";
       MAGNITUDE2 = { k: 1e3, K: 1e3, m: 1e6, M: 1e6, b: 1e9, B: 1e9, bn: 1e9, Bn: 1e9, BN: 1e9, T: 1e12 };
       SIGN_LOOKALIKES2 = "\\u2010-\\u2015\\ufe58\\ufe62\\ufe63\\uff0b\\uff0d\\u2796\\u30fc\\u02d7\\u207b\\u208b";
       SIGN_LOOKALIKE2 = new RegExp(`[${SIGN_LOOKALIKES2}]`);
@@ -26130,6 +26133,7 @@ ${cr}` : "";
   }
   var init_radial = __esm({
     "docs/src/lib/trama/dist/radial.mjs"() {
+      "use strict";
     }
   });
 
@@ -46661,6 +46665,7 @@ ${css.slice(end)}`;
   var FIT, SHORTEST_ROW, BIG, EPS, bound, transpose, sliceAtW, heights, FIT2, BISECT_STEPS, MAX_TEMPLATE_ITEMS, MAX_TREE_ITEMS, MIN_TRACK, TIE, SKIP_MARGIN, DEFAULT_TREE_WEIGHTS, popcount, TWO24, RAW, NEAR_HALF, nearHalf, isRun, DEFAULT_STRETCH, MIN_ASPECT, MAX_ASPECT, num, positive, ALIGNS, SHARE, DEFAULT_MIN_ITEM, DEFAULT_TARGET_ROW_HEIGHT, DEFAULT_HEIGHT_CAP, DEFAULT_ASPECT_FLOOR;
   var init_dist2 = __esm({
     "docs/src/lib/mosaico/dist/index.mjs"() {
+      "use strict";
       FIT = 1e-12;
       SHORTEST_ROW = 0.2;
       BIG = 1e7;
@@ -50064,6 +50069,7 @@ ${css.slice(end)}`;
   var GRID, COLUMNS, THIRD, NAMED, SHORT, NAMED_POINTS, NUMBER, AXIS, clamp01, POINT_CLEARANCE, RING_SAMPLE, toLinear2, TEXTURE_MAX, MARK_STYLES, MIN_OPACITY, MAX_DRAWN_LABELS, MAX_LEADER_RUN, FLAT, GAP, BREATHE, clamp, UNDER_GAP, TURN_ROOM, R2, BADGE_SLACK, LEADER_JOG, overlaps, SNAP_THRESHOLD, SNAP_LINE_SHARE, SNAP_PAD, SNAP_MIN_AREA, SNAP_MAX_AREA, CARTIGLIO_CSS, f, path, IN, faded, inked, COLUMN_NAMES;
   var init_dist3 = __esm({
     "docs/src/lib/cartiglio/dist/index.mjs"() {
+      "use strict";
       GRID = 8;
       COLUMNS = "ABCDEFGH";
       THIRD = 1 / 6;
@@ -53839,6 +53845,7 @@ ${css.slice(end)}`;
   }
   var init_dist4 = __esm({
     "docs/src/lib/trama/dist/index.mjs"() {
+      "use strict";
     }
   });
 

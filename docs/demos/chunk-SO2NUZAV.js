@@ -1,0 +1,1 @@
+import{a as r}from"./chunk-VKLXYY4C.js";import{c as a}from"./chunk-OOJM4CTU.js";var n=a(r(),1),o="(max-width: 767px)";function c(e){let t=window.matchMedia?.(o);return t?.addEventListener("change",e),()=>t?.removeEventListener("change",e)}var i=()=>!!window.matchMedia?.(o).matches;function s(){return n.useSyncExternalStore(c,i,()=>!1)}export{s as a};

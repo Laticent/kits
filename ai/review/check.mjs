@@ -7534,6 +7534,7 @@ function plainText(s3) {
 var TEXT, ATTR, ENTITIES, entity2, RAWTEXT_OPEN, RAWTEXT_CLOSE, VOID_TAGS, RAW_TEXT_TAGS, TAG_START, ATTR_SIG, RAW_TEXT_CLOSE, P_CLOSING_TAGS, TABLE_ONLY_TAGS, HEADINGS, CLOSED_BY_SIBLING, FOREIGN_BREAKOUT, INTEGRATION_POINTS, BUTTON_SCOPE_BARRIERS, SPECIAL_TAGS, FORMATTING_TAGS, FOSTER_HOSTS, AAA_SCOPE_BARRIERS, FOREIGN_ROOTS, SELECT_CLOSERS, DEFAULT_SCOPE_BARRIERS, TABLE_PARTS, TABLE_CONTENT, stackVisits, PLUGIN_ROOT_RE, isSpace2, SECTION_LITERAL, DIRTY, WALK_MEMO_SIZE, walkMemo, CLASS_ATTR;
 var init_dist = __esm({
   "docs/src/lib/ordito/dist/index.mjs"() {
+    "use strict";
     TEXT = /[&<>]/g;
     ATTR = /[&<>"]/g;
     ENTITIES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" };
@@ -10865,6 +10866,7 @@ function compileSlot(spec, where = "slot") {
 var MAX_UNIT, ANY, part, lit, set2, oneOf, noneOf, any, seq, alt, many, opt, ref, node, GRAMMAR_ERROR, GrammarError, MAX_DEPTH, MAX_NODES_LIMIT, T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, R0, R1, KINDS, s, n, i, depth, err, buf, top, RULES, OK, WS, STOP, TAGS, DESCRIBE, ws2, bare, topBare, firstBare, descText, notationSpec, plainRecordSpec, T02, T12, T22, T32, R02, R12, KINDS2, s2, n2, i2, depth2, err2, buf2, top2, RULES2, OK2, MAX_NESTING, isSpace3, ReadError, K_BARE, K_QUOTED, K_RECORD, K_LIST, K_WORD, K_TAGGED, K_DESC, kindsSeen, FLAT_KIND, quote, handedText, handedResult, MAX_INDEX_SPAN, BUILT_IN, isBuiltIn, CLASS_ORDER, text2, TYPEABLE, MAX_INDEXED, id, MAGNITUDE, SIGN_LOOKALIKES, SIGN_LOOKALIKE, SYM, CORE, TAIL, NUMERIC, EU_NUMBER, ISO_GROUPED, ISO_4217, DOLLAR_LETTERS, MONEY_LEAD, MONEY_END, CRORE_END, CURRENCY_TOKEN, MONEY_MAX, SYMBOL_LEAD, MAGNITUDE_WORD, WORD_ALWAYS, WORD_WITH_MONEY, WORD_VALUE, CORE_ONLY, number, MONTHS, MONTHS_FULL, time, NO_SPELLINGS, isSlot, clsOf, err3, PARAM_NAME, SCHEMA_ERROR, SchemaError, Binding, bindMode, S, SIMPLE;
 var init_read = __esm({
   "docs/src/lib/segno/dist/read.mjs"() {
+    "use strict";
     MAX_UNIT = 65535;
     ANY = [0, MAX_UNIT];
     part = (p) => typeof p === "string" ? lit(p) : p;
@@ -16996,6 +16998,7 @@ function defaultLinkOk2(raw) {
 var CORE_KINDS, K_PARAGRAPH_OPEN, K_PARAGRAPH_CLOSE, K_INLINE, K_HEADING_OPEN, K_HEADING_CLOSE, K_BULLET_LIST_OPEN, K_BULLET_LIST_CLOSE, K_ORDERED_LIST_OPEN, K_ORDERED_LIST_CLOSE, K_LIST_ITEM_OPEN, K_LIST_ITEM_CLOSE, K_BLOCKQUOTE_OPEN, K_BLOCKQUOTE_CLOSE, K_FENCE, K_CODE_BLOCK, K_HTML_BLOCK, K_HR, K_TABLE_OPEN, K_TABLE_CLOSE, K_THEAD_OPEN, K_THEAD_CLOSE, K_TBODY_OPEN, K_TBODY_CLOSE, K_TR_OPEN, K_TR_CLOSE, K_TH_OPEN, K_TH_CLOSE, K_TD_OPEN, K_TD_CLOSE, KIND, STRIDE, T_KIND, T_LEVEL, T_NEST, T_L0, T_L1, T_FLAGS, T_AUX, F_HIDDEN, F_SIDE, F_CLOSED, MAX_NESTING2, TABLE_CELL_BUDGET, isSpace4, BLOCK_NAMES, ATTR_NAME, ATTR_VALUE, WS2, ATTRIBUTE, OPEN_TAG, CLOSE_TAG, HTML_OPEN_CLOSE_TAG, NEVER, HTML_SEQUENCES2, BAD_PROTO_RE2, GOOD_DATA_RE2, ESCAPABLE, NUMERIC_ENTITY, Handle, scratch, State, ALIGN_RE, MAX_LABEL_LENGTH2, CORE_STARTS, CORE_RULES, BlockParser, ENGINE_FRONT_MATTER, deckModelStats, CONTAINER_OPENS, DeckModel, ESCAPABLE2, BAD_PROTO_RE22, GOOD_DATA_RE22, UNESCAPE_MD, NUMERIC_ENTITY2;
 var init_dist2 = __esm({
   "docs/src/lib/segno-languages/dist/index.mjs"() {
+    "use strict";
     CORE_KINDS = [
       "paragraph_open",
       "paragraph_close",
@@ -26966,6 +26969,7 @@ function boundsOf(spots) {
 var GRID, COLUMNS, THIRD, NAMED, SHORT, NAMED_POINTS, NUMBER, AXIS;
 var init_address = __esm({
   "docs/src/lib/cartiglio/dist/address.mjs"() {
+    "use strict";
     GRID = 8;
     COLUMNS = "ABCDEFGH";
     THIRD = 1 / 6;
@@ -34136,6 +34140,7 @@ function readTime2(raw) {
 var MAGNITUDE2, SIGN_LOOKALIKES2, SIGN_LOOKALIKE2, SYM2, CORE2, TAIL2, NUMERIC2, NUMBER_SHAPED, EU_NUMBER2, ISO_GROUPED2, ISO_42172, DOLLAR_LETTERS2, MONEY_LEAD2, MONEY_END2, CRORE_END2, CURRENCY_TOKEN2, MONEY_MAX2, SYMBOL_LEAD2, MAGNITUDE_WORD2, WORD_ALWAYS2, WORD_WITH_MONEY2, WORD_VALUE2, CORE_ONLY2, MONTHS2, MONTHS_FULL2;
 var init_values = __esm({
   "docs/src/lib/segno/dist/values.mjs"() {
+    "use strict";
     MAGNITUDE2 = { k: 1e3, K: 1e3, m: 1e6, M: 1e6, b: 1e9, B: 1e9, bn: 1e9, Bn: 1e9, BN: 1e9, T: 1e12 };
     SIGN_LOOKALIKES2 = "\\u2010-\\u2015\\ufe58\\ufe62\\ufe63\\uff0b\\uff0d\\u2796\\u30fc\\u02d7\\u207b\\u208b";
     SIGN_LOOKALIKE2 = new RegExp(`[${SIGN_LOOKALIKES2}]`);
@@ -41577,6 +41582,7 @@ function rulesetOf(opts) {
 var editsEngine, BRAND, SEVERITY_RANK, SAFETY_RANK, EditError, SelectorError, KIND3, EMPTY_ROOT, Stop;
 var init_driver = __esm({
   "docs/src/lib/squadra/dist/driver.mjs"() {
+    "use strict";
     editsEngine = {
       id: "edits",
       toEdits(source, fix2, ctx) {
