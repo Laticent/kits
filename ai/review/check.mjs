@@ -12808,6 +12808,7 @@ function parseUrl(raw) {
       const parsed = new URL(candidate);
       if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return null;
       if (parsed.hostname.endsWith(".")) parsed.hostname = parsed.hostname.replace(/\.+$/, "");
+      if (parsed.protocol === "http:") parsed.protocol = "https:";
       return parsed;
     } catch {
     }
@@ -34795,7 +34796,75 @@ var require_content_policy = __commonJS({
       return false;
     }
     var PROFILE_SLIDE_TAGS = Object.freeze(["semantics", "annotation"]);
-    module.exports = { FETCH_ATTRS, RENDER_FETCH_ATTRS, HREF_FETCH_TAGS, CLICK_FETCH_ATTRS, WEB_MEDIA, MEDIA_FETCH_ATTRS, URL_PAINT_ATTRS, SMIL, FORBID_TAGS, FORBID_ATTR, ACTIVE_STRIPPED_TAGS, isScriptUrl, VENDORED_SCRIPTS, isVendoredScript, isAddressString, isEventHandlerAttr, STYLE_SCRIPT_RE, styleEndAt, endsStyleEarly, PROFILE_SLIDE_TAGS };
+    function linkHrefKind(href) {
+      function trimmed(v) {
+        var s3 = v == null ? "" : String(v);
+        var out = "";
+        var i3 = 0;
+        for (; i3 < s3.length; i3++) if (s3[i3] !== "	" && s3[i3] !== "\n" && s3[i3] !== "\r") out += s3[i3];
+        var from = 0;
+        var to = out.length;
+        for (; from < to && out.charCodeAt(from) < 33; from++) ;
+        for (; to > from && out.charCodeAt(to - 1) < 33; to--) ;
+        return out.slice(from, to);
+      }
+      function httpsOk(u2) {
+        if (u2.slice(0, 8).toLowerCase() !== "https://") return false;
+        var k = 8;
+        for (; k < u2.length && "/\\?#".indexOf(u2.charAt(k)) < 0; k++) {
+          if (u2.charAt(k) === "@" || u2.charCodeAt(k) <= 32) return false;
+        }
+        if (k === 8) return false;
+        try {
+          if (typeof URL === "function") new URL(u2);
+        } catch (_e) {
+          return false;
+        }
+        return true;
+      }
+      var u = trimmed(href);
+      if (u.charAt(0) === "#") return u.length > 1 ? "slide" : null;
+      var m = /^([a-z][a-z0-9+.-]*):/i.exec(u);
+      var scheme = m ? m[1].toLowerCase() : "";
+      if (scheme === "https") return httpsOk(u) ? "https" : null;
+      if (scheme === "mailto" || scheme === "tel") return u.length > scheme.length + 1 ? scheme : null;
+      return null;
+    }
+    function linkAddressLabel(href) {
+      var kind = linkHrefKind(href);
+      if (kind === null || kind === "slide") return null;
+      var u = String(href).replace(/[\t\n\r]/g, "").trim();
+      var label = null;
+      if (kind === "https") {
+        try {
+          label = new URL(u).href;
+        } catch (_e) {
+          return null;
+        }
+      } else {
+        label = u.slice(kind.length + 1);
+        try {
+          label = decodeURIComponent(label);
+        } catch (_e) {
+        }
+      }
+      label = label.replace(/[\p{Cf}\p{Cc}]/gu, (c) => encodeURIComponent(c));
+      return label || null;
+    }
+    function linkSafeAttrs(href) {
+      var kind = linkHrefKind(href);
+      var label = linkAddressLabel(href);
+      var out = {};
+      if (label) out.title = label;
+      if (kind === "https") {
+        out.target = "_blank";
+        out.rel = "noopener noreferrer";
+        out.referrerpolicy = "no-referrer";
+      }
+      return out;
+    }
+    var LINK_TAGS = /* @__PURE__ */ new Set(["a", "area"]);
+    module.exports = { FETCH_ATTRS, RENDER_FETCH_ATTRS, HREF_FETCH_TAGS, CLICK_FETCH_ATTRS, WEB_MEDIA, MEDIA_FETCH_ATTRS, URL_PAINT_ATTRS, SMIL, FORBID_TAGS, FORBID_ATTR, ACTIVE_STRIPPED_TAGS, isScriptUrl, linkHrefKind, linkAddressLabel, linkSafeAttrs, LINK_TAGS, VENDORED_SCRIPTS, isVendoredScript, isAddressString, isEventHandlerAttr, STYLE_SCRIPT_RE, styleEndAt, endsStyleEarly, PROFILE_SLIDE_TAGS };
   }
 });
 
@@ -47112,6 +47181,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       findings.push(...findShellFenceTags(source));
       findings.push(...findLatticeplotFences(source));
       findings.push(...findWebImages(source));
+      findings.push(...findMisleadingLinks(source));
       findings.push(...findWebMarkup(source));
       findings.push(...findPositionalAsWritten(source));
       findings.push(...findCodeRecords(source));
@@ -48501,10 +48571,7 @@ ${item[1]}  > ${prose}` });
       });
       return findings;
     }
-    function findWebImages(source) {
-      const text3 = normalizeSource2(String(source || ""));
-      if (!text3.includes("![")) return [];
-      const lines = text3.split("\n");
+    function chunkMap(text3, lines) {
       const seps = separatorLines(lines);
       const fm = fmChunks2(text3);
       const chunkOf = new Int32Array(lines.length);
@@ -48516,6 +48583,13 @@ ${item[1]}  > ${prose}` });
         }
         chunkOf[i3] = c;
       }
+      return { seps, fm, chunkOf, chunkStart };
+    }
+    function findWebImages(source) {
+      const text3 = normalizeSource2(String(source || ""));
+      if (!text3.includes("![")) return [];
+      const lines = text3.split("\n");
+      const { seps, fm, chunkOf, chunkStart } = chunkMap(text3, lines);
       const findings = [];
       const warn = (img, n3, where) => {
         const origin = webOrigin(img.attrGet("src") || "");
@@ -48565,6 +48639,123 @@ ${item[1]}  > ${prose}` });
           const end = Math.min(map[1], lines.length);
           const n3 = at.length === images.length ? at[k] : lineWith(map[0], end, img.attrGet("src") || "![");
           if (chunkOf[n3] >= fm) warn(img, n3, "");
+        });
+      }
+      return findings;
+    }
+    function linkTextParts(children, from) {
+      let text3 = "";
+      let depth3 = 0;
+      for (let i3 = from + 1; i3 < children.length; i3++) {
+        const c = children[i3];
+        if (c.type === "link_open") depth3++;
+        else if (c.type === "link_close") {
+          if (depth3 === 0) return text3;
+          depth3--;
+        } else if (c.type === "text" || c.type === "code_inline") text3 += c.content;
+        else if (c.type === "softbreak" || c.type === "hardbreak") text3 += " ";
+      }
+      return text3;
+    }
+    var FILE_NAME_ENDINGS = new Set("js mjs ts md txt pdf html htm css json csv png jpg jpeg gif svg webp docx xlsx pptx zip xml yml yaml py sh lattice".split(" "));
+    function hostPart(t) {
+      const lower = t.toLowerCase();
+      const rest = lower.startsWith("https://") ? t.slice(8) : lower.startsWith("http://") ? t.slice(7) : t;
+      const end = rest.search(/[/?#]/);
+      let host = end < 0 ? rest : rest.slice(0, end);
+      const colon = host.lastIndexOf(":");
+      if (colon > 0 && /^\d+$/.test(host.slice(colon + 1))) host = host.slice(0, colon);
+      return host.replace(/\.$/, "");
+    }
+    function hostShaped(host) {
+      const labels = host.split(".");
+      if (labels.length < 2 || labels.some((l) => !l || !/^[\p{L}\p{N}-]+$/u.test(l))) return false;
+      const tld = labels[labels.length - 1];
+      return /^\p{L}{2,}$/u.test(tld) || tld.toLowerCase().startsWith("xn--");
+    }
+    function textWebHost(text3) {
+      const t = linkTextShown(text3);
+      if (/\s/.test(t)) return null;
+      const host = hostPart(t);
+      if (!hostShaped(host)) return null;
+      const marked = /^(?:https?:\/\/|www\.)/i.test(t);
+      if (!marked && FILE_NAME_ENDINGS.has(host.slice(host.lastIndexOf(".") + 1).toLowerCase())) return null;
+      try {
+        return new URL(`https://${host}`).hostname;
+      } catch {
+        return null;
+      }
+    }
+    var linkTextShown = (text3) => String(text3).replace(/\p{Cf}/gu, "").replace(/[\u3002\uff0e\uff61]/g, ".").trim();
+    var sameSite = (text3, target) => {
+      const a = text3.replace(/^www\./, "");
+      const b = target.replace(/^www\./, "");
+      return a === b || b.endsWith(`.${a}`);
+    };
+    var phoneDigits = (v) => v.replace(/[^\d+]/g, "");
+    function mailMismatch(mail, target, kind) {
+      const [to, query = ""] = target.slice(7).split("?");
+      const more = query.split("&").some((p) => /^(?:to|cc|bcc)=/i.test(p));
+      if (kind === "mailto" && to.toLowerCase() === mail.toLowerCase() && !more) return null;
+      return more && kind === "mailto" ? `The text names ${mail}, and the link writes to more people` : `The text names ${mail}`;
+    }
+    var targetHost = (target) => {
+      try {
+        return new URL(target).hostname;
+      } catch {
+        return "";
+      }
+    };
+    var isPhoneText = (t) => /^\+?[\d\s().-]+$/.test(t) && t.replace(/\D/g, "").length >= 7 && /^\+|[\s(]/.test(t);
+    function linkTextMismatch(text3, href, kind) {
+      const t = linkTextShown(text3);
+      const target = String(href).trim();
+      const mail = t.toLowerCase().startsWith("mailto:") ? t.slice(7) : t;
+      if (/^[^\s@]+@[^\s@]+$/.test(mail) && textWebHost(mail.slice(mail.indexOf("@") + 1))) return mailMismatch(mail, target, kind);
+      if (isPhoneText(t)) return kind === "tel" && phoneDigits(target.slice(4)) === phoneDigits(t) ? null : `The text names ${t}`;
+      const host = textWebHost(t);
+      if (!host) return null;
+      const to = kind === "https" ? targetHost(target) : "";
+      return to && sameSite(host, to) ? null : `The text names ${host}`;
+    }
+    function findMisleadingLinks(source) {
+      const text3 = normalizeSource2(String(source || ""));
+      if (!text3.includes("[") && !text3.includes("<")) return [];
+      const lines = text3.split("\n");
+      const { fm, chunkOf, chunkStart } = chunkMap(text3, lines);
+      const findings = [];
+      let lastMap = null;
+      for (const tok of boundaryParser2.parse(text3, {})) {
+        if (tok.map) lastMap = tok.map;
+        const map = tok.map || lastMap;
+        if (!map || tok.type !== "inline" || !tok.children) continue;
+        tok.children.forEach((c, i3) => {
+          if (c.type !== "link_open") return;
+          const href = c.attrGet("href") || "";
+          const kind = POLICY.linkHrefKind(href);
+          const auto = c.markup === "autolink" || c.markup === "linkify";
+          const why = kind === null || auto ? null : linkTextMismatch(linkTextParts(tok.children, i3), href, kind);
+          if (kind !== null && !why) return;
+          let n3 = map[0];
+          for (let k = map[0]; k < Math.min(map[1], lines.length); k++) if (lines[k].includes(href) || lines[k].includes(`](${href}`)) {
+            n3 = k;
+            break;
+          }
+          if (chunkOf[n3] < fm) return;
+          const at = { slide: chunkOf[n3] - fm + 1, severity: "warning", line: (lines[n3] ?? "").trim(), chunkLine: n3 - chunkStart[chunkOf[n3]], address: href };
+          findings.push(
+            kind === null ? {
+              ...at,
+              rule: "link-refused",
+              message: `This link shows as plain text: a deck links only to a slide, an https page, an email or a phone, not ${href}.`,
+              fix: "Link to the page's https address, or remove the link."
+            } : {
+              ...at,
+              rule: "link-text-address",
+              message: `${why}, but the link goes to ${href}.`,
+              fix: "Make the text name where the link goes."
+            }
+          );
         });
       }
       return findings;
@@ -48661,17 +48852,7 @@ ${item[1]}  > ${prose}` });
       if (!/<(?!!--)[A-Za-z!?/]|url\(|^style[ \t]*:/im.test(text3) && !LINT_DRAWN_HINT.test(text3)) return [];
       const { scanHtml, cssRefSpans, decodeEntities, fenceRemoteRefs, refreshTarget } = WEB_READERS;
       const lines = text3.split("\n");
-      const seps = separatorLines(lines);
-      const fm = fmChunks2(text3);
-      const chunkOf = new Int32Array(lines.length);
-      const chunkStart = [0];
-      for (let i3 = 0, c = 0; i3 < lines.length; i3++) {
-        if (seps.has(i3)) {
-          c++;
-          chunkStart[c] = i3 + 1;
-        }
-        chunkOf[i3] = c;
-      }
+      const { seps, fm, chunkOf, chunkStart } = chunkMap(text3, lines);
       const fmEnd = fm ? [...seps].sort((x, y) => x - y)[1] ?? 0 : 0;
       const findings = [];
       const seen = /* @__PURE__ */ new Set();

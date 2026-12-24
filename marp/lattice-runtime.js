@@ -16783,6 +16783,7 @@ ${text2}`;
         const parsed = new URL(candidate);
         if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return null;
         if (parsed.hostname.endsWith(".")) parsed.hostname = parsed.hostname.replace(/\.+$/, "");
+        if (parsed.protocol === "http:") parsed.protocol = "https:";
         return parsed;
       } catch {
       }
