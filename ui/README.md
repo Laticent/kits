@@ -1,4 +1,4 @@
-# The Lattice ui kit
+# Laticent UI
 
 React components for application UI: 38 components and 12 helpers, built on Radix and Tailwind v4 and themed from your palette.
 
