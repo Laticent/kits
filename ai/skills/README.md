@@ -34,7 +34,7 @@ you never have to chase a link mid-task. Each opens with front matter (`name`,
 | Use when checking how a deck actually looks: render every slide to an image, open each one, score it against the boardroom bar in light and dark, fix what falls short and look again. (≈1.4k tokens) | [`review-slides.md`](./review-slides.md) |
 | Use when writing a slide's notes (@note, @say, @alt, @handout) or review comments, or when reviewing a deck against the notes rubric. (≈4.8k tokens) | [`speaker-notes.md`](./speaker-notes.md) |
 | Use when working in Lattice Studio or answering how to: its panels, keyboard verbs, where decks are stored, and what the Studio chat can and cannot do. (≈5.7k tokens) | [`studio.md`](./studio.md) |
-| Use when choosing or checking type on a deck or a layout: the 12 size roles, a typography: set, venue, measure, and the concepts (hierarchy, tension, contrast) with their numbers. (≈1.8k tokens) | [`typography.md`](./typography.md) |
+| Use when choosing or checking type on a deck or a layout: the 12 size roles, a typography: set, venue, measure, and the concepts (hierarchy, tension, contrast) with their numbers. (≈1.9k tokens) | [`typography.md`](./typography.md) |
 
 ## What each one gives you
 

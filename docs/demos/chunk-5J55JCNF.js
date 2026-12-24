@@ -1,0 +1,1 @@
+import{_ as e}from"./chunk-7FAOUIUH.js";import{c as t}from"./chunk-OOJM4CTU.js";var i=t(e(),1);function p({rows:r}){return(0,i.jsx)("div",{className:"kit-which",children:r.map(([v,d,o])=>(0,i.jsxs)("div",{children:[(0,i.jsx)("div",{children:v}),(0,i.jsxs)("div",{children:[(0,i.jsx)("b",{children:d}),(0,i.jsx)("p",{children:o})]})]},d))})}export{p as a};
