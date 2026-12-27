@@ -9,7 +9,7 @@ Revenue `~{0.8 0.9 1.1 1.2 1.4 1.5 1.7 1.9, end}` $1.9M, against a plan of `~{1.
 ```
 
 That sentence draws a line with its latest value dotted, and a bar against a target tick, each
-the size of a word. Edward Tufte named the line version a *sparkline*. Lattice says "spark"
+the size of a word. Edward Tufte named the line version a *sparkline*. Feybon says "spark"
 because two of the seven types are not lines.
 
 This is a **plugin** (`engineering/decisions/2026-09-27-plugin-system.md`). It is on by default,
@@ -115,7 +115,7 @@ the whole deck:
 - **One spark:** the word in the spark, `` `~{1 3 2, bare}` `` or `` `~{1 3 2, etch, rounded}` ``.
 - **One slide:** the word as a class with `spark-` in front, `<!-- @meta{table, class=spark-bare} -->`.
 - **The deck:** the `spark:` front-matter register, `spark: bare` or `spark: etch rounded`
-  ([`base.registers.docs.md`](https://github.com/Laticent/lattice/blob/main/lib/base/base.registers.docs.md) § `spark:`).
+  ([`base.registers.docs.md`](https://github.com/Laticent/feybon/blob/main/lib/base/base.registers.docs.md) § `spark:`).
 
 The most specific wins, one axis at a time: the spark, then the slide, then the deck, then the
 default. `framed`, `pigment` and `square` (and the matching classes) exist so a spark or a
@@ -158,7 +158,7 @@ A span that opens with `~{` and has a digit in it, or a spark word (`~{abc, bar}
 parse, it stays code, and nothing is guessed:
 `` `~{1,200 1,450}` `` (a comma), `` `~{72%, bar}` `` (a bar needs a series),
 `` `~{3 5 4, bar, end}` `` (markers only go on the line types), `` `~{3 5 4, c13}` ``.
-`lattice lint` **warns** (`spark-literal`) and names the reason, and the editor underlines
+`feybon lint` **warns** (`spark-literal`) and names the reason, and the editor underlines
 the span. A **backslash** keeps the literal on purpose, and silences the warning:
 `` `\~{1,200}` `` renders as `~{1,200}`. A `~{` with no digit in it is not a spark attempt at
 all, so LaTeX's `` `\~{}` `` and `` `\~{n}` `` keep their backslash and get no warning.

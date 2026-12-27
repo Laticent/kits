@@ -1,10 +1,10 @@
 {
-  "name": "lattice",
-  "description": "Author boardroom-quality slide decks in Markdown with the Lattice layout catalog.",
+  "name": "feybon",
+  "description": "Author boardroom-quality slide decks in Markdown with the Feybon layout catalog.",
   "version": "1.0.0",
   "author": {
-    "name": "Lattice"
+    "name": "Feybon"
   },
-  "homepage": "https://lattice.style",
+  "homepage": "https://feybon.com",
   "license": "AGPL-3.0-only"
 }

@@ -1,6 +1,6 @@
 THIRD-PARTY LICENSES
 
-The Lattice engine itself is AGPL-3.0-only — see LICENSE and NOTICE.md.
+The Feybon engine itself is AGPL-3.0-only — see LICENSE and NOTICE.md.
 
 review/check.mjs is a single-file bundle. The packages below are third party,
 inlined into it unmodified, and governed by their own terms, reproduced here in

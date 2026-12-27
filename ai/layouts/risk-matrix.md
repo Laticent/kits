@@ -85,4 +85,4 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ## Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/layouts/chart/risk-matrix>
+<https://feybon.com/layouts/chart/risk-matrix>

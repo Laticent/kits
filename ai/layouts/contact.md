@@ -67,4 +67,4 @@ On this layout, modifiers that style the **eyebrow**, **heading** and **table** 
 ## Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/layouts/connect/contact>
+<https://feybon.com/layouts/connect/contact>

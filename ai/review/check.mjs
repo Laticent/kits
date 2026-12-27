@@ -56,8 +56,8 @@ var require_payload_elision = __commonJS({
     for (const c of "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/") BASE64[c.charCodeAt(0)] = 1;
     var ENDS = /* @__PURE__ */ new Set([34, 39, 41, 38, 60, 62, 32, 9, 10, 13, 12]);
     var OPENER2 = /(?:\]\(<?|url\((?:["']|&quot;|&#39;|&#x27;)?|=\s*["']?)data:[A-Za-z0-9.+-]+\/[A-Za-z0-9.+-]+$/i;
-    var MARK = "LatticeElidedPayload";
-    var STAND_IN = /LatticeElidedPayload(\d+)x/g;
+    var MARK = "FeybonElidedPayload";
+    var STAND_IN = /FeybonElidedPayload(\d+)x/g;
     var KEEP = MIN_PAYLOAD - 64;
     function payloadRanges(text3) {
       const out = [];
@@ -7234,7 +7234,7 @@ function maskInert(html) {
 }
 function maskPluginSubtrees(html) {
   const src = String(html ?? "");
-  if (!/data-lattice-plugin/i.test(src)) return src;
+  if (!/data-feybon-plugin/i.test(src)) return src;
   let out = "";
   let at = 0;
   let root = null;
@@ -7716,7 +7716,7 @@ var init_dist = __esm({
     TABLE_PARTS = /* @__PURE__ */ new Set(["table", "tbody", "tfoot", "thead", "tr", "td", "th", "caption", "colgroup"]);
     TABLE_CONTENT = /* @__PURE__ */ new Set(["caption", "colgroup", "col", "tbody", "tfoot", "thead", "td", "th", "tr", "table", "style", "script", "template", "form", "input"]);
     stackVisits = 0;
-    PLUGIN_ROOT_RE = /[\s"'/]data-lattice-plugin(?=[\s=/>]|$)/i;
+    PLUGIN_ROOT_RE = /[\s"'/]data-feybon-plugin(?=[\s=/>]|$)/i;
     isSpace2 = (c) => c === " " || c === "	" || c === "\n" || c === "\r" || c === "\f";
     SECTION_LITERAL = /<(\/?)section(?![a-zA-Z0-9-])/gi;
     DIRTY = /<!|<\?|<(?:script|style|textarea)(?![a-zA-Z0-9-])|=\s*(?:"[^"<>]*[<>]|'[^'<>]*[<>])|<\/?[a-zA-Z][^<>]*</gi;
@@ -11655,7 +11655,7 @@ var init_grammar_generated = __esm({
         degradesTo: "source",
         output: "html",
         limits: Object.freeze({}),
-        diagnostics: Object.freeze({ "meta/url-scheme": "A URL-typed field (a background image, the deck logo) named a scheme outside the allowlist and was dropped.", "meta/record": "A slide-metadata record (`<!-- {\u2026} -->`) did not read, or set a field it may not (a deck-only key, an unknown field, a value of the wrong kind); the field, or the whole record, was dropped and nothing else changed.", "meta/forged": "A comment written in the engine's internal form (`lat-meta`, `lat-pane`, `lat-panes`) was ignored: only the engine writes those." }),
+        diagnostics: Object.freeze({ "meta/url-scheme": "A URL-typed field (a background image, the deck logo) named a scheme outside the allowlist and was dropped.", "meta/record": "A slide-metadata record (`<!-- {\u2026} -->`) did not read, or set a field it may not (a deck-only key, an unknown field, a value of the wrong kind); the field, or the whole record, was dropped and nothing else changed.", "meta/forged": "A comment written in the engine's internal form (`fey-meta`, `fey-pane`, `fey-panes`) was ignored: only the engine writes those." }),
         syntax: Object.freeze({}),
         fences: Object.freeze({}),
         hydrate: false,
@@ -11851,7 +11851,7 @@ var require_plugin_data = __commonJS({
     }
     function pluginData(name) {
       if (cache2.has(name)) return cache2.get(name);
-      const global = typeof globalThis !== "undefined" ? globalThis.__latticePluginData : void 0;
+      const global = typeof globalThis !== "undefined" ? globalThis.__feybonPluginData : void 0;
       let data = global && Object.hasOwn(global, name) ? global[name] : null;
       if (!data && loaders.has(name)) data = loaders.get(name)() || null;
       if (data) cache2.set(name, data);
@@ -11913,7 +11913,7 @@ var require_checks_registry = __commonJS({
       return { marker, sem, shape, label: MARKER_LABELS[marker] };
     }
     function stateClassList({ sem, shape }) {
-      return `state ${sem} ${shape} lat-state`;
+      return `state ${sem} ${shape} fey-state`;
     }
     function stateHtml(text3) {
       const s3 = parseInlineState(text3);
@@ -13036,7 +13036,7 @@ var require_avatars_inline = __commonJS({
     var traitsText = (f) => [`gender=${f.gender}`, ...TRAIT_ORDER.filter((t) => t !== "headwear-color" || f.traits.headwear !== "none").map((t) => `${t}=${f.traits[t]}`)].join(" ");
     function hostAttrs(f, text3) {
       const a = [
-        ["class", "lat-avatar"],
+        ["class", "fey-avatar"],
         ["data-size", f.size],
         ["data-c", f.c],
         ["role", "img"],
@@ -13049,13 +13049,13 @@ var require_avatars_inline = __commonJS({
       if (f.border) a.push(["data-border", f.border]);
       return a;
     }
-    function svgHtml(f, cls = "lat-avatar-svg", data = null) {
+    function svgHtml(f, cls = "fey-avatar-svg", data = null) {
       const nodes = nodesFor(f, data);
       if (!nodes) return null;
       const body = nodes.map(([tag, attrs]) => `<${tag}${attrString(Object.entries(attrs))}/>`).join("");
       return `<svg${attrString(svgAttrs(cls))}>${body}</svg>`;
     }
-    function svgElement(doc, f, cls = "lat-avatar-svg", data = null) {
+    function svgElement(doc, f, cls = "fey-avatar-svg", data = null) {
       const nodes = nodesFor(f, data);
       if (!nodes) return null;
       const svg = doc.createElementNS(SVG_NS, "svg");
@@ -13297,7 +13297,7 @@ var require_icons_inline = __commonJS({
       return box;
     }
     function hostAttrs(f, text3) {
-      const a = [["class", "lat-icon"], ["data-icon", f.name], ["data-size", f.size], ["role", "img"], ["aria-label", f.label], ["data-src", text3]];
+      const a = [["class", "fey-icon"], ["data-icon", f.name], ["data-size", f.size], ["role", "img"], ["aria-label", f.label], ["data-src", text3]];
       if (f.c) a.push(["data-c", f.c]);
       if (f.frame) a.push(["data-frame", f.frame]);
       if (f.look) a.push(["data-look", f.look]);
@@ -13307,18 +13307,18 @@ var require_icons_inline = __commonJS({
     function iconHtml(text3, data) {
       const f = read(text3);
       if (!f) return null;
-      const svg = svgHtml(f.name, "lat-icon-svg", data);
-      return svg ? `<span${attrString(hostAttrs(f, text3))}>${svg}${glyphHtml(f.name, "lat-icon-glyph", data)}</span>` : null;
+      const svg = svgHtml(f.name, "fey-icon-svg", data);
+      return svg ? `<span${attrString(hostAttrs(f, text3))}>${svg}${glyphHtml(f.name, "fey-icon-glyph", data)}</span>` : null;
     }
     function iconElement(doc, text3, data) {
       const f = read(text3);
       if (!f) return null;
-      const svg = svgElement(doc, f.name, "lat-icon-svg", data);
+      const svg = svgElement(doc, f.name, "fey-icon-svg", data);
       if (!svg) return null;
       const host = doc.createElement("span");
       for (const [k, v] of hostAttrs(f, text3)) host.setAttribute(k, String(v));
       host.appendChild(svg);
-      const glyph = glyphElement(doc, f.name, "lat-icon-glyph", data);
+      const glyph = glyphElement(doc, f.name, "fey-icon-glyph", data);
       if (glyph) host.appendChild(glyph);
       return host;
     }
@@ -13412,7 +13412,7 @@ var require_image_inline = __commonJS({
       if (!String(r.value.src || "").trim()) return "a picture record needs an address first";
       return ctx.media.readRecordDisplay(r.value).problem;
     }
-    var layers = (d) => (d.tone ? '<span class="lat-media-tone" aria-hidden="true"></span>' : "") + (d.finish ? '<span class="lat-media-finish" aria-hidden="true"></span>' : "");
+    var layers = (d) => (d.tone ? '<span class="fey-media-tone" aria-hidden="true"></span>' : "") + (d.finish ? '<span class="fey-media-finish" aria-hidden="true"></span>' : "");
     function seatOf(classes, display) {
       const host = display.hostFor("image", classes || []);
       if (host && (host.places === "panel" || host.places === "background")) return host;
@@ -13436,13 +13436,13 @@ var require_image_inline = __commonJS({
       if (host && (host.places === "panel" || host.places === "background")) {
         const name = f.title ? ` role="img" aria-label="${alt2}"` : ' aria-hidden="true"';
         const side = host.places === "panel" && classes.includes("mirror") ? "left" : "full";
-        return `<div class="lattice-bg lattice-bg-${side}"${attrs}${name}${tip} style="background-image:url('${escAttr(cssUrl(url))}')">${layers(d)}</div>`;
+        return `<div class="feybon-bg feybon-bg-${side}"${attrs}${name}${tip} style="background-image:url('${escAttr(cssUrl(url))}')">${layers(d)}</div>`;
       }
       const dim = typeof where.size === "function" ? where.size(url, f.src) : null;
       const ar = dim && dim.w > 0 && dim.h > 0 ? Math.round(dim.w / dim.h * 1e4) / 1e4 : null;
-      const box = ar ? ` style="--lat-media-ar:${ar}"` : "";
+      const box = ar ? ` style="--fey-media-ar:${ar}"` : "";
       const wh = ar ? ` width="${Math.round(dim.w)}" height="${Math.round(dim.h)}"` : "";
-      return `<figure class="lat-media"${attrs}${box}><span class="lat-media-frame"><span class="lat-media-pic"${tip}><img src="${escAttr(url)}" alt="${alt2}"${f.description && d.show !== "all" ? ` aria-description="${escAttr(f.description)}"` : ""}${wh}>${layers(d)}</span></span>` + display.captionHtml(d, text3, { titleIsName: true }) + `</figure>`;
+      return `<figure class="fey-media"${attrs}${box}><span class="fey-media-frame"><span class="fey-media-pic"${tip}><img src="${escAttr(url)}" alt="${alt2}"${f.description && d.show !== "all" ? ` aria-description="${escAttr(f.description)}"` : ""}${wh}>${layers(d)}</span></span>` + display.captionHtml(d, text3, { titleIsName: true }) + `</figure>`;
     }
     function blockHtml(text3, off, where, ctx) {
       const f = read(text3, off, false, ctx);
@@ -13752,15 +13752,15 @@ var require_pills_inline = __commonJS({
     function pillHtmlFrom(parts, ctx, lead) {
       const p = checkedParts(parts, lead);
       if (!p) return null;
-      const attrs = ['class="lat-pill"', `data-shape="${p.shape}"`];
+      const attrs = ['class="fey-pill"', `data-shape="${p.shape}"`];
       if (p.c) attrs.push(`data-c="${p.c}"`);
       if (p.size) attrs.push(`data-size="${p.size}"`);
-      const svg = p.icon ? ctx?.service("icons", "drawHtml")?.(p.icon, "lat-pill-icon") : null;
+      const svg = p.icon ? ctx?.service("icons", "drawHtml")?.(p.icon, "fey-pill-icon") : null;
       if (p.icon && !svg) return null;
-      const icon = svg ? svg + (ctx?.service("icons", "glyphHtml")?.(p.icon, "lat-pill-glyph") || "") : null;
+      const icon = svg ? svg + (ctx?.service("icons", "glyphHtml")?.(p.icon, "fey-pill-glyph") || "") : null;
       if (!p.value && !lead) attrs.push('role="img"', `aria-label="${esc(p.icon.replace(/-/g, " "))}"`);
       if (!p.value && lead) attrs.push('data-bare=""');
-      const head = lead ? `<span class="lat-pill-lead">${lead}</span>` : "";
+      const head = lead ? `<span class="fey-pill-lead">${lead}</span>` : "";
       return `<span ${attrs.join(" ")}>${head}${icon || ""}${esc(p.value || "")}</span>`;
     }
     function pillElement(doc, text3, ctx, lead) {
@@ -13770,10 +13770,10 @@ var require_pills_inline = __commonJS({
     function pillElementFrom(doc, parts, ctx, lead) {
       const p = checkedParts(parts, lead);
       if (!p) return null;
-      const icon = p.icon ? ctx?.service("icons", "drawElement")?.(doc, p.icon, "lat-pill-icon") : null;
+      const icon = p.icon ? ctx?.service("icons", "drawElement")?.(doc, p.icon, "fey-pill-icon") : null;
       if (p.icon && !icon) return null;
       const el = doc.createElement("span");
-      el.className = "lat-pill";
+      el.className = "fey-pill";
       el.setAttribute("data-shape", p.shape);
       if (p.c) el.setAttribute("data-c", p.c);
       if (p.size) el.setAttribute("data-size", p.size);
@@ -13784,13 +13784,13 @@ var require_pills_inline = __commonJS({
       if (!p.value && lead) el.setAttribute("data-bare", "");
       if (lead) {
         const head = doc.createElement("span");
-        head.className = "lat-pill-lead";
+        head.className = "fey-pill-lead";
         head.appendChild(lead);
         el.appendChild(head);
       }
       if (icon) {
         el.appendChild(icon);
-        const glyph = ctx?.service("icons", "glyphElement")?.(doc, p.icon, "lat-pill-glyph");
+        const glyph = ctx?.service("icons", "glyphElement")?.(doc, p.icon, "fey-pill-glyph");
         if (glyph) el.appendChild(glyph);
       }
       if (p.value) el.appendChild(doc.createTextNode(p.value));
@@ -13966,11 +13966,11 @@ var require_checks_services = __commonJS({
 // lib/plugins/video/shared/video-marp-engine.js
 var require_video_marp_engine = __commonJS({
   "lib/plugins/video/shared/video-marp-engine.js"(exports, module) {
-    var RECORDS_TYPE = "application/lattice-video-records";
-    function latticeVideoRecords(md) {
-      const TYPE = "application/lattice-video-records";
+    var RECORDS_TYPE = "application/feybon-video-records";
+    function feybonVideoRecords(md) {
+      const TYPE = "application/feybon-video-records";
       const RECORD2 = /^(?:@video|>)\{[^\r\n]*\}$/;
-      md.core.ruler.push("lattice_video_records", (state) => {
+      md.core.ruler.push("feybon_video_records", (state) => {
         const tokens = state.tokens;
         const records = [];
         for (const t of tokens) {
@@ -13978,14 +13978,14 @@ var require_video_marp_engine = __commonJS({
           for (const k of t.children || []) if (k.type === "code_inline" && RECORD2.test(k.content)) records.push(k.content.slice(k.content.indexOf("{")));
         }
         if (!records.length) return;
-        const block2 = new state.Token("lattice_video_records", "", 0);
+        const block2 = new state.Token("feybon_video_records", "", 0);
         block2.content = JSON.stringify(records).replace(/</g, "\\u003c");
         tokens.push(block2);
       });
-      md.renderer.rules.lattice_video_records = (tokens, idx) => `<script type="${TYPE}">${tokens[idx].content}</script>
+      md.renderer.rules.feybon_video_records = (tokens, idx) => `<script type="${TYPE}">${tokens[idx].content}</script>
 `;
     }
-    module.exports = { latticeVideoRecords, RECORDS_TYPE };
+    module.exports = { feybonVideoRecords, RECORDS_TYPE };
   }
 });
 
@@ -14026,7 +14026,7 @@ var require_video_inline = __commonJS({
       text3 = peel(text3);
       const r = videoSlot(ctx).read(text3);
       if (!r.ok) return r.diagnostics?.[0]?.message || "not a video record";
-      if (!ctx.provider(String(r.value.url || ""))) return "not an address Lattice can show as a video (YouTube, Vimeo, TikTok, Instagram)";
+      if (!ctx.provider(String(r.value.url || ""))) return "not an address Feybon can show as a video (YouTube, Vimeo, TikTok, Instagram)";
       return ctx.media.readRecordDisplay(r.value).problem;
     }
     function figureHtml(f, where = {}, ctx) {
@@ -14036,9 +14036,9 @@ var require_video_inline = __commonJS({
       const text3 = { title: f.title, description: f.description };
       const url = f.poster && typeof where.resolve === "function" ? where.resolve(f.poster) : null;
       const style = url ? ` style="background-image:url('${escAttr(safeUrl(url))}')"` : "";
-      const cls = url ? "video-poster lat-media-pic" : "video-poster lat-media-pic is-placeholder";
-      const layers = (d.tone ? '<span class="lat-media-tone" aria-hidden="true"></span>' : "") + (d.finish ? '<span class="lat-media-finish" aria-hidden="true"></span>' : "");
-      return `<figure class="video-embed lat-media"${display.displayAttrs("video", d, text3)} data-provider="${provider.key}" data-lattice-media-url="${escAttr(provider.url)}"${url ? ` data-lattice-poster="${escAttr(f.poster)}"` : ""}><span class="lat-media-frame"><a class="${cls}" href="${escAttr(provider.url)}" target="_blank" rel="noreferrer noopener"${style}${f.description ? ` title="${escAttr(f.description)}"` : ""} data-provider="${provider.key}">` + layers + `<span class="video-play" aria-hidden="true"></span><span class="video-provider">Watch on ${esc(provider.label)}</span></a></span><div class="video-aside">${display.captionHtml(d, text3)}</div></figure>`;
+      const cls = url ? "video-poster fey-media-pic" : "video-poster fey-media-pic is-placeholder";
+      const layers = (d.tone ? '<span class="fey-media-tone" aria-hidden="true"></span>' : "") + (d.finish ? '<span class="fey-media-finish" aria-hidden="true"></span>' : "");
+      return `<figure class="video-embed fey-media"${display.displayAttrs("video", d, text3)} data-provider="${provider.key}" data-feybon-media-url="${escAttr(provider.url)}"${url ? ` data-feybon-poster="${escAttr(f.poster)}"` : ""}><span class="fey-media-frame"><a class="${cls}" href="${escAttr(provider.url)}" target="_blank" rel="noreferrer noopener"${style}${f.description ? ` title="${escAttr(f.description)}"` : ""} data-provider="${provider.key}">` + layers + `<span class="video-play" aria-hidden="true"></span><span class="video-provider">Watch on ${esc(provider.label)}</span></a></span><div class="video-aside">${display.captionHtml(d, text3)}</div></figure>`;
     }
     function blockHtml(text3, off, ctx, where) {
       const f = read(text3, off, false, ctx);
@@ -14069,7 +14069,7 @@ var require_video_marp_dom = __commonJS({
     var { RECORDS_TYPE } = require_video_marp_engine();
     var RECORD_TEXT = /^\{[^\r\n]*\}$/;
     var MAX_RECORDS = 1e3;
-    var RECORD_ATTR = "data-lattice-marp-record";
+    var RECORD_ATTR = "data-feybon-marp-record";
     function validRecords(list4) {
       if (!Array.isArray(list4)) return null;
       const head = list4.slice(0, MAX_RECORDS);
@@ -14114,14 +14114,14 @@ var require_video_marp_dom = __commonJS({
       const owed = /* @__PURE__ */ new Map();
       for (const r of list4) owed.set(r, (owed.get(r) || 0) + 1);
       for (const fig of doc.querySelectorAll(`[${RECORD_ATTR}]`)) {
-        if (fig.closest("[data-lattice-plugin]")) continue;
+        if (fig.closest("[data-feybon-plugin]")) continue;
         const r = fig.getAttribute(RECORD_ATTR);
         if (owed.has(r)) owed.set(r, owed.get(r) - 1);
       }
       const drewIn = /* @__PURE__ */ new Set();
       for (const code3 of doc.querySelectorAll("section code")) {
         const host = loneHost(code3);
-        if (!host || host.closest("[data-lattice-plugin]") || code3.closest("pre")) continue;
+        if (!host || host.closest("[data-feybon-plugin]") || code3.closest("pre")) continue;
         const text3 = code3.textContent;
         if (!text3.startsWith("@video{") && !text3.startsWith(">{")) continue;
         const record2 = text3.slice(text3.indexOf("{"));
@@ -14193,7 +14193,7 @@ var require_fences = __commonJS({
 var require_video_services = __commonJS({
   "lib/plugins/video/video.services.js"(exports, module) {
     var services = (ctx) => Object.freeze({
-      marpEngineSource: () => require_video_marp_engine().latticeVideoRecords.toString(),
+      marpEngineSource: () => require_video_marp_engine().feybonVideoRecords.toString(),
       readMarpRecordBlock: (doc) => require_video_marp_dom().readRecordBlock(doc),
       marpRecords: (markdown) => require_fences().recordSpans(markdown),
       drawMarpRecords: (doc, records, skip) => require_video_marp_dom().drawRecords(doc, records, { ctx, skip })
@@ -14396,13 +14396,13 @@ var require_media_display = __commonJS({
       return d;
     }
     function displayAttrs(kind, d, text3 = {}) {
-      let a = ` data-lattice-media="${kind}" data-size="${d.size}" data-show="${d.show}"`;
+      let a = ` data-feybon-media="${kind}" data-size="${d.size}" data-show="${d.show}"`;
       if (d.frame) a += ` data-frame="${d.frame}"`;
       if (d.finish) a += ` data-finish="${d.finish}" data-finish-strength="${d.finishStrength}"`;
       if (d.tone) a += ` data-tone="${d.tone}" data-tone-strength="${d.toneStrength}"`;
       if (d.focus) a += ` data-focus="${d.focus}"`;
-      if (text3.title) a += ` data-lattice-title="${escAttr(text3.title)}"`;
-      if (text3.description) a += ` data-lattice-description="${escAttr(text3.description)}"`;
+      if (text3.title) a += ` data-feybon-title="${escAttr(text3.title)}"`;
+      if (text3.description) a += ` data-feybon-description="${escAttr(text3.description)}"`;
       return a;
     }
     function captionHtml(d, text3 = {}, opts = {}) {
@@ -14410,9 +14410,9 @@ var require_media_display = __commonJS({
       const showDesc = d.show === "all" && !!text3.description;
       if (!showTitle && !showDesc) return "";
       const hide = opts.titleIsName ? ' aria-hidden="true"' : "";
-      const title = showTitle ? `<span class="lat-media-title"${hide}>${esc(text3.title || "")}</span>` : "";
-      const desc = showDesc ? `<span class="lat-media-desc">${esc(text3.description)}</span>` : "";
-      return `<figcaption class="lat-media-caption">${title}${desc}</figcaption>`;
+      const title = showTitle ? `<span class="fey-media-title"${hide}>${esc(text3.title || "")}</span>` : "";
+      const desc = showDesc ? `<span class="fey-media-desc">${esc(text3.description)}</span>` : "";
+      return `<figcaption class="fey-media-caption">${title}${desc}</figcaption>`;
     }
     function addressOk2(raw) {
       const v = String(raw ?? "").trim();
@@ -14743,7 +14743,7 @@ function writeInternal(rec, lines = 1) {
   const payload = { carry: Boolean(rec.carry), d: rec.d ?? {} };
   if (rec.markers?.length) payload.markers = rec.markers;
   const json = JSON.stringify(payload).replace(/</g, "\\u003c").replace(/>/g, "\\u003e");
-  return `<!-- lat-meta: ${json}${"\n".repeat(Math.max(0, lines - 1))} -->`;
+  return `<!-- fey-meta: ${json}${"\n".repeat(Math.max(0, lines - 1))} -->`;
 }
 function readInternal(raw) {
   const m = INTERNAL_META_RE.exec(String(raw ?? "").trim());
@@ -14805,7 +14805,7 @@ var init_meta_internal = __esm({
     init_meta_keys();
     SLIDE_KEYS = new Set([...KNOWN_KEYS].filter((k) => !GLOBAL_ONLY_KEYS.has(k)));
     UNSAFE_CHARS = /[\u0000-\u0008\u000b-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g;
-    INTERNAL_META_RE = /^<!--\s*lat-meta:\s*(\{[\s\S]*\})\s*-->$/;
+    INTERNAL_META_RE = /^<!--\s*fey-meta:\s*(\{[\s\S]*\})\s*-->$/;
     BARE = /^[\p{L}\p{N}#][\p{L}\p{N} ._\-/%#:'·]*$/u;
   }
 });
@@ -15123,7 +15123,7 @@ function parsePaneMarker(text3) {
   const inner = t.slice(4, -3);
   let d = null;
   let spelling = "";
-  if (/^\s*lat-meta:/.test(inner)) {
+  if (/^\s*fey-meta:/.test(inner)) {
     d = readInternal(t)?.d ?? null;
     spelling = "internal";
   } else if (isRecordOpener(inner)) {
@@ -15325,7 +15325,7 @@ var init_meta_door = __esm({
     BLOCK_LINE = /^([a-z][a-z0-9-]*)[ \t]*:[ \t]?(.*)$/;
     RECORD_MEMO = /* @__PURE__ */ new Map();
     RECORD_MEMO_CHARS = 1e6;
-    MAY_NEED_DOOR = /<!--\s*(?:\{|@meta\{|lat-|_?[A-Za-z][\w-]*\s*(?::|-->))/i;
+    MAY_NEED_DOOR = /<!--\s*(?:\{|@meta\{|fey-|_?[A-Za-z][\w-]*\s*(?::|-->))/i;
     PANE_COMMENT = /^<!--\s*(_?)(pane|panes)\s*:([^<>]*)-->$/;
     blockLead = (site) => site.lead === null || /^[ \t>*+\-0-9.)]*$/.test(site.lead);
     ownLineTail = (body) => {
@@ -15424,7 +15424,7 @@ function legacyPaneMarker(inner) {
 function isLegacySetting(body) {
   const inner = String(body ?? "");
   const lead = inner.trimStart();
-  if (lead.startsWith("{") || lead.startsWith("@meta{") || /^lat-/i.test(lead)) return false;
+  if (lead.startsWith("{") || lead.startsWith("@meta{") || /^fey-/i.test(lead)) return false;
   if (MARKER_NAMES.has(inner.trim()) || legacyPaneMarker(inner)) return true;
   if (LEGACY_PANE.test(inner)) return false;
   return readDirectiveComment(`<!--${inner}-->`, DIRECTIVE_VOCAB) !== null;
@@ -15434,7 +15434,7 @@ var init_comment_directive = __esm({
   "lib/core/comment-directive.mjs"() {
     init_meta_door();
     init_meta_keys();
-    INTERNAL_HEAD = /^\s*lat-meta:/;
+    INTERNAL_HEAD = /^\s*fey-meta:/;
     LEGACY_PANE = /^\s*(_?)(panes?)\s*:([\s\S]*)$/;
   }
 });
@@ -15616,9 +15616,9 @@ function shrinkData(text3) {
   const src = String(text3 ?? "");
   if (src.length < LONG) return { text: src, restore: (s3) => s3 };
   const held2 = [];
-  const out = src.replace(LONG_DATA, (m, body) => body.length < LONG ? m : `;base64,latticeheld${held2.push(body) - 1}x`);
+  const out = src.replace(LONG_DATA, (m, body) => body.length < LONG ? m : `;base64,feybonheld${held2.push(body) - 1}x`);
   if (!held2.length) return { text: src, restore: (s3) => s3 };
-  return { text: out, restore: (s3) => String(s3).replace(/latticeheld(\d+)x/g, (m, n3) => held2[Number(n3)] ?? m) };
+  return { text: out, restore: (s3) => String(s3).replace(/feybonheld(\d+)x/g, (m, n3) => held2[Number(n3)] ?? m) };
 }
 function placedPictureInSlide(text3, classes, opts) {
   if (!slidePlacesPicture(classes) || opts?.backgroundImage) return null;
@@ -15667,7 +15667,7 @@ var init_placed_picture = __esm({
     init_heading_split_core();
     import_url_scheme = __toESM(require_url_scheme(), 1);
     KEYWORD_ALT = /^bg(?:\s|$)/i;
-    PANEL_HTML = /class="lattice-bg/;
+    PANEL_HTML = /class="feybon-bg/;
     RECORD = /^@image\{/;
     BG_DIRECTIVE = { known: /* @__PURE__ */ new Set(["backgroundImage"]), flags: /* @__PURE__ */ new Set() };
     LONG = 4096;
@@ -19052,11 +19052,11 @@ function readIsland(island, vocab = DIRECTIVE_VOCAB) {
     // A record resolves exactly where the engine applies one (D1, §5.3): a top-level block of its own, 0 to 3 spaces in.
     // One in a list item, a blockquote or folded into another block is classified (`record`) and applies nothing, so the linter can name it and the
     // editor's answer is the engine's.
-    // An authored `lat-meta:` comment is a forgery the door blanks (lib/plugins/meta/meta.source.mjs, `meta/forged`), so
+    // An authored `fey-meta:` comment is a forgery the door blanks (lib/plugins/meta/meta.source.mjs, `meta/forged`), so
     // it resolves nothing here either: only the door writes that form, and nothing reads this scan after the door.
-    dirs: record2 && (island.folded || island.level !== 0 || island.indent.replace(/\t/g, "    ").length > 3) || lead.slice(0, 8).toLowerCase() === "lat-meta" ? [] : readDirectiveEntries(text3, vocab),
+    dirs: record2 && (island.folded || island.level !== 0 || island.indent.replace(/\t/g, "    ").length > 3) || lead.slice(0, 8).toLowerCase() === "fey-meta" ? [] : readDirectiveEntries(text3, vocab),
     // A marker in either spelling: the old bare comment (`<!-- stress-slide -->`, which the linter flags and the door
-    // blanks) or a record that names it (`<!-- @meta{stress-slide} -->`, what `lattice migrate meta` writes, §4.2).
+    // blanks) or a record that names it (`<!-- @meta{stress-slide} -->`, what `feybon migrate meta` writes, §4.2).
     marker: MARKER_NAMES.has(name) ? name : record2 ? readRecord(inner)?.markers?.[0] ?? null : null,
     record: record2,
     bare: bare3,
@@ -19270,8 +19270,8 @@ var require_pane_spec = __commonJS({
     var { fenceOpener: fenceOpener2 } = require_fence_opener();
     var { isRecordOpener: isRecordOpener2, parsePaneMarker: parsePaneMarker2, readRecord: readRecord2 } = (init_meta_door(), __toCommonJS(meta_door_exports));
     var PANE_RE2 = /^<!--\s*pane:\s*([a-z][\w-]*)(?:\s+no-title)*\s*-->$/;
-    var INTERNAL_PANE_RE = /^<!--\s*lat-pane:\s*(\{[^<>]*\})\s*-->$/;
-    var INTERNAL_PANES_RE = /^<!--\s*lat-panes:([^<>]*)-->$/;
+    var INTERNAL_PANE_RE = /^<!--\s*fey-pane:\s*(\{[^<>]*\})\s*-->$/;
+    var INTERNAL_PANES_RE = /^<!--\s*fey-panes:([^<>]*)-->$/;
     var MARKER_RE = /^<!--\s*(_?)pane:([^<>]*)-->$/;
     var PANE_MODS = ["no-title"];
     var CLASS_RE = /^<!--\s*_class\s*:\s*([^<>]*?)\s*-->$/;
@@ -19299,7 +19299,7 @@ var require_pane_spec = __commonJS({
     }
     function markerComment(cls, mods = [], modifiers = []) {
       const safe = (list4) => list4.filter((w) => /^[\w-]+$/.test(w));
-      return `<!-- lat-pane: ${JSON.stringify({ cls, mods: safe(mods), modifiers: safe(modifiers) })} -->`;
+      return `<!-- fey-pane: ${JSON.stringify({ cls, mods: safe(mods), modifiers: safe(modifiers) })} -->`;
     }
     function readMarker(text3) {
       const m = String(text3 || "").trim().match(INTERNAL_PANE_RE);
@@ -19353,7 +19353,7 @@ var require_pane_spec = __commonJS({
       return rec?.ok && rec.d.class !== void 0 ? rec.d.class : null;
     }
     function layoutComment(l) {
-      return `<!-- lat-panes: ${l.direction === "stack" ? "stack " : ""}${l.a}/${l.b}${l.rule ? "" : " no-spine"}${l.heads ? " heads" : ""} -->`;
+      return `<!-- fey-panes: ${l.direction === "stack" ? "stack " : ""}${l.a}/${l.b}${l.rule ? "" : " no-spine"}${l.heads ? " heads" : ""} -->`;
     }
     function mayHavePanes3(text3) {
       const s3 = String(text3 || "");
@@ -20870,7 +20870,7 @@ var require_list_contract = __commonJS({
     var ELEMENT_OF = { bullet_list_open: "ul", ordered_list_open: "ol", bullet_list_close: "ul", ordered_list_close: "ol" };
     function offsetStyle(cur, start) {
       const head = String(cur || "").trimEnd();
-      return `${head && !head.endsWith(";") ? `${head};` : head}--lat-split-offset:${start - 1};`;
+      return `${head && !head.endsWith(";") ? `${head};` : head}--fey-split-offset:${start - 1};`;
     }
     function normalizeListTokens(tokens, deckClasses = []) {
       let contract = null;
@@ -20880,7 +20880,7 @@ var require_list_contract = __commonJS({
       let prose = false;
       let html = 0;
       for (const t of tokens) {
-        if (t.type === "lattice_slide_open") {
+        if (t.type === "feybon_slide_open") {
           const own2 = tokensOf(t.attrGet("class"));
           contract = listContractFor([...own2, ...deckClasses.filter((c) => !own2.includes(c))]);
           if (contract && !applies(contract)) contract = null;
@@ -20892,7 +20892,7 @@ var require_list_contract = __commonJS({
           html = 0;
           continue;
         }
-        if (t.type === "lattice_slide_close") {
+        if (t.type === "feybon_slide_close") {
           contract = null;
           continue;
         }
@@ -21075,7 +21075,7 @@ var require_data_block = __commonJS({
 var require_export_settings = __commonJS({
   "lib/core/export-settings.js"(exports, module) {
     var { dataBlock } = require_data_block();
-    var EXPORT_SETTINGS_TYPE = "application/lattice-export-settings";
+    var EXPORT_SETTINGS_TYPE = "application/feybon-export-settings";
     var BLOCK = dataBlock(EXPORT_SETTINGS_TYPE);
     function exportSettingsBlock(settings) {
       const keep = {};
@@ -25238,7 +25238,7 @@ var require_front_matter_groups = __commonJS({
 var require_settings_block_at = __commonJS({
   "lib/core/settings-block-at.js"(exports, module) {
     "use strict";
-    var SETTINGS_OPEN = '<script type="application/lattice-settings">';
+    var SETTINGS_OPEN = '<script type="application/feybon-settings">';
     var FRONT_MATTER_RE = /^---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/;
     function settingsBlockAt(deckSource) {
       const src = String(deckSource || "");
@@ -25256,7 +25256,7 @@ var require_settings_block_at = __commonJS({
       }
       return end < lines.length ? { lines, close, open, end } : null;
     }
-    var EXPORT_MARK = '\n<script type="application/lattice-export-settings">';
+    var EXPORT_MARK = '\n<script type="application/feybon-export-settings">';
     module.exports = { FRONT_MATTER_RE, settingsBlockAt, EXPORT_MARK };
   }
 });
@@ -25572,7 +25572,7 @@ function restoreSectionTag(text3) {
   return src.indexOf("x-section") === -1 ? src : src.replace(/<(\/?)x-section(?![\w:.-])/gi, "<$1section");
 }
 function guardReservedAttrs(md) {
-  md.core.ruler.push("lattice_reserved_attrs", (state) => {
+  md.core.ruler.push("feybon_reserved_attrs", (state) => {
     for (const t of state.tokens) {
       if (t.type === "html_block") t.content = neutralizeReservedAttrs(t.content);
       else if (t.type === "inline" && t.children) {
@@ -25584,7 +25584,7 @@ function guardReservedAttrs(md) {
 var RESERVED, SECTION_TAG;
 var init_reserved_attrs = __esm({
   "lib/core/reserved-attrs.mjs"() {
-    RESERVED = /data-(split-|fluid-|lattice-slide(?![\w.:-]))/gi;
+    RESERVED = /data-(split-|fluid-|feybon-slide(?![\w.:-]))/gi;
     SECTION_TAG = /<(\/?)section(?![\w:.-])/gi;
   }
 });
@@ -25701,7 +25701,7 @@ var require_notes_core = __commonJS({
       const w = `(?:${words.map(anyCase).join("|")})`;
       return `^${key}:[ \\t]*["']?${w}(?:[ \\t,]+${w})*["']?(?:[ \\t]+#.*)?[ \\t]*$`;
     };
-    var LATTICE_PRAGMA_MATCHERS = [
+    var FEYBON_PRAGMA_MATCHERS = [
       // Exemplar length-variant marker, read by lib/exemplars/tier-filter.js (554 in the tree). Its
       // own docblock asserts the marker is "inert to the renderer and simply dropped from the visible
       // output" — true of the SLIDE, false of the note channel, which is how this survived. The three
@@ -25773,13 +25773,13 @@ var require_notes_core = __commonJS({
       // numbers.` whole. A leaked header is visible and recoverable; an eaten note is neither.
       /^finish-override:[ \t]*$/,
       // The engine's INTERNAL channel (engineering/decisions/2026-10-17-meta-record.md §5.1): a
-      // `lat-meta`, `lat-pane` or `lat-panes` comment is the compiled form of a slide's metadata, written
+      // `fey-meta`, `fey-pane` or `fey-panes` comment is the compiled form of a slide's metadata, written
       // by the engine's own producers and never by an author. The engine consumes it, but a malformed
       // neighbor can fold one into a larger html_block (§5.5), and an unconsumed one must never be read
       // as a speaker note: that is the #1350 shape again, with the metadata as the leaked text.
-      // The lookahead keeps it from matching a longer word, hyphenated ones included (`lat-meta-analysis`);
+      // The lookahead keeps it from matching a longer word, hyphenated ones included (`fey-meta-analysis`);
       // the engine's forgery guard blanks an AUTHORED one.
-      /^lat-(?:meta|panes?)(?![\w-])/i,
+      /^fey-(?:meta|panes?)(?![\w-])/i,
       // Registered MARKERS (`<!-- stress-slide -->`, lib/plugins/meta/meta.manifest.json `markers`): a
       // bare comment tooling reads, with no author-facing meaning. Whole-body match, case-sensitive,
       // because the readers (`hasMarker`) are.
@@ -25788,9 +25788,9 @@ var require_notes_core = __commonJS({
     function isRecordComment(raw) {
       return /^[ \t]*(?:\{|@meta\{)/.test(String(raw == null ? "" : raw));
     }
-    function isLatticePragma(body) {
+    function isFeybonPragma(body) {
       const t = String(body == null ? "" : body).trim();
-      return LATTICE_PRAGMA_MATCHERS.some((re) => re.test(t));
+      return FEYBON_PRAGMA_MATCHERS.some((re) => re.test(t));
     }
     function noteOf(body) {
       return readNote2(body);
@@ -26166,7 +26166,7 @@ ${handout}` : note || handout || null);
       const body = String(raw == null ? "" : raw).trim();
       const note = readNote2(body);
       if (note) return note.name === "note";
-      if (isRecordComment(raw) || isToolingComment(body) || isLatticePragma(body)) return false;
+      if (isRecordComment(raw) || isToolingComment(body) || isFeybonPragma(body)) return false;
       if (isPaneStructure(raw)) return false;
       return !(isDirectiveComment(body) || isDeckScopeDirectiveComment(body));
     }
@@ -26270,7 +26270,7 @@ ${handout}` : note || handout || null);
         if (m.index < fmEnd) continue;
         const body = m.body.trim();
         if (!body) continue;
-        if (isRecordComment(m.body) || isToolingComment(body) || isLatticePragma(body) || isPublicNote(body) || isPaneStructure(m.body)) continue;
+        if (isRecordComment(m.body) || isToolingComment(body) || isFeybonPragma(body) || isPublicNote(body) || isPaneStructure(m.body)) continue;
         const prose = directiveShapedProse(body);
         if (prose) {
           survivors.push(`${body} \u2026 (the engine read this as a "${prose}" directive, so its text ships in the source and on the slide)`);
@@ -26358,8 +26358,8 @@ ${handout}` : note || handout || null);
         const end = start < 0 ? -1 : inner.indexOf("</aside>", start);
         return end < 0 ? null : unescapeEntities(inner.slice(start + 1, end));
       };
-      const speakerOf = (p) => asideText(p, "lattice-notes");
-      const noteOf2 = handout ? (p) => withHandoutNotes([speakerOf(p)], [asideText(p, "lattice-handout")])[0] : speakerOf;
+      const speakerOf = (p) => asideText(p, "feybon-notes");
+      const noteOf2 = handout ? (p) => withHandoutNotes([speakerOf(p)], [asideText(p, "feybon-handout")])[0] : speakerOf;
       const runOf = (p) => (String(p?.openTag || "").match(/\sdata-split-run="([^"]*)"/) || [])[1] || null;
       const notes = list4.map(noteOf2);
       const byRun = /* @__PURE__ */ new Map();
@@ -26394,11 +26394,11 @@ ${handout}` : note || handout || null);
       // matchers it builds, and unreachable with today's four words.
       anyCase,
       MAGIC_COMMENT_MATCHERS,
-      LATTICE_PRAGMA_MATCHERS,
+      FEYBON_PRAGMA_MATCHERS,
       KNOWN_DIRECTIVE_NAMES,
       FLAG_DIRECTIVE_NAMES,
       isToolingComment,
-      isLatticePragma,
+      isFeybonPragma,
       noteOf,
       isPublicNote,
       isPrivateComment,
@@ -26750,7 +26750,7 @@ var require_legend = __commonJS({
       const parts = t.split(/\s*[·/]\s*/);
       return parts.length === 2 ? cell(parts[0], parts[1]) : -1;
     }
-    var HOST_CALLOUTS_OFF = "lat-callouts-off";
+    var HOST_CALLOUTS_OFF = "fey-callouts-off";
     var { topLevelFrontMatterValue } = require_front_matter_key();
     var CALLOUT_REGISTER = PLUGIN_AXIS_REGISTERS.find((r) => r.key === "callout") || null;
     function calloutsOff({ tokens = [], frontMatter: frontMatter2 = "", pluginsOff = null } = {}) {
@@ -27009,7 +27009,7 @@ var require_fit_berth = __commonJS({
     var BERTHS = ["overflow-tab", "illegible-tab", "fixme-tab", "slide-edge"];
     var RAIL_CLASS = "marker-rail";
     var RAILED = ["overflow-tab", "illegible-tab"];
-    var BERTH_ATTR = "data-lattice-berth";
+    var BERTH_ATTR = "data-feybon-berth";
     var tag = (c) => `<div class="${c}" ${BERTH_ATTR} aria-hidden="true"></div>`;
     var BERTH_HTML = `<div class="${RAIL_CLASS}" ${BERTH_ATTR} aria-hidden="true">${RAILED.map(tag).join("")}</div>` + BERTHS.filter((c) => !RAILED.includes(c)).map(tag).join("");
     function hasBerth(inner) {
@@ -27028,13 +27028,13 @@ var require_fit_berth = __commonJS({
     }
     function applyToDocHtml(docHtml) {
       if (typeof docHtml !== "string") return docHtml;
-      const firstSlide = docHtml.search(/<section\b[^>]*\bdata-lattice-slide=/);
+      const firstSlide = docHtml.search(/<section\b[^>]*\bdata-feybon-slide=/);
       if (firstSlide < 0) return docHtml;
       return docHtml.slice(0, firstSlide) + applyToHtml(docHtml.slice(firstSlide));
     }
     function applyToDom(doc) {
       if (!doc || typeof doc.querySelectorAll !== "function") return;
-      for (const s3 of doc.querySelectorAll("section[data-lattice-slide]")) {
+      for (const s3 of doc.querySelectorAll("section[data-feybon-slide]")) {
         for (const cls of BERTHS) {
           if (findBerth(s3, cls)) continue;
           parentFor(s3, cls, doc).appendChild(mint(cls, doc));
@@ -27065,22 +27065,22 @@ var require_fit_berth = __commonJS({
     function berth(section, cls, doc) {
       if (!section || typeof section.querySelector !== "function") return null;
       const found = section.querySelector(
-        `:scope > .${cls}[data-lattice-berth], :scope > .marker-rail[data-lattice-berth] > .${cls}[data-lattice-berth]`
+        `:scope > .${cls}[data-feybon-berth], :scope > .marker-rail[data-feybon-berth] > .${cls}[data-feybon-berth]`
       );
       if (found) return found;
       const d = doc || section.ownerDocument;
       if (!d || typeof d.createElement !== "function") return null;
       const el = d.createElement("div");
       el.className = cls;
-      el.setAttribute("data-lattice-berth", "");
+      el.setAttribute("data-feybon-berth", "");
       el.setAttribute("aria-hidden", "true");
       let parent = section;
       if (cls === "overflow-tab" || cls === "illegible-tab") {
-        let rail = section.querySelector(":scope > .marker-rail[data-lattice-berth]");
+        let rail = section.querySelector(":scope > .marker-rail[data-feybon-berth]");
         if (!rail) {
           rail = d.createElement("div");
           rail.className = "marker-rail";
-          rail.setAttribute("data-lattice-berth", "");
+          rail.setAttribute("data-feybon-berth", "");
           rail.setAttribute("aria-hidden", "true");
           section.appendChild(rail);
         }
@@ -27659,7 +27659,7 @@ var require_coda = __commonJS({
     var BEAT_CLAIM = Object.freeze({ "key-insight": "blockquote", "below-note": "trailing-paragraph" });
     var STRUCTURAL = /* @__PURE__ */ new Set(["DIV", "UL", "OL", "TABLE", "PRE", "BLOCKQUOTE"]);
     var TAIL_CHROME = { has: (tag) => tag === "footer" || tag === "script" || tag === "style" || tag === "link" };
-    var PANE_HEAD_RE = /\bclass="lat-pane-head"/;
+    var PANE_HEAD_RE = /\bclass="fey-pane-head"/;
     function isAnnotationHtml(html) {
       const inner = String(html || "").replace(/^\s*<p\b[^>]*>/i, "").replace(/<\/p>\s*$/i, "");
       return /^\s*<em>[\s\S]*<\/em>\s*$/i.test(inner) && !/<\/em>[\s\S]*<em>/i.test(inner);
@@ -27880,7 +27880,7 @@ var require_coda = __commonJS({
           if (beat === "below-note") {
             const prev = i3 > 0 ? kids[i3 - 1] : null;
             if (!notePromotable(tagAt, i3, anatomy, figureAt)) continue;
-            if (prev.classList?.contains("lat-pane-head")) continue;
+            if (prev.classList?.contains("fey-pane-head")) continue;
           }
           taken.unshift({ beat, el });
           i3--;
@@ -27983,7 +27983,7 @@ var require_bg_image = __commonJS({
       return bgPanel(keywords, resolveAssetUrl(bare3, baseUrl, samplesUrl, assetUrls));
     }
     function bgPanel(keywords, resolved) {
-      return `<div class="lattice-bg lattice-bg-${bgSide(keywords)}" style="background-image:url('${String(resolved).replace(/['"<>]/g, (c) => URL_UNSAFE[c])}')"></div>`;
+      return `<div class="feybon-bg feybon-bg-${bgSide(keywords)}" style="background-image:url('${String(resolved).replace(/['"<>]/g, (c) => URL_UNSAFE[c])}')"></div>`;
     }
     var VOID_TAGS2 = /* @__PURE__ */ new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"]);
     function slidePanelSpans(inner) {
@@ -28000,9 +28000,9 @@ var require_bg_image = __commonJS({
         }
         if (t.selfClose || VOID_TAGS2.has(t.name)) continue;
         const tag = inner.slice(t.start, t.end);
-        const plugin = /\sdata-lattice-plugin[\s=>]/.test(tag) || stack.some((e) => e.plugin);
-        const isPanel = t.name === "div" && tag.startsWith('<div class="lattice-bg') && !stack.some((e) => e.panelStart !== void 0);
-        const own2 = isPanel && (stack.length === 0 || !plugin && /\sdata-lattice-media="image"/.test(tag));
+        const plugin = /\sdata-feybon-plugin[\s=>]/.test(tag) || stack.some((e) => e.plugin);
+        const isPanel = t.name === "div" && tag.startsWith('<div class="feybon-bg') && !stack.some((e) => e.panelStart !== void 0);
+        const own2 = isPanel && (stack.length === 0 || !plugin && /\sdata-feybon-media="image"/.test(tag));
         stack.push({ name: t.name, panelStart: own2 ? t.start : void 0, plugin });
       }
       return spans.sort((x, y) => x[0] - y[0]);
@@ -28021,7 +28021,7 @@ var require_bg_image = __commonJS({
       const bgs = bgSpans.map(([a, b]) => inner.slice(a, b));
       const footer = (inner.match(/<footer[\s\S]*?<\/footer>/) || [""])[0];
       const logo = (inner.match(/<img\b[^>]*\bclass="deck-logo[^"]*"[^>]*>/) || [""])[0];
-      const pageNo = (inner.match(/<span class="lat-pagination">[^<]*<\/span>/) || [""])[0];
+      const pageNo = (inner.match(/<span class="fey-pagination">[^<]*<\/span>/) || [""])[0];
       const calloutsAt = inner.indexOf('<ol class="picture-callouts"');
       const calloutsEnd = calloutsAt === -1 ? -1 : inner.indexOf("</ol>", calloutsAt);
       const callouts = calloutsEnd === -1 ? "" : inner.slice(calloutsAt, calloutsEnd + "</ol>".length);
@@ -28037,17 +28037,17 @@ var require_bg_image = __commonJS({
       // `cell-coda` is the frame's own trailing band (lib/core/coda.js) — full-width
       // beneath the composition, never prose folded into the panel. Named here beside
       // the other section-level chrome so the DOM mirror agrees with the string pass.
-      // `lat-pagination` is the page number (#2206) — section-level, absolutely positioned,
-      // and the thing the retirement rule keys on (`section > .lat-pagination`), so folding
+      // `fey-pagination` is the page number (#2206) — section-level, absolutely positioned,
+      // and the thing the retirement rule keys on (`section > .fey-pagination`), so folding
       // it in draws a SECOND number from the pseudo it was retiring. It is also the only
       // entry here that carries TEXT, which is why the string pass has to peel it before its
       // "is there any prose?" guard rather than merely keep it out of the panel.
-      "lattice-bg",
+      "feybon-bg",
       "image-scrim",
       "finish-layer",
       "deck-logo",
       "cell-coda",
-      "lat-pagination",
+      "fey-pagination",
       // A picture's callout list and the marks the page draws beside it (lib/core/picture-callouts.js,
       // lib/transformers/picture-callouts-place.js): both sit over the photo, never in the prose.
       "picture-callouts",
@@ -28067,14 +28067,14 @@ var require_bg_image = __commonJS({
       //
       // Measured before the fix, on a real `image` slide booted with the real runtime: the
       // rail was folded into `.image-text`, `applyToDom` then found no `:scope > .marker-rail`
-      // and minted a SECOND one, and the slide carried 7 `[data-lattice-berth]` elements
+      // and minted a SECOND one, and the slide carried 7 `[data-feybon-berth]` elements
       // against a contract of 4 — with a `position: static` engine box in flow inside the very
       // cell the probes measure. That is the defect the note above this list records as fixed
       // once already, re-entered one element up. (HARD RULE #18.)
       RAIL_CLASS
     ];
     var IMAGE_TEXT_KEEP_OUT_TAGS = ["header", "footer", "script", "style", "template"];
-    var IMAGE_TEXT_DONE = "data-lattice-image-text";
+    var IMAGE_TEXT_DONE = "data-feybon-image-text";
     function wrapImageTextToDom(root) {
       const doc = root?.ownerDocument ? root.ownerDocument : root;
       const scope = root && typeof root.querySelectorAll === "function" ? root : doc;
@@ -28488,7 +28488,7 @@ var require_resolve_component = __commonJS({
     var LAYOUT_NAMES2 = Object.freeze(Object.keys(STAGE_CATALOG2).sort());
     var LAYOUT_SET = new Set(LAYOUT_NAMES2);
     var DEFAULT_LAYOUT = "content";
-    var PANES_HOST = "lat-pane-host";
+    var PANES_HOST = "fey-pane-host";
     var HOSTS = new Set(Object.keys(PANE_CATALOG).filter((n3) => PANE_CATALOG[n3].host));
     function isLayoutToken(token) {
       return LAYOUT_SET.has(token);
@@ -29080,7 +29080,7 @@ var require_deck_settings = __commonJS({
     var { DEFAULT_PALETTE } = require_default_palette();
     var DECK_SETTINGS = Object.freeze([
       { key: "title", label: "Title", kind: "text", group: "general", default: "the first heading" },
-      { key: "lfm", label: "LFM Version", kind: "text", rule: "lfm-version", group: "developer", default: "1.0" },
+      { key: "ffm", label: "FFM Version", kind: "text", rule: "ffm-version", group: "developer", default: "1.0" },
       { key: "palette", label: "Palette", kind: "register", vocab: "paletteNames", rule: "unknown-palette", generic: true, caseSensitive: true, onUnknown: "every surface renders in the default palette; the command line also warns and names the install command", group: "look", default: DEFAULT_PALETTE },
       { key: "author", label: "Author", kind: "text", group: "general", default: "none" },
       { key: "lang", label: "Language", kind: "text", group: "general", default: "en" },
@@ -29158,8 +29158,8 @@ var require_deck_settings = __commonJS({
       { key: "lenses", label: "Lenses", kind: "map", offer: false, group: "developer", default: "none", docs: "design/skills/lens.md" },
       { key: "lens-default", label: "Lens Default", kind: "text", offer: false, group: "developer", default: "none", docs: "design/skills/lens.md" },
       { key: "lens-defaults", label: "Lens Defaults", kind: "text", offer: false, group: "developer", default: "on", docs: "design/skills/lens.md" },
-      // Marp metadata. A Marp deck carries these; Lattice reads none of them, and a warning on
-      // a valid Marp key would teach authors to ignore the warning. (`author:` was one; Lattice
+      // Marp metadata. A Marp deck carries these; Feybon reads none of them, and a warning on
+      // a valid Marp key would teach authors to ignore the warning. (`author:` was one; Feybon
       // now writes it to every export's metadata, so its row sits with the general keys above.)
       { key: "marp", label: "Marp", kind: "marp", offer: false, group: "raw", default: "none" },
       { key: "headingDivider", label: "Heading Divider", kind: "marp", offer: false, group: "raw", default: "none" },
@@ -29831,44 +29831,44 @@ var require_font_policy = __commonJS({
   }
 });
 
-// lib/core/lfm-version.js
-var require_lfm_version = __commonJS({
-  "lib/core/lfm-version.js"(exports, module) {
-    var LFM_MAJOR = 1;
-    function readLfmVersion(value2) {
+// lib/core/ffm-version.js
+var require_ffm_version = __commonJS({
+  "lib/core/ffm-version.js"(exports, module) {
+    var FFM_MAJOR = 1;
+    function readFfmVersion(value2) {
       if (value2 === null || value2 === void 0 || ["", "~", "null"].includes(String(value2).trim().toLowerCase())) {
-        return { stated: false, raw: null, ok: true, major: LFM_MAJOR, minor: 0, problem: null };
+        return { stated: false, raw: null, ok: true, major: FFM_MAJOR, minor: 0, problem: null };
       }
       const raw = String(value2).trim();
       const m = /^(\d+)(?:\.(\d+))?(?:\.\d+)?$/.exec(raw);
       if (!m) {
         const lead = /^[v+]?(\d+)/i.exec(raw);
-        if (lead && Number(lead[1]) !== LFM_MAJOR) {
+        if (lead && Number(lead[1]) !== FFM_MAJOR) {
           const major2 = Number(lead[1]);
-          return { stated: true, raw, ok: false, major: major2, minor: null, problem: major2 > LFM_MAJOR ? "newer-major" : "older-major" };
+          return { stated: true, raw, ok: false, major: major2, minor: null, problem: major2 > FFM_MAJOR ? "newer-major" : "older-major" };
         }
         return { stated: true, raw, ok: false, major: null, minor: null, problem: "malformed" };
       }
       const major = Number(m[1]);
       const minor = m[2] === void 0 ? 0 : Number(m[2]);
-      if (major === LFM_MAJOR) return { stated: true, raw, ok: true, major, minor, problem: null };
-      return { stated: true, raw, ok: false, major, minor, problem: major > LFM_MAJOR ? "newer-major" : "older-major" };
+      if (major === FFM_MAJOR) return { stated: true, raw, ok: true, major, minor, problem: null };
+      return { stated: true, raw, ok: false, major, minor, problem: major > FFM_MAJOR ? "newer-major" : "older-major" };
     }
-    function lfmVersionMessage(v) {
+    function ffmVersionMessage(v) {
       if (v.ok) return null;
-      if (v.problem === "malformed") return `\`lfm: ${v.raw}\` isn't a version; write it as major.minor, like \`lfm: 1.0\`.`;
-      return `This deck says it is LFM ${v.raw}, and this Lattice reads LFM ${LFM_MAJOR}.x. A deck of another major version needs a Lattice that reads it.`;
+      if (v.problem === "malformed") return `\`ffm: ${v.raw}\` isn't a version; write it as major.minor, like \`ffm: 1.0\`.`;
+      return `This deck says it is FFM ${v.raw}, and this Feybon reads FFM ${FFM_MAJOR}.x. A deck of another major version needs a Feybon that reads it.`;
     }
-    function lfmRefusalOf(markdown) {
+    function ffmRefusalOf(markdown) {
       if (typeof markdown !== "string") return null;
       const { frontMatterValue } = require_front_matter_key();
       const fm = (markdown.match(/^\uFEFF?---\r?\n([\s\S]*?)\r?\n---/) || [])[1] || "";
       if (!fm) return null;
-      const v = readLfmVersion(frontMatterValue(fm, "lfm"));
+      const v = readFfmVersion(frontMatterValue(fm, "ffm"));
       if (v.ok) return null;
-      return { message: lfmVersionMessage(v), theme: frontMatterValue(fm, "palette"), problem: v.problem };
+      return { message: ffmVersionMessage(v), theme: frontMatterValue(fm, "palette"), problem: v.problem };
     }
-    module.exports = { LFM_MAJOR, readLfmVersion, lfmVersionMessage, lfmRefusalOf };
+    module.exports = { FFM_MAJOR, readFfmVersion, ffmVersionMessage, ffmRefusalOf };
   }
 });
 
@@ -31366,7 +31366,7 @@ var HIDDEN_ATTR, OPEN_TAG_RE, BLANK2;
 var init_hidden_slides = __esm({
   "lib/core/hidden-slides.mjs"() {
     init_hide_directive();
-    HIDDEN_ATTR = "data-lattice-hidden";
+    HIDDEN_ATTR = "data-feybon-hidden";
     OPEN_TAG_RE = /^\s*<section\b[^>]*>/i;
     BLANK2 = /\s/;
   }
@@ -32407,9 +32407,9 @@ var require_checks_leading = __commonJS({
 var require_table_row_label = __commonJS({
   "lib/core/table-row-label.js"(exports, module) {
     var { switchOn: switchOn2 } = require_switches();
-    var ROW_LABEL_CLASS = "lat-row-label";
-    var ROW_LABEL_OFF_CLASS = "lat-row-label-off";
-    var RAW_TABLES_CLASS = "lat-raw-tables";
+    var ROW_LABEL_CLASS = "fey-row-label";
+    var ROW_LABEL_OFF_CLASS = "fey-row-label-off";
+    var RAW_TABLES_CLASS = "fey-raw-tables";
     var INDEX_HEADER = /^(?:#|№|no\.?|num(?:ber)?|idx|index|ref\.?|id|item\s*#|line\s*#|s\/?n)$/i;
     var NUMERIC_CELL = /^[-+±~<>=]?\s*[$€£¥]?\d[\d\s.,:_/×x−–-]*\s*(?:%|pp|bps|[a-z]{1,4})?$/i;
     var { isMarkerCell } = require_checks_leading();
@@ -32522,18 +32522,18 @@ var require_table_shape = __commonJS({
       lists: "lists"
     });
     var REFLOW_CLASS = Object.freeze({
-      cards: "lat-reflow-cards",
-      pairs: "lat-reflow-pairs",
-      runs: "lat-reflow-runs",
-      options: "lat-reflow-options",
-      ranked: "lat-reflow-ranked",
-      schedule: "lat-reflow-schedule",
-      lists: "lat-reflow-lists"
+      cards: "fey-reflow-cards",
+      pairs: "fey-reflow-pairs",
+      runs: "fey-reflow-runs",
+      options: "fey-reflow-options",
+      ranked: "fey-reflow-ranked",
+      schedule: "fey-reflow-schedule",
+      lists: "fey-reflow-lists"
     });
     var ROW_LABELED = Object.freeze(["runs", "options"]);
     var MAX_BLOCK_COLUMNS = 12;
     var BLOCK_LAYOUTS = Object.freeze(["runs", "options", "lists"]);
-    var RAW_REFLOW_ATTR = "data-lat-raw-tables";
+    var RAW_REFLOW_ATTR = "data-fey-raw-tables";
     var OVERRIDE = Object.freeze({ "table-cards": "cards", "table-pairs": "pairs", "table-lists": "lists", "no-table-reflow": null });
     var YES_NO_CELL = /^(?:yes|no|y|n|true|false|on|off|partial|included|optional|required)$/i;
     var PERIOD_HEADER = /^(?:q[1-4](?:\s?(?:19|20)\d{2})?|h[12]|fy\s?\d{2,4}|(?:19|20)\d{2}|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|january|february|march|april|june|july|august|september|october|november|december|week\s?\d+|w\d+|day\s?\d+|v?\d+(?:\.\d+)+|step\s?\d+|phase\s?\d+|before|after|now|today|current|next|previous|prior)$/i;
@@ -32663,7 +32663,7 @@ var require_panes = __commonJS({
     var { ALIGN_TOKENS, expandAlignClasses } = require_resolve_align();
     var TABLE_REFLOW_TOKENS = Object.keys(require_table_shape().OVERRIDE);
     var { commentCloser } = require_closed_comments();
-    var HOST_CLASS = "lat-pane-host";
+    var HOST_CLASS = "fey-pane-host";
     var PANE_CATALOG = require_pane_catalog_generated();
     var { frontMatterMatch: frontMatterMatch2 } = (init_front_matter_fence(), __toCommonJS(front_matter_fence_exports));
     function paneForm(cls) {
@@ -32843,9 +32843,9 @@ var require_panes = __commonJS({
         // Each pane's head, as text lengths (0 when absent); a hidden head takes no height.
         heads: heads.map((h) => h && !h.hidden ? { title: Math.max(1, h.title.length + (h.eyebrow === null ? 0 : (spec.pillText(h.eyebrow) ?? h.eyebrow).length + spec.LABEL_SEP.length)), subtitle: h.subtitle === null ? 0 : Math.max(1, h.subtitle.length) } : null)
       };
-      if (!env.latticePanes) env.latticePanes = [];
-      const slot = `${nonce}-${env.latticePanes.length}`;
-      env.latticePanes.push({
+      if (!env.feybonPanes) env.feybonPanes = [];
+      const slot = `${nonce}-${env.feybonPanes.length}`;
+      env.feybonPanes.push({
         slot,
         section,
         layout,
@@ -32867,7 +32867,7 @@ var require_panes = __commonJS({
       });
       const placeholder = new tokens[from].constructor("html_block", "", 0);
       placeholder.block = true;
-      placeholder.content = `<div class="lat-panes" data-panes="${layout.direction}"${layout.rule ? "" : ' data-rule="none"'} data-pane-slot="${slot}" style="--pane-a: ${layout.a}; --pane-b: ${layout.b}"></div>
+      placeholder.content = `<div class="fey-panes" data-panes="${layout.direction}"${layout.rule ? "" : ' data-rule="none"'} data-pane-slot="${slot}" style="--pane-a: ${layout.a}; --pane-b: ${layout.b}"></div>
 `;
       const take = (list4) => list4.flatMap((x) => tokens.slice(x.start, x.end));
       return [...take(host), ...take(hoisted), placeholder, ...take(coda), ...take(tail)];
@@ -32907,7 +32907,7 @@ var require_panes = __commonJS({
       }
       const from = at > k ? blocks[at].start : blocks[k].start;
       const open = new state.Token("html_block", "", 0);
-      open.content = `<div class="lat-pane-head"${hidden ? " data-hidden" : ""}>
+      open.content = `<div class="fey-pane-head"${hidden ? " data-hidden" : ""}>
 `;
       open.block = true;
       const close = new state.Token("html_block", "", 0);
@@ -33056,11 +33056,11 @@ var require_panes = __commonJS({
     }
     function installPaneSplit(md, { family } = {}) {
       const alwaysSplit = Boolean(family) && family !== "wide";
-      md.core.ruler.before("lattice_slide", "lattice_panes_normalize", (state) => {
+      md.core.ruler.before("feybon_slide", "feybon_panes_normalize", (state) => {
         if (state.inlineMode || !spec.mayHavePanes(state.src)) return;
         normalizePaneSyntax(state);
       });
-      md.core.ruler.before("lattice_slide", "lattice_panes_split", (state) => {
+      md.core.ruler.before("feybon_slide", "feybon_panes_split", (state) => {
         if (state.inlineMode || !spec.mayHavePanes(state.src)) return;
         const isMarker = (t) => t.type === "html_block" && t.level === 0 && Boolean(spec.readMarker(t.content));
         const isLayout = (t) => t.type === "html_block" && t.level === 0 && spec.INTERNAL_PANES_RE.test(t.content.trim());
@@ -33142,7 +33142,7 @@ var require_panes = __commonJS({
       });
     }
     function installPanes(md) {
-      md.core.ruler.after("lattice_slide_containers", "lattice_panes", (state) => {
+      md.core.ruler.after("feybon_slide_containers", "feybon_panes", (state) => {
         if (state.inlineMode || !spec.mayHavePanes(state.src)) return;
         const lines = state.src.split("\n");
         const nonce = nonceOf(state.src);
@@ -33152,22 +33152,22 @@ var require_panes = __commonJS({
         let i3 = 0;
         while (i3 < tokens.length) {
           const open = tokens[i3];
-          if (open.type !== "lattice_slide_open") {
+          if (open.type !== "feybon_slide_open") {
             out.push(open);
             i3++;
             continue;
           }
           section++;
           let close = i3 + 1;
-          while (close < tokens.length && tokens[close].type !== "lattice_slide_close") close++;
+          while (close < tokens.length && tokens[close].type !== "feybon_slide_close") close++;
           const carved = carveSlide(tokens, i3 + 1, close, lines, section, nonce, state.env);
           if (carved) {
             const hostClasses = expandAlignClasses((open.attrGet("class") || "").split(/\s+/));
             const align = hostClasses.filter((c) => ALIGN_TOKENS.includes(c)).join(" ");
-            if (align) for (const p of state.env.latticePanes[state.env.latticePanes.length - 1].panes) p.cards = align;
+            if (align) for (const p of state.env.feybonPanes[state.env.feybonPanes.length - 1].panes) p.cards = align;
             const reflow = hostClasses.includes("no-table-reflow") ? "no-table-reflow" : hostClasses.find((c) => TABLE_REFLOW_TOKENS.includes(c));
             if (reflow) {
-              for (const p of state.env.latticePanes[state.env.latticePanes.length - 1].panes) {
+              for (const p of state.env.feybonPanes[state.env.feybonPanes.length - 1].panes) {
                 if (!(p.modifiers || []).some((m) => TABLE_REFLOW_TOKENS.includes(m))) p.tableReflow = reflow;
               }
             }
@@ -33179,10 +33179,10 @@ var require_panes = __commonJS({
         }
         state.tokens = out;
       });
-      md.core.ruler.before("lattice_default_component", "lattice_panes_host", (state) => {
-        if (state.inlineMode || !state.env.latticePanes) return;
+      md.core.ruler.before("feybon_default_component", "feybon_panes_host", (state) => {
+        if (state.inlineMode || !state.env.feybonPanes) return;
         for (const t of state.tokens) {
-          if (t.type === "lattice_slide_open" && (t.attrGet("class") || "").split(/\s+/).includes(HOST_CLASS)) markHost(t);
+          if (t.type === "feybon_slide_open" && (t.attrGet("class") || "").split(/\s+/).includes(HOST_CLASS)) markHost(t);
         }
       });
     }
@@ -33235,7 +33235,7 @@ var require_panes = __commonJS({
         ori: attr("data-orientation"),
         cards: attr("data-align"),
         cardsCoda: attr("data-align-coda"),
-        off: attr("data-lattice-off"),
+        off: attr("data-feybon-off"),
         body: dropFooter(dropMasthead(inner))
       };
     }
@@ -33249,7 +33249,7 @@ var require_panes = __commonJS({
     function embed(html, carved) {
       const bySlot = new Map(carved.map((c) => [c.slot, c]));
       return html.replace(
-        /<div class="lat-panes" data-panes="(\w+)"( data-rule="none")? data-pane-slot="([\w-]+)" style="([^"]*)"><\/div>/g,
+        /<div class="fey-panes" data-panes="(\w+)"( data-rule="none")? data-pane-slot="([\w-]+)" style="([^"]*)"><\/div>/g,
         (whole, dir, noRule, slot, style) => {
           const c = bySlot.get(slot);
           if (!c) return whole;
@@ -33261,16 +33261,16 @@ var require_panes = __commonJS({
             const oriAttr = ori ? ` data-orientation="${ori}"` : "";
             const cardsAttr = (cards ? ` data-align="${cards}"` : "") + (cardsCoda ? ` data-align-coda="${cardsCoda}"` : "");
             const attr = (v) => String(v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-            const offAttr = off ? ` data-lattice-off="${attr(off)}"` : "";
+            const offAttr = off ? ` data-feybon-off="${attr(off)}"` : "";
             const figBody = body.replace(/<p>(<img\b[^>]*>)<\/p>/g, "<p data-pane-figure>$1</p>");
-            const el = `<lat-pane class="${attr(cls || p.cls)}" data-pane="${attr(p.authored)}"${famAttr}${oriAttr}${cardsAttr}${offAttr}>${figBody}</lat-pane>`;
+            const el = `<fey-pane class="${attr(cls || p.cls)}" data-pane="${attr(p.authored)}"${famAttr}${oriAttr}${cardsAttr}${offAttr}>${figBody}</fey-pane>`;
             if (!headed) return el;
-            const head = p.head ? `<div class="lat-pane-head"${p.head.hidden ? " data-hidden" : ""}>${p.headHtml || ""}</div>` : "";
+            const head = p.head ? `<div class="fey-pane-head"${p.head.hidden ? " data-hidden" : ""}>${p.headHtml || ""}</div>` : "";
             const shown = p.head && !p.head.hidden ? " data-head" : "";
-            return `<div class="lat-pane-cell"${shown}>${head}${el}</div>`;
+            return `<div class="fey-pane-cell"${shown}>${head}${el}</div>`;
           }).join("");
           const cols = headed ? `; --pane-cols: minmax(0, ${c.layout.a}fr) minmax(0, ${c.layout.b}fr)` : "";
-          return `<div class="lat-panes" data-panes="${dir}"${noRule || ""}${headed ? " data-heads" : ""} style="${style}${cols}">${inner}</div>`;
+          return `<div class="fey-panes" data-panes="${dir}"${noRule || ""}${headed ? " data-heads" : ""} style="${style}${cols}">${inner}</div>`;
         }
       );
     }
@@ -33539,7 +33539,7 @@ var require_sparks_inline = __commonJS({
     }
     var SVG_NS = "http://www.w3.org/2000/svg";
     function hostAttrs(s3, text3) {
-      const a = [["class", "lat-spark"], ["data-type", s3.type], ["data-size", s3.size], ["role", "img"], ["aria-label", s3.label], ["data-src", text3]];
+      const a = [["class", "fey-spark"], ["data-type", s3.type], ["data-size", s3.size], ["role", "img"], ["aria-label", s3.label], ["data-src", text3]];
       if (s3.c) a.push(["data-c", s3.c]);
       if (s3.fill) a.push(["data-fill", ""]);
       if (s3.frame) a.push(["data-frame", s3.frame]);
@@ -33563,7 +33563,7 @@ var require_sparks_inline = __commonJS({
       return a;
     }
     function dotAttrs(m) {
-      return [["class", `lat-spark-dot s-${m.role}`], ["style", `--x:${m.x};--y:${m.y}`]];
+      return [["class", `fey-spark-dot s-${m.role}`], ["style", `--x:${m.x};--y:${m.y}`]];
     }
     var { escapeAttr: esc } = (init_dist(), __toCommonJS(dist_exports));
     var attrString = (pairs2) => pairs2.map(([k, v]) => ` ${k}="${esc(v)}"`).join("");
@@ -33923,8 +33923,8 @@ var require_inline_code_directives = __commonJS({
       }
       return null;
     }
-    var ESCAPED_ATTR = "data-lat-escaped";
-    var OFF_ATTR = "data-lattice-off";
+    var ESCAPED_ATTR = "data-fey-escaped";
+    var OFF_ATTR = "data-feybon-off";
     var NAMED_KINDS = Object.freeze([...ALIASES].map(([name, a]) => Object.freeze({ name, plugin: a.row.plugin, alias: a.row.namedOnly ? `@${name}{\u2026}` : `${a.prefix}{\u2026}` })));
     module.exports = { dispatches, diagnose, escapedText, offPlugin, renderHtml, renderBlockHtml, isBlockKind, renderElement, rowsAsked, canonicalText, ESCAPED_ATTR, OFF_ATTR, KINDS: KINDS3, NAMED_ONLY_KINDS, FIRST_PARTY, NAMED_KINDS };
   }
@@ -34743,11 +34743,11 @@ var require_content_policy = __commonJS({
     var URL_PAINT_ATTRS = /* @__PURE__ */ new Set(["fill", "stroke", "filter", "mask", "clip-path", "marker-start", "marker-mid", "marker-end", "cursor"]);
     var SMIL = /* @__PURE__ */ new Set(["set", "animate", "animatemotion", "animatetransform", "animatecolor"]);
     var VENDORED_SCRIPTS = Object.freeze([
-      "lattice-dagre-min.js",
-      "lattice-runtime-min.js",
-      "lattice-runtime.js",
-      "lattice-dagre.min.js",
-      "lattice-runtime.min.js",
+      "feybon-dagre-min.js",
+      "feybon-runtime-min.js",
+      "feybon-runtime.js",
+      "feybon-dagre.min.js",
+      "feybon-runtime.min.js",
       // A plugin's library, under the name an exported kit ships it by (its manifest's `payload.<lib>.exportName`) and the
       // old `.min.js` spelling of that name. Written by tools/build-plugin-registry.js; `--check` refuses a hand edit.
       // BEGIN GENERATED PLUGIN SCRIPT NAMES
@@ -35059,7 +35059,7 @@ var init_positional_css = __esm({
   "lib/core/positional-css.mjs"() {
     import_css_tokens = __toESM(require_css_tokens(), 1);
     import_positional_gate = __toESM(require_positional_gate(), 1);
-    POS_PREFIX = "lattice-pos-";
+    POS_PREFIX = "feybon-pos-";
     FIXED = {
       "first-child": [[false, 0, 1]],
       "first-of-type": [[false, 0, 1]],
@@ -35394,7 +35394,7 @@ var require_sanitize_style_text = __commonJS({
 var require_reserved_classes_generated = __commonJS({
   "lib/packages/reserved-classes.generated.js"(exports, module) {
     module.exports = {
-      names: ["above", "accent", "adopt", "agenda-checks", "agenda-circles", "agenda-contents", "agenda-no-pages", "agenda-pages", "align-bottom", "align-bottom-center", "align-bottom-full", "align-bottom-left", "align-bottom-right", "align-center", "align-center-bottom", "align-center-fill", "align-center-middle", "align-center-spread", "align-center-top", "align-fill", "align-fill-center", "align-fill-full", "align-fill-left", "align-fill-right", "align-full", "align-full-bottom", "align-full-fill", "align-full-middle", "align-full-spread", "align-full-top", "align-left", "align-left-bottom", "align-left-fill", "align-left-middle", "align-left-spread", "align-left-top", "align-middle", "align-middle-center", "align-middle-full", "align-middle-left", "align-middle-right", "align-right", "align-right-bottom", "align-right-fill", "align-right-middle", "align-right-spread", "align-right-top", "align-spread", "align-spread-center", "align-spread-full", "align-spread-left", "align-spread-right", "align-top", "align-top-center", "align-top-full", "align-top-left", "align-top-right", "amend", "annotated", "archived", "area", "asymmetric", "at-bl", "at-bottom", "at-br", "at-left", "at-right", "at-tl", "at-top", "at-tr", "attention", "avatar-bare", "avatar-circle", "avatar-framed", "avatar-rounded", "avatar-square", "axis", "bands", "bare", "bench", "benchmark", "bio", "bleed", "bottom", "bottom-left", "bottom-right", "bracket", "branching", "briefing", "bubble", "canvas", "capstone", "capsule", "card-lift-off", "card-lift-on", "card-spectrum-bottom", "card-spectrum-duo", "card-spectrum-hairline", "card-spectrum-left", "card-spectrum-mono", "card-spectrum-regular", "card-spectrum-right", "card-spectrum-solid", "card-spectrum-thick", "card-spectrum-top", "card-tag-accent", "card-tag-band", "card-tag-bare", "card-tag-center", "card-tag-color", "card-tag-corner", "card-tag-end", "card-tag-foot", "card-tag-inline", "card-tag-large", "card-tag-neutral", "card-tag-notch", "card-tag-regular", "card-tag-small", "card-tag-start", "cards", "cat-1", "cat-2", "cat-3", "cat-4", "cat-5", "cat-6", "cat-7", "cat-8", "chart-anima", "chart-finish-accent", "chart-finish-etch", "chart-finish-ink", "chart-finish-pigment", "chart-finish-tone", "chart-frame", "checks", "checks-bold", "checks-knockout", "checks-outline", "checks-ringed", "checks-tonal", "chevron", "chosen", "circles", "claim-bleed", "claim-framed", "claim-hero", "claim-quiet", "clean", "clip-marked", "closing-lede", "cohort", "color", "color-inherited", "color-intensity-muted", "color-intensity-vivid", "color-light", "color-system", "compact", "companion", "compare", "compare-code-block", "compare-code-cover", "compare-split-cover", "compare-split-points", "compliance", "confidential", "constellation", "converge", "cover-centered", "cover-column", "cover-frame", "cover-inverse", "cover-label", "cover-ledger", "cover-light", "cover-masthead", "cover-poster", "cover-stage", "curve", "curved", "dark", "decision-cover", "decision-points", "decompose", "def", "defer", "delta", "dense", "derivation", "diff-bands", "diverging", "donut", "draft", "dumbbell", "eyebrow-arrow", "eyebrow-dot", "eyebrow-plain", "eyebrow-stroke", "eyebrow-underline", "fact", "feature", "fill", "fill-optical", "finish", "finish-20", "finish-40", "finish-60", "finish-80", "finish-atrium", "finish-clear", "finish-clear-footer", "finish-clear-hero", "finish-full", "finish-gallery", "finish-halo", "finish-ledger", "finish-loom", "finish-meridian", "finish-nimbus", "finish-open", "finish-savile", "finish-spot-b", "finish-spot-bl", "finish-spot-br", "finish-spot-c", "finish-spot-l", "finish-spot-r", "finish-spot-t", "finish-spot-tl", "finish-spot-tr", "finish-strata", "fit-body", "fit-heal", "fit-marked", "fit-meta", "fit-name", "fit-report", "fit-trim", "fixed", "flex-meta", "flex-name", "flow-both", "flow-in", "flow-out", "focal", "footer-inset", "form", "four", "full-bleed", "gallery", "ghost", "gradient", "grid", "grouped", "heading-rule-accent", "heading-rule-auto", "heading-rule-full", "heading-rule-short", "headline-align-auto", "headline-align-center", "headline-align-left", "headline-align-right", "heat", "hierarchy", "highlight", "horizons", "horizontal", "icon-bare", "icon-etch", "icon-font", "icon-framed", "icon-pigment", "icon-rounded", "icon-square", "icon-svg", "icon-tone", "illegible", "image-bare", "image-card-10", "image-card-15", "image-card-20", "image-card-25", "image-card-30", "image-card-35", "image-card-40", "image-card-45", "image-card-5", "image-card-50", "image-card-60", "image-card-65", "image-card-70", "image-card-75", "image-card-85", "image-card-90", "image-card-95", "image-card-band", "image-card-bottom", "image-card-bottom-left", "image-card-bottom-right", "image-card-center", "image-card-clear", "image-card-compact", "image-card-dark", "image-card-float", "image-card-lg", "image-card-light", "image-card-md", "image-card-regular", "image-card-sheer", "image-card-sm", "image-card-soft", "image-card-solid", "image-card-top", "image-card-top-left", "image-card-top-right", "image-corners", "image-device", "image-duotone", "image-duotone-20", "image-duotone-40", "image-duotone-60", "image-duotone-80", "image-duotone-full", "image-float", "image-grayscale", "image-grayscale-20", "image-grayscale-40", "image-grayscale-60", "image-grayscale-80", "image-grayscale-full", "image-halo", "image-halo-20", "image-halo-40", "image-halo-60", "image-halo-80", "image-halo-full", "image-keyline", "image-lg", "image-mat", "image-md", "image-meridian", "image-meridian-20", "image-meridian-40", "image-meridian-60", "image-meridian-80", "image-meridian-full", "image-natural", "image-nimbus", "image-nimbus-20", "image-nimbus-40", "image-nimbus-60", "image-nimbus-80", "image-nimbus-full", "image-none", "image-sm", "index", "inline", "inline-code-literal", "insight-bottom-line", "insight-implication", "insight-key", "insight-next-step", "insight-our-view", "insight-recommendation", "insight-so-what", "insight-takeaway", "insight-the-ask", "insight-verdict", "insight-why", "keyline", "lane", "lanes", "lat-pane-host", "lat-raw-tables", "lat-split-cover", "lat-split-footer-moved", "lat-split-lede", "lat-split-native", "lattice-exporting", "lead", "left", "lettered", "light", "list-tabular-cover", "list-tabular-points", "logo-accent", "logo-accent-canvas", "logo-accent-ink", "logo-all", "logo-auto", "logo-bottom-center", "logo-bottom-left", "logo-bottom-right", "logo-brand", "logo-canvas", "logo-ink", "logo-ink-canvas", "logo-inverse", "logo-lg", "logo-md", "logo-muted", "logo-no-plate", "logo-plate", "logo-sm", "logo-title", "logo-top-center", "logo-top-left", "logo-top-right", "lower-is-better", "lr", "magazine", "magic", "margin", "mark-asterisks", "mark-brackets", "mark-chevron", "mark-grid", "mark-micro", "mark-orbit", "mark-pills", "mark-seeds", "mark-slashes", "mark-threads", "mark-ticks", "matrix", "metric", "milestone", "milestones", "minimal", "mirror", "motion-auto", "motion-build", "motion-fast", "motion-normal", "motion-rise", "motion-slow", "motion-together", "no-callout", "no-card-spectrum", "no-finish", "no-footer", "no-header", "no-heading-rule", "no-logo", "no-motion", "no-note", "no-pages", "no-pagination", "no-period", "no-progress", "no-rail", "no-row-label", "no-sketch", "no-spectrum", "no-spine", "no-step", "no-table-reflow", "no-table-stripes", "no-treatment", "note-warn", "numbered", "oppose", "ops", "ordered", "outline", "overflow", "own-axis", "panel-narrow", "panel-wide", "phase", "pills", "pinned", "preemption", "principles", "print", "priority", "progress-1", "progress-2", "progress-3", "progress-4", "progress-5", "progress-6", "progress-track-center", "progress-track-dots", "progress-track-edge", "progress-track-line", "progress-track-off", "progress-track-on", "progress-track-right", "proof", "pull-quote", "pullquote", "pyramid", "qr", "rail", "rank", "rearrange", "redacted", "register", "rejected", "revised", "right", "robinson", "roman", "row", "rule", "safe", "scale", "scale-2xl", "scale-l", "scale-xl", "share", "shared-axis", "sides", "signal", "silent", "sized", "sketch", "sketch-headings", "slide-corners-rounded", "slide-corners-square", "small-multiples", "solid", "solo", "spark-bare", "spark-etch", "spark-framed", "spark-pigment", "spark-rounded", "spark-square", "spark-tone", "spec", "spectrum", "spectrum-bottom", "spectrum-duo", "spectrum-hairline", "spectrum-left", "spectrum-mono", "spectrum-regular", "spectrum-right", "spectrum-solid", "spectrum-thick", "spectrum-top", "spine", "split", "split-panel-code", "split-panel-cover", "split-panel-lede", "split-panel-points", "split-panel-split", "stacked", "stacked-area", "stage", "stamp-shape-bracket", "stamp-shape-dot", "stamp-shape-flag", "stamp-shape-mark", "stamp-shape-notch", "stamp-shape-pill", "stamp-shape-pin", "stamp-shape-ribbon", "stamp-shape-seal", "stamp-shape-stroke", "stamp-shape-tab", "stamp-shape-underline", "stamp-shape-veil", "state-cells", "statement", "status", "step", "steps", "swimlane", "tab", "table-cards", "table-fill", "table-lists", "table-pairs", "takeaway", "target", "tb", "tbd", "theorem", "three", "three-col", "threshold", "tier", "tiered", "timeline", "tint-ambient", "tint-at-bl", "tint-at-bottom", "tint-at-br", "tint-at-left", "tint-at-right", "tint-at-tl", "tint-at-top", "tint-at-tr", "tint-corner", "tint-duotone", "tint-edge", "tint-frame", "tint-ground", "tint-horizon", "tint-spotlight", "tint-sweep", "tint-vignette", "tinted", "title-lede", "tone-edge", "tone-fail", "tone-glow", "tone-pass", "tone-skip", "tone-stripe", "tone-warn", "top", "top-left", "top-right", "trail", "trajectory", "transition", "trend", "trim-spectrum-duo", "trim-spectrum-mono", "trim-spectrum-quiet", "trim-spectrum-rainbow", "trim-spectrum-solid", "triptych", "two", "typography-classic", "typography-condensed", "typography-editorial", "typography-festival", "unnumbered", "us", "venue-conference", "venue-hall", "venue-huddle", "venue-laptop", "venue-phone", "venue-tablet", "vertical", "video-bare", "video-corners", "video-device", "video-duotone", "video-duotone-20", "video-duotone-40", "video-duotone-60", "video-duotone-80", "video-duotone-full", "video-float", "video-grayscale", "video-grayscale-20", "video-grayscale-40", "video-grayscale-60", "video-grayscale-80", "video-grayscale-full", "video-halo", "video-halo-20", "video-halo-40", "video-halo-60", "video-halo-80", "video-halo-full", "video-keyline", "video-lg", "video-mat", "video-md", "video-meridian", "video-meridian-20", "video-meridian-40", "video-meridian-60", "video-meridian-80", "video-meridian-full", "video-natural", "video-nimbus", "video-nimbus-20", "video-nimbus-40", "video-nimbus-60", "video-nimbus-80", "video-nimbus-full", "video-none", "video-sm", "watermark", "weighted", "wip", "with-callout", "with-card-spectrum", "with-finish", "with-footer", "with-header", "with-heading-rule", "with-logo", "with-motion", "with-note", "with-pages", "with-pagination", "with-period", "with-progress", "with-rail", "with-row-label", "with-spectrum", "with-spine", "with-treatment", "world", "zoom"],
+      names: ["above", "accent", "adopt", "agenda-checks", "agenda-circles", "agenda-contents", "agenda-no-pages", "agenda-pages", "align-bottom", "align-bottom-center", "align-bottom-full", "align-bottom-left", "align-bottom-right", "align-center", "align-center-bottom", "align-center-fill", "align-center-middle", "align-center-spread", "align-center-top", "align-fill", "align-fill-center", "align-fill-full", "align-fill-left", "align-fill-right", "align-full", "align-full-bottom", "align-full-fill", "align-full-middle", "align-full-spread", "align-full-top", "align-left", "align-left-bottom", "align-left-fill", "align-left-middle", "align-left-spread", "align-left-top", "align-middle", "align-middle-center", "align-middle-full", "align-middle-left", "align-middle-right", "align-right", "align-right-bottom", "align-right-fill", "align-right-middle", "align-right-spread", "align-right-top", "align-spread", "align-spread-center", "align-spread-full", "align-spread-left", "align-spread-right", "align-top", "align-top-center", "align-top-full", "align-top-left", "align-top-right", "amend", "annotated", "archived", "area", "asymmetric", "at-bl", "at-bottom", "at-br", "at-left", "at-right", "at-tl", "at-top", "at-tr", "attention", "avatar-bare", "avatar-circle", "avatar-framed", "avatar-rounded", "avatar-square", "axis", "bands", "bare", "bench", "benchmark", "bio", "bleed", "bottom", "bottom-left", "bottom-right", "bracket", "branching", "briefing", "bubble", "canvas", "capstone", "capsule", "card-lift-off", "card-lift-on", "card-spectrum-bottom", "card-spectrum-duo", "card-spectrum-hairline", "card-spectrum-left", "card-spectrum-mono", "card-spectrum-regular", "card-spectrum-right", "card-spectrum-solid", "card-spectrum-thick", "card-spectrum-top", "card-tag-accent", "card-tag-band", "card-tag-bare", "card-tag-center", "card-tag-color", "card-tag-corner", "card-tag-end", "card-tag-foot", "card-tag-inline", "card-tag-large", "card-tag-neutral", "card-tag-notch", "card-tag-regular", "card-tag-small", "card-tag-start", "cards", "cat-1", "cat-2", "cat-3", "cat-4", "cat-5", "cat-6", "cat-7", "cat-8", "chart-anima", "chart-finish-accent", "chart-finish-etch", "chart-finish-ink", "chart-finish-pigment", "chart-finish-tone", "chart-frame", "checks", "checks-bold", "checks-knockout", "checks-outline", "checks-ringed", "checks-tonal", "chevron", "chosen", "circles", "claim-bleed", "claim-framed", "claim-hero", "claim-quiet", "clean", "clip-marked", "closing-lede", "cohort", "color", "color-inherited", "color-intensity-muted", "color-intensity-vivid", "color-light", "color-system", "compact", "companion", "compare", "compare-code-block", "compare-code-cover", "compare-split-cover", "compare-split-points", "compliance", "confidential", "constellation", "converge", "cover-centered", "cover-column", "cover-frame", "cover-inverse", "cover-label", "cover-ledger", "cover-light", "cover-masthead", "cover-poster", "cover-stage", "curve", "curved", "dark", "decision-cover", "decision-points", "decompose", "def", "defer", "delta", "dense", "derivation", "diff-bands", "diverging", "donut", "draft", "dumbbell", "eyebrow-arrow", "eyebrow-dot", "eyebrow-plain", "eyebrow-stroke", "eyebrow-underline", "fact", "feature", "fey-pane-host", "fey-raw-tables", "fey-split-cover", "fey-split-footer-moved", "fey-split-lede", "fey-split-native", "feybon-exporting", "fill", "fill-optical", "finish", "finish-20", "finish-40", "finish-60", "finish-80", "finish-atrium", "finish-clear", "finish-clear-footer", "finish-clear-hero", "finish-full", "finish-gallery", "finish-halo", "finish-ledger", "finish-loom", "finish-meridian", "finish-nimbus", "finish-open", "finish-savile", "finish-spot-b", "finish-spot-bl", "finish-spot-br", "finish-spot-c", "finish-spot-l", "finish-spot-r", "finish-spot-t", "finish-spot-tl", "finish-spot-tr", "finish-strata", "fit-body", "fit-heal", "fit-marked", "fit-meta", "fit-name", "fit-report", "fit-trim", "fixed", "flex-meta", "flex-name", "flow-both", "flow-in", "flow-out", "focal", "footer-inset", "form", "four", "full-bleed", "gallery", "ghost", "gradient", "grid", "grouped", "heading-rule-accent", "heading-rule-auto", "heading-rule-full", "heading-rule-short", "headline-align-auto", "headline-align-center", "headline-align-left", "headline-align-right", "heat", "hierarchy", "highlight", "horizons", "horizontal", "icon-bare", "icon-etch", "icon-font", "icon-framed", "icon-pigment", "icon-rounded", "icon-square", "icon-svg", "icon-tone", "illegible", "image-bare", "image-card-10", "image-card-15", "image-card-20", "image-card-25", "image-card-30", "image-card-35", "image-card-40", "image-card-45", "image-card-5", "image-card-50", "image-card-60", "image-card-65", "image-card-70", "image-card-75", "image-card-85", "image-card-90", "image-card-95", "image-card-band", "image-card-bottom", "image-card-bottom-left", "image-card-bottom-right", "image-card-center", "image-card-clear", "image-card-compact", "image-card-dark", "image-card-float", "image-card-lg", "image-card-light", "image-card-md", "image-card-regular", "image-card-sheer", "image-card-sm", "image-card-soft", "image-card-solid", "image-card-top", "image-card-top-left", "image-card-top-right", "image-corners", "image-device", "image-duotone", "image-duotone-20", "image-duotone-40", "image-duotone-60", "image-duotone-80", "image-duotone-full", "image-float", "image-grayscale", "image-grayscale-20", "image-grayscale-40", "image-grayscale-60", "image-grayscale-80", "image-grayscale-full", "image-halo", "image-halo-20", "image-halo-40", "image-halo-60", "image-halo-80", "image-halo-full", "image-keyline", "image-lg", "image-mat", "image-md", "image-meridian", "image-meridian-20", "image-meridian-40", "image-meridian-60", "image-meridian-80", "image-meridian-full", "image-natural", "image-nimbus", "image-nimbus-20", "image-nimbus-40", "image-nimbus-60", "image-nimbus-80", "image-nimbus-full", "image-none", "image-sm", "index", "inline", "inline-code-literal", "insight-bottom-line", "insight-implication", "insight-key", "insight-next-step", "insight-our-view", "insight-recommendation", "insight-so-what", "insight-takeaway", "insight-the-ask", "insight-verdict", "insight-why", "keyline", "lane", "lanes", "lead", "left", "lettered", "light", "list-tabular-cover", "list-tabular-points", "logo-accent", "logo-accent-canvas", "logo-accent-ink", "logo-all", "logo-auto", "logo-bottom-center", "logo-bottom-left", "logo-bottom-right", "logo-brand", "logo-canvas", "logo-ink", "logo-ink-canvas", "logo-inverse", "logo-lg", "logo-md", "logo-muted", "logo-no-plate", "logo-plate", "logo-sm", "logo-title", "logo-top-center", "logo-top-left", "logo-top-right", "lower-is-better", "lr", "magazine", "magic", "margin", "mark-asterisks", "mark-brackets", "mark-chevron", "mark-grid", "mark-micro", "mark-orbit", "mark-pills", "mark-seeds", "mark-slashes", "mark-threads", "mark-ticks", "matrix", "metric", "milestone", "milestones", "minimal", "mirror", "motion-auto", "motion-build", "motion-fast", "motion-normal", "motion-rise", "motion-slow", "motion-together", "no-callout", "no-card-spectrum", "no-finish", "no-footer", "no-header", "no-heading-rule", "no-logo", "no-motion", "no-note", "no-pages", "no-pagination", "no-period", "no-progress", "no-rail", "no-row-label", "no-sketch", "no-spectrum", "no-spine", "no-step", "no-table-reflow", "no-table-stripes", "no-treatment", "note-warn", "numbered", "oppose", "ops", "ordered", "outline", "overflow", "own-axis", "panel-narrow", "panel-wide", "phase", "pills", "pinned", "preemption", "principles", "print", "priority", "progress-1", "progress-2", "progress-3", "progress-4", "progress-5", "progress-6", "progress-track-center", "progress-track-dots", "progress-track-edge", "progress-track-line", "progress-track-off", "progress-track-on", "progress-track-right", "proof", "pull-quote", "pullquote", "pyramid", "qr", "rail", "rank", "rearrange", "redacted", "register", "rejected", "revised", "right", "robinson", "roman", "row", "rule", "safe", "scale", "scale-2xl", "scale-l", "scale-xl", "share", "shared-axis", "sides", "signal", "silent", "sized", "sketch", "sketch-headings", "slide-corners-rounded", "slide-corners-square", "small-multiples", "solid", "solo", "spark-bare", "spark-etch", "spark-framed", "spark-pigment", "spark-rounded", "spark-square", "spark-tone", "spec", "spectrum", "spectrum-bottom", "spectrum-duo", "spectrum-hairline", "spectrum-left", "spectrum-mono", "spectrum-regular", "spectrum-right", "spectrum-solid", "spectrum-thick", "spectrum-top", "spine", "split", "split-panel-code", "split-panel-cover", "split-panel-lede", "split-panel-points", "split-panel-split", "stacked", "stacked-area", "stage", "stamp-shape-bracket", "stamp-shape-dot", "stamp-shape-flag", "stamp-shape-mark", "stamp-shape-notch", "stamp-shape-pill", "stamp-shape-pin", "stamp-shape-ribbon", "stamp-shape-seal", "stamp-shape-stroke", "stamp-shape-tab", "stamp-shape-underline", "stamp-shape-veil", "state-cells", "statement", "status", "step", "steps", "swimlane", "tab", "table-cards", "table-fill", "table-lists", "table-pairs", "takeaway", "target", "tb", "tbd", "theorem", "three", "three-col", "threshold", "tier", "tiered", "timeline", "tint-ambient", "tint-at-bl", "tint-at-bottom", "tint-at-br", "tint-at-left", "tint-at-right", "tint-at-tl", "tint-at-top", "tint-at-tr", "tint-corner", "tint-duotone", "tint-edge", "tint-frame", "tint-ground", "tint-horizon", "tint-spotlight", "tint-sweep", "tint-vignette", "tinted", "title-lede", "tone-edge", "tone-fail", "tone-glow", "tone-pass", "tone-skip", "tone-stripe", "tone-warn", "top", "top-left", "top-right", "trail", "trajectory", "transition", "trend", "trim-spectrum-duo", "trim-spectrum-mono", "trim-spectrum-quiet", "trim-spectrum-rainbow", "trim-spectrum-solid", "triptych", "two", "typography-classic", "typography-condensed", "typography-editorial", "typography-festival", "unnumbered", "us", "venue-conference", "venue-hall", "venue-huddle", "venue-laptop", "venue-phone", "venue-tablet", "vertical", "video-bare", "video-corners", "video-device", "video-duotone", "video-duotone-20", "video-duotone-40", "video-duotone-60", "video-duotone-80", "video-duotone-full", "video-float", "video-grayscale", "video-grayscale-20", "video-grayscale-40", "video-grayscale-60", "video-grayscale-80", "video-grayscale-full", "video-halo", "video-halo-20", "video-halo-40", "video-halo-60", "video-halo-80", "video-halo-full", "video-keyline", "video-lg", "video-mat", "video-md", "video-meridian", "video-meridian-20", "video-meridian-40", "video-meridian-60", "video-meridian-80", "video-meridian-full", "video-natural", "video-nimbus", "video-nimbus-20", "video-nimbus-40", "video-nimbus-60", "video-nimbus-80", "video-nimbus-full", "video-none", "video-sm", "watermark", "weighted", "wip", "with-callout", "with-card-spectrum", "with-finish", "with-footer", "with-header", "with-heading-rule", "with-logo", "with-motion", "with-note", "with-pages", "with-pagination", "with-period", "with-progress", "with-rail", "with-row-label", "with-spectrum", "with-spine", "with-treatment", "world", "zoom"],
       prefixes: ["at-", "checks-", "fill-", "finish", "mark-", "no-", "tint-", "tone-", "treatment-", "with-"]
     };
   }
@@ -35473,7 +35473,7 @@ var require_pane_css = __commonJS({
         const sel = part2.trim();
         const li = leadingIsArms(sel);
         const arms = li ? li.arms.map((a) => a.trim() + li.rest) : [sel];
-        const twins = arms.filter((a) => reachesPane(a, only, components)).map((a) => `section lat-pane${a.slice("section".length)}`);
+        const twins = arms.filter((a) => reachesPane(a, only, components)).map((a) => `section fey-pane${a.slice("section".length)}`);
         if (!twins.length) {
           out.push(part2);
           continue;
@@ -35528,7 +35528,7 @@ var require_pane_css = __commonJS({
       return out + css.slice(seg);
     }
     function hasPanes(html) {
-      return typeof html === "string" && html.includes("<lat-pane ");
+      return typeof html === "string" && html.includes("<fey-pane ");
     }
     function paneClassLists(html) {
       if (!hasPanes(html)) return [];
@@ -35540,7 +35540,7 @@ var require_pane_css = __commonJS({
         at = close < 0 ? html.length : close + 3;
       }
       live += html.slice(at);
-      return [...live.matchAll(/<lat-pane\sclass="([^"]*)"/g)].map((m) => m[1].split(/\s+/).filter(Boolean));
+      return [...live.matchAll(/<fey-pane\sclass="([^"]*)"/g)].map((m) => m[1].split(/\s+/).filter(Boolean));
     }
     function paneClasses(html) {
       return [...new Set(paneClassLists(html).flat())].sort();
@@ -35968,7 +35968,7 @@ var require_chart_rows = __commonJS({
       const first = recordItems(text3.trim())[0];
       return first == null || /^[a-z][a-z0-9-]*\s*=/.test(first) ? null : first.replace(/^"([\s\S]*)"$/, "$1");
     }
-    var RECORD_ATTR = "data-lat-record";
+    var RECORD_ATTR = "data-fey-record";
     var STAMPED = `<code ${RECORD_ATTR}="">`;
     var STAMPED_CELL = new RegExp(`(<td\\b[^<>]*>)(\\s*)<code ${RECORD_ATTR}="">(\\{[^<]*\\})</code>((?:\\s|&nbsp;|&#160;|&#xa0;)*)(</td>)`, "gi");
     var STAMPED_ROW = new RegExp(`<code ${RECORD_ATTR}="">([^<]*)</code>`, "g");
@@ -41717,9 +41717,9 @@ var init_driver = __esm({
   }
 });
 
-// lib/authoring/squadra/lattice-line.js
-var require_lattice_line = __commonJS({
-  "lib/authoring/squadra/lattice-line.js"(exports, module) {
+// lib/authoring/squadra/feybon-line.js
+var require_feybon_line = __commonJS({
+  "lib/authoring/squadra/feybon-line.js"(exports, module) {
     function trimEdit(a, b, anchor = Number.POSITIVE_INFINITY) {
       const max = Math.min(a.length, b.length);
       let p = 0;
@@ -41820,9 +41820,9 @@ ${l}`).join("") };
         return { from: e.from + t.from, to: e.from + t.to, text: t.text };
       });
     }
-    function latticeLineEngine(deps) {
+    function feybonLineEngine(deps) {
       return {
-        id: "lattice-line",
+        id: "feybon-line",
         toEdits(source, fix2) {
           const text3 = source.text;
           const next = deps.applyFix(text3, fix2.payload);
@@ -41840,7 +41840,7 @@ ${l}`).join("") };
         }
       };
     }
-    module.exports = { latticeLineEngine, trimEdit, lineHunks, hunkEdits };
+    module.exports = { feybonLineEngine, trimEdit, lineHunks, hunkEdits };
   }
 });
 
@@ -41848,9 +41848,9 @@ ${l}`).join("") };
 var require_bridge = __commonJS({
   "lib/authoring/squadra/bridge.js"(exports, module) {
     var { fix: fix2, fixAsync: fixAsync2, rulesetOf: rulesetOf2 } = (init_driver(), __toCommonJS(driver_exports));
-    var { latticeLineEngine } = require_lattice_line();
+    var { feybonLineEngine } = require_feybon_line();
     var { fenceOpenerLines } = require_fence_opener();
-    var LANGUAGE = "lattice-deck-bridge";
+    var LANGUAGE = "feybon-deck-bridge";
     var MAX_PASSES = 500;
     function lineStarts(text3) {
       const starts = [0];
@@ -41928,7 +41928,7 @@ var require_bridge = __commonJS({
               span: span2,
               message: f.message,
               ...f.fix ? { hint: f.fix } : {},
-              fixes: fixable ? [{ engine: "lattice-line", safety: "safe", description: f.didYouMean ? `Use '${f.didYouMean}'.` : "Apply the fix.", payload: f }] : [],
+              fixes: fixable ? [{ engine: "feybon-line", safety: "safe", description: f.didYouMean ? `Use '${f.didYouMean}'.` : "Apply the fix.", payload: f }] : [],
               ...inHeader ? { changes: ["front-matter"] } : {},
               data: { slide: f.slide }
             });
@@ -41938,7 +41938,7 @@ var require_bridge = __commonJS({
       };
     }
     function fixDeck(text3, deps, pause) {
-      const rules = rulesetOf2({ name: "deck", languages: [deckLanguage(deps)], engines: [latticeLineEngine(deps)] });
+      const rules = rulesetOf2({ name: "deck", languages: [deckLanguage(deps)], engines: [feybonLineEngine(deps)] });
       const optsFor = (holdMigration) => ({ producers: [legacyProducer(deps, deps.vocab, { holdMigration })], maxPasses: MAX_PASSES });
       const sourceOf = (t) => ({ path: "deck.md", text: t, language: LANGUAGE });
       const migrationLeft = (t) => deps.lintTextWith(t, deps.vocab).some((f) => f.rewrite === "migrate-meta");
@@ -42250,7 +42250,7 @@ __export(meta_migrate_exports, {
 });
 function recordFor(inner, { components } = {}) {
   const body = String(inner ?? "");
-  if (/^\s*(?:\{|@meta\{|lat-)/.test(body)) return null;
+  if (/^\s*(?:\{|@meta\{|fey-)/.test(body)) return null;
   const marker = body.trim();
   if (MARKER_NAMES.has(marker)) return `{${marker}}`;
   const pane = PANE_RE.exec(body);
@@ -42528,7 +42528,7 @@ var require_lint_core = __commonJS({
     var { cardTagClassesFromFrontMatter } = require_resolve_card_tag();
     var { parseImagesSetting } = require_image_policy();
     var { parseFontsSetting } = require_font_policy();
-    var { readLfmVersion, lfmVersionMessage, LFM_MAJOR } = require_lfm_version();
+    var { readFfmVersion, ffmVersionMessage, FFM_MAJOR } = require_ffm_version();
     var { imageCardClassesFromFrontMatter } = require_resolve_image_card();
     var { compositionOf: compositionOf2, needsInk: needsInk2, effectiveCard: effectiveCard2, backingPercent: cardBackingPercent, THIN_BACKING: THIN_BACKING2, PAINTED_LEVELS: PAINTED_LEVELS2 } = (init_card_ink_policy(), __toCommonJS(card_ink_policy_exports));
     var metaScanMemo = { source: null, scan: null, classes: null };
@@ -42739,7 +42739,7 @@ var require_lint_core = __commonJS({
         ["progress-track-bar", "progress-track-line"],
         ["eyebrow-bar", "eyebrow-stroke"],
         ["stamp-shape-bar", "stamp-shape-stroke"],
-        // Pre-1.0 (owner, 2026-12-04: Lattice 1.0 reads 1.0 forms only): the band placement's old name, and the
+        // Pre-1.0 (owner, 2026-12-04: Feybon 1.0 reads 1.0 forms only): the band placement's old name, and the
         // finish switch's old spelling (`with-backdrop` drew nothing; `with-finish` is what it meant).
         ["banner-tag", "card-tag-band"],
         ["no-backdrop", "no-finish"],
@@ -42912,13 +42912,13 @@ var require_lint_core = __commonJS({
         severity: advisory ? "warning" : "error",
         classToken: lower,
         // The fix is the notes migration's own rewrite of this one comment (notes-migrate.mjs `migrateNoteComment`), so the
-        // Studio's Fix, its Fix all and `lint:deck --fix` write what `lattice migrate notes` writes.
+        // Studio's Fix, its Fix all and `lint:deck --fix` write what `feybon migrate notes` writes.
         autofixable: true,
         noteFix: "comment",
-        message: advisory ? "`note:` no longer makes a speaker note, so Lattice ignores this comment." : `\`${lower}:\` was removed, so Lattice ignores this comment.`,
+        message: advisory ? "`note:` no longer makes a speaker note, so Feybon ignores this comment." : `\`${lower}:\` was removed, so Feybon ignores this comment.`,
         // `caption:` has been a plain speaker note since 2026-09-28, so its migration is `@note`; publishing it as `@say`
         // is the author's call, never the linter's.
-        fix: lower === "caption" ? "Keep it as `<!-- @note{\u2026} -->` (what `lattice migrate notes` writes), or `<!-- @say{\u2026} -->` to speak it." : `Write it as \`<!-- @${name}{\u2026} -->\` (\`lattice migrate notes\` rewrites a deck).`
+        fix: lower === "caption" ? "Keep it as `<!-- @note{\u2026} -->` (what `feybon migrate notes` writes), or `<!-- @say{\u2026} -->` to speak it." : `Write it as \`<!-- @${name}{\u2026} -->\` (\`feybon migrate notes\` rewrites a deck).`
       };
     }
     function findRetiredNoteKeys(source) {
@@ -42931,10 +42931,10 @@ var require_lint_core = __commonJS({
         classToken: key[1],
         line: key[0].trim().slice(0, 80),
         // The migration reads an LF deck; on a CRLF one it changes nothing, so the fix is offered only where it works (the
-        // checker on PR 3928), and `lattice migrate notes`, which keeps the file's own line endings, is the way there.
+        // checker on PR 3928), and `feybon migrate notes`, which keeps the file's own line endings, is the way there.
         ...key[1] === "say" && !text3.includes("\r") ? { autofixable: true, noteFix: "say-map" } : {},
         message: `The front-matter \`${key[1]}:\` map was removed; these lines are ignored, so the slides speak generated narration.`,
-        fix: "Put each line on its slide as `<!-- @say{\u2026} -->` (`lattice migrate notes` does it)."
+        fix: "Put each line on its slide as `<!-- @say{\u2026} -->` (`feybon migrate notes` does it)."
       }] : [];
       return findings.concat(commentKeyFindings(text3, retiredNoteKeyOf));
     }
@@ -42990,7 +42990,7 @@ var require_lint_core = __commonJS({
         autofixable: true,
         rewrite: "migrate-notes",
         message: `${plain.length} plain comments and no aside: a plain comment is not a speaker note, so this deck exports none.`,
-        fix: "Write `<!-- @note{\u2026} -->`. The fix (`lattice migrate notes`) turns each plain comment into one; check them, as a TODO becomes a note too."
+        fix: "Write `<!-- @note{\u2026} -->`. The fix (`feybon migrate notes`) turns each plain comment into one; check them, as a TODO becomes a note too."
       }];
     }
     function findMalformedNotes(source) {
@@ -43006,12 +43006,12 @@ var require_lint_core = __commonJS({
           return { rule: "note-malformed", severity: "error", classToken: shape.name, autofixable: true, noteName: { from: `@${shape.name}{`, to: `@${lower}{` }, message: `\`@${shape.name}\` is not an aside: aside names are lowercase.`, fix: `Write \`@${lower}{\u2026}\`.` };
         }
         if (shape.kind === "unknown") {
-          return { rule: "note-malformed", severity: "warning", classToken: shape.name, message: `\`@${shape.name}\` is not an aside, so Lattice ignores this comment.`, fix: `If you meant an aside, use one of ${names2}.` };
+          return { rule: "note-malformed", severity: "warning", classToken: shape.name, message: `\`@${shape.name}\` is not an aside, so Feybon ignores this comment.`, fix: `If you meant an aside, use one of ${names2}.` };
         }
         if (shape.kind === "unbalanced") {
-          return { rule: "note-malformed", severity: "error", classToken: shape.name, message: `The braces of \`@${shape.name}{\u2026}\` never close, so Lattice ignores this comment.`, fix: "Close it with `}`. Write a literal brace as `\\{` or `\\}`, and `-->` as `--\\>`." };
+          return { rule: "note-malformed", severity: "error", classToken: shape.name, message: `The braces of \`@${shape.name}{\u2026}\` never close, so Feybon ignores this comment.`, fix: "Close it with `}`. Write a literal brace as `\\{` or `\\}`, and `-->` as `--\\>`." };
         }
-        return { rule: "note-malformed", severity: "error", classToken: shape.name, message: `Text follows the closing brace of \`@${shape.name}{\u2026}\`, so Lattice ignores this comment.`, fix: "Move the text inside the braces, or into its own comment." };
+        return { rule: "note-malformed", severity: "error", classToken: shape.name, message: `Text follows the closing brace of \`@${shape.name}{\u2026}\`, so Feybon ignores this comment.`, fix: "Move the text inside the braces, or into its own comment." };
       }
     }
     var PAGINATE_UNSUPPORTED_FM_RE = /^[ \t]*(pagination)[ \t]*:[ \t]*(skip|hold)\b.*$/im;
@@ -43058,11 +43058,11 @@ var require_lint_core = __commonJS({
           severity: "suggestion",
           classToken: "pagination",
           line: m[0].trim(),
-          // Lattice already reads both as `false`, so writing `false` changes nothing on the page: a mechanical fix.
+          // Feybon already reads both as `false`, so writing `false` changes nothing on the page: a mechanical fix.
           // A top-level key only: an indented match sits inside another value (a `style: |` block), and a fix there would
           // pull the line out of it (the checker on PR 3928).
           .../^[ \t]/.test(m[0]) ? {} : { autofixable: true, replaceLine: m[0].trim().replace(/^(pagination[ \t]*:[ \t]*)(?:skip|hold)\b/i, "$1false") },
-          message: value2 === "skip" ? "`pagination: skip` is Marp's value; Lattice reads it as `false` and numbers no slide." : "`pagination: hold` is Marp's value; Lattice reads it as `false` and numbers no slide.",
+          message: value2 === "skip" ? "`pagination: skip` is Marp's value; Feybon reads it as `false` and numbers no slide." : "`pagination: hold` is Marp's value; Feybon reads it as `false` and numbers no slide.",
           fix: "Write `pagination: false` to number nothing, or leave it out: page numbers are on by default."
         });
       });
@@ -43257,7 +43257,7 @@ var require_lint_core = __commonJS({
           if (c.kind === "directive") {
             if (c.folded || c.record || c.key === "paginate" || c.key === "pagination") continue;
             const written = `${c.spot ? "_" : ""}${c.key}`;
-            const message = `\`${written}:\` is the old comment form and sets nothing; Lattice reads only \`<!-- @meta{\u2026} -->\`.`;
+            const message = `\`${written}:\` is the old comment form and sets nothing; Feybon reads only \`<!-- @meta{\u2026} -->\`.`;
             const kept = c.prefixed || c.nested || !ownLines ? "Move it to its own line" : String(c.value ?? "").includes("\n") ? "Write one comment per directive" : null;
             if (kept) {
               out.push({ slide, rule: "legacy-directive-comment", severity: LEGACY_META_SEVERITY, classToken: written, line, message, fix: `${kept}, then fix it.` });
@@ -43272,7 +43272,7 @@ var require_lint_core = __commonJS({
               autofixable: true,
               rewrite: "migrate-meta",
               message,
-              fix: "The fix (`lattice migrate meta`) rewrites every old comment in the deck as a record."
+              fix: "The fix (`feybon migrate meta`) rewrites every old comment in the deck as a record."
             });
             continue;
           }
@@ -43295,8 +43295,8 @@ var require_lint_core = __commonJS({
                 severity: LEGACY_META_SEVERITY,
                 line,
                 ...fixable ? { autofixable: true, rewrite: "migrate-meta" } : {},
-                message: `\`${whole}\` is the old comment form and sets nothing; Lattice reads only \`<!-- @meta{\u2026} -->\`.`,
-                fix: "The fix (`lattice migrate meta`) rewrites every old comment in the deck as a record."
+                message: `\`${whole}\` is the old comment form and sets nothing; Feybon reads only \`<!-- @meta{\u2026} -->\`.`,
+                fix: "The fix (`feybon migrate meta`) rewrites every old comment in the deck as a record."
               });
             }
             continue;
@@ -44889,8 +44889,8 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
             rule: "uncovered-glyph",
             severity: "warning",
             line: [...other.values()][0].slice(0, 120),
-            message: `No font Lattice ships draws ${list4(other)}, so each computer draws ${other.size === 1 ? "it" : "them"} with its own fonts and the PDF changes from machine to machine.`,
-            fix: "Use a character Lattice covers (arrows, math signs, currency, enclosed numbers and dingbats are), or draw it as an icon or an image."
+            message: `No font Feybon ships draws ${list4(other)}, so each computer draws ${other.size === 1 ? "it" : "them"} with its own fonts and the PDF changes from machine to machine.`,
+            fix: "Use a character Feybon covers (arrows, math signs, currency, enclosed numbers and dingbats are), or draw it as an icon or an image."
           });
         }
         if (letters.size) {
@@ -44899,7 +44899,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
             rule: "uncovered-glyph",
             severity: "warning",
             line: [...letters.values()][0].slice(0, 120),
-            message: `The text faces Lattice ships cover Western European letters, so ${list4(letters)} draw${letters.size === 1 ? "s" : ""} in each computer's own font: the letter's shape and width, and the PDF, change from machine to machine.`,
+            message: `The text faces Feybon ships cover Western European letters, so ${list4(letters)} draw${letters.size === 1 ? "s" : ""} in each computer's own font: the letter's shape and width, and the PDF, change from machine to machine.`,
             fix: "Keep the spelling. Make the final PDF on one known machine, or set the deck in a face that has the letter."
           });
         }
@@ -44909,7 +44909,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
             rule: "uncovered-glyph",
             severity: "warning",
             line: [...cjk.values()][0].slice(0, 120),
-            message: `Lattice ships no Chinese, Japanese or Korean font, so ${list4(cjk)} draw${cjk.size === 1 ? "s" : ""} in each computer's own font: line widths, and the PDF, change from machine to machine.`,
+            message: `Feybon ships no Chinese, Japanese or Korean font, so ${list4(cjk)} draw${cjk.size === 1 ? "s" : ""} in each computer's own font: line widths, and the PDF, change from machine to machine.`,
             fix: "Leave room around CJK text in charts and tight boxes, and make the final PDF on one known machine."
           });
         }
@@ -45562,7 +45562,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
             span: span2.raw,
             col: span2.start,
             message: `\`@${name}{\u2026}\` renders as code here: no kind here is called ${name}, and this deck lists ${missing.join(", ")}, which ${missing.length > 1 ? "are" : "is"} not installed here and may bring it`,
-            fix: `Install ${missing.join(", ")} (lattice packages add), or write \`\\${span2.text}\` to show it as text.`
+            fix: `Install ${missing.join(", ")} (feybon packages add), or write \`\\${span2.text}\` to show it as text.`
           };
         }
         const near = nearestRegion(name, [...known]);
@@ -47145,7 +47145,7 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       if (vocab.progressTrackNames) findings.push(...findUnknownAxisRegister(source, "progress-track", vocab.progressTrackNames, vocab.progressTrackAxes));
       if (vocab.agendaNames) findings.push(...findUnknownAxisRegister(source, "agenda", vocab.agendaNames, vocab.agendaAxes));
       findings.push(...findUnknownSettingKeys(source, vocab));
-      findings.push(...findLfmVersion(source));
+      findings.push(...findFfmVersion(source));
       findings.push(...findUnknownSettingValues(source, vocab));
       findings.push(...findUnknownImagesWords(source));
       findings.push(...findUnknownFontsWords(source));
@@ -47179,7 +47179,6 @@ ${" ".repeat(marker.length + 1)}- ${lead}${eol}`;
       findings.push(...findChartDescriptionPlace(source));
       findings.push(...findHubSpokeIssues(source));
       findings.push(...findShellFenceTags(source));
-      findings.push(...findLatticeplotFences(source));
       findings.push(...findWebImages(source));
       findings.push(...findMisleadingLinks(source));
       findings.push(...findWebMarkup(source));
@@ -48657,7 +48656,7 @@ ${item[1]}  > ${prose}` });
       }
       return text3;
     }
-    var FILE_NAME_ENDINGS = new Set("js mjs ts md txt pdf html htm css json csv png jpg jpeg gif svg webp docx xlsx pptx zip xml yml yaml py sh lattice".split(" "));
+    var FILE_NAME_ENDINGS = new Set("js mjs ts md txt pdf html htm css json csv png jpg jpeg gif svg webp docx xlsx pptx zip xml yml yaml py sh feybon".split(" "));
     function hostPart(t) {
       const lower = t.toLowerCase();
       const rest = lower.startsWith("https://") ? t.slice(8) : lower.startsWith("http://") ? t.slice(7) : t;
@@ -48825,7 +48824,7 @@ ${item[1]}  > ${prose}` });
     function positionalWhy(why) {
       if (why.startsWith("a slide picked by")) return `picks a slide by${why.slice("a slide picked by".length)}`;
       if (why.includes("picks among slides that match a selector")) return "picks a slide among those that match a selector (`:nth-child(\u2026 of \u2026)`)";
-      if (why.includes("is not an an+b the rewrite reads")) return `counts slides in a form Lattice does not read (${why.split(" is not")[0]})`;
+      if (why.includes("is not an an+b the rewrite reads")) return `counts slides in a form Feybon does not read (${why.split(" is not")[0]})`;
       return `is left as written (${why})`;
     }
     function positionalAsWrittenFinding(r, lines, from, to, slideOf) {
@@ -49010,40 +49009,6 @@ ${item[1]}  > ${prose}` });
       }
       return findings;
     }
-    function findLatticeplotFences(source) {
-      const findings = [];
-      const fm = fmChunks2(source);
-      splitTopLevel2(source).forEach((slide, idx) => {
-        let open = null;
-        for (const raw of slide.split("\n")) {
-          const line = raw.endsWith("\r") ? raw.slice(0, -1) : raw;
-          const m = fenceOpener2(line, 3);
-          if (!m) continue;
-          const [, run, rest] = m;
-          if (open) {
-            if (run[0] === open[0] && run.length >= open.length && !rest.trim()) open = null;
-            continue;
-          }
-          open = run;
-          const info = rest.trim();
-          const word = "latticeplot";
-          if (!info.startsWith(word) || !(info.length === word.length || info[word.length] === " " || info[word.length] === "	" || info[word.length] === "{")) continue;
-          const at = line.indexOf(word, line.indexOf(run) + run.length);
-          findings.push({
-            slide: idx - fm + 1,
-            rule: "latticeplot-fence",
-            severity: "error",
-            line,
-            autofixable: true,
-            fenceOpener: true,
-            replaceLine: `${line.slice(0, at)}functionplot${line.slice(at + word.length)}`,
-            message: "```latticeplot is the pre-1.0 name of the function plot; Lattice draws only ```functionplot, so this renders as code.",
-            fix: "Rename the fence to ```functionplot."
-          });
-        }
-      });
-      return findings;
-    }
     function findShellFenceTags(source) {
       const findings = [];
       const slides = splitTopLevel2(source);
@@ -49144,7 +49109,7 @@ ${item[1]}  > ${prose}` });
                 severity: "warning",
                 line: m[1],
                 message: `\`${m[1]}\` asks to format a ${fence3.lang || "untagged"} block, and no formatter here reads ${fence3.lang || "a block with no language"}, so it keeps its text.`,
-                fix: "Remove `format`, or see `lattice fmt --help` for the languages it reads."
+                fix: "Remove `format`, or see `feybon fmt --help` for the languages it reads."
               });
             }
             const count = lineCount(fence3);
@@ -50359,20 +50324,20 @@ ${item[1]}  > ${prose}` });
       const parts = Object.entries(axes).map(([axis, words]) => `${axis.endsWith("s") ? "" : /^[aeiou]/.test(axis) ? "an " : "a "}${axis} (${words.join(", ")})`);
       return parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and/or ${parts[parts.length - 1]}` : parts[0];
     }
-    function findLfmVersion(source) {
+    function findFfmVersion(source) {
       const block2 = String(source || "").match(/^\uFEFF?---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
       if (!block2) return [];
-      const v = readLfmVersion(frontMatterValue(block2[1], "lfm"));
+      const v = readFfmVersion(frontMatterValue(block2[1], "ffm"));
       if (v.ok) return [];
       const notAVersion = v.problem === "malformed";
       return [{
         slide: 0,
-        rule: "lfm-version",
+        rule: "ffm-version",
         severity: "error",
-        classToken: "lfm",
-        line: `lfm: ${v.raw}`,
-        message: lfmVersionMessage(v),
-        fix: notAVersion ? `Write \`lfm: ${LFM_MAJOR}.0\`, or delete the line.` : `Open the deck in a Lattice that reads LFM ${v.raw}, or delete the line if the deck is LFM ${LFM_MAJOR}.x.`
+        classToken: "ffm",
+        line: `ffm: ${v.raw}`,
+        message: ffmVersionMessage(v),
+        fix: notAVersion ? `Write \`ffm: ${FFM_MAJOR}.0\`, or delete the line.` : `Open the deck in a Feybon that reads FFM ${v.raw}, or delete the line if the deck is FFM ${FFM_MAJOR}.x.`
       }];
     }
     function findUnknownSettingKeys(source, vocab) {
@@ -50395,7 +50360,7 @@ ${item[1]}  > ${prose}` });
             severity: "warning",
             classToken: m[1],
             line: line.trim(),
-            message: `\`${m[1]}:\` isn't a key Lattice reads, and it isn't a plugin's key either: a plugin key is lowercase, with one dot, like \`acme.tally\`.`,
+            message: `\`${m[1]}:\` isn't a key Feybon reads, and it isn't a plugin's key either: a plugin key is lowercase, with one dot, like \`acme.tally\`.`,
             fix: "Write it as `<plugin>.<name>` in lowercase, or delete the line."
           });
           continue;
@@ -50406,7 +50371,7 @@ ${item[1]}  > ${prose}` });
           severity: "warning",
           classToken: m[1],
           line: line.trim(),
-          message: `\`${m[1]}:\` isn't a front-matter key Lattice reads, so the deck ignores the whole line.`,
+          message: `\`${m[1]}:\` isn't a front-matter key Feybon reads, so the deck ignores the whole line.`,
           fix: "Check the spelling against the front-matter reference, or delete the line."
         }, offered);
         if (m[1] === "type" && known.has("typography")) {
@@ -51054,7 +51019,7 @@ ${item[1]}  > ${prose}` });
           severity: "error",
           ...first ? { autofixable: true, rewrite: "migrate-tokens", rewriteRule: "retired-token", sourceKind: kind } : {},
           message: `THEME 1.0 renamed ${rs.length === 1 ? "a token" : "tokens"} this CSS uses, and an old name paints nothing: ${names2.join(", ")}.`,
-          fix: `Rename ${[...new Set(rs.map((r) => `\`${r.old}\``))].join(", ")} to ${[...new Set(rs.map((r) => `\`${r.new}\``))].join(", ")}; \`lattice lint --fix\` renames every one.`
+          fix: `Rename ${[...new Set(rs.map((r) => `\`${r.old}\``))].join(", ")} to ${[...new Set(rs.map((r) => `\`${r.new}\``))].join(", ")}; \`feybon lint --fix\` renames every one.`
         });
         first = false;
       }
@@ -51079,7 +51044,7 @@ ${item[1]}  > ${prose}` });
           severity: "warning",
           ...first ? { autofixable: true, rewrite: "migrate-tokens", rewriteRule: "on-mark-split", sourceKind: kind } : {},
           message: `This sets \`--${s3.from}\` and no \`--${s3.also}\`. Since THEME 1.0 \`--${s3.from}\` inks the status solids only; the category solids and the neutral take \`--${s3.also}\`, so they keep the theme's ink, not this one.`,
-          fix: `To ink the categories too, set \`--${s3.also}: ${s3.value.length > 60 ? `${s3.value.slice(0, 57)}\u2026` : s3.value};\` (\`lattice lint --fix\` adds it). To keep the theme's category ink, ignore this.`
+          fix: `To ink the categories too, set \`--${s3.also}: ${s3.value.length > 60 ? `${s3.value.slice(0, 57)}\u2026` : s3.value};\` (\`feybon lint --fix\` adds it). To keep the theme's category ink, ignore this.`
         });
         first = false;
       }
@@ -51632,7 +51597,7 @@ if (invoked) {
   const files = args.filter((a) => !a.startsWith("--"));
   if (!files.length) {
     console.error([
-      "Lattice deck checker",
+      "Feybon deck checker",
       "",
       "  node check.mjs <deck.md> [more.md ...] [--json] [--strict]",
       "",

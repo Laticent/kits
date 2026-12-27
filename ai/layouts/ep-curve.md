@@ -33,7 +33,7 @@ Use when the question is how big a loss to plan for: a reinsurance program's 1-i
 
 - Each point is `{return period, loss}`: the return period a number of years of at least 1, the loss any number Segno reads (`$410M`, `410`).
 - A curve's points are drawn in return-period order whatever the order written; a return period given twice in one curve keeps the first.
-- `lattice lint` names a point it cannot read (a thousands separator, `{1,000, $900M}`, is the commonest), a return period given twice in one curve, and a fifth curve.
+- `feybon lint` names a point it cannot read (a thousands separator, `{1,000, $900M}`, is the commonest), a return period given twice in one curve, and a fifth curve.
 
 ## When to use
 
@@ -88,4 +88,4 @@ Universal modifiers (`dark`, `compact`, `accent`, state markers, treatments) com
 ## Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/layouts/chart/ep-curve>
+<https://feybon.com/layouts/chart/ep-curve>

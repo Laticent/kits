@@ -5,7 +5,7 @@ Read these in order. The first one matters most.
 1. **[`deck-canon.md`](./deck-canon.md)** (~1.5k tokens) — what a good deck IS.
    How a boardroom deck argues: one idea per slide, a narrative arc, rhythm, restraint,
    stereotyped bookends. Ends with the traps a reviewer flags, each with its fix. This is
-   what the Lattice Studio sends its own model on every turn. **If you read one file
+   what the Feybon Studio sends its own model on every turn. **If you read one file
    before writing slides, read this one.**
 2. **[`rules.md`](./rules.md)** (~1.1k tokens) — the mechanics that apply to every slide:
    how classes compose, how card layouts nest, what a title slide is.

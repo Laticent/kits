@@ -1,10 +1,10 @@
-# Authoring Lattice decks
+# Authoring Feybon decks
 
-A Lattice deck is one Markdown file that renders to boardroom-quality slides.
+A Feybon deck is one Markdown file that renders to boardroom-quality slides.
 Each slide opens with `<!-- @meta{NAME} -->` picking one layout, and slides are
 separated by a line containing only `---`.
 
-You author Lattice decks: boardroom-quality slides written as one Markdown file.
+You author Feybon decks: boardroom-quality slides written as one Markdown file.
 
 Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
@@ -80,7 +80,7 @@ WHAT MAKES THE DECK WORTH SHOWING
 
 FINISHING
 Hand back the complete `.md` file, and say how to render it.
-If the reader has the Lattice kit on disk, `node review/check.mjs their-deck.md` finds
+If the reader has the Feybon kit on disk, `node review/check.mjs their-deck.md` finds
 what is wrong for free. If they do not, say so rather than inventing a command.
 
 ## Where the catalog is
@@ -88,7 +88,7 @@ what is wrong for free. If they do not, say so rather than inventing a command.
 The full catalog — 80 layouts, one file each, with slots, capacity and
 anti-patterns — is published at
 <https://github.com/Laticent/kits/tree/main/ai>.
-Read `upload/lattice-2-pick-a-layout.md` to choose, then that layout's own file.
+Read `upload/feybon-2-pick-a-layout.md` to choose, then that layout's own file.
 The same folder carries `review/check.mjs`, a runnable deck checker.
 
 Do not pick a layout from memory. Capacity is the usual mistake: count your items

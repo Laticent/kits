@@ -1,20 +1,20 @@
 # Notices
 
-## Lattice
+## Feybon
 
 Copyright (c) 2025-2026 Laticent. Licensed under the **GNU Affero General
 Public License, version 3** — the full text is in `LICENSE`, beside this file.
 
-`lattice-min.css`, `cuoio-min.css`, `cuoio-dark-min.css`,
-`lattice-vscode-min.css`, the theme stubs in `.vscode/themes/` and
-`lattice-runtime-min.js` are the Lattice engine in object form — as are their
-unminified counterparts `lattice.css`, `cuoio.css`, `cuoio-dark.css`
-and `lattice-runtime.js`, included for reading rather than running. They are
-built from the Lattice repository, https://github.com/Laticent/lattice, which is
+`feybon-min.css`, `cuoio-min.css`, `cuoio-dark-min.css`,
+`feybon-vscode-min.css`, the theme stubs in `.vscode/themes/` and
+`feybon-runtime-min.js` are the Feybon engine in object form — as are their
+unminified counterparts `feybon.css`, `cuoio.css`, `cuoio-dark.css`
+and `feybon-runtime.js`, included for reading rather than running. They are
+built from the Feybon repository, https://github.com/Laticent/feybon, which is
 where their source is.
 
 **Apart from the files a rendered deck loads (see below), the output exception
-does not apply to this folder.** Lattice grants an exception, in
+does not apply to this folder.** Feybon grants an exception, in
 `LICENSE-EXCEPTIONS`, for engine assets embedded *inside a rendered deck*.
 This kit is the other thing: the engine handed over loose, for reuse, so the
 AGPL applies to the folder itself. Slides you write are yours and
@@ -33,7 +33,7 @@ one of them puts engine code in your hands to pass on:
   Render either way and share the file however you like. (The one route not
   measured is `--pptx-editable`, which converts through LibreOffice.)
 - **`marp --html` inlines the engine stylesheet** — about 852 KB of it — into
-  the output file, and the file loads `lattice-runtime-min.js` and the other
+  the output file, and the file loads `feybon-runtime-min.js` and the other
   script and stylesheet files from beside it. If you leave this kit's CSS and
   JavaScript unmodified and render with Marp CLI or Marp for VS Code, run with
   the configuration this kit ships, the output exception (version 1.2, in
@@ -53,7 +53,7 @@ AGPL above.
 | Layout | Files | License |
 |---|---|---|
 | Mermaid | `mermaid-v11-min.js` | MIT — Copyright (c) 2014-2022 Knut Sveidqvist |
-| Tabler Icons | `lattice-plugin-icons.js` (all but `stream` and `gateway`), and the six status marks (`--mark-*`) in `lattice-min.css` and `lattice.css` | MIT — Copyright (c) 2020-2026 Paweł Kuna |
+| Tabler Icons | `feybon-plugin-icons.js` (all but `stream` and `gateway`), and the six status marks (`--mark-*`) in `feybon-min.css` and `feybon.css` | MIT — Copyright (c) 2020-2026 Paweł Kuna |
 | KaTeX fonts | `fonts/KaTeX_*.woff2` | MIT — Copyright (c) 2013-2020 Khan Academy and contributors |
 | Outfit | `fonts/outfit-*.woff2` | SIL Open Font License 1.1 |
 | Playfair Display | `fonts/playfair-*.woff2` | SIL Open Font License 1.1 |

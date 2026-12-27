@@ -1,6 +1,6 @@
 # What a good deck looks like
 
-> This is the Lattice Studio chat's own deck canon, sent with **every turn** it takes.
+> This is the Feybon Studio chat's own deck canon, sent with **every turn** it takes.
 > Read it before writing slides. The layout files tell you how to author a layout
 > correctly; this tells you whether the deck is worth showing.
 

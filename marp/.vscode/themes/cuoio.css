@@ -17,7 +17,7 @@
  * @size card     1050px 600px
  * @size card-iso 850px  550px
  *
- * Lattice · Cuoio palette
+ * Feybon · Cuoio palette
  * ────────────────────────────────────────────────────────────────────────
  * Warm cream + leather. Counterpart to the cool indaco default — same
  * design contract, warm earth pigments instead of cool indigo. Pale
@@ -27,7 +27,7 @@
  * earth band so the deck reads as ink-on-vellum.
  *
  * This file is a sibling palette to indaco.css; both implement the same
- * token contract so layouts in lattice.css stay palette-blind.
+ * token contract so layouts in feybon.css stay palette-blind.
  *
  * Design contract
  * ───────────────
@@ -68,9 +68,9 @@
  * Diagram overrides
  * ─────────────────
  * Palette-blind per-diagram Mermaid overrides live at the bottom of
- * lattice.css, imported transitively via `@import 'lattice';`. Authoring
+ * feybon.css, imported transitively via `@import 'feybon';`. Authoring
  * a new palette is purely a token-declaration job — no per-palette CSS
  * rules are needed. See engineering/decisions/2026-05-12-diagram-tokens.md for the
  * architecture.
  */
-@import 'lattice';
+@import 'feybon';

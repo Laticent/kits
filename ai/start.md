@@ -1,4 +1,4 @@
-# Write a Lattice deck (engine 1.0.0-rc.1)
+# Write a Feybon deck (engine 1.0.0-rc.1)
 
 All 80 layouts: [layouts.md](./layouts.md).
 
@@ -88,7 +88,7 @@ As `<!-- @meta{cards-grid, class=dark} -->`: `dark` (mood), `tone-pass` (tone), 
 
 ```sh
 node review/check.mjs deck.md
-npx @laticent/lattice deck.md deck.pdf
+npx @laticent/feybon deck.md deck.pdf
 ```
 
-Web or no shell: [render](./render/lattice-render-a-deck.md). More: [full canon](./authoring/deck-canon.md).
+Web or no shell: [render](./render/feybon-render-a-deck.md). More: [full canon](./authoring/deck-canon.md).

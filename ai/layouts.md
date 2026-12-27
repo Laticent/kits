@@ -1,4 +1,4 @@
-# Every Lattice layout, part and skeleton (engine 1.0.0-rc.1)
+# Every Feybon layout, part and skeleton (engine 1.0.0-rc.1)
 
 Read [`start.md`](./start.md) first: it is the short contract. This file is the full
 reference behind it: the rules in detail, the parts any slide can carry, every layout
@@ -15,7 +15,7 @@ For one layout in depth, open its own file (each name below links to it).
 - Title slides: `<!-- @meta{title, class=silent} -->`, then an `# H1`, then a backtick-wrapped `eyebrow` paragraph, then a single plain subtitle paragraph — that order exactly, nothing more. The eyebrow is matched as the paragraph IMMEDIATELY after the h1, so authoring the subtitle first silently renders the eyebrow as a second subtitle line instead.
 - Put modifiers in `class=`, space-separated: a layout’s own VARIANTS (e.g. `<!-- @meta{list-steps, class=timeline} -->`) plus the cross-cutting BASE MODIFIERS — `dark`, `numbered`, `mirror`, `silent`, the `tint-*` / `mark-*` / `with-*` families, and the `tone-pass` / `tone-fail` / `tone-warn` / `tone-skip` state markers. Colors come from theme tokens — never author raw hex.
 - Rich blocks are supported: ```mermaid or ~~~mermaid (25 diagram types), ```functionplot (plotted functions), ```anima (motion scenes), and $$…$$ or ```math (KaTeX display math; $…$ inline). There is NO ```chart fence — the chart layouts (funnel, progress, quadrant, radar, piechart, …) are authored as nested Markdown lists like every other layout, chosen by name in its `@meta{…}` record (`<!-- @meta{funnel} -->`).
-- A photo is Markdown’s picture alone on its own line, with a name: `![The team at the offsite](photo.jpg)`. The slide’s layout places it: `image` beside the text (`class=mirror` puts it on the left, `class=full-bleed` behind the whole slide); anywhere else it is a picture in the text. NEVER write Marp’s `![bg …](…)` keywords (`![bg right](photo.jpg)`): Lattice draws them as an ordinary picture and keeps the slide’s photo out of its panel.
+- A photo is Markdown’s picture alone on its own line, with a name: `![The team at the offsite](photo.jpg)`. The slide’s layout places it: `image` beside the text (`class=mirror` puts it on the left, `class=full-bleed` behind the whole slide); anywhere else it is a picture in the text. NEVER write Marp’s `![bg …](…)` keywords (`![bg right](photo.jpg)`): Feybon draws them as an ordinary picture and keeps the slide’s photo out of its panel.
 - Keep it tight — slides are glance media, not documents. Respect each layout’s `Budget:` line (max elements + words per element). Universal limits on ANY slide regardless of layout: eyebrow ≤ 5 words, slide title ≤ 10, subtitle ≤ 12, a `> ` key-insight ≤ 18 (one memorable sentence), a status pill 1–2 words. When an element needs more, cut it or move the detail to speaker notes — never let a card become a paragraph.
 - Notes: `<!-- @note{Pause here for questions.} -->` is the speaker note, `<!-- @say{…} -->` the exact
   words to speak, `<!-- @alt{…} -->` the alt text, `<!-- @handout{…} -->` the handout. Notes never
@@ -278,7 +278,7 @@ pricing and a few more), though `` `[x]` `` as inline code draws anywhere; and a
 `@legend{…}` key is not drawn by any layout yet, since the charts draw their own keys.
 `lint:deck` warns when nothing on the slide reads a callout or legend.
 
-- [`anima`](./plugins/anima.md): Carry an [Anima](https://github.com/Laticent/lattice/tree/main/docs/src/lib/anima) scene from a ` ```anima ` fence to the `scene` slide. The fence…
+- [`anima`](./plugins/anima.md): Carry an [Anima](https://github.com/Laticent/feybon/tree/main/docs/src/lib/anima) scene from a ` ```anima ` fence to the `scene` slide. The fence…
 - [`avatars`](./plugins/avatars.md): Drawn stand-in portraits, written in inline code like an icon.
   Example: `` Our sponsor `!{Ada Okafor}` clears blockers above the program. ``
 - [`callout`](./plugins/callout.md): A **callout** is a note pinned to one mark on a chart: a cell, a bar, a point.

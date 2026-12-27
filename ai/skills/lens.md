@@ -276,7 +276,7 @@ that starts with `-`, and either form reads):
 ```
 
 Never name one lens both ways on a slide (`lens="brief -brief"`): every reader leaves that slide out of `brief`, and
-`lattice lint` warns (`tag-contradiction`).
+`feybon lint` warns (`tag-contradiction`).
 
 Programmatic read (host code): `parseLensRegistry(fm)` →
 `lensSlides(slides, reg, 'brief')` / `readerLenses(slides, reg)` /
@@ -317,7 +317,7 @@ A reader view in the Studio or the player **hides** slides; the file still holds
 outside the room, export it on its own, and the other slides are **left out of the file**:
 
 ```sh
-lattice deck.md board.pdf --lens brief
+feybon deck.md board.pdf --lens brief
 ```
 
 - **Only an approved, current view exports.** An unknown, staged, unapproved or empty view, or one whose slides
@@ -346,7 +346,7 @@ lattice deck.md board.pdf --lens brief
   composed slide's panes as they read now: edit a source pane and the view waits for a new approval. A
   plain slide added elsewhere keeps the view approved; a slide that carries a setting, or a new style, does not.
   A view approved before this reads "approved under the old rule" and offers Approve again.
-- **One file, every view.** `lattice deck.md deck.html --player --lenses all` holds every approved view
+- **One file, every view.** `feybon deck.md deck.html --player --lenses all` holds every approved view
   behind a View menu in the player's bar; each view is its own deck. The full deck goes only when named (`--lenses full,board`). The file holds them all, so send it only to people who may
   read every view in it.
 - **Select a slide by a class, never by its position.** Dropping slides renumbers the rest, so

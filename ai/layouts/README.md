@@ -358,7 +358,7 @@ anti-pattern, not the purpose.
 - **`contact`** — An identity card that encodes a vCard: name, title and contact lines beside a QR that saves the presenter to a phone.
   - *not for:* Not a team roster
   - *use `wifi` when* the card is a network to join rather than a person
-- **`gift-card`** — A business card whose QR opens a Lattice gift link: a warm line, the code, and a PIN when the link is locked.
+- **`gift-card`** — A business card whose QR opens a Feybon gift link: a warm line, the code, and a PIN when the link is locked.
   - *not for:* Not for a slide you show
   - *use `contact` when* the card is a person's identity, not a gift
 - **`wifi`** — A network join card: readable Wi-Fi credentials beside a QR a phone scans to connect in one tap.

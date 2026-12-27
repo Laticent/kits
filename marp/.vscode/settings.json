@@ -1,6 +1,6 @@
 {
   "markdown.marp.themes": [
-    "./.vscode/themes/lattice.css",
+    "./.vscode/themes/feybon.css",
     "./.vscode/themes/cuoio.css",
     "./.vscode/themes/cuoio-dark.css"
   ],

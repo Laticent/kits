@@ -35,7 +35,7 @@ state does NOT mean clean. Keep the kit together and it stays `false`.
 
 It is **code, not a model.** It cannot be talked into approving a deck, it costs
 **no tokens**, and it runs offline in under a second. It is the same
-reviewer AND the same linter the Lattice Studio runs on decks its own model writes,
+reviewer AND the same linter the Feybon Studio runs on decks its own model writes,
 so it cannot drift into a second opinion.
 
 A model checking its own draft against a rubric it read two minutes ago will tell you
@@ -63,7 +63,7 @@ against `../authoring/deck-canon.md`.
 
 ## Files
 
-- `check.mjs` — the checker (2257 KB, self-contained, needs Node 18+)
+- `check.mjs` — the checker (2255 KB, self-contained, needs Node 18+)
 - `rubric.md` — the same checks in plain form, for reading or for a human pass
 
 The checker reads `../reference/layouts.json` for per-element word budgets. Keep the

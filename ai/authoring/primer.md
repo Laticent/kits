@@ -1,6 +1,6 @@
 # Every layout, with its authoring skeleton
 
-> The **authoring primer the Lattice Studio chat injects into its own system prompt**,
+> The **authoring primer the Feybon Studio chat injects into its own system prompt**,
 > generated from the live layout manifests. The body below is byte-for-byte what the
 > Studio sends — not a summary. It is not the Studio's WHOLE prompt: the persona, the
 > deck canon (`authoring/deck-canon.md`) and the edit protocol sit alongside it there.
@@ -12,7 +12,7 @@ Covers 80 layouts.
 
 ---
 
-You know Lattice, the Markdown slide engine this deck is written in. Below is EVERY layout — its name, when to use it, its variants, slot contracts, and a skeleton showing exactly how to author it. Use the exact layout name as the record’s first word, `@meta{NAME}`, and match the skeleton’s structure verbatim; never guess.
+You know Feybon, the Markdown slide engine this deck is written in. Below is EVERY layout — its name, when to use it, its variants, slot contracts, and a skeleton showing exactly how to author it. Use the exact layout name as the record’s first word, `@meta{NAME}`, and match the skeleton’s structure verbatim; never guess.
 
 ## anchor
 
@@ -476,17 +476,17 @@ Budget: ≤ ~12 words each — a short row label plus a clause. Keep it tight; p
 
 ## spec documents flags and their types.
 
-1. `LATTICE_THEME` `string`
+1. `FEYBON_THEME` `string`
    - spec sets code labels beside type chips.
-2. `LATTICE_DEBUG` `bool`
+2. `FEYBON_DEBUG` `bool`
    - One clause explains each flag.
 ````
 
 ### logo-wall — A grid of customer, partner, or funder logos as social proof.
 Variants: color, dense (add to `class=`, e.g. `@meta{logo-wall, class=color}`).
 - `eyebrow` (optional): Optional kicker above the headline — wrap a short label in backticks, e.g. `Trusted by`.
-- `title` (optional): Optional headline above the wall. A claim earns its place (‘400+ teams run board prep on Lattice’); a bare label (‘Customers’) does not.
-- `logos`: One list item per mark, authored as `- ![Brand name](brand.svg)`. The alt text is the accessible label, not a rendered caption. SVG is preferred so marks stay crisp at projector scale. To try the layout before you have the marks, use Lattic
+- `title` (optional): Optional headline above the wall. A claim earns its place (‘400+ teams run board prep on Feybon’); a bare label (‘Customers’) does not.
+- `logos`: One list item per mark, authored as `- ![Brand name](brand.svg)`. The alt text is the accessible label, not a rendered caption. SVG is preferred so marks stay crisp at projector scale. To try the layout before you have the marks, use Feybon
 - `caption` (optional): Optional name + pill stacked below a mark, centered. Nest a list under the image: plain text is the name, a `{…}` token in backticks (`{Series B}`) is the pill. Either or both, per mark. A captioned wall whose captions run past their column
 ````
 <!-- @meta{logo-wall} -->
@@ -1414,7 +1414,7 @@ Variants: target, delta, benchmark, quadrant, small-multiples, minimal (add to `
 
 ## How we stack up across the buying criteria.
 
-- Lattice
+- Feybon
   - Performance `9`
   - Pricing `7`
   - Support `8`
@@ -2031,9 +2031,9 @@ Two renewals and a price rise lifted EMEA and APAC; North America held.
 - Scan to add me `caption`
 ````
 
-### gift-card — A business card whose QR opens a Lattice gift link: a warm line, the code, and a PIN when the link is locked.
-- `title` (optional): The card's line (e.g. "Make your next deck with Lattice.").
-- `fields`: One field per bullet in postfix-key form — value first, trailing inline-code names the field. Keys: link|url (required; the gift link, written inside a code span: ``- `https://lattice.style/gift#v1.…` `link` ``), pin (printed apart from the
+### gift-card — A business card whose QR opens a Feybon gift link: a warm line, the code, and a PIN when the link is locked.
+- `title` (optional): The card's line (e.g. "Make your next deck with Feybon.").
+- `fields`: One field per bullet in postfix-key form — value first, trailing inline-code names the field. Keys: link|url (required; the gift link, written inside a code span: ``- `https://feybon.com/gift#v1.…` `link` ``), pin (printed apart from the co
 - `eyebrow` (optional): Optional kicker above the heading, as an inline-code first line: `` `A deck on us` ``.
 - `caption` (optional): Optional line under the heading, as a postfix-key bullet: ``- Scan to start. `caption` ``.
 ````
@@ -2041,9 +2041,9 @@ Two renewals and a price rise lifted EMEA and APAC; North America held.
 
 `A deck on us`
 
-## Make your next deck with Lattice.
+## Make your next deck with Feybon.
 
-- `https://lattice.style/gift#v1.…` `link`
+- `https://feybon.com/gift#v1.…` `link`
 - Scan to start. `caption`
 ````
 
@@ -2074,5 +2074,5 @@ Authoring rules:
 - Title slides: `<!-- @meta{title, class=silent} -->`, then an `# H1`, then a backtick-wrapped `eyebrow` paragraph, then a single plain subtitle paragraph — that order exactly, nothing more. The eyebrow is matched as the paragraph IMMEDIATELY after the h1, so authoring the subtitle first silently renders the eyebrow as a second subtitle line instead.
 - Put modifiers in `class=`, space-separated: a layout’s own VARIANTS (e.g. `<!-- @meta{list-steps, class=timeline} -->`) plus the cross-cutting BASE MODIFIERS — `dark`, `numbered`, `mirror`, `silent`, the `tint-*` / `mark-*` / `with-*` families, and the `tone-pass` / `tone-fail` / `tone-warn` / `tone-skip` state markers. Colors come from theme tokens — never author raw hex.
 - Rich blocks are supported: ```mermaid or ~~~mermaid (25 diagram types), ```functionplot (plotted functions), ```anima (motion scenes), and $$…$$ or ```math (KaTeX display math; $…$ inline). There is NO ```chart fence — the chart layouts (funnel, progress, quadrant, radar, piechart, …) are authored as nested Markdown lists like every other layout, chosen by name in its `@meta{…}` record (`<!-- @meta{funnel} -->`).
-- A photo is Markdown’s picture alone on its own line, with a name: `![The team at the offsite](photo.jpg)`. The slide’s layout places it: `image` beside the text (`class=mirror` puts it on the left, `class=full-bleed` behind the whole slide); anywhere else it is a picture in the text. NEVER write Marp’s `![bg …](…)` keywords (`![bg right](photo.jpg)`): Lattice draws them as an ordinary picture and keeps the slide’s photo out of its panel.
+- A photo is Markdown’s picture alone on its own line, with a name: `![The team at the offsite](photo.jpg)`. The slide’s layout places it: `image` beside the text (`class=mirror` puts it on the left, `class=full-bleed` behind the whole slide); anywhere else it is a picture in the text. NEVER write Marp’s `![bg …](…)` keywords (`![bg right](photo.jpg)`): Feybon draws them as an ordinary picture and keeps the slide’s photo out of its panel.
 - Keep it tight — slides are glance media, not documents. Respect each layout’s `Budget:` line (max elements + words per element). Universal limits on ANY slide regardless of layout: eyebrow ≤ 5 words, slide title ≤ 10, subtitle ≤ 12, a `> ` key-insight ≤ 18 (one memorable sentence), a status pill 1–2 words. When an element needs more, cut it or move the detail to speaker notes — never let a card become a paragraph.

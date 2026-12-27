@@ -2,8 +2,8 @@ THIRD-PARTY LICENSES
 
 This file covers only the third-party layouts listed below. They are
 redistributed unmodified and governed by their own terms, reproduced here in
-full. The Lattice engine is licensed separately (AGPL-3.0-only); its license
-is at https://github.com/Laticent/lattice/blob/main/LICENSE.
+full. The Feybon engine is licensed separately (AGPL-3.0-only); its license
+is at https://github.com/Laticent/feybon/blob/main/LICENSE.
 
 ==============================================================================
 Mermaid — mermaid-v11-min.js
@@ -58,7 +58,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
-dagre-d3-es — the state-chart layout engine, shipped as lattice-dagre-min.js
+dagre-d3-es — the state-chart layout engine, shipped as feybon-dagre-min.js
 ==============================================================================
 
 Original dagre-d3 copyright: Copyright (c) 2013 Chris Pettitt
@@ -86,7 +86,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ==============================================================================
-Tabler Icons — the icon drawings, shipped as lattice-plugin-icons.js
+Tabler Icons — the icon drawings, shipped as feybon-plugin-icons.js
 ==============================================================================
 
 MIT License

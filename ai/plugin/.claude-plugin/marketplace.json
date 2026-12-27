@@ -1,13 +1,13 @@
 {
-  "name": "lattice",
+  "name": "feybon",
   "owner": {
-    "name": "Lattice"
+    "name": "Feybon"
   },
   "plugins": [
     {
-      "name": "lattice",
+      "name": "feybon",
       "source": "./",
-      "description": "Author boardroom-quality slide decks in Markdown with the Lattice layout catalog."
+      "description": "Author boardroom-quality slide decks in Markdown with the Feybon layout catalog."
     }
   ]
 }

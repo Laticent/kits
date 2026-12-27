@@ -1,8 +1,8 @@
-# Lattice skills
+# Feybon skills
 
 Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
-Each file here teaches one Lattice job end to end. Read this table first and open only
+Each file here teaches one Feybon job end to end. Read this table first and open only
 the skill the task needs: each row says when to use it and roughly what it costs to read.
 They are self-contained on purpose: the tokens, slots, budgets and commands are inlined so
 you never have to chase a link mid-task. Each opens with front matter (`name`,
@@ -22,8 +22,8 @@ you never have to chase a link mid-task. Each opens with front matter (`name`,
 | Use when editing or restructuring a deck that already exists: find its argument, reorder, split or merge slides, keep the author's voice and change only what was asked. (≈3.4k tokens) | [`edit-deck.md`](./edit-deck.md) |
 | Use when a deck's numbers, names, dates and claims must hold up in the room: list every checkable claim, check each against its source, and mark it confirmed, wrong or unverifiable. (≈1.4k tokens) | [`fact-check.md`](./fact-check.md) |
 | Use when creating or choosing a finish: the layered, palette-blind atmosphere painted behind slide content. (≈4.0k tokens) | [`finish.md`](./finish.md) |
-| Use when turning lint, Coach or overflow findings into fixes: reading `lattice lint` output, the common rule ids and their fixes, and fitting a slide without shrinking type. (≈4.0k tokens) | [`fix-findings.md`](./fix-findings.md) |
-| Use when bringing outside content into Lattice: pasted Markdown, a Marp deck, a PowerPoint or PDF, then cleaning the result into the house deck shape. (≈3.7k tokens) | [`import.md`](./import.md) |
+| Use when turning lint, Coach or overflow findings into fixes: reading `feybon lint` output, the common rule ids and their fixes, and fitting a slide without shrinking type. (≈3.9k tokens) | [`fix-findings.md`](./fix-findings.md) |
+| Use when bringing outside content into Feybon: pasted Markdown, a Marp deck, a PowerPoint or PDF, then cleaning the result into the house deck shape. (≈3.7k tokens) | [`import.md`](./import.md) |
 | Use when writing the gallery slides that teach one layout: word budgets per slide form, sized before you render. (≈2.1k tokens) | [`layout-showcase.md`](./layout-showcase.md) |
 | Use when adding a new layout to the catalog: manifest, palette-blind CSS, optional transform, generated docs. (≈3.8k tokens) | [`layout.md`](./layout.md) |
 | Use when defining a reader lens (Lente): an approved subset of a deck's slides, projected for another audience without editing it. (≈6.0k tokens) | [`lens.md`](./lens.md) |
@@ -33,7 +33,7 @@ you never have to chase a link mid-task. Each opens with front matter (`name`,
 | Use when changing how a deck looks without changing what it says: palette, color mode, theme, finish, mode, registers, per-slide modifiers, or a better-fitting layout. (≈3.3k tokens) | [`restyle-deck.md`](./restyle-deck.md) |
 | Use when checking how a deck actually looks: render every slide to an image, open each one, score it against the boardroom bar in light and dark, fix what falls short and look again. (≈1.4k tokens) | [`review-slides.md`](./review-slides.md) |
 | Use when writing a slide's notes (@note, @say, @alt, @handout) or review comments, or when reviewing a deck against the notes rubric. (≈4.8k tokens) | [`speaker-notes.md`](./speaker-notes.md) |
-| Use when working in Lattice Studio or answering how to: its panels, keyboard verbs, where decks are stored, and what the Studio chat can and cannot do. (≈5.7k tokens) | [`studio.md`](./studio.md) |
+| Use when working in Feybon Studio or answering how to: its panels, keyboard verbs, where decks are stored, and what the Studio chat can and cannot do. (≈5.7k tokens) | [`studio.md`](./studio.md) |
 | Use when choosing or checking type on a deck or a layout: the 12 size roles, a typography: set, venue, measure, and the concepts (hierarchy, tension, contrast) with their numbers. (≈1.9k tokens) | [`typography.md`](./typography.md) |
 
 ## What each one gives you
@@ -46,13 +46,13 @@ a **ship checklist** · **common mistakes** · **canonical sources**.
 They name the falsifiable bar — the rules you can check. The last mile is taste, and every
 skill ends in the same place for that reason: **render it and actually look at it.**
 
-## Reading these outside the Lattice repository
+## Reading these outside the Feybon repository
 
-These files ship **verbatim** from the Lattice repo, so they cite things a kit reader does
+These files ship **verbatim** from the Feybon repo, so they cite things a kit reader does
 not have. That is deliberate — rewriting them would fork a second copy that drifts from the
 originals. Read the references as context, not instructions:
 
-- **`npm run …` commands and paths like `lib/…`, `tools/…`** assume a clone of the Lattice
+- **`npm run …` commands and paths like `lib/…`, `tools/…`** assume a clone of the Feybon
   repository. Skip them unless you have one.
 - **"HARD RULE #N"** cites the engine's own engineering rules. The ones these skills
   actually reference:

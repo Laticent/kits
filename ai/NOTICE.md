@@ -1,15 +1,15 @@
 # Notices
 
-## Lattice
+## Feybon
 
 Copyright (c) 2025-2026 Laticent. Licensed under the **GNU Affero General
 Public License, version 3** — the full text is in `LICENSE`, beside this file.
 
 Most of this kit is documentation: the layout references, the authoring
-canon, the skills and the catalogs describe Lattice rather than being it. Decks
+canon, the skills and the catalogs describe Feybon rather than being it. Decks
 you write from them are yours, and were never covered either way.
 
-**`review/check.mjs` is different.** It is the Lattice reviewer itself,
+**`review/check.mjs` is different.** It is the Feybon reviewer itself,
 compiled to one runnable file — engine code handed over loose, not engine code
 embedded in a rendered deck — so the AGPL applies to it in full and the output
 exception in `LICENSE-EXCEPTIONS` does not reach it. Running it on your own

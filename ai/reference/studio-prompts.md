@@ -2,7 +2,7 @@
 
 Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
-> These are the instructions Lattice's own product sends its model when it GENERATES a
+> These are the instructions Feybon's own product sends its model when it GENERATES a
 > theme or a layout. They are here so an outside agent can reproduce what the Studio
 > does.
 
@@ -22,7 +22,7 @@ reporting.
 Sent when generating a palette. See `skills/theme.md` for the full method.
 
 ```
-HOW LATTICE THEMES WORK (so you choose well):
+HOW FEYBON THEMES WORK (so you choose well):
 • Your 10 colors are ESSENTIALS. The engine derives the rest of the 144-token contract from them in OKLCH and repairs every pair to WCAG AA in BOTH light and dark canvases — you never hand-author the rest. Pick essentials that derive cleanly.
 • Categorical data-viz uses a THREE-LAYER, mode-flipping contract keyed off the accent HUE: each of 12 slots is one hue drawn as a fill + a mark (its border). Light canvas = pale fill + deep mark; dark canvas = deep "jewel" fill + pale mark; the label ink flips with the fill so it stays legible, and the mark always clears 3:1 against the canvas. The engine derives and AA-repairs all of it — so pick an accent that is saturated and distinctly hued.
 • A dark canvas band is derived from the accent hue at low lightness; ink is lifted to stay readable. Choose a textBody that lightens gracefully.
@@ -34,7 +34,7 @@ HOW LATTICE THEMES WORK (so you choose well):
 Sent when generating a layout. See `skills/component.md`.
 
 ```
-HOW A LATTICE LAYOUT IS BUILT (so your draft feels native, not generic CSS):
+HOW A FEYBON LAYOUT IS BUILT (so your draft feels native, not generic CSS):
 
 • FORM VOCABULARY. A slide is a Frame divided into Cells; the content Cell hosts a Tile — your layout. The Frame auto-supplies the chrome: the masthead band lifts the eyebrow + the `h2` title; the footer supplies running text, section progress, and the page number. NEVER re-implement chrome (no title bar, no page number, no progress rail). Your CSS targets ONLY the body, which lives under `section.<name> > .cell-stage` — a flex column.
 

@@ -1,37 +1,37 @@
-# Lattice for AI
+# Feybon for AI
 
-**Lattice turns plain Markdown into boardroom-quality slides.** One layout per slide,
+**Feybon turns plain Markdown into boardroom-quality slides.** One layout per slide,
 chosen with `<!-- @meta{NAME} -->`; slides separated by a line containing only `---`.
 
-This kit teaches any model to write them, and `npx @laticent/lattice deck.md deck.pdf`
+This kit teaches any model to write them, and `npx @laticent/feybon deck.md deck.pdf`
 renders the result. Nothing vendor-specific.
 
 ## An agent that can read files: start here
 
-Read [`start.md`](./start.md) (981 tokens). It is the short contract: the file shape, what a
+Read [`start.md`](./start.md) (983 tokens). It is the short contract: the file shape, what a
 good deck is, the rules, the common layouts, the modifiers, and how to check and render.
-[`layouts.md`](./layouts.md) (10,616 tokens) has every layout, part and skeleton. Then open
+[`layouts.md`](./layouts.md) (10,617 tokens) has every layout, part and skeleton. Then open
 `layouts/<name>.md` for each layout you use.
 
 ## Setting the kit up in a product
 
 | I am setting up… | Open |
 |---|---|
-| A Claude Project | [`start/lattice-start-claude-project.md`](./start/lattice-start-claude-project.md) |
-| An OpenAI Custom GPT | [`start/lattice-start-custom-gpt.md`](./start/lattice-start-custom-gpt.md) |
-| A Gemini Gem | [`start/lattice-start-gemini-gem.md`](./start/lattice-start-gemini-gem.md) |
-| NotebookLM (Gemini Notebook) | [`start/lattice-start-notebooklm.md`](./start/lattice-start-notebooklm.md) |
-| GitHub Copilot or Microsoft 365 Copilot | [`start/lattice-start-copilot.md`](./start/lattice-start-copilot.md) |
-| A coding agent (Claude Code, Cursor, Codex, Windsurf, Cline, Zed, Aider) | [`start/lattice-start-coding-agent.md`](./start/lattice-start-coding-agent.md) |
-| A local model (Ollama, llama.cpp, LM Studio) | [`start/lattice-start-local-model.md`](./start/lattice-start-local-model.md) |
-| A single chat, with no setup | [`start/lattice-start-one-off-chat.md`](./start/lattice-start-one-off-chat.md) |
+| A Claude Project | [`start/feybon-start-claude-project.md`](./start/feybon-start-claude-project.md) |
+| An OpenAI Custom GPT | [`start/feybon-start-custom-gpt.md`](./start/feybon-start-custom-gpt.md) |
+| A Gemini Gem | [`start/feybon-start-gemini-gem.md`](./start/feybon-start-gemini-gem.md) |
+| NotebookLM (Gemini Notebook) | [`start/feybon-start-notebooklm.md`](./start/feybon-start-notebooklm.md) |
+| GitHub Copilot or Microsoft 365 Copilot | [`start/feybon-start-copilot.md`](./start/feybon-start-copilot.md) |
+| A coding agent (Claude Code, Cursor, Codex, Windsurf, Cline, Zed, Aider) | [`start/feybon-start-coding-agent.md`](./start/feybon-start-coding-agent.md) |
+| A local model (Ollama, llama.cpp, LM Studio) | [`start/feybon-start-local-model.md`](./start/feybon-start-local-model.md) |
+| A single chat, with no setup | [`start/feybon-start-one-off-chat.md`](./start/feybon-start-one-off-chat.md) |
 
 Every one of those pages says the same two things: **the text to paste**, and **the files
 to upload**. Nothing else is required to get a working setup.
 
 ## In a hurry
 
-Paste [`paste/lattice-instructions-solo.md`](./paste/lattice-instructions-solo.md) (8,964 characters)
+Paste [`paste/feybon-instructions-solo.md`](./paste/feybon-instructions-solo.md) (8,963 characters)
 into any chat and ask for a deck. It is self-contained — 19 layouts with their real
 skeletons, the rules that break a deck, and a worked example. Nothing to upload.
 
@@ -60,9 +60,9 @@ discards folders. Both exist because those two consumers cannot be served by one
 
 | Reading… | ~tokens |
 |---|---|
-| `start.md` — the short contract, 19 common layouts (exact o200k count) | **981** |
-| `layouts.md` — all 80 layouts, every part and skeleton (exact o200k count) | 10,616 |
-| `paste/lattice-instructions-solo.md` — 19 layouts, self-contained, for a small model | ~2.2k |
+| `start.md` — the short contract, 19 common layouts (exact o200k count) | **983** |
+| `layouts.md` — all 80 layouts, every part and skeleton (exact o200k count) | 10,617 |
+| `paste/feybon-instructions-solo.md` — 19 layouts, self-contained, for a small model | ~2.2k |
 | the authoring path: canon → rules → picker | **~9.3k** once |
 | …then one `layouts/<name>.md` per layout you use | + ~2.2k each |
 | drafting a whole deck in one pass: canon → primer | ~28k |
@@ -84,6 +84,6 @@ you the draft is fine.
 
 ---
 
-_Generated from the Lattice sources — do not hand-edit. Republished whenever an input_
+_Generated from the Feybon sources — do not hand-edit. Republished whenever an input_
 _changes. ~token figures are bytes ÷ 4, a rough cross-model approximation; your tokenizer_
 _will differ, and the ratios are what matter._

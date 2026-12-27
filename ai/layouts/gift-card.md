@@ -2,7 +2,7 @@
 
 Each slide opens with its record, `@meta{NAME}`, written inside an HTML comment.
 
-> A business card whose QR opens a Lattice gift link: a warm line, the code, and a PIN when the link is locked.
+> A business card whose QR opens a Feybon gift link: a warm line, the code, and a PIN when the link is locked.
 
 **Purpose** statement · **Frame** panel · **Content** structure
 
@@ -18,8 +18,8 @@ Printed QR gift card. `tools/gift-cards.mjs` writes one card per slide at the `c
 
 | Slot | Write | Required | Description |
 |---|---|---|---|
-| `title` | a `## ` heading | no | The card's line (e.g. "Make your next deck with Lattice."). |
-| `fields` | a list | yes | One field per bullet in postfix-key form — value first, trailing inline-code names the field. Keys: link\|url (required; the gift link, written inside a code span: ``- `https://lattice.style/gift#v1.…` `link` ``), pin (printed apart from the code when the link is locked), caption, number\|no. The link goes into the QR only and is never shown as text. |
+| `title` | a `## ` heading | no | The card's line (e.g. "Make your next deck with Feybon."). |
+| `fields` | a list | yes | One field per bullet in postfix-key form — value first, trailing inline-code names the field. Keys: link\|url (required; the gift link, written inside a code span: ``- `https://feybon.com/gift#v1.…` `link` ``), pin (printed apart from the code when the link is locked), caption, number\|no. The link goes into the QR only and is never shown as text. |
 | `eyebrow` | a line of `inline code` | no | Optional kicker above the heading, as an inline-code first line: `` `A deck on us` ``. |
 | `caption` | a list | no | Optional line under the heading, as a postfix-key bullet: ``- Scan to start. `caption` ``. |
 
@@ -45,9 +45,9 @@ Printed QR gift card. `tools/gift-cards.mjs` writes one card per slide at the `c
 
 `A deck on us`
 
-## Make your next deck with Lattice.
+## Make your next deck with Feybon.
 
-- `https://lattice.style/gift#v1.…` `link`
+- `https://feybon.com/gift#v1.…` `link`
 - Scan to start. `caption`
 ```
 
@@ -64,4 +64,4 @@ On this layout, modifiers that style the **eyebrow**, **heading** and **table** 
 ## Demo deck
 
 Every variant rendered, with a live preview and an in-browser editor:
-<https://lattice.style/layouts/connect/gift-card>
+<https://feybon.com/layouts/connect/gift-card>

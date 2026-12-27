@@ -9,4 +9,4 @@ React components for application UI: 38 components and 12 helpers, built on Radi
 
 Copy `components/` and `lib/` into your app's source folder, so they resolve as `@/components/ui/…` and `@/lib/utils`.
 
-Apache-2.0: see [`LICENSE`](./LICENSE). Changes land in [Laticent/lattice](https://github.com/Laticent/lattice); this folder is published from there.
+Apache-2.0: see [`LICENSE`](./LICENSE). Changes land in [Laticent/feybon](https://github.com/Laticent/feybon); this folder is published from there.
