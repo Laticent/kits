@@ -1,4 +1,4 @@
-# Write a Feybon deck (engine 1.0.0-rc.1)
+# Write a Feybon deck (engine 1.0.0-rc.2)
 
 All 80 layouts: [layouts.md](./layouts.md).
 

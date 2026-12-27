@@ -1,4 +1,4 @@
-# Every Feybon layout, part and skeleton (engine 1.0.0-rc.1)
+# Every Feybon layout, part and skeleton (engine 1.0.0-rc.2)
 
 Read [`start.md`](./start.md) first: it is the short contract. This file is the full
 reference behind it: the rules in detail, the parts any slide can carry, every layout
