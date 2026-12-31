@@ -47183,6 +47183,7 @@ ${css.slice(end)}`;
         selector: "section.logo-wall img",
         applyToHtml,
         applyToDom,
+        logoMaskUrl,
         markSpan,
         // exported for unit tests
         PENDING_CAP_MS
