@@ -17504,7 +17504,7 @@ ${cr}` : "";
   // lib/plugins/math/math.services.js
   var require_math_services = __commonJS({
     "lib/plugins/math/math.services.js"(exports, module) {
-      var INVISIBLE = /[⁡-⁤​]/g;
+      var INVISIBLE = /[\u2061-\u2064\u200b]/g;
       var ERROR_INK = /mathcolor="(?:var\(--warn\)|#cc0000)"/;
       var stripTags2 = (html) => {
         let out = "";
