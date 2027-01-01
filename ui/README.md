@@ -1,6 +1,6 @@
 # Laticent UI
 
-React components for application UI: 38 components and 12 helpers, built on Radix and Tailwind v4 and themed from your palette.
+React components for application UI: 38 components and 13 helpers, built on Radix and Tailwind v4 and themed from your palette.
 
 - **Start here:** [`SKILL.md`](./SKILL.md): set-up, theming, which component does which job, and the keyboard rules. An agent can build a whole app from it.
 - **Each part:** `components/ui/<name>.tsx`, with `<name>.manifest.json` beside it (its purpose, props, imports, keyboard contract). The manifests follow [`ui.manifest.schema.json`](./ui.manifest.schema.json).
