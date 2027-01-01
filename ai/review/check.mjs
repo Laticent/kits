@@ -34482,37 +34482,35 @@ var require_css_ref_reader = __commonJS({
       let parens = 0;
       let pendingFace = false;
       let decl = "";
-      let pendingName = "";
-      const isNameChar2 = (c) => /[A-Za-z0-9_-]/.test(c) || c.charCodeAt(0) > 127;
+      let pendingName = null;
+      const isNameAt = (k) => {
+        const c = s3.charCodeAt(k);
+        return c > 96 && c < 123 || c === 45 || c > 64 && c < 91 || c > 47 && c < 58 || c === 95 || c > 127;
+      };
       const escapeAt = (k) => s3[k] === "\\" && k + 1 < n3 && s3[k + 1] !== "\n" && s3[k + 1] !== "\r" && s3[k + 1] !== "\f";
       const scanGap = (a, b) => {
+        if (parens > 0 || brackets > 0) return;
         for (let k = a; k < b; ) {
-          const c = s3[k];
-          if (c === "/" && s3[k + 1] === "*") {
+          const c = s3.charCodeAt(k);
+          if (c === 47 && s3.charCodeAt(k + 1) === 42) {
             const end = s3.indexOf("*/", k + 2);
             k = end < 0 ? b : end + 2;
-          } else if (isCssSpace(c)) k++;
-          else if (parens > 0 || brackets > 0) k++;
-          else if (c === ";") {
+          } else if (c === 59) {
             decl = "";
-            pendingName = "";
+            pendingName = null;
             k++;
-          } else if (c === ":") {
-            if (pendingName && !decl) decl = pendingName;
-            pendingName = "";
+          } else if (decl) k += c === 92 ? 2 : 1;
+          else if (c === 58) {
+            if (pendingName) decl = decode2(...pendingName);
+            if (!decl.startsWith("--")) decl = decl.toLowerCase();
+            pendingName = null;
             k++;
-          } else if (isNameChar2(c) || escapeAt(k)) {
-            let name = "";
-            while (k < b && (isNameChar2(s3[k]) || escapeAt(k))) {
-              if (s3[k] === "\\") {
-                const [d, next] = cssEscape(s3, k);
-                name += d;
-                k = next;
-              } else name += s3[k++];
-            }
-            pendingName = decl ? "" : name.startsWith("--") ? name : name.toLowerCase();
+          } else if (isNameAt(k) || escapeAt(k)) {
+            const start = k;
+            while (k < b && (isNameAt(k) || escapeAt(k))) k = s3.charCodeAt(k) === 92 ? cssEscape(s3, k)[1] : k + 1;
+            pendingName = [start, k];
           } else {
-            pendingName = "";
+            if (!isCssSpace(s3[k])) pendingName = null;
             k++;
           }
         }
@@ -34528,14 +34526,15 @@ var require_css_ref_reader = __commonJS({
       const push = decls ? (from, to, kind, value2) => out.push({ ...base(from, to, kind, value2), decl, inFunction: parens > 0 }) : (from, to, kind, value2) => out.push(base(from, to, kind, value2));
       const decode2 = (a, b) => {
         let v = "";
-        for (let k = a; k < b; ) {
-          if (s3.charCodeAt(k) === 92) {
-            const [d, next] = cssEscape(s3, k);
-            v += d;
-            k = next;
-          } else v += s3[k++];
+        let from = a;
+        for (let k = a; k < b; k++) {
+          if (s3.charCodeAt(k) !== 92) continue;
+          const [d, next] = cssEscape(s3, k);
+          v += s3.slice(from, k) + d;
+          from = next;
+          k = next - 1;
         }
-        return v;
+        return from < b ? v + s3.slice(from, b) : v;
       };
       const nextSignificant = (at) => {
         let k = at;
@@ -34563,7 +34562,7 @@ var require_css_ref_reader = __commonJS({
           if (decls) scanGap(gap, from2);
           if (kind === CSS_KIND.str) push(from2, to, "string", cssString(s3, from2)[0]);
           else if (kind === CSS_KIND.at) {
-            pendingName = "";
+            pendingName = null;
             const owner = stack[stack.length - 1];
             if (decode2(from2 + 1, to).toLowerCase() === "font-face" && (owner === void 0 || owner === "{" || owner === "face") && nextSignificant(to) === "{") pendingFace = true;
           } else if (kind === CSS_KIND.open) {
@@ -34573,7 +34572,7 @@ var require_css_ref_reader = __commonJS({
               pendingFace = false;
               decl = "";
             }
-            pendingName = "";
+            pendingName = null;
           } else if (kind === CSS_KIND.close) {
             const owner = stack[stack.length - 1];
             if (owner && CSS_CLOSER[owner === "face" ? "{" : owner === "iset" || owner === "type" ? "(" : owner] === s3[from2]) {
@@ -34587,10 +34586,10 @@ var require_css_ref_reader = __commonJS({
               pendingFace = false;
               decl = "";
             }
-            pendingName = "";
+            pendingName = null;
           } else if (kind === CSS_KIND.url) {
             url = k;
-            pendingName = "";
+            pendingName = null;
           }
         }
         if (url < 0) break;
