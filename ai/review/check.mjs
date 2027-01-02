@@ -14865,6 +14865,8 @@ __export(meta_door_exports, {
   internalEntries: () => internalEntries,
   isBareRecordOpener: () => isBareRecordOpener,
   isRecordOpener: () => isRecordOpener,
+  memoGet: () => memoGet,
+  memoSet: () => memoSet,
   ownLineSite: () => ownLineSite,
   ownLineTail: () => ownLineTail,
   parsePaneMarker: () => parsePaneMarker,
@@ -30520,9 +30522,9 @@ function runsOf(s3) {
   return { runs: w.done(), pairs: pairs2 };
 }
 function titleForms(raw) {
-  const s3 = String(raw ?? "");
-  let hit = cache.get(s3);
+  let hit = cache.get(String(raw ?? ""));
   if (hit) return hit;
+  const s3 = flatCopy(raw ?? "");
   let src = s3.replace(HOLD_MARKS, "");
   if (src.includes("\r")) src = src.split("\r\n").join("\n").split("\r").join("\n");
   let runs;
@@ -30543,6 +30545,7 @@ var PUNCT, isPunct, TITLE_MARKS, EM, S2, CODE, BOLD, TAG_BIT, MARKS_OF, titleSta
 var init_title_runs = __esm({
   "lib/core/title-runs.mjs"() {
     init_dist2();
+    init_meta_memo();
     PUNCT = /[\p{P}\p{S}]/u;
     isPunct = (c) => c < 128 ? c >= 33 && c <= 47 || c >= 58 && c <= 64 || c >= 91 && c <= 96 || c >= 123 && c <= 126 : PUNCT.test(String.fromCodePoint(c));
     TITLE_MARKS = Object.freeze(["em", "s", "code", "u", "sup", "sub", "mark"]);
